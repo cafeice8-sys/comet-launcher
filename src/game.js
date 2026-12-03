@@ -77,7 +77,10 @@ function describeError(e, depth = 0) {
 async function download(url, dest, { onProgress, sha256, size } = {}) {
   const res = await fetch(url, { headers: { 'User-Agent': UA }, redirect: 'follow' });
   if (!res.ok || !res.body) throw new Error(`ดาวน์โหลดไม่สำเร็จ (HTTP ${res.status})`);
-  const total = Number(res.headers.get('content-length')) || size || 0;
+  // ถ้าเซิร์ฟเวอร์บีบอัดข้อมูลระหว่างส่ง content-length คือขนาดก่อนแตก ใช้ตรวจไม่ได้
+  const encoding = (res.headers.get('content-encoding') || '').toLowerCase();
+  const compressed = encoding && encoding !== 'identity';
+  const total = compressed ? (size || 0) : (Number(res.headers.get('content-length')) || size || 0);
   let got = 0;
   const hash = sha256 ? crypto.createHash('sha256') : null;
   await fsp.mkdir(path.dirname(dest), { recursive: true });
