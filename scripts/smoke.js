@@ -37,7 +37,7 @@ const { installGame, ensureJava, findLocalJava17, javaMajor, loadXmcl, describeE
   console.log('root', root, 'java', javaPath, 'mc', manifest.minecraft, 'loader', manifest.loader);
   const versionId = await installGame({
     root, mc: manifest.minecraft, loader: manifest.loader, loaderVersion: manifest.loaderVersion, javaPath,
-    onStage: (t) => { if (t !== last) { last = t; console.log('stage:', t); if (/ลองใหม่/.test(t)) console.log(`::warning title=retry::${t}`); } }
+    onStage: (t) => { if (t !== last) { last = t; console.log('stage:', t); if (/ลองใหม่|Forge/.test(t)) console.log(`::warning title=stage::${t}`); } }
   });
   const json = path.join(root, 'versions', versionId, `${versionId}.json`);
   if (!fs.existsSync(json)) throw new Error(`missing ${json}`);
@@ -53,8 +53,8 @@ const { installGame, ensureJava, findLocalJava17, javaMajor, loadXmcl, describeE
     if (issues.length) throw new Error(`diagnose found ${issues.length} issues: ${JSON.stringify(issues.slice(0, 3)).slice(0, 500)}`);
   }
   console.log('OK', versionId, 'mainClass', resolved.mainClass, 'libraries', resolved.libraries.length);
-})().catch((e) => {
-  const msg = (describeError(e) + ' || ' + String((e && e.stack) || '')).slice(0, 1500).replace(/\r?\n/g, ' | ').slice(0, 900);
+})().then(() => process.exit(0)).catch((e) => {
+  const msg = (describeError(e) + ' || ' + String((e && e.stack) || '')).slice(0, 1500).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\r?\n/g, ' | ').slice(0, 900);
   console.log(`::error title=Smoke test failed::${msg}`);
   process.exit(1);
 });
