@@ -25,5 +25,6 @@ contextBridge.exposeInMainWorld('comet', {
     onProgress: (cb) => ipcRenderer.on('admin:progress', (_e, d) => cb(d))
   },
   onProgress: (cb) => ipcRenderer.on('launch:progress', (_e, d) => cb(d)),
-  onGameState: (cb) => ipcRenderer.on('game:state', (_e, d) => cb(d))
+  onGameState: (cb) => ipcRenderer.on('game:state', (_e, d) => cb(d)),
+  onLaunchFailed: (cb) => ipcRenderer.on('launch:failed', (_e, d) => cb(d))
 });

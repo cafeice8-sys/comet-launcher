@@ -628,6 +628,14 @@
   $('play').addEventListener('click', play);
 
   api.onProgress(({ text, percent }) => setProgress(text, percent));
+  api.onLaunchFailed(({ message }) => {
+    busy = false;
+    gameOpen = false;
+    $('play').disabled = false;
+    playTitle('▶ เข้าเล่นเกม');
+    setProgress(message, 0);
+    toast(message);
+  });
   api.onGameState((s) => {
     if (s.running) {
       gameOpen = true;

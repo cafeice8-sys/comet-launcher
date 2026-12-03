@@ -22,6 +22,7 @@ const logFile = () => path.join(dataDir(), 'logs', 'latest-launch.log');
 
 let win = null;
 let gameRunning = false;
+let gameStarted = false;
 
 // ---------- ไฟล์ JSON ----------
 function readJson(file, fallback) {
@@ -321,6 +322,7 @@ function stage(text, percent) {
 async function launchGame() {
   if (gameRunning) return { ok: false, message: 'เกมกำลังทำงานอยู่' };
   gameRunning = true;
+  gameStarted = false;
   let step = 'เริ่มต้น';
   try {
     fs.mkdirSync(path.dirname(logFile()), { recursive: true });
@@ -378,6 +380,7 @@ async function launchGame() {
       log('[game]', String(d).trimEnd());
       if (!started) {
         started = true;
+        gameStarted = true;
         stage('เปิด Minecraft แล้ว! ขอให้สนุกกับการผจญภัย', 100);
         send('game:state', { running: true });
         if (win && !win.isDestroyed()) win.minimize();
@@ -717,6 +720,17 @@ function createWindow() {
     return { action: 'deny' };
   });
 }
+
+// กันโปรแกรมค้าง/เด้ง error เมื่อไลบรารีดาวน์โหลดพังกลางทาง
+function onFatal(kind, e) {
+  log(kind, describeError(e), String(e && e.stack));
+  if (gameRunning && !gameStarted) {
+    gameRunning = false;
+    send('launch:failed', { message: `[ดาวน์โหลด] ${String((e && e.message) || e)} (กดเข้าเล่นอีกครั้งเพื่อโหลดต่อ)` });
+  }
+}
+process.on('uncaughtException', (e) => onFatal('uncaughtException', e));
+process.on('unhandledRejection', (e) => onFatal('unhandledRejection', e));
 
 if (!app.requestSingleInstanceLock()) {
   app.quit();

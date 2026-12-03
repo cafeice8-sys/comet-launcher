@@ -1,7 +1,7 @@
 {
   "name": "comet-launcher",
   "productName": "Comet Launcher",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Comet MC launcher: auto-sync modpack and play Minecraft 1.20.1 (Forge)",
   "main": "src/main.js",
   "author": "Comet MC",
