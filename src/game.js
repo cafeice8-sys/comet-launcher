@@ -13,9 +13,16 @@ async function fetchJson(url) {
 let xmcl = null;
 async function loadXmcl() {
   if (xmcl) return xmcl;
-  const pick = (m) => (m && m.default && !m.launch && !m.install ? m.default : m);
-  const installer = pick(await import('@xmcl/installer'));
-  const core = pick(await import('@xmcl/core'));
+  const merge = (m) => ({ ...(m && m.default && typeof m.default === 'object' ? m.default : {}), ...m });
+  const installer = merge(await import('@xmcl/installer'));
+  const core = merge(await import('@xmcl/core'));
+  const fn = (obj, names) => {
+    for (const n of names) if (typeof obj[n] === 'function') return obj[n];
+    return undefined;
+  };
+  installer.installVanilla = fn(installer, ['install', 'installVersion', 'installMinecraft']);
+  installer.installVanillaTask = fn(installer, ['installTask', 'installVersionTask', 'installMinecraftTask']);
+  installer.listVersions = fn(installer, ['getVersionList', 'getMinecraftVersionList', 'fetchVersionList']);
   xmcl = { installer, core };
   return xmcl;
 }
@@ -69,10 +76,10 @@ async function installGame({ root, mc, loader = 'forge', loaderVersion = 'recomm
   const vanillaReady = fs.existsSync(markerFile(root, mc));
   if (!vanillaReady) {
     onStage(`กำลังโหลด Minecraft ${mc} (ครั้งแรกครั้งเดียว)...`, 0);
-    const list = await installer.getVersionList();
+    const list = await installer.listVersions();
     const meta = list.versions.find(v => v.id === mc);
     if (!meta) throw new Error(`ไม่พบ Minecraft ${mc}`);
-    await runTask(installer, installer.installTask && (() => installer.installTask(meta, root)), () => installer.install(meta, root),
+    await runTask(installer, installer.installVanillaTask && (() => installer.installVanillaTask(meta, root)), () => installer.installVanilla(meta, root),
       (f) => onStage(`กำลังโหลด Minecraft ${mc} (${Math.round(f * 100)}%)...`, f * 0.6));
     fs.writeFileSync(markerFile(root, mc), new Date().toISOString());
   }
@@ -142,4 +149,4 @@ async function startGame({ root, versionId, javaPath, auth, ramGb = 4, window = 
   });
 }
 
-module.exports = { installGame, startGame, resolveForgeVersion };
+module.exports = { installGame, startGame, resolveForgeVersion, loadXmcl };

@@ -2,13 +2,16 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { installGame } = require('../src/game');
+const { installGame, loadXmcl } = require('../src/game');
 
 (async () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'modpack', 'manifest.json'), 'utf8'));
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'comet-smoke-'));
   const exe = process.platform === 'win32' ? 'java.exe' : 'java';
   const javaPath = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', exe) : 'java';
+  const x = await loadXmcl();
+  console.log(`::notice title=installer exports::${Object.keys(x.installer).filter(k => typeof x.installer[k] === 'function').join(',')}`);
+  console.log(`::notice title=core exports::${Object.keys(x.core).filter(k => typeof x.core[k] === 'function' || typeof x.core[k] === 'object').join(',')}`);
   console.log('root', root, 'java', javaPath, 'mc', manifest.minecraft, 'loader', manifest.loader);
   let last = '';
   const versionId = await installGame({
