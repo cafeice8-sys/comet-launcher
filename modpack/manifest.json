@@ -2,8 +2,8 @@
   "pack": "Comet Official Pack",
   "version": "1.0.0",
   "minecraft": "1.20.1",
-  "loader": "fabric",
-  "loaderVersion": "latest",
+  "loader": "forge",
+  "loaderVersion": "recommended",
   "server": {
     "name": "Comet MC",
     "host": "play.comet-mc.in.th",

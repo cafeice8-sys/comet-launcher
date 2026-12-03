@@ -1,6 +1,6 @@
 # Comet Launcher
 
-รันเชอร์ Minecraft 1.20.1 (Fabric) ของเซิร์ฟเวอร์ Comet MC กดปุ่มเดียว ระบบจะโหลด Java, Fabric และมอดที่แอดมินใส่ไว้ให้ครบ แล้วเปิดเกมเข้าเซิร์ฟเวอร์ให้เลย
+รันเชอร์ Minecraft 1.20.1 (Forge) ของเซิร์ฟเวอร์ Comet MC กดปุ่มเดียว ระบบจะโหลด Java, Forge และมอดที่แอดมินใส่ไว้ให้ครบ แล้วเปิดเกมเข้าเซิร์ฟเวอร์ให้เลย
 
 ## ดาวน์โหลด (สำหรับผู้เล่น)
 
@@ -30,7 +30,7 @@
 | มอดบังคับ (ทุกคนต้องมี) | [modpack/mods](https://github.com/cafeice8-sys/comet-launcher/upload/main/modpack/mods) |
 | มอดเสริม (ผู้เล่นเปิด/ปิดเองได้) | [modpack/mods/optional](https://github.com/cafeice8-sys/comet-launcher/upload/main/modpack/mods/optional) |
 
-- มอดต้องเป็น **Fabric สำหรับ 1.20.1** และหลายมอดต้องใช้ **Fabric API** ด้วย อย่าลืมใส่
+- มอดต้องเป็น **Forge สำหรับ 1.20.1**
 - ลากวางบนเว็บได้ไม่เกิน 25 MB ต่อไฟล์ (ในรันเชอร์ได้ถึง 95 MB)
 
 ## ออกเวอร์ชันใหม่ของตัวรันเชอร์

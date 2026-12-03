@@ -111,7 +111,7 @@
     $('mod-count').textContent = mods.length;
     $('pack-version').textContent = pack.version ? `v${pack.version}` : '';
     $('pack-name').textContent = pack.name;
-    $('pack-mc').textContent = `Minecraft ${pack.minecraft} • ${pack.loader === 'fabric' ? 'Fabric' : pack.loader}`;
+    $('pack-mc').textContent = `Minecraft ${pack.minecraft} • ${({ forge: 'Forge', fabric: 'Fabric' })[pack.loader] || pack.loader}`;
     if (pack.news) $('news').textContent = pack.news;
 
     const ip = $('ip-btn');
@@ -127,7 +127,7 @@
     $('discord-btn').hidden = !pack.discord;
 
     if (!mods.length) {
-      $('sync-text').textContent = 'แอดมินยังไม่ได้ใส่มอดในแพ็ก (เล่นแบบ Fabric เปล่าได้)';
+      $('sync-text').textContent = 'แอดมินยังไม่ได้ใส่มอดในแพ็ก (เล่นแบบ Forge เปล่าได้)';
       $('sync-dot').className = 'dot';
     } else if (pending.length) {
       $('sync-text').textContent = `มีมอดใหม่ ${pending.length} ไฟล์ • กดเข้าเล่นเพื่อโหลดอัตโนมัติ`;

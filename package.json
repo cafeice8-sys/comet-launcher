@@ -1,19 +1,21 @@
 {
   "name": "comet-launcher",
   "productName": "Comet Launcher",
-  "version": "1.0.2",
-  "description": "Comet MC launcher: auto-sync modpack and play Minecraft 1.20.1 (Fabric)",
+  "version": "1.1.0",
+  "description": "Comet MC launcher: auto-sync modpack and play Minecraft 1.20.1 (Forge)",
   "main": "src/main.js",
   "author": "Comet MC",
   "license": "MIT",
   "private": true,
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis --publish never"
+    "dist": "electron-builder --win nsis --publish never",
+    "smoke": "node scripts/smoke.js"
   },
   "dependencies": {
+    "@xmcl/core": "^2.15.1",
+    "@xmcl/installer": "^6.1.2",
     "extract-zip": "^2.0.1",
-    "minecraft-launcher-core": "^3.17.0",
     "msmc": "^5.0.0"
   },
   "devDependencies": {

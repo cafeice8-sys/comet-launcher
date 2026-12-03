@@ -1,0 +1,145 @@
+// ติดตั้งและเปิด Minecraft (Forge / Fabric) ด้วยไลบรารี XMCL — ไม่ขึ้นกับ Electron จึงทดสอบบน GitHub Actions ได้
+const fs = require('fs');
+const path = require('path');
+
+const UA = 'comet-launcher (github.com/cafeice8-sys/comet-launcher)';
+
+async function fetchJson(url) {
+  const res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`);
+  return res.json();
+}
+
+let xmcl = null;
+async function loadXmcl() {
+  if (xmcl) return xmcl;
+  const pick = (m) => (m && m.default && !m.launch && !m.install ? m.default : m);
+  const installer = pick(await import('@xmcl/installer'));
+  const core = pick(await import('@xmcl/core'));
+  xmcl = { installer, core };
+  return xmcl;
+}
+
+async function resolveForgeVersion(mc, wanted) {
+  if (wanted && !['recommended', 'latest'].includes(wanted)) return wanted;
+  const promos = (await fetchJson('https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json')).promos || {};
+  const v = promos[`${mc}-${wanted === 'latest' ? 'latest' : 'recommended'}`] || promos[`${mc}-latest`];
+  if (!v) throw new Error(`ไม่พบ Forge สำหรับ ${mc}`);
+  return v;
+}
+
+async function resolveFabricVersion(mc, wanted) {
+  if (wanted && wanted !== 'latest' && wanted !== 'recommended') return wanted;
+  const list = await fetchJson(`https://meta.fabricmc.net/v2/versions/loader/${encodeURIComponent(mc)}`);
+  const pick = list.find(x => x.loader && x.loader.stable) || list[0];
+  return pick.loader.version;
+}
+
+const markerFile = (root, id) => path.join(root, 'versions', id, '.comet-ready');
+
+async function runTask(installer, makeTask, fallback, onFraction) {
+  try {
+    if (typeof makeTask === 'function') {
+      const task = makeTask();
+      if (task && typeof task.startAndWait === 'function') {
+        return await task.startAndWait({
+          onUpdate() {
+            if (onFraction && task.total > 0) onFraction(Math.min(1, task.progress / task.total));
+          }
+        });
+      }
+    }
+  } catch (e) {
+    if (!String(e && e.message).includes('is not a function')) throw e;
+  }
+  return fallback();
+}
+
+/**
+ * ติดตั้ง Minecraft + ตัวโหลดมอด แล้วคืนชื่อเวอร์ชันที่ใช้เปิดเกม
+ * onStage(text, fraction 0..1)
+ */
+async function installGame({ root, mc, loader = 'forge', loaderVersion = 'recommended', javaPath, onStage = () => {} }) {
+  const { installer, core } = await loadXmcl();
+  fs.mkdirSync(root, { recursive: true });
+  const profiles = path.join(root, 'launcher_profiles.json');
+  if (!fs.existsSync(profiles)) fs.writeFileSync(profiles, JSON.stringify({ profiles: {} }));
+
+  // 1) Minecraft ตัวเกมหลัก
+  const vanillaReady = fs.existsSync(markerFile(root, mc));
+  if (!vanillaReady) {
+    onStage(`กำลังโหลด Minecraft ${mc} (ครั้งแรกครั้งเดียว)...`, 0);
+    const list = await installer.getVersionList();
+    const meta = list.versions.find(v => v.id === mc);
+    if (!meta) throw new Error(`ไม่พบ Minecraft ${mc}`);
+    await runTask(installer, installer.installTask && (() => installer.installTask(meta, root)), () => installer.install(meta, root),
+      (f) => onStage(`กำลังโหลด Minecraft ${mc} (${Math.round(f * 100)}%)...`, f * 0.6));
+    fs.writeFileSync(markerFile(root, mc), new Date().toISOString());
+  }
+
+  // 2) ตัวโหลดมอด
+  let versionId;
+  if (loader === 'forge') {
+    let forgeVer;
+    try {
+      forgeVer = await resolveForgeVersion(mc, loaderVersion);
+    } catch (e) {
+      const existing = fs.existsSync(path.join(root, 'versions')) ? fs.readdirSync(path.join(root, 'versions')).filter(d => d.startsWith(`${mc}-forge-`) && fs.existsSync(markerFile(root, d))) : [];
+      if (!existing.length) throw e;
+      versionId = existing.sort().pop();
+    }
+    if (!versionId) {
+      const guessId = `${mc}-forge-${forgeVer}`;
+      if (fs.existsSync(markerFile(root, guessId))) {
+        versionId = guessId;
+      } else {
+        onStage(`กำลังติดตั้ง Forge ${forgeVer} (ครั้งแรกอาจใช้เวลาหลายนาที)...`, 0.62);
+        versionId = await installer.installForge({ mcversion: mc, version: forgeVer }, root, { java: javaPath });
+      }
+    }
+  } else if (loader === 'fabric') {
+    const fabricVer = await resolveFabricVersion(mc, loaderVersion);
+    versionId = `fabric-loader-${fabricVer}-${mc}`;
+    const file = path.join(root, 'versions', versionId, `${versionId}.json`);
+    if (!fs.existsSync(file)) {
+      const profile = await fetchJson(`https://meta.fabricmc.net/v2/versions/loader/${encodeURIComponent(mc)}/${encodeURIComponent(fabricVer)}/profile/json`);
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, JSON.stringify(profile, null, 2));
+    }
+  } else {
+    versionId = mc;
+  }
+
+  // 3) ไลบรารีที่ขาด
+  if (!fs.existsSync(markerFile(root, versionId))) {
+    onStage('กำลังตรวจไฟล์เกมให้ครบ...', 0.85);
+    const resolved = await core.Version.parse(root, versionId);
+    await installer.installDependencies(resolved);
+    fs.writeFileSync(markerFile(root, versionId), new Date().toISOString());
+  }
+  onStage('ไฟล์เกมพร้อมแล้ว', 1);
+  return versionId;
+}
+
+/** เปิดเกม คืน ChildProcess */
+async function startGame({ root, versionId, javaPath, auth, ramGb = 4, window = {}, server = null }) {
+  const { core } = await loadXmcl();
+  return core.launch({
+    gamePath: root,
+    javaPath,
+    version: versionId,
+    gameProfile: { id: auth.uuid, name: auth.name },
+    accessToken: auth.accessToken,
+    userType: 'msa',
+    properties: {},
+    minMemory: 1024,
+    maxMemory: Math.round(ramGb * 1024),
+    resolution: window.fullscreen ? { fullscreen: true } : { width: window.width || 1280, height: window.height || 720 },
+    launcherName: 'comet-launcher',
+    launcherBrand: 'comet-launcher',
+    ...(server && server.host ? { quickPlayMultiplayer: `${server.host}:${server.port || 25565}` } : {}),
+    extraExecOption: { detached: false }
+  });
+}
+
+module.exports = { installGame, startGame, resolveForgeVersion };

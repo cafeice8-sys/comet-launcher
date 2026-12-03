@@ -7,6 +7,7 @@ const os = require('os');
 const crypto = require('crypto');
 const { Readable } = require('stream');
 const { pipeline } = require('stream/promises');
+const { installGame, startGame } = require('./game');
 
 // ---------- ค่าตั้งต้น ----------
 const REPO = 'cafeice8-sys/comet-launcher';
@@ -161,7 +162,7 @@ async function listRepoMods(cache) {
 
 async function resolveMods(manifest) {
   const mc = manifest.minecraft || '1.20.1';
-  const loader = manifest.loader || 'fabric';
+  const loader = manifest.loader || 'forge';
   const cacheFile = path.join(dataDir(), 'resolved-cache.json');
   const cache = readJson(cacheFile, {});
   const settings = getSettings();
@@ -279,31 +280,6 @@ async function ensureJava(progress) {
   return java;
 }
 
-// ---------- Fabric ----------
-async function ensureFabric(mc, loaderVersion) {
-  const versionsDir = path.join(gameRoot(), 'versions');
-  try {
-    let loader = loaderVersion;
-    if (!loader || loader === 'latest') {
-      const list = await fetchJson(`https://meta.fabricmc.net/v2/versions/loader/${encodeURIComponent(mc)}`);
-      const pick = list.find(x => x.loader && x.loader.stable) || list[0];
-      loader = pick.loader.version;
-    }
-    const id = `fabric-loader-${loader}-${mc}`;
-    const file = path.join(versionsDir, id, `${id}.json`);
-    if (!fs.existsSync(file)) {
-      const profile = await fetchJson(`https://meta.fabricmc.net/v2/versions/loader/${encodeURIComponent(mc)}/${encodeURIComponent(loader)}/profile/json`);
-      writeJson(file, profile);
-    }
-    return id;
-  } catch (e) {
-    // ออฟไลน์: ใช้ Fabric ที่เคยโหลดไว้
-    const existing = fs.existsSync(versionsDir) ? fs.readdirSync(versionsDir).filter(d => d.startsWith('fabric-loader-') && d.endsWith(`-${mc}`)) : [];
-    if (existing.length) return existing.sort().pop();
-    throw new Error('โหลด Fabric ไม่สำเร็จ ตรวจอินเทอร์เน็ต');
-  }
-}
-
 // ---------- บัญชี Microsoft ----------
 const authFile = () => path.join(dataDir(), 'auth.json');
 let msmcModule = null;
@@ -392,35 +368,32 @@ async function launchGame() {
     if (broken.length) throw new Error(`หาไฟล์มอดไม่เจอ: ${broken.map(m => m.name).join(', ')}`);
     const mc = manifest.minecraft || '1.20.1';
 
-    const javaPath = await ensureJava((t, f) => stage(t, 8 + f * 17));
-    stage('กำลังเตรียม Fabric...', 26);
-    const fabricId = await ensureFabric(mc, manifest.loaderVersion);
-    await syncMods(mods, (t, f) => stage(t, 28 + f * 20));
+    const javaPath = await ensureJava((t, f) => stage(t, 8 + f * 12));
+    const loader = manifest.loader || 'forge';
+    const versionId = await installGame({
+      root: gameRoot(), mc, loader, loaderVersion: manifest.loaderVersion || 'recommended', javaPath,
+      onStage: (t, f) => stage(t, 22 + f * 50)
+    });
+    log('version', versionId);
+    await syncMods(mods, (t, f) => stage(t, 74 + f * 18));
 
     const s = getSettings();
-    const { Client } = require('minecraft-launcher-core');
-    const launcher = new Client();
-    const opts = {
-      root: gameRoot(),
-      authorization,
-      javaPath,
-      version: { number: mc, type: 'release', custom: fabricId },
-      memory: { max: `${Math.round(s.ram * 1024)}M`, min: '1024M' },
-      window: s.fullscreen ? { fullscreen: true } : { width: s.width, height: s.height }
-    };
     const srv = manifest.server;
-    if (s.autoJoin && srv && srv.host) {
-      opts.quickPlay = { type: 'multiplayer', identifier: `${srv.host}:${srv.port || 25565}` };
-    }
-
-    const labels = { assets: 'ไฟล์เสียงและภาพ', 'assets-copy': 'ไฟล์เสียงและภาพ', natives: 'ไฟล์ระบบ', classes: 'ไลบรารีของเกม', 'classes-custom': 'ไลบรารี Fabric', 'classes-maven-custom': 'ไลบรารี Fabric' };
-    launcher.on('progress', (e) => {
-      if (!e || !e.total) return;
-      stage(`กำลังโหลด${labels[e.type] || 'ไฟล์เกม'} (${e.task}/${e.total})...`, 50 + (e.task / e.total) * 44);
+    const mcAuth = {
+      accessToken: authorization.access_token,
+      uuid: authorization.uuid,
+      name: authorization.name
+    };
+    stage('กำลังเปิด Minecraft...', 94);
+    const proc = await startGame({
+      root: gameRoot(), versionId, javaPath, auth: mcAuth, ramGb: s.ram,
+      window: { fullscreen: s.fullscreen, width: s.width, height: s.height },
+      server: s.autoJoin && srv && srv.host ? srv : null
     });
-    launcher.on('debug', (d) => log('[mclc]', String(d)));
+    if (!proc) throw new Error('เปิดเกมไม่สำเร็จ ดูรายละเอียดในไฟล์ log');
+
     let started = false;
-    launcher.on('data', (d) => {
+    const onData = (d) => {
       log('[game]', String(d).trimEnd());
       if (!started) {
         started = true;
@@ -428,17 +401,17 @@ async function launchGame() {
         send('game:state', { running: true });
         if (win && !win.isDestroyed()) win.minimize();
       }
-    });
-    launcher.on('close', (code) => {
+    };
+    if (proc.stdout) proc.stdout.on('data', onData);
+    if (proc.stderr) proc.stderr.on('data', onData);
+    proc.on('error', (e) => log('process error', String(e)));
+    proc.on('exit', (code) => {
       log('game closed', code);
       gameRunning = false;
       send('game:state', { running: false, code, crashed: code !== 0 && code !== null });
       if (win && !win.isDestroyed()) { win.restore(); win.focus(); }
     });
 
-    stage('กำลังโหลดไฟล์เกม Minecraft...', 50);
-    const proc = await launcher.launch(opts);
-    if (!proc) throw new Error('เปิดเกมไม่สำเร็จ ดูรายละเอียดในไฟล์ log');
     stage('กำลังเปิด Minecraft...', 96);
     return { ok: true };
   } catch (e) {
@@ -458,7 +431,7 @@ ipcMain.handle('pack:load', async () => {
       ok: true, source,
       pack: {
         name: manifest.pack || 'Comet Official Pack', version: manifest.version || '', minecraft: manifest.minecraft || '1.20.1',
-        loader: manifest.loader || 'fabric', server: manifest.server || null, news: manifest.news || '',
+        loader: manifest.loader || 'forge', server: manifest.server || null, news: manifest.news || '',
         memberPage: /^https:\/\//.test(manifest.memberPage || '') ? manifest.memberPage : '',
         discord: /^https:\/\//.test(manifest.discord || '') ? manifest.discord : ''
       },
