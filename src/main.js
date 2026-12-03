@@ -514,7 +514,24 @@ async function adminLoad() {
       assetId: m.assetId || null, required: m.required !== false, name: m.name || ''
     }))
   ];
-  return { mods, manifest };
+  // มอด CurseForge: หาชื่อไฟล์ (ใช้ cache เดียวกับฝั่งผู้เล่น)
+  const cacheFile = path.join(dataDir(), 'resolved-cache.json');
+  const cache = readJson(cacheFile, {});
+  const cfEntries = (Array.isArray(manifest.mods) ? manifest.mods : []).filter(m => m && m.curseforge && m.curseforge.projectID && m.curseforge.fileID);
+  const cfMods = await mapLimit(cfEntries, 8, async (m) => {
+    const key = `cf:${m.curseforge.projectID}:${m.curseforge.fileID}`;
+    let fileName = cache[key] && cache[key].fileName;
+    if (!fileName) {
+      try {
+        const r = await resolveCurseForge(m.curseforge.projectID, m.curseforge.fileID);
+        cache[key] = { ...r, sha1: null, size: 0, version: '' };
+        fileName = r.fileName;
+      } catch (e) { fileName = `CurseForge ${m.curseforge.projectID}`; }
+    }
+    return { source: 'curseforge', projectID: m.curseforge.projectID, fileID: m.curseforge.fileID, fileName, size: 0, required: m.required !== false, name: m.name || '' };
+  });
+  writeJson(cacheFile, cache);
+  return { mods: [...mods, ...cfMods], manifest };
 }
 
 async function ensureModRelease() {

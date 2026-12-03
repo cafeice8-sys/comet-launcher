@@ -182,6 +182,12 @@
         sw.append(cb, el('span', '', 'ใช้มอดนี้'));
         foot.append(sw);
       }
+      if (adminAuth.loggedIn && m.fileName) {
+        const confirming = pendingPackDelete === m.fileName;
+        const del = el('button', `del-btn${confirming ? ' confirm' : ''}`, confirming ? 'ยืนยันลบ?' : 'ลบ (แอดมิน)');
+        del.addEventListener('click', () => deleteFromPack(m));
+        foot.append(del);
+      }
       card.append(top, el('div', 'mini-file', m.error ? m.error : (m.fileName || '')), foot);
       grid.append(card);
     });
@@ -237,6 +243,33 @@
   $('members-btn').addEventListener('click', () => pack && api.openExternal(pack.memberPage));
   $('discord-btn').addEventListener('click', () => pack && api.openExternal(pack.discord));
 
+  // ---------- ลบมอดจากแท็บ "มอดในแพ็ก" (แอดมิน) ----------
+  let pendingPackDelete = null, pendingPackTimer;
+  async function deleteFromPack(m) {
+    if (publishing) return;
+    if (pendingPackDelete !== m.fileName) {
+      pendingPackDelete = m.fileName;
+      clearTimeout(pendingPackTimer);
+      pendingPackTimer = setTimeout(() => { pendingPackDelete = null; renderPack(); }, 3000);
+      renderPack();
+      return;
+    }
+    pendingPackDelete = null;
+    clearTimeout(pendingPackTimer);
+    if (!adminDraft) {
+      toast('กำลังโหลดแพ็กจาก GitHub...');
+      await loadAdmin();
+      if (!adminDraft) return;
+    }
+    if (isDirty()) { toast('มีการแก้ไขค้างในมุมมองแอดมิน เผยแพร่หรือยกเลิกก่อน'); return; }
+    const target = adminDraft.mods.find(x => x.fileName.toLowerCase() === m.fileName.toLowerCase());
+    if (!target) { toast(`ไม่พบ ${m.fileName} ในแพ็กบน GitHub (อาจถูกลบไปแล้ว) กดตรวจอัปเดต`); return; }
+    target.removed = true;
+    toast(`กำลังลบ ${m.name} ออกจากแพ็ก...`);
+    const ok = await publishDraft();
+    if (!ok) { target.removed = false; renderAdmin(); }
+  }
+
   // ---------- หลังบ้านแอดมิน ----------
   let adminMode = false;
   let adminAuth = { loggedIn: false };
@@ -260,6 +293,7 @@
     $('admin-dock').classList.remove('hidden');
     setView('admin');
     adminAuth = await api.admin.status();
+    renderPack();
     if (!adminAuth.loggedIn) {
       $('admin-connect').classList.remove('hidden');
       $('admin-panel').classList.add('hidden');
@@ -365,6 +399,7 @@
       const nameTd = el('td');
       const nameLine = el('div', 'file-cell', m.fileName);
       nameTd.append(nameLine);
+      if (m.source === 'curseforge') nameTd.append(el('span', 'lbl opt', 'CurseForge'));
       if (m.isNew) nameTd.append(el('span', 'lbl new', 'ใหม่'));
       else if (m.data) nameTd.append(el('span', 'lbl new', 'ไฟล์ใหม่ทับของเดิม'));
 
@@ -473,15 +508,21 @@
     return parts.slice(0, 3).join('.');
   }
 
-  $('admin-publish').addEventListener('click', async () => {
-    if (publishing) return;
-    if (!isDirty()) { toast('ยังไม่มีการเปลี่ยนแปลงให้เผยแพร่'); return; }
-    const meta = metaFromForm();
-    if (meta.discord && !/^https:\/\//.test(meta.discord)) { toast('ลิงก์ Discord ต้องขึ้นต้นด้วย https://'); return; }
-    if (meta.memberPage && !/^https:\/\//.test(meta.memberPage)) { toast('ลิงก์หน้าสมาชิกต้องขึ้นต้นด้วย https://'); return; }
+  $('admin-publish').addEventListener('click', () => publishDraft());
 
-    const adds = [], deletes = [], moves = [], releaseDeletes = [], keepRelease = [];
+  async function publishDraft() {
+    if (publishing) return false;
+    if (!isDirty()) { toast('ยังไม่มีการเปลี่ยนแปลงให้เผยแพร่'); return false; }
+    const meta = metaFromForm();
+    if (meta.discord && !/^https:\/\//.test(meta.discord)) { toast('ลิงก์ Discord ต้องขึ้นต้นด้วย https://'); return false; }
+    if (meta.memberPage && !/^https:\/\//.test(meta.memberPage)) { toast('ลิงก์หน้าสมาชิกต้องขึ้นต้นด้วย https://'); return false; }
+
+    const adds = [], deletes = [], moves = [], releaseDeletes = [], keepRelease = [], keepCurseforge = [];
     for (const m of adminDraft.mods) {
+      if (m.source === 'curseforge') {
+        if (!m.removed) keepCurseforge.push({ ...(m.name ? { name: m.name } : {}), curseforge: { projectID: m.projectID, fileID: m.fileID }, required: m.required });
+        continue;
+      }
       if (m.source === 'release') {
         if ((m.removed || m.data) && m.assetId) releaseDeletes.push(m.assetId);
         if (m.removed) continue;
@@ -502,7 +543,7 @@
       }
     }
     const base = adminLive.manifest || {};
-    const otherMods = (Array.isArray(base.mods) ? base.mods : []).filter(x => x && !x.url);
+    const otherMods = (Array.isArray(base.mods) ? base.mods : []).filter(x => x && !x.url && !x.curseforge);
     const manifest = {
       ...base,
       version: bumpVersion(base.version),
@@ -510,7 +551,7 @@
       server: { ...(base.server || {}), host: meta.host, port: meta.port },
       discord: meta.discord,
       memberPage: meta.memberPage,
-      mods: [...otherMods, ...keepRelease]
+      mods: [...otherMods, ...keepCurseforge, ...keepRelease]
     };
 
     publishing = true;
@@ -523,13 +564,14 @@
       renderAdminDock();
       $('admin-msg').textContent = r.message;
       toast(r.message);
-      return;
+      return false;
     }
     spawn(); spawn();
     toast(`เผยแพร่แพ็ก v${manifest.version} สำเร็จ! ผู้เล่นจะได้อัปเดตเมื่อกดเข้าเล่น`);
     await loadAdmin();
     loadPack();
-  });
+    return true;
+  }
   api.admin.onProgress(({ text }) => { $('admin-msg').textContent = text; });
 
   $('token-link').addEventListener('click', () => api.openExternal(info.tokenUrl));
@@ -549,6 +591,7 @@
   });
   $('admin-logout').addEventListener('click', async () => {
     adminAuth = await api.admin.logout();
+    renderPack();
     adminLive = null;
     adminDraft = null;
     toast('ออกจากระบบแอดมินแล้ว');
@@ -646,7 +689,8 @@
   // ---------- เริ่มต้น ----------
   (async () => {
     setProgress('กำลังเตรียมรันเชอร์...', 0);
-    const [s, a, i] = await Promise.all([api.getSettings(), api.authStatus(), api.appInfo()]);
+    const [s, a, i, adm] = await Promise.all([api.getSettings(), api.authStatus(), api.appInfo(), api.admin.status()]);
+    adminAuth = adm || { loggedIn: false };
     settings = s.settings;
     maxRam = s.maxRam;
     auth = a;
