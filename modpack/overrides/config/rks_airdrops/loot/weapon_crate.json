@@ -1,0 +1,198 @@
+{
+  "pools": [
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "item",
+          "name": "tacz:modern_kinetic_gun",
+          "weight": 20,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 1,
+          "nbt": "{GunId:\"tacz:glock_17\"}"
+        },
+        {
+          "type": "item",
+          "name": "tacz:modern_kinetic_gun",
+          "weight": 16,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 1,
+          "nbt": "{GunId:\"tacz:m1911\"}"
+        },
+        {
+          "type": "item",
+          "name": "tacz:modern_kinetic_gun",
+          "weight": 12,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 1,
+          "nbt": "{GunId:\"tacz:uzi\"}"
+        },
+        {
+          "type": "item",
+          "name": "tacz:modern_kinetic_gun",
+          "weight": 10,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 1,
+          "nbt": "{GunId:\"tacz:hk_mp5a5\"}"
+        },
+        {
+          "type": "item",
+          "name": "tacz:modern_kinetic_gun",
+          "weight": 8,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 1,
+          "nbt": "{GunId:\"tacz:ak47\"}"
+        },
+        {
+          "type": "item",
+          "name": "tacz:modern_kinetic_gun",
+          "weight": 6,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 1,
+          "nbt": "{GunId:\"tacz:m4a1\"}"
+        },
+        {
+          "type": "item",
+          "name": "tacz:modern_kinetic_gun",
+          "weight": 4,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 1,
+          "nbt": "{GunId:\"tacz:m870\"}"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:iron_sword",
+          "weight": 4,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:crossbow",
+          "weight": 3,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:bow",
+          "weight": 3,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 1
+        }
+      ]
+    },
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "item",
+          "name": "tacz:ammo",
+          "weight": 14,
+          "count": 0,
+          "min_count": 12,
+          "max_count": 28,
+          "nbt": "{AmmoId:\"tacz:9mm\"}"
+        },
+        {
+          "type": "item",
+          "name": "tacz:ammo",
+          "weight": 10,
+          "count": 0,
+          "min_count": 12,
+          "max_count": 24,
+          "nbt": "{AmmoId:\"tacz:45acp\"}"
+        },
+        {
+          "type": "item",
+          "name": "tacz:ammo",
+          "weight": 10,
+          "count": 0,
+          "min_count": 10,
+          "max_count": 24,
+          "nbt": "{AmmoId:\"tacz:556x45\"}"
+        },
+        {
+          "type": "item",
+          "name": "tacz:ammo",
+          "weight": 8,
+          "count": 0,
+          "min_count": 8,
+          "max_count": 20,
+          "nbt": "{AmmoId:\"tacz:762x39\"}"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:arrow",
+          "weight": 8,
+          "count": 0,
+          "min_count": 8,
+          "max_count": 24
+        }
+      ]
+    },
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "item",
+          "name": "minecraft:crossbow",
+          "weight": 6,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:bow",
+          "weight": 6,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:shield",
+          "weight": 5,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:spyglass",
+          "weight": 4,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:arrow",
+          "weight": 8,
+          "count": 0,
+          "min_count": 8,
+          "max_count": 24
+        },
+        {
+          "type": "item",
+          "name": "minecraft:spectral_arrow",
+          "weight": 3,
+          "count": 0,
+          "min_count": 4,
+          "max_count": 12
+        }
+      ]
+    }
+  ]
+}

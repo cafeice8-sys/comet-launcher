@@ -1,0 +1,34 @@
+
+[visuals]
+	#Camera shake strength. 0 turns it off.
+	#Range: 0.0 ~ 2.0
+	screenShake = 1.0
+	#Multiplier on Godforged particle counts (on top of the vanilla Particles option).
+	#Range: 0.0 ~ 2.0
+	particleDensity = 0.6
+	#Screen-edge tint for blight, low health and ultimates.
+	vignette = true
+	#Tiny freeze of the boss animation on heavy hits.
+	hitStop = true
+	#Draw Maelthia's own health bar with phase and poise instead of the vanilla boss bar.
+	customBossBar = true
+	#Allow cutscenes to change the field of view.
+	cutsceneFov = true
+	#Fog tint and drifting embers inside the Dawnless Sanctum.
+	sanctumAtmosphere = true
+	#Soft light pools on the floor under bright effects (a cheap stand-in for dynamic lights).
+	lightPools = true
+	#Accessibility: tone down impact frames, lightning flashes, strobing and screen shake.
+	#Effects stay readable: warnings on the floor and sounds are not changed.
+	reduceFlashes = false
+	#Allow the impact frame (the picture inverted for two frames on the biggest hits, at most once a second).
+	impactFrames = true
+	#How pixel-art sprites are drawn. AUTO: vanilla render types when Oculus, Iris or OptiFine is present,
+	#the mod's own (slightly better layering on the floor) otherwise.
+	#Allowed Values: AUTO, VANILLA, CUSTOM
+	spriteRenderTypes = "AUTO"
+
+[controls]
+	#Also dodge by double-tapping a movement key.
+	doubleTapDodge = false
+

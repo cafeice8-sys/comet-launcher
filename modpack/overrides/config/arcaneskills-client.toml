@@ -1,0 +1,32 @@
+#How skill visuals are drawn: AUTO, BUILTIN, EFFEKSEER, BOTH
+#Allowed Values: AUTO, BUILTIN, EFFEKSEER, BOTH
+fxMode = "AUTO"
+#Camera shake strength (0 = off)
+#Range: 0.0 ~ 3.0
+cameraShake = 1.0
+#Spark / debris amount multiplier
+#Range: 0.0 ~ 3.0
+particleDensity = 0.6
+#Soft blue screen flash when a big skill fires
+screenFlash = true
+#Item hotbar: LEFT_AUTOHIDE, LEFT_ALWAYS, VANILLA
+#Allowed Values: LEFT_AUTOHIDE, LEFT_ALWAYS, VANILLA
+hotbarMode = "LEFT_AUTOHIDE"
+#How long the left hotbar stays after scrolling (seconds)
+#Range: 0.5 ~ 10.0
+hotbarShowSeconds = 2.0
+#Replace vanilla hearts / food / armor / xp with the center bars
+replaceVanillaBars = true
+#Range: 0.5 ~ 2.0
+hudScale = 1.0
+#Range: -2000 ~ 2000
+hudOffsetX = 0
+#Range: -2000 ~ 2000
+hudOffsetY = 0
+#Blur the screen while you are downed
+downedBlur = true
+#Show numbers next to the health / mana / food bars
+showBarNumbers = false
+#Show key names under skill slots
+showKeyHints = true
+

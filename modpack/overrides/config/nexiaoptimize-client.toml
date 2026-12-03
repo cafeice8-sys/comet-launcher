@@ -1,0 +1,37 @@
+
+[paper_model]
+	enabled = true
+	#Blocks. Players farther than this render as a flat paper model.
+	#Range: 4 ~ 256
+	distance = 64
+	#Also draw the skin's second layer (hat, jacket, sleeves, pants) on the paper model.
+	layers = true
+
+[figura]
+	#Players with a Figura avatar use the distance below instead of the paper distance.
+	enabled = true
+	#Blocks. Figura avatars farther than this are replaced by the paper model.
+	#Range: 4 ~ 256
+	distance = 32
+
+[entities]
+	distance_cull = true
+	#Blocks. Living non-player entities beyond this are not rendered.
+	#Range: 8 ~ 512
+	distance = 48
+	#Apply the distance to ALL entities (items, arrows, item frames, boats...).
+	#Non-living entities use vanilla's size-based scaling, so small ones vanish sooner.
+	#This overrides the vanilla 'Entity Distance' slider while enabled.
+	all_entities = true
+	#Skip entities hidden behind solid blocks (cached, spread over several frames).
+	occlusion_cull = true
+	#Only run occlusion checks beyond this distance.
+	#Range: 0 ~ 128
+	occlusion_min_distance = 12
+	#Max occlusion checks per frame (lower = smoother, higher = faster reaction).
+	#Range: 1 ~ 32
+	occlusion_checks_per_frame = 6
+	#Also hide players behind solid blocks (their name tag is still drawn through walls like vanilla).
+	#Big win on crowded servers; off by default so PvP never sees a late pop-in.
+	occlude_players = false
+

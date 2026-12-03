@@ -1,0 +1,13 @@
+
+["General Settings"]
+	#The custom Figura Cloud IP/URL to use. (Default: figura.malakor.online)
+	customIP = "figura.malakor.online"
+	#Whether to hide the IP in logs and UI (if possible).
+	hideIP = true
+	#Whether to show Malakor credits in the Figura Wardrobe.
+	showCredits = true
+	#Whether to hide the Cloud status box in the Wardrobe.
+	hideCloudWidget = true
+	#Force Figura permission defaults to MAX each game start. You can change permissions in-game, but it will reset next launch.
+	forceMaxPermissions = true
+

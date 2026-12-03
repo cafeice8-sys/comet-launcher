@@ -1,0 +1,12 @@
+{
+  "cooldown": 2.0,
+  "mana_cost": 8.0,
+  "damage": 4.0,
+  "knockback": 0.8,
+  "slow_seconds": 1.5,
+  "speed": 1.8,
+  "range": 26.0,
+  "size": 0.3,
+  "gravity": 0.0,
+  "extinguish": 1.0
+}

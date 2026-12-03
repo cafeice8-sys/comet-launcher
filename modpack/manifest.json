@@ -1,9 +1,9 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "minecraft": "1.20.1",
   "loader": "forge",
-  "loaderVersion": "recommended",
+  "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
     "host": "play.comet-mc.in.th",
@@ -112,6 +112,594 @@
       "assetId": 828089731,
       "required": true,
       "category": "มอดบังคับ"
+    },
+    {
+      "curseforge": {
+        "projectID": 274259,
+        "fileID": 4882500
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 317780,
+        "fileID": 9067273
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 252818,
+        "fileID": 8227003
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 348521,
+        "fileID": 5729105
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 1810254,
+        "fileID": 9648911
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 331936,
+        "fileID": 7476570
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 382016,
+        "fileID": 6248885
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 686437,
+        "fileID": 7917933
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 453925,
+        "fileID": 7308423
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 924854,
+        "fileID": 5848216
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 538214,
+        "fileID": 5118729
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 1280678,
+        "fileID": 8141947
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 1622496,
+        "fileID": 8504891
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 1016925,
+        "fileID": 5334997
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 853639,
+        "fileID": 4731923
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 897116,
+        "fileID": 7110922
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 890127,
+        "fileID": 8367974
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 407206,
+        "fileID": 8642487
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 497637,
+        "fileID": 8975924
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 563928,
+        "fileID": 6290448
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 843344,
+        "fileID": 7917126
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 60089,
+        "fileID": 5338457
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 1451848,
+        "fileID": 8434093
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 319596,
+        "fileID": 5393101
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 237307,
+        "fileID": 4600191
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 557076,
+        "fileID": 4643128
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 351473,
+        "fileID": 8281681
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 456956,
+        "fileID": 5813138
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 973620,
+        "fileID": 9112343
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 889079,
+        "fileID": 8641553
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 901503,
+        "fileID": 8283203
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 1187491,
+        "fileID": 6496218
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 1038106,
+        "fileID": 6847826
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 1570581,
+        "fileID": 8227245
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 531761,
+        "fileID": 8969708
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 388172,
+        "fileID": 9842853
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 303657,
+        "fileID": 8322142
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 410295,
+        "fileID": 5028413
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 704465,
+        "fileID": 6965751
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 1745200,
+        "fileID": 9757980
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 508225,
+        "fileID": 5741167
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 637529,
+        "fileID": 8203343
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 633252,
+        "fileID": 4781709
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 533104,
+        "fileID": 6393938
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 403422,
+        "fileID": 4632460
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 549225,
+        "fileID": 7573740
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 979809,
+        "fileID": 9239318
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 412082,
+        "fileID": 9635391
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 841890,
+        "fileID": 5176879
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 398521,
+        "fileID": 8765179
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 623373,
+        "fileID": 4550371
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 309927,
+        "fileID": 6418456
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 1524253,
+        "fileID": 7981073
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 363569,
+        "fileID": 7317714
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 473451,
+        "fileID": 8134789
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 1260145,
+        "fileID": 7429997
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 658587,
+        "fileID": 4587214
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 220318,
+        "fileID": 4617259
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 225738,
+        "fileID": 7963208
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 1752268,
+        "fileID": 9751982
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 938643,
+        "fileID": 5109692
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 1038117,
+        "fileID": 6850362
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 1144296,
+        "fileID": 8242933
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 419699,
+        "fileID": 5137938
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 1038130,
+        "fileID": 6847992
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 826308,
+        "fileID": 7385618
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 1185929,
+        "fileID": 9506080
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 1157870,
+        "fileID": 8278666
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 570073,
+        "fileID": 5659871
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 951221,
+        "fileID": 6458889
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 496520,
+        "fileID": 7484210
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 382216,
+        "fileID": 8827009
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 378646,
+        "fileID": 7618714
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 499980,
+        "fileID": 9493250
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 1546484,
+        "fileID": 8232386
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 328085,
+        "fileID": 7178761
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 235577,
+        "fileID": 8019497
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 864599,
+        "fileID": 5468182
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 1038103,
+        "fileID": 7088013
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 467028,
+        "fileID": 8890188
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 908741,
+        "fileID": 5681725
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 790626,
+        "fileID": 7515215
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 429235,
+        "fileID": 4810975
+      },
+      "required": true
+    },
+    {
+      "curseforge": {
+        "projectID": 686911,
+        "fileID": 6124841
+      },
+      "required": true
     }
   ]
 }

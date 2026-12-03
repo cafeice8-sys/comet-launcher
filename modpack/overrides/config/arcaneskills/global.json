@@ -1,0 +1,17 @@
+{
+  "damage_multiplier": 1.0,
+  "cooldown_multiplier": 1.0,
+  "mana_cost_multiplier": 1.0,
+  "max_mana": 200.0,
+  "mana_regen_per_second": 6.0,
+  "max_health": 20.0,
+  "downed_enabled": 1.0,
+  "bleedout_seconds": 60.0,
+  "revive_seconds": 5.0,
+  "revive_health": 6.0,
+  "revive_range": 3.0,
+  "qte_window_seconds": 1.1,
+  "downed_hit_penalty_seconds": 3.0,
+  "auto_unlock_all_skills": 0.0,
+  "creative_no_mana_cost": 1.0
+}

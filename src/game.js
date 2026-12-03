@@ -207,6 +207,59 @@ async function ensureJava(baseDir, onStage = () => {}, log = () => {}) {
   }
 }
 
+// ---------- CurseForge ----------
+// หาลิงก์ไฟล์จริงของมอด CurseForge จาก projectID/fileID (ลิงก์ดาวน์โหลดสาธารณะของเว็บ CurseForge)
+async function resolveCurseForge(projectID, fileID) {
+  const url = `https://www.curseforge.com/api/v1/mods/${Number(projectID)}/files/${Number(fileID)}/download`;
+  const res = await fetch(url, { method: 'GET', redirect: 'manual', headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30000) });
+  const loc = res.headers.get('location');
+  try { if (res.body) await res.body.cancel(); } catch {}
+  if (!loc) throw new Error(`CurseForge ${projectID}/${fileID} HTTP ${res.status}`);
+  const finalUrl = new URL(loc, url).toString();
+  const fileName = path.basename(decodeURIComponent(new URL(finalUrl).pathname));
+  if (!/\.jar$/i.test(fileName)) throw new Error(`CurseForge ${projectID}/${fileID} ไม่ใช่ไฟล์ .jar (${fileName})`);
+  return { url: finalUrl, fileName };
+}
+
+// รันงานพร้อมกันทีละ n งาน
+async function mapLimit(items, n, fn) {
+  const out = new Array(items.length);
+  let i = 0;
+  await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => {
+    while (i < items.length) { const k = i++; out[k] = await fn(items[k], k); }
+  }));
+  return out;
+}
+
+// ---------- ไฟล์ตั้งค่า (overrides) ----------
+// คัดลอกไฟล์ใน modpack/overrides/ บน GitHub ไปไว้ในโฟลเดอร์เกม เฉพาะไฟล์ที่แอดมินแก้ใหม่หรือยังไม่มีในเครื่อง
+async function syncOverrides(root, repo, onStage = () => {}, log = () => {}) {
+  const tree = await fetchJson(`https://api.github.com/repos/${repo}/git/trees/main?recursive=1`);
+  const prefix = 'modpack/overrides/';
+  const files = (tree.tree || []).filter(t => t.type === 'blob' && t.path.startsWith(prefix));
+  const stateFile = path.join(root, '.comet-overrides.json');
+  let state = {};
+  try { state = JSON.parse(fs.readFileSync(stateFile, 'utf8')); } catch {}
+  const todo = files.filter(f => {
+    const rel = f.path.slice(prefix.length);
+    if (!rel || rel.split('/').some(seg => seg === '..' || seg === '') || /^mods\//i.test(rel)) return false;
+    return state[rel] !== f.sha || !fs.existsSync(path.join(root, ...rel.split('/')));
+  });
+  let done = 0;
+  await mapLimit(todo, 6, async (f) => {
+    const rel = f.path.slice(prefix.length);
+    const raw = `https://raw.githubusercontent.com/${repo}/main/${f.path.split('/').map(encodeURIComponent).join('/')}`;
+    await download(raw, path.join(root, ...rel.split('/')));
+    state[rel] = f.sha;
+    done++;
+    onStage(`กำลังอัปเดตไฟล์ตั้งค่า (${done}/${todo.length})...`, done / todo.length);
+  });
+  fs.mkdirSync(root, { recursive: true });
+  fs.writeFileSync(stateFile, JSON.stringify(state, null, 1));
+  if (todo.length) log('overrides updated', todo.length, 'of', files.length);
+  return { total: files.length, updated: todo.length };
+}
+
 const markerFile = (root, id) => path.join(root, 'versions', id, '.comet-ready');
 
 async function runTask(installer, makeTask, fallback, onFraction) {
@@ -324,4 +377,4 @@ async function startGame({ root, versionId, javaPath, auth, ramGb = 4, window = 
   });
 }
 
-module.exports = { installGame, startGame, ensureJava, findLocalJava17, javaMajor, download, resolveForgeVersion, loadXmcl, describeError };
+module.exports = { installGame, startGame, ensureJava, resolveCurseForge, mapLimit, syncOverrides, findLocalJava17, javaMajor, download, resolveForgeVersion, loadXmcl, describeError };

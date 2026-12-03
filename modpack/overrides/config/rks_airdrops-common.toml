@@ -1,0 +1,80 @@
+
+[general]
+	#Enables automatic timed airdrops.
+	airdrops_enabled = true
+	#Seconds between automatic airdrops. Minimum: 60. Applies on reload or next schedule.
+	#Range: 60 ~ 86400
+	airdrop_interval_seconds = 900
+	#Y level where airdrops spawn before falling. Valid range: 96-384.
+	#Range: 96 ~ 384
+	airdrop_spawn_height = 192
+	#When true and radio durability is 0, successful radio use consumes the radio.
+	radio_controller_consumed = true
+	#Enables the radio controller recipe. Datapack/recipe reload may be required after changing.
+	radio_controller_craftable = true
+
+[spawn_control]
+	#Minimum horizontal distance from the triggering player. Use 0 or higher.
+	#Range: 0 ~ 30000000
+	min_distance = 32
+	#Maximum horizontal distance from the triggering player. Values lower than min are safely swapped.
+	#Range: 1 ~ 30000000
+	max_distance = 64
+	#Random landing positions checked before cancelling a drop. Higher values help strict biome/dimension rules.
+	#Range: 1 ~ 512
+	spawn_attempts = 32
+	#Biome ids where airdrops cannot spawn. Example: minecraft:deep_dark. No restart required.
+	blacklisted_biomes = []
+	#Dimension ids where airdrops cannot spawn. Example: minecraft:the_nether. No restart required.
+	blacklisted_dimensions = ["minecraft:the_nether", "minecraft:the_end"]
+	#Prevents airdrops from selecting ocean biomes as landing zones.
+	blacklist_oceans = false
+
+[item_settings]
+	#Successful radio uses before breaking. Set 0 to preserve consume/no-durability behavior.
+	#Range: 0 ~ 4096
+	radio_durability = 0
+	#Successful flare gun uses before breaking. Accepted range: 1-4096.
+	#Range: 1 ~ 4096
+	flare_durability = 64
+	#Radio cooldown after a successful call, in seconds. 0 disables cooldown.
+	#Range: 0 ~ 86400
+	radio_cooldown_seconds = 0
+	#Flare gun cooldown after a successful call, in seconds. 0 disables cooldown.
+	#Range: 0 ~ 86400
+	flare_cooldown_seconds = 20
+	#Hex RGB color for flare and airdrop smoke. Example: #ff2600. No restart required.
+	smoke_color = "#ff2600"
+
+[server_qol]
+	#Seconds before placed airdrop crate blocks are removed. Set 0 to disable cleanup.
+	#Range: 0 ~ 86400
+	crate_despawn_seconds = 0
+	#Enables custom warning/location/radio/flare messages.
+	customize_announcements = true
+	#If false, coordinate placeholders are hidden/replaced in announcements.
+	show_drop_coordinates = true
+	#Timed warning message. Placeholder: {seconds}.
+	warning_announcement = "[Simply Airdrops] Airdrop incoming in {seconds} seconds"
+	#Timed drop location message. Placeholders: {x}, {y}, {z}, {dimension}.
+	location_announcement = "[Simply Airdrops] Airdrop dropped at X={x} Y={y} Z={z}"
+	#Message shown to radio users. Placeholders: {x}, {y}, {z}, {dimension}.
+	radio_message = "[Radio Controller] Airdrop inbound at X={x} Y={y} Z={z}"
+	#Message shown to flare users. Placeholders: {x}, {y}, {z}, {dimension}.
+	flare_message = "[Flare Gun] Airdrop inbound at X={x} Y={y} Z={z}"
+
+[airdrop_mob_guards]
+	#Spawns guard mobs around an airdrop once when it lands. Disabled by default.
+	enabled = false
+	#Entity ids to spawn as guards. Invalid ids are ignored safely. Supports modded mobs.
+	mob_types = ["minecraft:zombie", "minecraft:skeleton"]
+	#Minimum guard mobs spawned per landed airdrop.
+	#Range: 0 ~ 128
+	min_count = 3
+	#Maximum guard mobs spawned per landed airdrop. Values lower than min are safely swapped.
+	#Range: 0 ~ 128
+	max_count = 6
+	#Horizontal radius used to scatter guard mobs around the landed airdrop.
+	#Range: 1 ~ 128
+	spawn_radius = 10
+

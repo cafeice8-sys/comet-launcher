@@ -2,12 +2,31 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { installGame, ensureJava, findLocalJava17, javaMajor, loadXmcl, describeError } = require('../src/game');
+const { installGame, ensureJava, findLocalJava17, javaMajor, loadXmcl, describeError, resolveCurseForge, mapLimit, syncOverrides, download } = require('../src/game');
 
 (async () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'modpack', 'manifest.json'), 'utf8'));
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'comet-smoke-'));
   let last = '';
+  // CurseForge: หาลิงก์ของมอดทุกตัว แล้วลองโหลดจริง 2 ตัว
+  const cf = (manifest.mods || []).filter(m => m.curseforge);
+  if (cf.length) {
+    const results = await mapLimit(cf, 8, async (m) => {
+      try { return { ok: true, ...(await resolveCurseForge(m.curseforge.projectID, m.curseforge.fileID)) }; }
+      catch (e) { return { ok: false, id: `${m.curseforge.projectID}/${m.curseforge.fileID}`, err: String(e.message || e) }; }
+    });
+    const bad = results.filter(r => !r.ok);
+    console.log(`::notice title=curseforge::resolved ${results.length - bad.length}/${results.length}${bad.length ? ' failed: ' + bad.slice(0, 5).map(b => b.id + ' ' + b.err).join(' | ') : ''}`);
+    for (const r of results.filter(x => x.ok).slice(0, 2)) {
+      const dest = path.join(root, 'cftest', r.fileName);
+      await download(r.url, dest);
+      console.log(`::notice title=curseforge download::${r.fileName} ${fs.statSync(dest).size} bytes`);
+    }
+    if (bad.length) throw new Error(`CurseForge resolve failed for ${bad.length} mods: ${bad[0].err}`);
+  }
+  // ไฟล์ตั้งค่า
+  const ov = await syncOverrides(path.join(root, 'ovtest'), 'cafeice8-sys/comet-launcher');
+  console.log(`::notice title=overrides::${JSON.stringify(ov)}`);
   // ใช้ Java ที่รันเชอร์โหลดเอง (เส้นทางเดียวกับเครื่องผู้เล่น)
   const javaPath = await ensureJava(root, (t) => { if (t !== last) { last = t; if (!/MB\)/.test(t)) console.log('java:', t); } }, (...a) => console.log(`::notice title=java log::${a.join(' ')}`));
   console.log(`::notice title=java major::${await javaMajor(javaPath)}`);

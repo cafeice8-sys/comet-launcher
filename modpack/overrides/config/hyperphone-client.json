@@ -1,0 +1,22 @@
+{
+  "passHash": "",
+  "salt": "",
+  "passLen": 0,
+  "lockWp": "preset:0",
+  "homeWp": "preset:1",
+  "h24": true,
+  "tapSound": true,
+  "ringtone": "",
+  "order": [],
+  "installed": [
+    "blockblast",
+    "map",
+    "lotto"
+  ],
+  "bbBest": 0,
+  "snakeBest": 0,
+  "subwayBest": 0,
+  "pins": [],
+  "mapRecord": true,
+  "lastRead": {}
+}

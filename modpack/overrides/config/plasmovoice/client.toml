@@ -1,0 +1,83 @@
+debug = false
+disable_crowdin = false
+check_for_updates = true
+
+[[key_bindings]]
+keys = []
+name = "key.plasmovoice.general.mute_microphone"
+any_context = false
+category = "key.plasmovoice.general"
+
+[[key_bindings]]
+keys = ["key.keyboard.x"]
+name = "key.plasmovoice.proximity.ptt"
+any_context = true
+category = "hidden"
+
+[[key_bindings]]
+keys = ["key.keyboard.apostrophe"]
+name = "key.plasmovoice.proximity.distance_increase"
+any_context = false
+category = "hidden"
+
+[[key_bindings]]
+keys = ["key.keyboard.semicolon"]
+name = "key.plasmovoice.proximity.distance_decrease"
+any_context = false
+category = "hidden"
+
+[servers.092fd5e7-b30c-44cb-82d8-de22d76194b8.distances]
+4aec07ba-d109-3345-9a0a-92022a116cd0 = 8
+
+[voice]
+disabled = false
+microphone_disabled = false
+activation_threshold = -30.0
+input_device = ""
+output_device = ""
+disable_input_device = false
+use_javax_input = false
+microphone_volume = 1.0
+noise_suppression = false
+volume = 1.0
+compressor_limiter = true
+sound_occlusion = false
+directional_sources = false
+hrtf = false
+stereo_capture = false
+
+[voice.volumes.hyperphone_call]
+volume = 1.0
+[voice.volumes.proximity]
+volume = 1.0
+[voice.volumes.source_24610d03-4a95-468d-8980-c004a4225b29]
+volume = 2.0
+
+[advanced]
+visualize_voice_distance = true
+visualize_voice_distance_on_join = false
+compressor_threshold = -10
+limiter_threshold = -6
+directional_sources_angle = 145
+stereo_sources_to_mono = false
+panning = true
+source_types_overlap = "MUTE_PROXIMITY"
+camera_sound_listener = true
+exponential_volume_slider = true
+exponential_distance_gain = true
+jitter_packet_delay = 3
+al_playback_buffers = 5
+adaptive_jitter_buffer = false
+
+[overlay]
+show_activation_icon = true
+activation_icon_position = "BOTTOM_CENTER"
+show_source_icons = 0
+show_static_source_icons = true
+overlay_enabled = true
+overlay_position = "TOP_LEFT"
+overlay_style = "NAME_SKIN"
+
+[overlay.source_states]
+hyperphone_call = "OFF"
+proximity = "OFF"

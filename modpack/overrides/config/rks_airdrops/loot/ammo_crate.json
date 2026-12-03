@@ -1,0 +1,104 @@
+{
+  "pools": [
+    {
+      "rolls": 9,
+      "entries": [
+        {
+          "type": "item",
+          "name": "tacz:ammo",
+          "weight": 16,
+          "count": 0,
+          "min_count": 20,
+          "max_count": 48,
+          "nbt": "{AmmoId:\"tacz:9mm\"}"
+        },
+        {
+          "type": "item",
+          "name": "tacz:ammo",
+          "weight": 12,
+          "count": 0,
+          "min_count": 18,
+          "max_count": 40,
+          "nbt": "{AmmoId:\"tacz:45acp\"}"
+        },
+        {
+          "type": "item",
+          "name": "tacz:ammo",
+          "weight": 14,
+          "count": 0,
+          "min_count": 16,
+          "max_count": 36,
+          "nbt": "{AmmoId:\"tacz:556x45\"}"
+        },
+        {
+          "type": "item",
+          "name": "tacz:ammo",
+          "weight": 12,
+          "count": 0,
+          "min_count": 16,
+          "max_count": 32,
+          "nbt": "{AmmoId:\"tacz:762x39\"}"
+        },
+        {
+          "type": "item",
+          "name": "tacz:ammo",
+          "weight": 8,
+          "count": 0,
+          "min_count": 8,
+          "max_count": 20,
+          "nbt": "{AmmoId:\"tacz:12g\"}"
+        },
+        {
+          "type": "item",
+          "name": "tacz:ammo",
+          "weight": 6,
+          "count": 0,
+          "min_count": 6,
+          "max_count": 16,
+          "nbt": "{AmmoId:\"tacz:308\"}"
+        },
+        {
+          "type": "item",
+          "name": "tacz:ammo",
+          "weight": 2,
+          "count": 0,
+          "min_count": 2,
+          "max_count": 6,
+          "nbt": "{AmmoId:\"tacz:50bmg\"}"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:arrow",
+          "weight": 10,
+          "count": 0,
+          "min_count": 12,
+          "max_count": 32
+        },
+        {
+          "type": "item",
+          "name": "minecraft:spectral_arrow",
+          "weight": 4,
+          "count": 0,
+          "min_count": 4,
+          "max_count": 12
+        },
+        {
+          "type": "item",
+          "name": "minecraft:firework_rocket",
+          "weight": 5,
+          "count": 0,
+          "min_count": 2,
+          "max_count": 8
+        },
+        {
+          "type": "item",
+          "name": "minecraft:gunpowder",
+          "weight": 8,
+          "count": 0,
+          "min_count": 4,
+          "max_count": 12
+        }
+      ]
+    }
+  ]
+}

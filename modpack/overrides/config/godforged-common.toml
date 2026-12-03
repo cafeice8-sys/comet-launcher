@@ -1,0 +1,255 @@
+
+#Difficulty of Maelthia. The preset sets the baseline, the multipliers are the fine slider on top of it.
+[difficulty]
+	#NORMAL: longer tells and punish windows, least lifesteal.
+	#HARD: the intended experience.
+	#LEGENDARY: faster wind-ups, short recoveries, full second health bar.
+	#Allowed Values: NORMAL, HARD, LEGENDARY
+	preset = "HARD"
+	#Extra multiplier on her max health.
+	#Range: 0.1 ~ 20.0
+	healthMultiplier = 1.0
+	#Extra multiplier on all damage she deals.
+	#Range: 0.1 ~ 20.0
+	damageMultiplier = 1.0
+	#Extra multiplier on her wind-up and recovery speed. Above 1 is faster and harder.
+	#Range: 0.5 ~ 1.6
+	tempoMultiplier = 1.0
+	#Extra multiplier on the health she recovers when her attacks land. 0 turns lifesteal off.
+	#Range: 0.0 ~ 5.0
+	lifestealMultiplier = 1.0
+	#The most damage a single hit can do to her, as a fraction of her max health.
+	#Stops modded weapons from deleting the fight. 1.0 disables the cap.
+	#Range: 0.005 ~ 1.0
+	maxDamagePerHitFraction = 0.045
+	#The most damage reduction the Resistance effect gives against her (0.4 = Resistance II).
+	#Range: 0.0 ~ 1.0
+	resistanceCap = 0.4
+
+[multiplayer]
+	#Extra max health per additional participant, as a fraction of the one-player value.
+	#Range: 0.0 ~ 5.0
+	healthPerExtraPlayer = 0.55
+	#Participants beyond this number no longer add health.
+	#Range: 1 ~ 64
+	maxScalingPlayers = 8
+
+[ritual]
+	#Ticks an altar stays cold after a victory. 24000 = 20 minutes.
+	#0 = no cooldown. -1 = each altar can be won only once.
+	#Range: -1 ~ 1728000
+	altarCooldownTicks = 24000
+	#Allow players to step through the Ember Veil after the fight has started.
+	allowLateJoin = false
+	#Allow a player who died in an attempt to rejoin that same attempt (needs allowLateJoin).
+	allowRejoinAfterDeath = false
+	#Protect the arena, veil, altar and heart from survival breaking, placing, buckets, pistons and explosions.
+	protectArena = true
+	#Re-stamp the arena from its blueprint on every reset. Turn off only if you rebuilt the arena by hand.
+	restoreArenaFromBlueprint = true
+
+[cinematics]
+	#Play the intro, transformation and death as camera cutscenes.
+	#When off, the same scenes play in the world without taking the camera (players keep control and cannot be hurt
+	#until the scene ends), and the intro is always the short one.
+	enabled = true
+	#After a failed attempt at the same altar, play a short version of the intro.
+	shortIntroOnRetry = true
+	#Who may skip a cutscene (hold the skip key).
+	#PARTICIPANTS_VOTE: skipped once every participant holds skip. OPS_ONLY. NOBODY.
+	#Allowed Values: PARTICIPANTS_VOTE, OPS_ONLY, NOBODY
+	skipMode = "PARTICIPANTS_VOTE"
+
+#Pilgrim's Step, the player dodge.
+[dodge]
+	#Allowed Values: ALWAYS, SANCTUM_ONLY, DISABLED
+	mode = "ALWAYS"
+	#Range: 4 ~ 200
+	cooldownTicks = 14
+	#Range: 0 ~ 20
+	iFrameTicks = 8
+	#If false (default) the invulnerability frames only work against Godforged damage.
+	iFramesAgainstAllDamage = false
+
+#Drop chances per eligible player. The first kill of each player always grants Aubade and the Effigy.
+[rewards]
+	#Range: 0.0 ~ 1.0
+	aubadeRepeatChance = 0.2
+	#Range: 0.0 ~ 1.0
+	cinderCageChance = 0.3
+	#Range: 0.0 ~ 1.0
+	bloomwingsChance = 0.08
+	#Range: 0.0 ~ 1.0
+	effigyRepeatChance = 0.15
+	#Range: 0.0 ~ 1.0
+	musicDiscChance = 0.25
+
+#Raiko Shogun and the Kuon Citadel (the End). The difficulty preset and the sliders above apply to her too.
+[raiko]
+	#Verdict of the Last Hour kills every player outside the Refuge (totems of undying still work).
+	#false: it leaves an unprotected player at one heart instead.
+	verdictLethal = true
+	#In her second form she drains saturation, then hunger (never below 7 points), from everyone in the arena.
+	undertow = true
+	#The Kuon Citadel never generates closer to the centre of the End than this many blocks.
+	#Gateways put players near 1000 blocks; 2000 keeps the citadel off the first islands they reach.
+	#Range: 1100 ~ 100000
+	citadelMinDistance = 2000
+	#Ticks the Hour Altar stays silent after a victory. 0 = none, -1 = once per altar.
+	#Range: -1 ~ 1728000
+	altarCooldownTicks = 24000
+	#Drop chances per eligible player. The first victory of each player always grants Shizuri and the Mask.
+	#Range: 0.0 ~ 1.0
+	shizuriRepeatChance = 0.2
+	#Range: 0.0 ~ 1.0
+	amagoiChance = 0.3
+	#Range: 0.0 ~ 1.0
+	maskRepeatChance = 0.15
+	#Range: 0.0 ~ 1.0
+	puppeteersHandChance = 0.08
+
+#General Rhaegon and the Field of the Last Muster (the Overworld desert).
+[rhaegon]
+	#The Field of the Last Muster never generates closer to the world's natural spawn than this many blocks.
+	#1200 keeps it out of a new world's first days (a desert trek of a few minutes from spawn at the least) and well within reach.
+	#Range: 0 ~ 100000
+	fieldMinSpawnDistance = 1200
+	#No two Fields of the Last Muster generate closer to each other than this many blocks (0 = no limit).
+	#The other Godforged arenas are in the Nether and the End, so they can never be near one.
+	#Range: 0 ~ 100000
+	fieldMinSeparation = 4000
+	#Ticks the Mustering Stone stays silent after a victory (24000 = 20 minutes). 0 = none, -1 = once per altar.
+	#Range: -1 ~ 1728000
+	altarCooldownTicks = 24000
+	#The Inscription: a second catch while Graven kills (a totem of undying in either hand saves you, as in vanilla).
+	#PRESET: lethal on LEGENDARY only; on NORMAL and HARD the second catch takes 70% of your maximum health instead.
+	#ALWAYS / NEVER: the same on every preset.
+	#Allowed Values: PRESET, ALWAYS, NEVER
+	lethalGrab = "PRESET"
+	#How long the first catch of the Inscription keeps your name on the roll (the charm Graven).
+	#Range: 60 ~ 90
+	gravenSeconds = 75
+	#Fraction of his maximum health he regains when he rises as Rhaegon, The Unforgotten.
+	#Range: 0.0 ~ 0.3
+	changeHeal = 0.1
+	#Seconds of calm after the change of form (he only circles): time to heal, drink and reposition.
+	#Range: 0 ~ 30
+	calmSeconds = 10
+	#Seconds between two Unending Dawns in his final stage (never two in a row).
+	#Range: 45 ~ 300
+	dawnCooldownSeconds = 90
+	#The Mustering Stone answers only players who have defeated Maelthia and Raiko Shogun.
+	requireEarlierBosses = false
+	#Chance of Oath after a player's first victory (the first one always yields it).
+	#Range: 0.0 ~ 1.0
+	oathRepeatChance = 0.1
+	#Chance of Burden per victory; every victory without it adds 15 points.
+	#Range: 0.0 ~ 1.0
+	burdenChance = 0.3
+	#Chance of the Seventh Star per victory; every victory without it adds 3 points.
+	#Range: 0.0 ~ 1.0
+	seventhStarChance = 0.08
+	#Chance of one of his two music discs per victory (the one you do not have comes first).
+	#Range: 0.0 ~ 1.0
+	rhaegonDiscChance = 0.25
+	#When his target is beyond the reach of every move he has, he runs at it at once, and after this many
+	#seconds he closes the distance with a leap, a dash or a charge of his own (the first one that is ready).
+	#Range: 0.5 ~ 10.0
+	farCloseSeconds = 1.5
+
+#Mogharn, God of Blood, and the Palace of the Unrisen (the Nether).
+[mogharn]
+	#The Palace of the Unrisen never generates closer to the Nether's origin (0, 0) than this many Nether blocks.
+	#256 Nether blocks are 2048 Overworld blocks: outside the tangle of a world's first portals, a few minutes' walk in the Nether.
+	#Range: 0 ~ 100000
+	palaceMinOriginDistance = 256
+	#No two Palaces of the Unrisen generate closer to each other than this many Nether blocks (0 = no limit).
+	#1024 Nether blocks: two palaces are never neighbours, and one world still holds many.
+	#Range: 0 ~ 100000
+	palaceMinSeparation = 1024
+	#The least gap, in Nether blocks, between a Palace of the Unrisen (its cavern and tunnel) and a Dawnless Sanctum.
+	#96 keeps the two sites, their approaches and their arenas' sounds apart; they also never share a biome at their gates.
+	#Range: 16 ~ 4096
+	palaceMinSanctumDistance = 96
+	#Mogharn's health (fraction) at which he speaks the first count of the Numbering (no damage: a mark).
+	#Range: 0.6 ~ 0.95
+	countOneAt = 0.85
+	#... the second count.
+	#Range: 0.56 ~ 0.9
+	countTwoAt = 0.7
+	#... the third count.
+	#Range: 0.52 ~ 0.85
+	countThreeAt = 0.58
+	#His health (fraction) at which the Raising begins (three chanted thrusts, then the second form).
+	#Keep the counts above it: a count that is not higher than the count before it, or than this, is spoken at once.
+	#Range: 0.3 ~ 0.6
+	raisingAt = 0.5
+	#His health (fraction) at which the second form escalates and False Dawn unlocks.
+	#Range: 0.1 ~ 0.4
+	escalateAt = 0.25
+	#The Raising on LEGENDARY: each thrust takes this fraction of a numbered fighter's MAXIMUM health, through armour,
+	#enchantments and Resistance (absorption soaks it first; a totem works as in vanilla). HARD takes 80% of it, NORMAL 60%.
+	#The Unnumbered Draught cuts it to a fifth. The unnumbered are never struck.
+	#Range: 0.05 ~ 0.32
+	raisingDamage = 0.25
+	#The Raising: fraction of his maximum health each thrust heals him per numbered fighter it struck.
+	#Range: 0.0 ~ 0.1
+	raisingHealPerTarget = 0.05
+	#The Raising: the most all three thrusts together heal him with one fighter (fraction of his maximum health);
+	#each further fighter adds 3 points, to at most 0.24. One thrust never heals more than 0.06 (+0.012 a fighter).
+	#Range: 0.0 ~ 0.24
+	raisingHealCap = 0.15
+	#The Red Tithe: when its meter is full it takes this fraction of your maximum health (never your last health
+	#point while you have more than two hearts), then you are immune to it for 8 seconds.
+	#Range: 0.05 ~ 0.3
+	titheBurst = 0.2
+	#The most of the terrace's floor that may burn or be about to at once (fraction). A walkable way between every
+	#fighter and Mogharn is kept whatever this says.
+	#Range: 0.1 ~ 0.35
+	patchCoverage = 0.35
+	#Seconds of calm after his change of form (he does not attack): time to heal, drink and reposition.
+	#Range: 0 ~ 30
+	calmSeconds = 8
+	#The longest he stays in the air in one flight, in seconds.
+	#Range: 2.0 ~ 6.0
+	flightSeconds = 6.0
+	#The Cradle Chain (the binding relic) works. Off: it can still be found, and does nothing.
+	cradleChainEnabled = true
+	#How long the Cradle Chain pins him (first form only).
+	#Range: 1.0 ~ 6.0
+	cradleChainSeconds = 4.0
+	#How many times the Cradle Chain takes hold in one fight, for all fighters together.
+	#Range: 0 ~ 4
+	cradleChainUses = 2
+	#How long the Unnumbered Draught wards you against the Raising.
+	#Range: 10 ~ 120
+	unnumberedSeconds = 40
+	#Ticks the Guest Table stays bare after a victory (24000 = 20 minutes). 0 = none, -1 = once per palace.
+	#Range: -1 ~ 1728000
+	altarCooldownTicks = 24000
+	#The Guest Table answers only players who have defeated Maelthia, Raiko Shogun and General Rhaegon.
+	requireEarlierBosses = false
+	#Beds can be used (and so explode, this being the Nether) inside the Palace of the Unrisen. Off: a bed there refuses,
+	#quietly. Respawn anchors work as everywhere in the Nether.
+	bedsInPalace = false
+	#Chance of Matins (his trident) after a player's first victory (the first one always yields it, with his trophy).
+	#He leaves nothing else, ever.
+	#Range: 0.0 ~ 1.0
+	matinsRepeatChance = 0.25
+
+#The bosses when they are summoned outside their arena (by command or spawn egg).
+[summoned]
+	#They fight any mob that picks a fight with them: one set on them by Mob Battle or a similar mod,
+	#one that targets them, one that strikes them; vanilla or modded. When no foe is left they return to their vigil.
+	#A boss in her arena duel never fights mobs, whatever this says.
+	fightMobs = true
+	#Raiko Shogun fighting mobs outside her citadel: how much faster her Unrest fills by itself than in her
+	#duels (1.0 = the same). Her duels against players, in the citadel or out of it, are never changed by this.
+	#Range: 0.25 ~ 10.0
+	raikoFreeModeMeterPassiveMultiplier = 1.25
+	#Raiko Shogun fighting mobs outside her citadel: her blows on a mob feed her Unrest as a blow on a player
+	#does, times this (mobs do not dodge, so she lands far more blows on them than on a player). However these
+	#two are set, a mob battle fills her Unrest in at most two minutes.
+	#Range: 0.0 ~ 10.0
+	raikoFreeModeMeterHitMultiplier = 0.25
+

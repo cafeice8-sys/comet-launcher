@@ -1,0 +1,102 @@
+
+#Hold Hands - จับมือเดินด้วยกัน / walk hand in hand
+#แก้ไฟล์นี้แล้วพิมพ์ /holdhands reload ในเกม ค่าใหม่ใช้ทันที
+#Edit, then /holdhands reload in game - no restart needed
+[holdhands]
+	#ยื่นมือแล้วรอให้เพื่อนกดรับได้กี่วินาที
+	#Seconds an offered hand stays up waiting for the other player to take it
+	#Range: 1 ~ 120
+	offerTimeoutSeconds = 10
+	#ต้องมองเพื่อนในระยะกี่บล็อกถึงจะยื่นมือได้
+	#How far (blocks) the other player may be when you reach out
+	#Range: 1.0 ~ 16.0
+	reachDistance = 4.0
+	#จับมือต่อกันเป็นสายได้ (คนละสองมือ: จับคนหนึ่งอยู่ก็ยื่นมืออีกข้างให้คนที่สาม/รับมือคนที่สามได้) / false = จับได้ทีละคู่เหมือน 1.1.x
+	#Hand-holding chains: everyone has two hands, so a player holding one hand can offer or take another / false = pairs only
+	allowChains = true
+	#ถูกปัดมือ (กดปุ่มค้างตอนมีคนยื่นมือมา) แล้วยื่นมือให้คนเดิมซ้ำไม่ได้กี่วินาที (0 = ได้ทันที)
+	#After a hand is swatted away (holding the key), the offerer cannot reach out to that player again for this many seconds
+	#Range: 0 ~ 600
+	rejectCooldownSeconds = 10
+
+	#เดินตามกัน (คำนวณที่เครื่องของคนตามเอง เฉพาะตอนจับมืออยู่ - เซิร์ฟเวอร์ไม่มีงานต่อ tick และไม่มีแพ็กเก็ตต่อ tick)
+	#Following - computed on the follower's own client only while holding; the server does no per-tick work
+	[holdhands.pull]
+		#คนที่ยืนเฉยจะเดินตามเมื่อห่างจากคู่เกินกี่บล็อก (คนที่กดเดินเองไม่ถูกดึงเลย)
+		#An idle player walks after the partner once farther than this (blocks); a player using their keys is never pulled
+		#Range: 0.3 ~ 8.0
+		ropeLength = 1.1
+		#ความเร็วสูงสุดที่คนตามใช้ปิดระยะ เพิ่มจากความเร็วของคู่ (บล็อก/tick; 0.22 = ความเร็วเดิน)
+		#คนตามเดินเท่าคู่เสมอ + ส่วนนี้ตอนยังห่าง: คู่หยุดแล้วเดินเข้าไปยืนข้าง ๆ ไม่มีใครถูกดึงคืน
+		#Closing speed on top of the partner's own speed (blocks/tick; 0.22 = walking). The leader is never pulled.
+		#Range: 0.05 ~ 1.0
+		catchUpSpeed = 0.22
+		#ถูกดึงไปยืนข้าง ๆ คู่ ห่างจากตัวคู่กี่บล็อก (ด้านที่ตัวเองอยู่)
+		#The pull aims at a spot this far beside the partner, on your own side
+		#Range: 0.0 ~ 3.0
+		sideOffset = 0.9
+		#สัดส่วนของระยะที่เกินเชือกที่ปิดต่อ tick (ไม่เกิน catchUpSpeed) - ยิ่งมากยิ่งตามติด
+		#Fraction of the overshoot closed per tick (capped by catchUpSpeed)
+		#Range: 0.05 ~ 1.0
+		pullStrength = 0.5
+		#เพดานความเร็วตามรวมทุกอย่าง บล็อกต่อ tick (0.6 = 12 บล็อก/วิ; กันกรณีคู่บินเร็ว)
+		#Hard cap on the follow speed, blocks per tick
+		#Range: 0.1 ~ 3.0
+		maxPullSpeed = 0.6
+		#ดึงขึ้น-ลงด้วย (บิน กระโดด ดำน้ำ ตามคู่) / false = ดึงเฉพาะแนวราบ
+		#Also pull up/down (flying, jumping, diving partner)
+		pullVertical = true
+
+	#มือหลุด / letting go
+	[holdhands.break]
+		#ห่างกันเกินกี่บล็อกนานเกิน breakSeconds = มือหลุด (เครื่องของคนที่จับมือเป็นคนวัดแล้วแจ้ง เซิร์ฟเวอร์ตรวจซ้ำ)
+		#Farther than this for breakSeconds = hands slip apart (measured by the holders' clients, re-checked by the server)
+		#Range: 1.0 ~ 64.0
+		breakDistance = 6.0
+		#Range: 0.0 ~ 30.0
+		breakSeconds = 1.0
+		#กางปีก elytra = ปล่อยมือ / gliding with an elytra lets go
+		releaseOnElytra = true
+		#ขึ้นพาหนะ/ขี่สัตว์ = ปล่อยมือ / riding anything lets go
+		releaseOnVehicle = true
+		#โดนดาเมจ = ปล่อยมือ / taking damage lets go
+		releaseOnDamage = false
+
+	#วาร์ป / teleports
+	[holdhands.teleport]
+		#คนหนึ่งวาร์ป (Waystone, /tp, ender pearl, chorus, เปลี่ยนมิติ) อีกคนตามไปด้วย (จับจาก event ไม่ใช่การสแกนตำแหน่ง)
+		#When one teleports (Waystone, /tp, ender pearl, chorus, dimension change) the partner follows (event-driven)
+		teleportTogether = true
+
+	#บิน / flying
+	[holdhands.flight]
+		#ตลอดเวลาที่จับมือ ความเร็วบิน (creative) ของทั้งคู่คูณด้วยค่านี้ (บทลงโทษของการบินทั้งที่จับมือ) คืนตอนปล่อย
+		#While holding hands the creative fly speed of both is multiplied by this (the flight penalty); restored on release
+		#Range: 0.05 ~ 1.0
+		flySpeedMultiplier = 0.5
+		#ถ้าคู่บินได้ (creative) คนที่บินไม่ได้จะได้สิทธิ์บินยืมไว้ตลอดการจับมือ - ห้อยตามกลางอากาศได้โดยไม่โดนเตะ "Flying is not enabled" และบินเองได้ (ช้าตาม flySpeedMultiplier) คืนเมื่อปล่อยมือ
+		#If the partner can fly (creative), a player who cannot is lent flight for the whole hold: no 'Flying is not enabled' kick while hanging, may fly along (at the penalised speed); taken back on release
+		lendFlight = true
+
+	#ดาเมจตก / fall damage
+	[holdhands.fall]
+		#ไม่โดนดาเมจตกขณะจับมือ / no fall damage while holding hands
+		noFallDamageWhileHeld = true
+		#ถูกปล่อยมือกลางอากาศ: ไม่โดนดาเมจตกอีกกี่วินาที (0 = โดนทันที)
+		#Let go in mid-air: no fall damage for this many seconds afterwards
+		#Range: 0.0 ~ 60.0
+		safeDropSeconds = 3.0
+
+	#อื่น ๆ / misc
+	[holdhands.misc]
+		#มีหัวใจลอยตอนจับมือกัน / heart particles when hands meet
+		heartParticles = true
+		#ย่อ + คลิกขวาผู้เล่นด้วยมือเปล่า = ยื่นมือด้วย (นอกจากปุ่ม H)
+		#Sneak + right-click a player with an empty hand also reaches out
+		rightClickOffer = false
+		#กดปุ่มโดยไม่ได้มองใคร = บอกวิธีใช้ / show a hint when the key is pressed at nobody
+		hintMessages = true
+		#true = ข้อความขึ้นเหนือฮอตบาร์ (เหมือนในคลิป), false = ขึ้นในแชท
+		#true = messages above the hotbar, false = in chat
+		messagesInActionBar = true
+

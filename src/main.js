@@ -7,7 +7,7 @@ const os = require('os');
 const crypto = require('crypto');
 const { Readable } = require('stream');
 const { pipeline } = require('stream/promises');
-const { installGame, startGame, ensureJava, describeError } = require('./game');
+const { installGame, startGame, ensureJava, describeError, resolveCurseForge, mapLimit, syncOverrides, download: verifiedDownload } = require('./game');
 
 // ---------- ค่าตั้งต้น ----------
 const REPO = 'cafeice8-sys/comet-launcher';
@@ -173,12 +173,15 @@ async function resolveMods(manifest) {
     installed: fs.existsSync(path.join(modsDir(), m.fileName))
   }));
 
-  const listed = await Promise.all((manifest.mods || []).map(async (m) => {
-    const key = m.modrinth ? `mr:${m.modrinth}${m.versionId ? '@' + m.versionId : ''}` : `url:${m.url}`;
-    const base = { key, name: m.name || m.modrinth || 'มอด', category: m.category || 'ระบบเกม', required: m.required !== false };
+  const listed = await mapLimit(manifest.mods || [], 8, async (m) => {
+    const key = m.curseforge ? `cf:${m.curseforge.projectID}:${m.curseforge.fileID}`
+      : m.modrinth ? `mr:${m.modrinth}${m.versionId ? '@' + m.versionId : ''}` : `url:${m.url}`;
+    const base = { key, name: m.name || m.modrinth || '', category: m.category || (m.required !== false ? 'มอดบังคับ' : 'มอดเสริม'), required: m.required !== false };
     let file = null;
     try {
-      if (m.modrinth) file = await resolveModrinth(m, mc, loader);
+      if (m.curseforge && m.curseforge.projectID && m.curseforge.fileID) {
+        file = cache[key] && cache[key].url ? cache[key] : { ...(await resolveCurseForge(m.curseforge.projectID, m.curseforge.fileID)), sha1: null, size: 0, version: '' };
+      } else if (m.modrinth) file = await resolveModrinth(m, mc, loader);
       else if (m.url && /^https:\/\//.test(m.url)) {
         file = { url: m.url, fileName: safeJarName(m.fileName || decodeURIComponent(m.url.split('?')[0].split('/').pop())), sha1: m.sha1 || null, size: m.size || 0, version: m.version || '' };
       } else throw new Error('ไม่มีลิงก์ดาวน์โหลด');
@@ -189,10 +192,11 @@ async function resolveMods(manifest) {
       file = cache[key] || null;
       if (!file) return { ...base, error: String(e.message || e) };
     }
+    if (!base.name) base.name = prettyName(file.fileName || 'มอด');
     const enabled = base.required || settings.optional[key] !== false;
     const installed = fs.existsSync(path.join(modsDir(), file.fileName));
     return { ...base, ...file, enabled, installed };
-  }));
+  });
   writeJson(cacheFile, cache);
   // ถ้าชื่อไฟล์ซ้ำกัน ใช้ไฟล์จากโฟลเดอร์ GitHub ก่อน
   const seen = new Set(repoMods.map(m => m.fileName));
@@ -233,9 +237,9 @@ async function syncMods(mods, progress) {
     const dest = path.join(modsDir(), m.fileName);
     if (await fileMatches(dest, m)) continue;
     progress(`กำลังดาวน์โหลดมอด (${i + 1}/${wanted.length}): ${m.name}`, (i / wanted.length));
-    await download(m.url, dest, (got, total) => {
+    await verifiedDownload(m.url, dest, { onProgress: (got, total) => {
       if (total) progress(`กำลังดาวน์โหลดมอด (${i + 1}/${wanted.length}): ${m.name}`, (i + got / total) / wanted.length);
-    });
+    } });
     if ((m.sha1 || m.gitSha) && !(await fileMatches(dest, m))) {
       await fsp.rm(dest, { force: true });
       throw new Error(`ไฟล์ ${m.fileName} เสีย (hash ไม่ตรง) ลองใหม่อีกครั้ง`);
@@ -347,7 +351,11 @@ async function launchGame() {
     });
     log('version', versionId);
     step = 'โหลดมอด';
-    await syncMods(mods, (t, f) => stage(t, 74 + f * 18));
+    await syncMods(mods, (t, f) => stage(t, 74 + f * 16));
+    step = 'ไฟล์ตั้งค่า';
+    try {
+      await syncOverrides(gameRoot(), REPO, (t, f) => stage(t, 90 + (f || 0) * 3), (...a) => log('[overrides]', ...a));
+    } catch (e) { log('overrides failed (ใช้ไฟล์เดิม)', describeError(e)); }
     step = 'เปิดเกม';
 
     const s = getSettings();

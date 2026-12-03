@@ -1,0 +1,153 @@
+{
+  "pools": [
+    {
+      "rolls": 12,
+      "entries": [
+        {
+          "type": "item",
+          "name": "minecraft:bread",
+          "weight": 10,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 3
+        },
+        {
+          "type": "item",
+          "name": "minecraft:cooked_beef",
+          "weight": 8,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 3
+        },
+        {
+          "type": "item",
+          "name": "minecraft:apple",
+          "weight": 8,
+          "count": 0,
+          "min_count": 2,
+          "max_count": 5
+        },
+        {
+          "type": "item",
+          "name": "minecraft:stick",
+          "weight": 10,
+          "count": 0,
+          "min_count": 4,
+          "max_count": 12
+        },
+        {
+          "type": "item",
+          "name": "minecraft:torch",
+          "weight": 10,
+          "count": 0,
+          "min_count": 6,
+          "max_count": 16
+        },
+        {
+          "type": "item",
+          "name": "minecraft:stone_sword",
+          "weight": 5,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:iron_axe",
+          "weight": 3,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:leather_helmet",
+          "weight": 4,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:paper",
+          "weight": 5,
+          "count": 0,
+          "min_count": 2,
+          "max_count": 6
+        },
+        {
+          "type": "item",
+          "name": "minecraft:compass",
+          "weight": 2,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:map",
+          "weight": 2,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:experience_bottle",
+          "weight": 2,
+          "count": 0,
+          "min_count": 2,
+          "max_count": 8
+        },
+        {
+          "type": "item",
+          "name": "minecraft:string",
+          "weight": 7,
+          "count": 0,
+          "min_count": 2,
+          "max_count": 6
+        },
+        {
+          "type": "item",
+          "name": "minecraft:coal",
+          "weight": 7,
+          "count": 0,
+          "min_count": 3,
+          "max_count": 10
+        },
+        {
+          "type": "item",
+          "name": "minecraft:iron_ingot",
+          "weight": 5,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 4
+        },
+        {
+          "type": "item",
+          "name": "minecraft:golden_carrot",
+          "weight": 3,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 3
+        },
+        {
+          "type": "item",
+          "name": "minecraft:bucket",
+          "weight": 2,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:name_tag",
+          "weight": 1,
+          "count": 0,
+          "min_count": 1,
+          "max_count": 1
+        }
+      ]
+    }
+  ]
+}
