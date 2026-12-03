@@ -222,13 +222,13 @@
     if (!repairArmed) {
       repairArmed = true;
       $('repair-btn').textContent = 'กดอีกครั้งเพื่อยืนยัน';
-      setTimeout(() => { repairArmed = false; $('repair-btn').textContent = 'ลบมอดแล้วโหลดใหม่ทั้งหมด'; }, 3000);
+      setTimeout(() => { repairArmed = false; $('repair-btn').textContent = 'ซ่อมไฟล์เกม (ตรวจและโหลดใหม่)'; }, 3000);
       return;
     }
     repairArmed = false;
-    $('repair-btn').textContent = 'ลบมอดแล้วโหลดใหม่ทั้งหมด';
+    $('repair-btn').textContent = 'ซ่อมไฟล์เกม (ตรวจและโหลดใหม่)';
     const r = await api.repair();
-    toast(r.ok ? 'ลบไฟล์มอดแล้ว จะโหลดใหม่ตอนกดเข้าเล่น' : r.message);
+    toast(r.ok ? 'ล้างไฟล์ที่อาจเสียแล้ว กดเข้าเล่นเพื่อโหลดใหม่' : r.message);
     loadPack();
   });
 

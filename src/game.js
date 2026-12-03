@@ -1,6 +1,10 @@
 // ติดตั้งและเปิด Minecraft (Forge / Fabric) ด้วยไลบรารี XMCL — ไม่ขึ้นกับ Electron จึงทดสอบบน GitHub Actions ได้
 const fs = require('fs');
+const fsp = fs.promises;
 const path = require('path');
+const crypto = require('crypto');
+const { Readable } = require('stream');
+const { pipeline } = require('stream/promises');
 
 const UA = 'comet-launcher (github.com/cafeice8-sys/comet-launcher)';
 
@@ -60,6 +64,84 @@ function describeError(e, depth = 0) {
   return inner ? `${own} <- ${inner}` : own;
 }
 
+// ดาวน์โหลดไฟล์ พร้อมตรวจว่าครบ (ขนาด / sha256) — ไฟล์ไม่ครบคือสาเหตุของ error "invalid comment length"
+async function download(url, dest, { onProgress, sha256, size } = {}) {
+  const res = await fetch(url, { headers: { 'User-Agent': UA }, redirect: 'follow' });
+  if (!res.ok || !res.body) throw new Error(`ดาวน์โหลดไม่สำเร็จ (HTTP ${res.status})`);
+  const total = Number(res.headers.get('content-length')) || size || 0;
+  let got = 0;
+  const hash = sha256 ? crypto.createHash('sha256') : null;
+  await fsp.mkdir(path.dirname(dest), { recursive: true });
+  const tmp = `${dest}.part`;
+  const body = Readable.fromWeb(res.body);
+  body.on('data', (chunk) => {
+    got += chunk.length;
+    if (hash) hash.update(chunk);
+    if (onProgress) onProgress(got, total);
+  });
+  await pipeline(body, fs.createWriteStream(tmp));
+  if (total && got !== total) {
+    await fsp.rm(tmp, { force: true });
+    throw new Error(`ไฟล์ดาวน์โหลดไม่ครบ (${got}/${total} bytes)`);
+  }
+  if (hash && hash.digest('hex') !== String(sha256).toLowerCase()) {
+    await fsp.rm(tmp, { force: true });
+    throw new Error('ไฟล์ดาวน์โหลดเสีย (checksum ไม่ตรง)');
+  }
+  await fsp.rm(dest, { force: true });
+  await fsp.rename(tmp, dest);
+}
+
+function findJava(dir, exe) {
+  if (!fs.existsSync(dir)) return null;
+  const direct = path.join(dir, 'bin', exe);
+  if (fs.existsSync(direct)) return direct;
+  for (const e of fs.readdirSync(dir)) {
+    const p = path.join(dir, e, 'bin', exe);
+    if (fs.existsSync(p)) return p;
+  }
+  return null;
+}
+
+/** ติดตั้ง Java 17 ของ Eclipse Temurin ไว้ใน baseDir/runtime (Windows) คืน path ของ javaw.exe */
+async function ensureJava(baseDir, onStage = () => {}) {
+  if (process.platform !== 'win32') return 'java';
+  const dir = path.join(baseDir, 'runtime', 'java17');
+  const ready = path.join(dir, '.comet-ready');
+  if (fs.existsSync(ready)) {
+    const j = findJava(dir, 'javaw.exe');
+    if (j) return j;
+  }
+  const arch = process.arch === 'arm64' ? 'aarch64' : 'x64';
+  let link = `https://api.adoptium.net/v3/binary/latest/17/ga/windows/${arch}/jre/hotspot/normal/eclipse?project=jdk`;
+  let sha256 = null, size = 0;
+  try {
+    const assets = await fetchJson(`https://api.adoptium.net/v3/assets/latest/17/hotspot?architecture=${arch}&image_type=jre&os=windows&vendor=eclipse`);
+    const pkg = assets && assets[0] && assets[0].binary && assets[0].binary.package;
+    if (pkg && pkg.link) { link = pkg.link; sha256 = pkg.checksum || null; size = pkg.size || 0; }
+  } catch {}
+  const zip = path.join(baseDir, 'runtime', 'jre17.zip');
+  const tmpDir = `${dir}.tmp`;
+  const extract = require('extract-zip');
+  await withRetry('ดาวน์โหลด Java', async () => {
+    onStage('กำลังดาวน์โหลด Java 17 (ครั้งแรกครั้งเดียว)...', 0);
+    await download(link, zip, {
+      sha256, size,
+      onProgress: (g, t) => { if (t) onStage(`กำลังดาวน์โหลด Java 17 (${Math.round(g / 1048576)}/${Math.round(t / 1048576)} MB)...`, g / t); }
+    });
+    onStage('กำลังแตกไฟล์ Java...', 1);
+    await fsp.rm(tmpDir, { recursive: true, force: true });
+    await extract(zip, { dir: tmpDir });
+  }, onStage, 3);
+  await fsp.rm(zip, { force: true });
+  await fsp.rm(dir, { recursive: true, force: true });
+  await fsp.rename(tmpDir, dir);
+  const java = findJava(dir, 'javaw.exe');
+  if (!java) throw new Error('ติดตั้ง Java ไม่สำเร็จ');
+  fs.writeFileSync(ready, new Date().toISOString());
+  return java;
+}
+
 const markerFile = (root, id) => path.join(root, 'versions', id, '.comet-ready');
 
 async function runTask(installer, makeTask, fallback, onFraction) {
@@ -86,6 +168,8 @@ async function runTask(installer, makeTask, fallback, onFraction) {
  */
 async function installGame({ root, mc, loader = 'forge', loaderVersion = 'recommended', javaPath, onStage = () => {} }) {
   const { installer, core } = await loadXmcl();
+  // ตัวติดตั้ง Forge ต้องใช้ java.exe (มีหน้าต่างคอนโซล) ไม่ใช่ javaw.exe
+  const installJava = /javaw\.exe$/i.test(javaPath || '') ? javaPath.replace(/javaw\.exe$/i, 'java.exe') : javaPath;
   fs.mkdirSync(root, { recursive: true });
   const profiles = path.join(root, 'launcher_profiles.json');
   if (!fs.existsSync(profiles)) fs.writeFileSync(profiles, JSON.stringify({ profiles: {} }));
@@ -119,7 +203,15 @@ async function installGame({ root, mc, loader = 'forge', loaderVersion = 'recomm
         versionId = guessId;
       } else {
         onStage(`กำลังติดตั้ง Forge ${forgeVer} (ครั้งแรกอาจใช้เวลาหลายนาที)...`, 0.62);
-        versionId = await withRetry('ติดตั้ง Forge', () => installer.installForge({ mcversion: mc, version: forgeVer }, root, { java: javaPath }), onStage);
+        const forgeLib = path.join(root, 'libraries', 'net', 'minecraftforge', 'forge', `${mc}-${forgeVer}`);
+        versionId = await withRetry('ติดตั้ง Forge', async () => {
+          try {
+            return await installer.installForge({ mcversion: mc, version: forgeVer }, root, { java: installJava });
+          } catch (e) {
+            await fsp.rm(forgeLib, { recursive: true, force: true }); // ลบตัวติดตั้งที่อาจโหลดมาไม่ครบ แล้วลองใหม่
+            throw e;
+          }
+        }, onStage);
       }
     }
   } else if (loader === 'fabric') {
@@ -167,4 +259,4 @@ async function startGame({ root, versionId, javaPath, auth, ramGb = 4, window = 
   });
 }
 
-module.exports = { installGame, startGame, resolveForgeVersion, loadXmcl, describeError };
+module.exports = { installGame, startGame, ensureJava, download, resolveForgeVersion, loadXmcl, describeError };

@@ -7,7 +7,7 @@ const os = require('os');
 const crypto = require('crypto');
 const { Readable } = require('stream');
 const { pipeline } = require('stream/promises');
-const { installGame, startGame } = require('./game');
+const { installGame, startGame, ensureJava, describeError } = require('./game');
 
 // ---------- ค่าตั้งต้น ----------
 const REPO = 'cafeice8-sys/comet-launcher';
@@ -244,42 +244,6 @@ async function syncMods(mods, progress) {
   }
 }
 
-// ---------- Java 17 ----------
-function findJava(dir) {
-  const exe = process.platform === 'win32' ? 'javaw.exe' : 'java';
-  if (!fs.existsSync(dir)) return null;
-  const direct = path.join(dir, 'bin', exe);
-  if (fs.existsSync(direct)) return direct;
-  for (const e of fs.readdirSync(dir)) {
-    for (const p of [path.join(dir, e, 'bin', exe), path.join(dir, e, 'Contents', 'Home', 'bin', exe)]) {
-      if (fs.existsSync(p)) return p;
-    }
-  }
-  return null;
-}
-
-async function ensureJava(progress) {
-  if (process.platform !== 'win32') return 'java'; // นอก Windows ใช้ Java ที่ติดตั้งในเครื่อง
-  const dir = path.join(dataDir(), 'runtime', 'java17');
-  const found = findJava(dir);
-  if (found) return found;
-  const arch = process.arch === 'arm64' ? 'aarch64' : 'x64';
-  const url = `https://api.adoptium.net/v3/binary/latest/17/ga/windows/${arch}/jre/hotspot/normal/eclipse?project=jdk`;
-  const zip = path.join(dataDir(), 'runtime', 'jre17.zip');
-  progress('กำลังดาวน์โหลด Java 17 (ครั้งแรกครั้งเดียว)...', 0);
-  await download(url, zip, (got, total) => {
-    if (total) progress(`กำลังดาวน์โหลด Java 17 (${Math.round(got / 1048576)}/${Math.round(total / 1048576)} MB)...`, got / total);
-  });
-  progress('กำลังแตกไฟล์ Java...', 1);
-  const extract = require('extract-zip');
-  await fsp.rm(dir, { recursive: true, force: true });
-  await extract(zip, { dir });
-  await fsp.rm(zip, { force: true });
-  const java = findJava(dir);
-  if (!java) throw new Error('ติดตั้ง Java ไม่สำเร็จ');
-  return java;
-}
-
 // ---------- บัญชี Microsoft ----------
 const authFile = () => path.join(dataDir(), 'auth.json');
 let msmcModule = null;
@@ -353,14 +317,17 @@ function stage(text, percent) {
 async function launchGame() {
   if (gameRunning) return { ok: false, message: 'เกมกำลังทำงานอยู่' };
   gameRunning = true;
+  let step = 'เริ่มต้น';
   try {
     fs.mkdirSync(path.dirname(logFile()), { recursive: true });
     fs.writeFileSync(logFile(), '');
     log('launcher', app.getVersion(), os.platform(), os.release());
 
+    step = 'บัญชี Microsoft';
     stage('กำลังยืนยันบัญชี Microsoft...', 2);
     const authorization = await getLaunchAuth();
 
+    step = 'ตรวจแพ็กมอด';
     stage('กำลังตรวจสอบแพ็กมอดจากเซิร์ฟเวอร์...', 5);
     const { manifest } = await loadManifest();
     const mods = await resolveMods(manifest);
@@ -368,7 +335,9 @@ async function launchGame() {
     if (broken.length) throw new Error(`หาไฟล์มอดไม่เจอ: ${broken.map(m => m.name).join(', ')}`);
     const mc = manifest.minecraft || '1.20.1';
 
-    const javaPath = await ensureJava((t, f) => stage(t, 8 + f * 12));
+    step = 'Java';
+    const javaPath = await ensureJava(dataDir(), (t, f) => stage(t, 8 + (f || 0) * 12));
+    step = 'ติดตั้งเกม';
     const loader = manifest.loader || 'forge';
     let lastInstallPct = 22;
     const versionId = await installGame({
@@ -376,7 +345,9 @@ async function launchGame() {
       onStage: (t, f) => { if (f !== null && f !== undefined) lastInstallPct = 22 + f * 50; stage(t, lastInstallPct); }
     });
     log('version', versionId);
+    step = 'โหลดมอด';
     await syncMods(mods, (t, f) => stage(t, 74 + f * 18));
+    step = 'เปิดเกม';
 
     const s = getSettings();
     const srv = manifest.server;
@@ -417,9 +388,11 @@ async function launchGame() {
     return { ok: true };
   } catch (e) {
     gameRunning = false;
-    log('launch error', String(e && (e.stack || e)));
+    log('launch error', step, describeError(e), String(e && e.stack));
     if (e && e.needLogin) return { ok: false, needLogin: true, message: 'กรุณาเข้าสู่ระบบ Microsoft ก่อนเล่น' };
-    return { ok: false, message: String((e && e.message) || e) };
+    const raw = String((e && e.message) || e);
+    const hint = /comment length|central directory|zip|unexpected end/i.test(raw) ? ' (ไฟล์โหลดไม่ครบ กดเข้าเล่นอีกครั้ง หรือกด "ซ่อมไฟล์เกม" ในหน้าตั้งค่า)' : '';
+    return { ok: false, message: `[${step}] ${raw}${hint}` };
   }
 }
 
@@ -459,6 +432,11 @@ ipcMain.handle('game:repair', async () => {
   if (gameRunning) return { ok: false, message: 'ปิดเกมก่อน' };
   await fsp.rm(modsDir(), { recursive: true, force: true });
   await fsp.rm(path.join(dataDir(), 'resolved-cache.json'), { force: true });
+  await fsp.rm(path.join(dataDir(), 'runtime'), { recursive: true, force: true });
+  const versionsDir = path.join(gameRoot(), 'versions');
+  if (fs.existsSync(versionsDir)) {
+    for (const d of fs.readdirSync(versionsDir)) await fsp.rm(path.join(versionsDir, d, '.comet-ready'), { force: true });
+  }
   return { ok: true };
 });
 ipcMain.handle('open:gameFolder', async () => { await fsp.mkdir(gameRoot(), { recursive: true }); return shell.openPath(gameRoot()); });
