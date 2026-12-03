@@ -74,7 +74,7 @@ function describeError(e, depth = 0) {
 }
 
 // ดาวน์โหลดไฟล์ พร้อมตรวจว่าครบ (ขนาด / sha256) — ไฟล์ไม่ครบคือสาเหตุของ error "invalid comment length"
-async function download(url, dest, { onProgress, sha256, size } = {}) {
+async function download(url, dest, { onProgress, sha256, sha1, size } = {}) {
   const res = await fetch(url, { headers: { 'User-Agent': UA }, redirect: 'follow' });
   if (!res.ok || !res.body) throw new Error(`ดาวน์โหลดไม่สำเร็จ (HTTP ${res.status})`);
   // ถ้าเซิร์ฟเวอร์บีบอัดข้อมูลระหว่างส่ง content-length คือขนาดก่อนแตก ใช้ตรวจไม่ได้
@@ -82,7 +82,8 @@ async function download(url, dest, { onProgress, sha256, size } = {}) {
   const compressed = encoding && encoding !== 'identity';
   const total = compressed ? (size || 0) : (Number(res.headers.get('content-length')) || size || 0);
   let got = 0;
-  const hash = sha256 ? crypto.createHash('sha256') : null;
+  const hash = sha256 ? crypto.createHash('sha256') : (sha1 ? crypto.createHash('sha1') : null);
+  const wantHash = String(sha256 || sha1 || '').toLowerCase();
   await fsp.mkdir(path.dirname(dest), { recursive: true });
   const tmp = `${dest}.part`;
   const body = Readable.fromWeb(res.body);
@@ -96,7 +97,7 @@ async function download(url, dest, { onProgress, sha256, size } = {}) {
     await fsp.rm(tmp, { force: true });
     throw new Error(`ไฟล์ดาวน์โหลดไม่ครบ (${got}/${total} bytes)`);
   }
-  if (hash && hash.digest('hex') !== String(sha256).toLowerCase()) {
+  if (hash && hash.digest('hex') !== wantHash) {
     await fsp.rm(tmp, { force: true });
     throw new Error('ไฟล์ดาวน์โหลดเสีย (checksum ไม่ตรง)');
   }
@@ -263,6 +264,40 @@ async function syncOverrides(root, repo, onStage = () => {}, log = () => {}) {
   return { total: files.length, updated: todo.length };
 }
 
+// ตัวโหลดไฟล์ภาพ/เสียงของ Minecraft สำรอง (ทีละไม่กี่ไฟล์ ตรวจ sha1 ทุกไฟล์) ใช้เมื่อตัวโหลดหลักพัง
+async function downloadAssetsDirect(root, mc, meta, onStage = () => {}) {
+  const vjPath = path.join(root, 'versions', mc, `${mc}.json`);
+  let vj = null;
+  try { vj = JSON.parse(fs.readFileSync(vjPath, 'utf8')); } catch {}
+  if (!vj || !vj.assetIndex) vj = await fetchJson(meta.url);
+  const idx = vj.assetIndex;
+  const idxPath = path.join(root, 'assets', 'indexes', `${idx.id}.json`);
+  let index = null;
+  try { index = JSON.parse(fs.readFileSync(idxPath, 'utf8')); } catch {}
+  if (!index) {
+    await download(idx.url, idxPath, { sha1: idx.sha1 });
+    index = JSON.parse(fs.readFileSync(idxPath, 'utf8'));
+  }
+  const seen = new Set();
+  const objects = Object.values(index.objects || {}).filter(o => o && o.hash && !seen.has(o.hash) && seen.add(o.hash));
+  const missing = objects.filter(o => {
+    const p = path.join(root, 'assets', 'objects', o.hash.slice(0, 2), o.hash);
+    try { return fs.statSync(p).size !== o.size; } catch { return true; }
+  });
+  let done = 0;
+  await mapLimit(missing, 8, async (o) => {
+    const dest = path.join(root, 'assets', 'objects', o.hash.slice(0, 2), o.hash);
+    const url = `https://resources.download.minecraft.net/${o.hash.slice(0, 2)}/${o.hash}`;
+    for (let i = 1; ; i++) {
+      try { await download(url, dest, { sha1: o.hash, size: o.size }); break; }
+      catch (e) { if (i >= 5) throw e; await new Promise(r => setTimeout(r, 1000 * i)); }
+    }
+    done++;
+    if (done % 25 === 0 || done === missing.length) onStage(`กำลังโหลดไฟล์ภาพและเสียง (${done}/${missing.length})...`, done / missing.length);
+  });
+  return { total: objects.length, downloaded: missing.length };
+}
+
 const markerFile = (root, id) => path.join(root, 'versions', id, '.comet-ready');
 
 async function runTask(installer, makeTask, fallback, onFraction) {
@@ -302,8 +337,16 @@ async function installGame({ root, mc, loader = 'forge', loaderVersion = 'recomm
     const list = await installer.listVersions();
     const meta = list.versions.find(v => v.id === mc);
     if (!meta) throw new Error(`ไม่พบ Minecraft ${mc}`);
-    await withRetry(`โหลด Minecraft ${mc}`, () => runTask(installer, installer.installVanillaTask && (() => installer.installVanillaTask(meta, root)), () => installer.installVanilla(meta, root),
-      (f) => onStage(`กำลังโหลด Minecraft ${mc} (${Math.round(f * 100)}%)...`, f * 0.6)), onStage, 7);
+    const installVanilla = (tries) => withRetry(`โหลด Minecraft ${mc}`, () => runTask(installer, installer.installVanillaTask && (() => installer.installVanillaTask(meta, root)), () => installer.installVanilla(meta, root),
+      (f) => onStage(`กำลังโหลด Minecraft ${mc} (${Math.round(f * 100)}%)...`, f * 0.6)), onStage, tries);
+    try {
+      await installVanilla(3);
+    } catch (e) {
+      // ตัวโหลดหลักพัง (มักเป็นไฟล์ภาพ/เสียงหลายพันไฟล์) ใช้ตัวโหลดสำรองแล้วลองใหม่
+      onStage('ตัวโหลดหลักไม่สำเร็จ กำลังใช้ตัวโหลดสำรอง...', 0.3);
+      await downloadAssetsDirect(root, mc, meta, (t, f) => onStage(t, 0.3 + (f || 0) * 0.25));
+      await installVanilla(4);
+    }
     fs.writeFileSync(markerFile(root, mc), new Date().toISOString());
   }
 
@@ -380,4 +423,4 @@ async function startGame({ root, versionId, javaPath, auth, ramGb = 4, window = 
   });
 }
 
-module.exports = { installGame, startGame, ensureJava, resolveCurseForge, mapLimit, syncOverrides, findLocalJava17, javaMajor, download, resolveForgeVersion, loadXmcl, describeError };
+module.exports = { downloadAssetsDirect, installGame, startGame, ensureJava, resolveCurseForge, mapLimit, syncOverrides, findLocalJava17, javaMajor, download, resolveForgeVersion, loadXmcl, describeError };

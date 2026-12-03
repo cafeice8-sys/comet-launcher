@@ -45,7 +45,7 @@ process.on('exit', (code) => { if (code) console.log(`::warning title=exit::code
   console.log('root', root, 'java', javaPath, 'mc', manifest.minecraft, 'loader', manifest.loader);
   const versionId = await installGame({
     root, mc: manifest.minecraft, loader: manifest.loader, loaderVersion: manifest.loaderVersion, javaPath,
-    onStage: (t) => { if (t !== last) { last = t; global.__lastStage = t; console.log('stage:', t); if (/ลองใหม่|Forge/.test(t)) console.log(`::warning title=stage::${t}`); } }
+    onStage: (t) => { if (t !== last) { last = t; global.__lastStage = t; console.log('stage:', t); if (/ลองใหม่|Forge|สำรอง/.test(t)) console.log(`::warning title=stage::${t}`); } }
   });
   const json = path.join(root, 'versions', versionId, `${versionId}.json`);
   if (!fs.existsSync(json)) throw new Error(`missing ${json}`);
