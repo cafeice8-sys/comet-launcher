@@ -4,6 +4,14 @@ const os = require('os');
 const path = require('path');
 const { installGame, ensureJava, findLocalJava17, javaMajor, loadXmcl, describeError, resolveCurseForge, mapLimit, syncOverrides, download } = require('../src/game');
 
+const report = (title, e) => {
+  const msg = (describeError(e) + ' || ' + String((e && e.stack) || e)).slice(0, 1500).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\r?\n/g, ' | ');
+  console.log(`::error title=${title}::${msg}`);
+};
+process.on('uncaughtException', (e) => { report('uncaughtException', e); process.exit(1); });
+process.on('unhandledRejection', (e) => { report('unhandledRejection', e); process.exit(1); });
+process.on('exit', (code) => { if (code) console.log(`::warning title=exit::code ${code} last stage: ${global.__lastStage || ''}`); });
+
 (async () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'modpack', 'manifest.json'), 'utf8'));
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'comet-smoke-'));
@@ -37,7 +45,7 @@ const { installGame, ensureJava, findLocalJava17, javaMajor, loadXmcl, describeE
   console.log('root', root, 'java', javaPath, 'mc', manifest.minecraft, 'loader', manifest.loader);
   const versionId = await installGame({
     root, mc: manifest.minecraft, loader: manifest.loader, loaderVersion: manifest.loaderVersion, javaPath,
-    onStage: (t) => { if (t !== last) { last = t; console.log('stage:', t); if (/ลองใหม่|Forge/.test(t)) console.log(`::warning title=stage::${t}`); } }
+    onStage: (t) => { if (t !== last) { last = t; global.__lastStage = t; console.log('stage:', t); if (/ลองใหม่|Forge/.test(t)) console.log(`::warning title=stage::${t}`); } }
   });
   const json = path.join(root, 'versions', versionId, `${versionId}.json`);
   if (!fs.existsSync(json)) throw new Error(`missing ${json}`);
