@@ -15,6 +15,7 @@ const versionsInRange = (name, range) => {
 };
 
 const chosen = {};
+const trace = [];
 const visiting = new Set();
 function resolveClean(name, range) {
   if (chosen[name]) return chosen[name];
@@ -22,7 +23,7 @@ function resolveClean(name, range) {
   visiting.add(name);
   for (const v of versionsInRange(name, range).slice(0, 30)) {
     const deps = { ...(view(`"${name}@${v}" dependencies`) || {}) };
-    if (Object.values(deps).some(d => String(d).includes('workspace:'))) continue;
+    if (Object.values(deps).some(d => String(d).includes('workspace:'))) { trace.push(`${name}@${v}:ws`); continue; }
     let ok = true;
     for (const [d, r] of Object.entries(deps)) {
       if (d.startsWith('@xmcl/') && !resolveClean(d, r)) { ok = false; break; }
@@ -34,6 +35,10 @@ function resolveClean(name, range) {
 }
 
 const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+process.on('uncaughtException', (e) => {
+  console.log(`::error title=pick-xmcl::${String(e && e.message)} | chosen=${JSON.stringify(chosen)} | trace=${trace.slice(0, 40).join(',')} | versions(core)=${JSON.stringify(versionsInRange('@xmcl/core', '*').slice(0, 5))}`);
+  process.exit(1);
+});
 for (const name of ['@xmcl/core', '@xmcl/installer']) {
   const v = resolveClean(name, '*');
   if (!v) throw new Error(`no clean version for ${name}`);
