@@ -9,9 +9,31 @@ const view = (q) => {
     return out.trim() ? JSON.parse(out) : null;
   } catch { return null; }
 };
+const allVersions = {};
+const cmp = (a, b) => {
+  const pa = a.split('.').map(Number), pb = b.split('.').map(Number);
+  for (let i = 0; i < 3; i++) if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0);
+  return 0;
+};
+// รองรับรูปแบบช่วงเวอร์ชันพื้นฐาน: *, x.y.z, ^x.y.z, ~x.y.z, >=x.y.z
 const versionsInRange = (name, range) => {
-  const r = view(`"${name}@${range}" version`);
-  return (Array.isArray(r) ? r : [r]).filter(v => v && !String(v).includes('-')).reverse();
+  if (!allVersions[name]) {
+    const list = view(`"${name}" versions`);
+    allVersions[name] = (Array.isArray(list) ? list : [list]).filter(v => v && /^\d+\.\d+\.\d+$/.test(v)).sort(cmp).reverse();
+  }
+  const r = String(range).trim();
+  if (r === '*' || r === '' || r === 'latest') return allVersions[name];
+  const m = r.match(/^(\^|~|>=)?\s*(\d+)\.(\d+)\.(\d+)/);
+  if (!m) return allVersions[name];
+  const base = `${m[2]}.${m[3]}.${m[4]}`;
+  return allVersions[name].filter(v => {
+    if (cmp(v, base) < 0) return false;
+    const [ma, mi] = v.split('.').map(Number);
+    if (m[1] === '>=') return true;
+    if (m[1] === '~') return ma === +m[2] && mi === +m[3];
+    if (m[1] === '^') return +m[2] > 0 ? ma === +m[2] : (mi === +m[3]);
+    return v === base;
+  });
 };
 
 const chosen = {};
@@ -36,7 +58,7 @@ function resolveClean(name, range) {
 
 const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
 process.on('uncaughtException', (e) => {
-  console.log(`::error title=pick-xmcl::${String(e && e.message)} | chosen=${JSON.stringify(chosen)} | trace=${trace.slice(0, 40).join(',')} | versions(core)=${JSON.stringify(versionsInRange('@xmcl/core', '*').slice(0, 5))}`);
+  console.log(`::error title=pick-xmcl::${String(e && e.message)} | chosen=${JSON.stringify(chosen)} | trace=${trace.slice(0, 40).join(',')} | versions(core)=${JSON.stringify((allVersions['@xmcl/core'] || []).slice(0, 8))} unzip=${JSON.stringify((allVersions['@xmcl/unzip'] || []).slice(0, 8))}`);
   process.exit(1);
 });
 for (const name of ['@xmcl/core', '@xmcl/installer']) {
