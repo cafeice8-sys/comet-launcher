@@ -434,7 +434,7 @@
     const required = $('new-required').checked;
     let added = 0, replaced = 0, tooBig = 0;
     for (const item of jarItems) {
-      if (item.size > 95 * 1024 * 1024) { tooBig++; continue; }
+      if (item.size > 500 * 1024 * 1024) { tooBig++; continue; }
       const name = item.name.replace(/[\\/]/g, '_');
       const data = await item.getData();
       const existing = adminDraft.mods.find(m => m.fileName.toLowerCase() === name.toLowerCase());
@@ -447,7 +447,7 @@
       }
     }
     renderAdmin();
-    toast(`เพิ่ม ${added} มอด${replaced ? `, แทนที่ ${replaced} ไฟล์` : ''}${tooBig ? `, ข้าม ${tooBig} ไฟล์ที่ใหญ่เกิน 95 MB` : ''} กด "เผยแพร่อัปเดต" เพื่อส่งให้ผู้เล่น`);
+    toast(`เพิ่ม ${added} มอด${replaced ? `, แทนที่ ${replaced} ไฟล์` : ''}${tooBig ? `, ข้าม ${tooBig} ไฟล์ที่ใหญ่เกิน 500 MB` : ''} กด "เผยแพร่อัปเดต" เพื่อส่งให้ผู้เล่น`);
   }
 
   const drop = $('drop-zone');
@@ -480,30 +480,43 @@
     if (meta.discord && !/^https:\/\//.test(meta.discord)) { toast('ลิงก์ Discord ต้องขึ้นต้นด้วย https://'); return; }
     if (meta.memberPage && !/^https:\/\//.test(meta.memberPage)) { toast('ลิงก์หน้าสมาชิกต้องขึ้นต้นด้วย https://'); return; }
 
-    const adds = [], deletes = [], moves = [];
+    const adds = [], deletes = [], moves = [], releaseDeletes = [], keepRelease = [];
     for (const m of adminDraft.mods) {
+      if (m.source === 'release') {
+        if ((m.removed || m.data) && m.assetId) releaseDeletes.push(m.assetId);
+        if (m.removed) continue;
+        if (m.data) adds.push({ fileName: m.fileName, required: m.required, data: m.data });
+        else keepRelease.push({
+          name: m.name || m.fileName.replace(/\.jar$/i, ''), fileName: m.fileName, url: m.url, sha1: m.sha1, size: m.size,
+          assetId: m.assetId, required: m.required, category: m.required ? 'มอดบังคับ' : 'มอดเสริม'
+        });
+        continue;
+      }
       if (m.removed) { if (m.path) deletes.push(m.path); continue; }
       if (m.data) {
+        // มอดใหม่หรือไฟล์ทับของเดิม เก็บใน Releases (รับไฟล์ใหญ่ได้)
         adds.push({ fileName: m.fileName, required: m.required, data: m.data });
-        if (m.path && m.path !== targetPath(m.fileName, m.required)) deletes.push(m.path);
+        if (m.path) deletes.push(m.path);
       } else if (m.path && m.required !== m.origRequired) {
         moves.push({ from: m.path, sha: m.sha, required: m.required });
       }
     }
     const base = adminLive.manifest || {};
+    const otherMods = (Array.isArray(base.mods) ? base.mods : []).filter(x => x && !x.url);
     const manifest = {
       ...base,
       version: bumpVersion(base.version),
       news: meta.news,
       server: { ...(base.server || {}), host: meta.host, port: meta.port },
       discord: meta.discord,
-      memberPage: meta.memberPage
+      memberPage: meta.memberPage,
+      mods: [...otherMods, ...keepRelease]
     };
 
     publishing = true;
     renderAdminDock();
     $('admin-publish').textContent = 'กำลังเผยแพร่...';
-    const r = await api.admin.publish({ adds, deletes, moves, manifest });
+    const r = await api.admin.publish({ adds, deletes, moves, releaseDeletes, manifest });
     publishing = false;
     $('admin-publish').textContent = 'เผยแพร่อัปเดต (Push Update)';
     if (!r.ok) {

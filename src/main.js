@@ -481,6 +481,9 @@ const modPathFor = (fileName, required) => {
   return `modpack/mods/${required ? '' : 'optional/'}${name}`;
 };
 
+const MOD_RELEASE_TAG = 'modpack-files';
+const MAX_MOD_BYTES = 500 * 1024 * 1024;
+
 async function adminLoad() {
   const listDir = async (dir) => {
     try { return await gh('GET', `/repos/${REPO}/contents/${dir}?ref=main`); }
@@ -488,36 +491,86 @@ async function adminLoad() {
   };
   const root = await listDir('modpack/mods');
   const opt = root.some(i => i.type === 'dir' && i.name === 'optional') ? await listDir('modpack/mods/optional') : [];
-  const mods = [
-    ...root.filter(i => i.type === 'file' && /\.jar$/i.test(i.name)).map(i => ({ path: i.path, fileName: i.name, sha: i.sha, size: i.size, required: true })),
-    ...opt.filter(i => i.type === 'file' && /\.jar$/i.test(i.name)).map(i => ({ path: i.path, fileName: i.name, sha: i.sha, size: i.size, required: false }))
-  ];
   let manifest = readJson(BUNDLED_MANIFEST, {});
   try {
     const f = await gh('GET', `/repos/${REPO}/contents/modpack/manifest.json?ref=main`);
     manifest = JSON.parse(Buffer.from(f.content, 'base64').toString('utf8'));
   } catch (e) { log('admin manifest read failed', String(e)); }
+  const mods = [
+    ...root.filter(i => i.type === 'file' && /\.jar$/i.test(i.name)).map(i => ({ source: 'repo', path: i.path, fileName: i.name, sha: i.sha, size: i.size, required: true })),
+    ...opt.filter(i => i.type === 'file' && /\.jar$/i.test(i.name)).map(i => ({ source: 'repo', path: i.path, fileName: i.name, sha: i.sha, size: i.size, required: false })),
+    // มอดที่เก็บไว้ในหน้า Releases (ไฟล์ใหญ่ได้)
+    ...(Array.isArray(manifest.mods) ? manifest.mods : []).filter(m => m && m.url && m.fileName).map(m => ({
+      source: 'release', fileName: m.fileName, url: m.url, sha1: m.sha1 || null, size: m.size || 0,
+      assetId: m.assetId || null, required: m.required !== false, name: m.name || ''
+    }))
+  ];
   return { mods, manifest };
 }
 
-// รวมทุกการเปลี่ยนแปลงเป็น commit เดียวบน GitHub
-async function adminPublish({ adds = [], deletes = [], moves = [], manifest }) {
+async function ensureModRelease() {
+  try {
+    return await gh('GET', `/repos/${REPO}/releases/tags/${MOD_RELEASE_TAG}`);
+  } catch (e) {
+    if (e.status !== 404) throw e;
+  }
+  return gh('POST', `/repos/${REPO}/releases`, {
+    tag_name: MOD_RELEASE_TAG, target_commitish: 'main', name: 'Modpack files (ที่เก็บไฟล์มอด ห้ามลบ)',
+    body: 'ไฟล์มอดของแพ็ก Comet ที่แอดมินอัปโหลดผ่านรันเชอร์ รันเชอร์ของผู้เล่นโหลดไฟล์จากที่นี่ ห้ามลบ release นี้',
+    prerelease: true, make_latest: 'false'
+  });
+}
+
+async function uploadModAsset(release, fileName, buf) {
+  const token = getAdminToken();
+  const assetName = `${Date.now().toString(36)}-${fileName}`.replace(/[^A-Za-z0-9._+-]/g, '_');
+  const url = `https://uploads.github.com/repos/${REPO}/releases/${release.id}/assets?name=${encodeURIComponent(assetName)}&label=${encodeURIComponent(fileName)}`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'User-Agent': UA, Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'Content-Type': 'application/java-archive', 'Content-Length': String(buf.length) },
+    body: buf,
+    signal: AbortSignal.timeout(30 * 60 * 1000)
+  });
+  const text = await res.text();
+  let data = null;
+  try { data = JSON.parse(text); } catch {}
+  if (!res.ok) {
+    const e = new Error((data && data.message) || `อัปโหลด ${fileName} ไม่สำเร็จ (HTTP ${res.status})`);
+    e.status = res.status;
+    throw e;
+  }
+  return data;
+}
+
+// อัปโหลดมอดใหม่ไปที่ Releases แล้วรวมการเปลี่ยนแปลงอื่นเป็น commit เดียว
+async function adminPublish({ adds = [], deletes = [], moves = [], releaseDeletes = [], manifest }) {
+  if (!manifest || typeof manifest !== 'object') throw new Error('ข้อมูลแพ็กไม่ครบ');
+  manifest = { ...manifest, mods: Array.isArray(manifest.mods) ? [...manifest.mods] : [] };
+  const changes = [];
+
+  if (adds.length) {
+    const release = await ensureModRelease();
+    for (let i = 0; i < adds.length; i++) {
+      const a = adds[i];
+      const fileName = safeJarName(a.fileName);
+      if (!fileName) throw new Error(`ชื่อไฟล์ไม่ถูกต้อง: ${a.fileName}`);
+      const buf = Buffer.from(new Uint8Array(a.data));
+      if (buf.length > MAX_MOD_BYTES) throw new Error(`${fileName} ใหญ่เกิน 500 MB`);
+      send('admin:progress', { text: `กำลังอัปโหลด ${fileName} (${i + 1}/${adds.length}, ${Math.round(buf.length / 1048576 * 10) / 10} MB)...` });
+      const asset = await uploadModAsset(release, fileName, buf);
+      manifest.mods.push({
+        name: prettyName(fileName), fileName, url: asset.browser_download_url,
+        sha1: crypto.createHash('sha1').update(buf).digest('hex'), size: buf.length, assetId: asset.id,
+        required: !!a.required, category: a.required ? 'มอดบังคับ' : 'มอดเสริม'
+      });
+      changes.push(`+ ${fileName}`);
+    }
+  }
+
   const ref = await gh('GET', `/repos/${REPO}/git/ref/heads/main`);
   const baseSha = ref.object.sha;
   const baseCommit = await gh('GET', `/repos/${REPO}/git/commits/${baseSha}`);
   const tree = [];
-  const changes = [];
-
-  for (let i = 0; i < adds.length; i++) {
-    const a = adds[i];
-    const filePath = modPathFor(a.fileName, a.required);
-    const buf = Buffer.from(new Uint8Array(a.data));
-    if (buf.length > 95 * 1024 * 1024) throw new Error(`${a.fileName} ใหญ่เกิน 95 MB`);
-    send('admin:progress', { text: `กำลังอัปโหลด ${a.fileName} (${i + 1}/${adds.length})...` });
-    const blob = await gh('POST', `/repos/${REPO}/git/blobs`, { content: buf.toString('base64'), encoding: 'base64' });
-    tree.push({ path: filePath, mode: '100644', type: 'blob', sha: blob.sha });
-    changes.push(`+ ${a.fileName}`);
-  }
   for (const m of moves) {
     if (!isModPath(m.from) || !m.sha) continue;
     const to = modPathFor(path.posix.basename(m.from), m.required);
@@ -531,19 +584,23 @@ async function adminPublish({ adds = [], deletes = [], moves = [], manifest }) {
     tree.push({ path: p, mode: '100644', type: 'blob', sha: null });
     changes.push(`- ${path.posix.basename(p)}`);
   }
-  if (manifest && typeof manifest === 'object') {
-    tree.push({ path: 'modpack/manifest.json', mode: '100644', type: 'blob', content: `${JSON.stringify(manifest, null, 2)}\n` });
-    changes.push(`pack v${manifest.version || ''}`);
-  }
-  if (!tree.length) return { ok: true, nothing: true };
+  if (releaseDeletes.length) changes.push(`- ${releaseDeletes.length} ไฟล์ใน Releases`);
+  tree.push({ path: 'modpack/manifest.json', mode: '100644', type: 'blob', content: `${JSON.stringify(manifest, null, 2)}\n` });
 
   send('admin:progress', { text: 'กำลังเผยแพร่อัปเดต...' });
   const newTree = await gh('POST', `/repos/${REPO}/git/trees`, { base_tree: baseCommit.tree.sha, tree });
   const commit = await gh('POST', `/repos/${REPO}/git/commits`, {
-    message: `อัปเดตแพ็กมอด ${manifest && manifest.version ? 'v' + manifest.version : ''}\n\n${changes.join('\n')}`.trim(),
+    message: `อัปเดตแพ็กมอด v${manifest.version || ''}\n\n${changes.join('\n')}`.trim(),
     tree: newTree.sha, parents: [baseSha]
   });
   await gh('PATCH', `/repos/${REPO}/git/refs/heads/main`, { sha: commit.sha });
+
+  // ลบไฟล์เก่าใน Releases หลังเผยแพร่สำเร็จ (ผู้เล่นที่กำลังโหลดอยู่จะไม่สะดุด)
+  for (const id of releaseDeletes) {
+    if (!Number.isFinite(Number(id))) continue;
+    try { await gh('DELETE', `/repos/${REPO}/releases/assets/${Number(id)}`); }
+    catch (e) { log('asset delete failed', id, String(e)); }
+  }
   return { ok: true, commitUrl: commit.html_url || `https://github.com/${REPO}/commit/${commit.sha}` };
 }
 

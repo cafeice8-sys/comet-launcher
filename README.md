@@ -31,7 +31,7 @@
 | มอดเสริม (ผู้เล่นเปิด/ปิดเองได้) | [modpack/mods/optional](https://github.com/cafeice8-sys/comet-launcher/upload/main/modpack/mods/optional) |
 
 - มอดต้องเป็น **Forge สำหรับ 1.20.1**
-- ลากวางบนเว็บได้ไม่เกิน 25 MB ต่อไฟล์ (ในรันเชอร์ได้ถึง 95 MB)
+- ลากวางบนเว็บได้ไม่เกิน 25 MB ต่อไฟล์ ในรันเชอร์ได้ถึง 500 MB (มอดที่เพิ่มผ่านรันเชอร์เก็บไว้ใน Release ชื่อ **modpack-files** ห้ามลบ release นั้น)
 
 ## ออกเวอร์ชันใหม่ของตัวรันเชอร์
 
