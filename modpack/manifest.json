@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -13,106 +13,6 @@
   "discord": "",
   "news": "ยินดีต้อนรับสู่ Comet MC! กดปุ่มเข้าเล่นเกม รันเชอร์จะโหลดมอดให้ครบเอง",
   "mods": [
-    {
-      "name": "warpgate 1.0.0",
-      "fileName": "warpgate-1.0.0.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7sbrz6-warpgate-1.0.0.jar",
-      "sha1": "c0c69a12d7a42d3249541204e22adc55f9a4be2c",
-      "size": 106572,
-      "assetId": 828088368,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "teamswitch 1.3.0",
-      "fileName": "teamswitch-1.3.0.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7sbtmt-teamswitch-1.3.0.jar",
-      "sha1": "72173a3945b0794844c3e070c23cfb75a2db9ad0",
-      "size": 52823,
-      "assetId": 828088512,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "nexiazones 1.20.1 1.0.0",
-      "fileName": "nexiazones-1.20.1-1.0.0.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7sbuop-nexiazones-1.20.1-1.0.0.jar",
-      "sha1": "211b06adfc4df65d1e74673c2351030639cb2c61",
-      "size": 46953,
-      "assetId": 828088622,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "nexiaphone forge 1.20.1 1.5.2",
-      "fileName": "nexiaphone-forge-1.20.1-1.5.2.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7sbvna-nexiaphone-forge-1.20.1-1.5.2.jar",
-      "sha1": "53a7b7e2fed9c70ef77d3c6ed4fc292d647806e5",
-      "size": 2014107,
-      "assetId": 828088716,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "nexiaoptimize forge 1.20.1 0.2.4 keyfix (1)",
-      "fileName": "nexiaoptimize-forge-1.20.1-0.2.4-keyfix (1).jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7sbwl1-nexiaoptimize-forge-1.20.1-0.2.4-keyfix__1_.jar",
-      "sha1": "3ba477cad55db7057a1092b1b8749a491cabc4de",
-      "size": 623604,
-      "assetId": 828088846,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "nexiafestival 1.20.1 1.1.0 (1)",
-      "fileName": "nexiafestival-1.20.1-1.1.0 (1).jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7sbxm1-nexiafestival-1.20.1-1.1.0__1_.jar",
-      "sha1": "c643108798ba5eba8a6e3dcbec244c000ad36f86",
-      "size": 751449,
-      "assetId": 828088970,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "holdhands 1.2.0",
-      "fileName": "holdhands-1.2.0.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7sbynb-holdhands-1.2.0.jar",
-      "sha1": "450b609fd488e64afa9795701b5b278fb8d72f8b",
-      "size": 103768,
-      "assetId": 828089051,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "fullpill 1.0.0",
-      "fileName": "fullpill-1.0.0.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7sbzl8-fullpill-1.0.0.jar",
-      "sha1": "fa78c08955a0761b8f04479f1fb9f1194d136d97",
-      "size": 12283,
-      "assetId": 828089159,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "Axiom 5.4.2 for MC1.20.1",
-      "fileName": "Axiom-5.4.2-for-MC1.20.1.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7sc0h1-Axiom-5.4.2-for-MC1.20.1.jar",
-      "sha1": "8f3476e21e553fd18637c5fce8339eb61a190b23",
-      "size": 47030180,
-      "assetId": 828089252,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "arcaneskills forge 1.20.1 1.0.0",
-      "fileName": "arcaneskills-forge-1.20.1-1.0.0.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7sc5bn-arcaneskills-forge-1.20.1-1.0.0.jar",
-      "sha1": "2551743a592f8380fc39fbfd8ed41d5cea8e389f",
-      "size": 928737,
-      "assetId": 828089731,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
     {
       "curseforge": {
         "projectID": 274259,
@@ -700,6 +600,106 @@
         "fileID": 6124841
       },
       "required": true
+    },
+    {
+      "name": "daohang 1.0.0",
+      "fileName": "daohang-1.0.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7t7wrm-daohang-1.0.0.jar",
+      "sha1": "def26bb0161c378a3187c228fe7d72159fc02765",
+      "size": 10823,
+      "assetId": 828177991,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "warpgate 1.0.0",
+      "fileName": "warpgate-1.0.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7t7xrq-warpgate-1.0.0.jar",
+      "sha1": "c022c1ac692295adfbade581c3a8bc0fcd36fae3",
+      "size": 107676,
+      "assetId": 828178070,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "teamswitch 1.3.0",
+      "fileName": "teamswitch-1.3.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7t7z0d-teamswitch-1.3.0.jar",
+      "sha1": "72173a3945b0794844c3e070c23cfb75a2db9ad0",
+      "size": 52823,
+      "assetId": 828178164,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "nexiazones 1.20.1 1.0.0",
+      "fileName": "nexiazones-1.20.1-1.0.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7t801m-nexiazones-1.20.1-1.0.0.jar",
+      "sha1": "211b06adfc4df65d1e74673c2351030639cb2c61",
+      "size": 46953,
+      "assetId": 828178280,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "nexiaphone forge 1.20.1 1.5.2",
+      "fileName": "nexiaphone-forge-1.20.1-1.5.2.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7t81cl-nexiaphone-forge-1.20.1-1.5.2.jar",
+      "sha1": "53a7b7e2fed9c70ef77d3c6ed4fc292d647806e5",
+      "size": 2014107,
+      "assetId": 828178376,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "nexiaoptimize forge 1.20.1 0.2.4 keyfix (1)",
+      "fileName": "nexiaoptimize-forge-1.20.1-0.2.4-keyfix (1).jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7t82tv-nexiaoptimize-forge-1.20.1-0.2.4-keyfix__1_.jar",
+      "sha1": "3ba477cad55db7057a1092b1b8749a491cabc4de",
+      "size": 623604,
+      "assetId": 828178506,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "nexiafestival 1.20.1 1.1.0 (1)",
+      "fileName": "nexiafestival-1.20.1-1.1.0 (1).jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7t8410-nexiafestival-1.20.1-1.1.0__1_.jar",
+      "sha1": "c643108798ba5eba8a6e3dcbec244c000ad36f86",
+      "size": 751449,
+      "assetId": 828178679,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "holdhands 1.2.0",
+      "fileName": "holdhands-1.2.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7t8622-holdhands-1.2.0.jar",
+      "sha1": "450b609fd488e64afa9795701b5b278fb8d72f8b",
+      "size": 103768,
+      "assetId": 828178853,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "fullpill 1.0.0",
+      "fileName": "fullpill-1.0.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7t871g-fullpill-1.0.0.jar",
+      "sha1": "fa78c08955a0761b8f04479f1fb9f1194d136d97",
+      "size": 12283,
+      "assetId": 828178965,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "Axiom 5.4.2 for MC1.20.1",
+      "fileName": "Axiom-5.4.2-for-MC1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7t87zn-Axiom-5.4.2-for-MC1.20.1.jar",
+      "sha1": "8f3476e21e553fd18637c5fce8339eb61a190b23",
+      "size": 47030180,
+      "assetId": 828179040,
+      "required": true,
+      "category": "มอดบังคับ"
     }
   ]
 }
