@@ -2,7 +2,7 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { installGame, loadXmcl } = require('../src/game');
+const { installGame, loadXmcl, describeError } = require('../src/game');
 
 (async () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'modpack', 'manifest.json'), 'utf8'));
@@ -16,7 +16,7 @@ const { installGame, loadXmcl } = require('../src/game');
   let last = '';
   const versionId = await installGame({
     root, mc: manifest.minecraft, loader: manifest.loader, loaderVersion: manifest.loaderVersion, javaPath,
-    onStage: (t) => { if (t !== last) { last = t; console.log('stage:', t); } }
+    onStage: (t) => { if (t !== last) { last = t; console.log('stage:', t); if (/ลองใหม่/.test(t)) console.log(`::warning title=retry::${t}`); } }
   });
   const json = path.join(root, 'versions', versionId, `${versionId}.json`);
   if (!fs.existsSync(json)) throw new Error(`missing ${json}`);
@@ -33,7 +33,7 @@ const { installGame, loadXmcl } = require('../src/game');
   }
   console.log('OK', versionId, 'mainClass', resolved.mainClass, 'libraries', resolved.libraries.length);
 })().catch((e) => {
-  const msg = String((e && (e.stack || e.message)) || e).replace(/\r?\n/g, ' | ').slice(0, 900);
+  const msg = (describeError(e) + ' || ' + String((e && e.stack) || '')).slice(0, 1500).replace(/\r?\n/g, ' | ').slice(0, 900);
   console.log(`::error title=Smoke test failed::${msg}`);
   process.exit(1);
 });

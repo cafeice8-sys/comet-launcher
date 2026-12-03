@@ -370,9 +370,10 @@ async function launchGame() {
 
     const javaPath = await ensureJava((t, f) => stage(t, 8 + f * 12));
     const loader = manifest.loader || 'forge';
+    let lastInstallPct = 22;
     const versionId = await installGame({
       root: gameRoot(), mc, loader, loaderVersion: manifest.loaderVersion || 'recommended', javaPath,
-      onStage: (t, f) => stage(t, 22 + f * 50)
+      onStage: (t, f) => { if (f !== null && f !== undefined) lastInstallPct = 22 + f * 50; stage(t, lastInstallPct); }
     });
     log('version', versionId);
     await syncMods(mods, (t, f) => stage(t, 74 + f * 18));

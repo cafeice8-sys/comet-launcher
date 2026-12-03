@@ -42,6 +42,24 @@ async function resolveFabricVersion(mc, wanted) {
   return pick.loader.version;
 }
 
+// โหลดไฟล์จำนวนมากอาจพลาดบางไฟล์ ลองใหม่ (ไฟล์ที่โหลดแล้วจะถูกข้าม)
+async function withRetry(label, fn, onStage, tries = 4) {
+  for (let i = 1; ; i++) {
+    try { return await fn(); } catch (e) {
+      if (i >= tries) throw e;
+      onStage(`${label} ไม่ครบ กำลังลองใหม่ (${i}/${tries - 1})...`, null);
+      await new Promise(r => setTimeout(r, 2000 * i));
+    }
+  }
+}
+
+function describeError(e, depth = 0) {
+  if (!e || depth > 4) return '';
+  const inner = Array.isArray(e.errors) && e.errors.length ? describeError(e.errors[0], depth + 1) : (e.cause ? describeError(e.cause, depth + 1) : '');
+  const own = `${e.name || 'Error'}: ${e.message || e}${e.url ? ` [${e.url}]` : ''}${e.code ? ` (${e.code})` : ''}`;
+  return inner ? `${own} <- ${inner}` : own;
+}
+
 const markerFile = (root, id) => path.join(root, 'versions', id, '.comet-ready');
 
 async function runTask(installer, makeTask, fallback, onFraction) {
@@ -79,8 +97,8 @@ async function installGame({ root, mc, loader = 'forge', loaderVersion = 'recomm
     const list = await installer.listVersions();
     const meta = list.versions.find(v => v.id === mc);
     if (!meta) throw new Error(`ไม่พบ Minecraft ${mc}`);
-    await runTask(installer, installer.installVanillaTask && (() => installer.installVanillaTask(meta, root)), () => installer.installVanilla(meta, root),
-      (f) => onStage(`กำลังโหลด Minecraft ${mc} (${Math.round(f * 100)}%)...`, f * 0.6));
+    await withRetry(`โหลด Minecraft ${mc}`, () => runTask(installer, installer.installVanillaTask && (() => installer.installVanillaTask(meta, root)), () => installer.installVanilla(meta, root),
+      (f) => onStage(`กำลังโหลด Minecraft ${mc} (${Math.round(f * 100)}%)...`, f * 0.6)), onStage);
     fs.writeFileSync(markerFile(root, mc), new Date().toISOString());
   }
 
@@ -101,7 +119,7 @@ async function installGame({ root, mc, loader = 'forge', loaderVersion = 'recomm
         versionId = guessId;
       } else {
         onStage(`กำลังติดตั้ง Forge ${forgeVer} (ครั้งแรกอาจใช้เวลาหลายนาที)...`, 0.62);
-        versionId = await installer.installForge({ mcversion: mc, version: forgeVer }, root, { java: javaPath });
+        versionId = await withRetry('ติดตั้ง Forge', () => installer.installForge({ mcversion: mc, version: forgeVer }, root, { java: javaPath }), onStage);
       }
     }
   } else if (loader === 'fabric') {
@@ -121,7 +139,7 @@ async function installGame({ root, mc, loader = 'forge', loaderVersion = 'recomm
   if (!fs.existsSync(markerFile(root, versionId))) {
     onStage('กำลังตรวจไฟล์เกมให้ครบ...', 0.85);
     const resolved = await core.Version.parse(root, versionId);
-    await installer.installDependencies(resolved);
+    await withRetry('ตรวจไฟล์เกม', () => installer.installDependencies(resolved), onStage);
     fs.writeFileSync(markerFile(root, versionId), new Date().toISOString());
   }
   onStage('ไฟล์เกมพร้อมแล้ว', 1);
@@ -149,4 +167,4 @@ async function startGame({ root, versionId, javaPath, auth, ramGb = 4, window = 
   });
 }
 
-module.exports = { installGame, startGame, resolveForgeVersion, loadXmcl };
+module.exports = { installGame, startGame, resolveForgeVersion, loadXmcl, describeError };
