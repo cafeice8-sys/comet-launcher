@@ -2,14 +2,16 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { installGame, ensureJava, loadXmcl, describeError } = require('../src/game');
+const { installGame, ensureJava, findLocalJava17, javaMajor, loadXmcl, describeError } = require('../src/game');
 
 (async () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'modpack', 'manifest.json'), 'utf8'));
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'comet-smoke-'));
   let last = '';
   // ใช้ Java ที่รันเชอร์โหลดเอง (เส้นทางเดียวกับเครื่องผู้เล่น)
-  const javaPath = await ensureJava(root, (t) => { if (t !== last) { last = t; if (!/MB\)/.test(t)) console.log('java:', t); } });
+  const javaPath = await ensureJava(root, (t) => { if (t !== last) { last = t; if (!/MB\)/.test(t)) console.log('java:', t); } }, (...a) => console.log(`::notice title=java log::${a.join(' ')}`));
+  console.log(`::notice title=java major::${await javaMajor(javaPath)}`);
+  console.log(`::notice title=local java17::${await findLocalJava17()}`);
   if (!fs.existsSync(javaPath) && javaPath !== 'java') throw new Error('java missing ' + javaPath);
   await loadXmcl();
   console.log(`::notice title=java::${javaPath}`);

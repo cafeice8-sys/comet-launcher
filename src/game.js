@@ -5,6 +5,15 @@ const path = require('path');
 const crypto = require('crypto');
 const { Readable } = require('stream');
 const { pipeline } = require('stream/promises');
+const { execFile } = require('child_process');
+const os = require('os');
+
+const run = (file, args, opts = {}) => new Promise((resolve, reject) => {
+  execFile(file, args, { windowsHide: true, timeout: 10 * 60 * 1000, ...opts }, (err, stdout, stderr) => {
+    if (err) { err.stderr = String(stderr || ''); return reject(err); }
+    resolve({ stdout: String(stdout || ''), stderr: String(stderr || '') });
+  });
+});
 
 const UA = 'comet-launcher (github.com/cafeice8-sys/comet-launcher)';
 
@@ -103,8 +112,55 @@ function findJava(dir, exe) {
   return null;
 }
 
-/** ติดตั้ง Java 17 ของ Eclipse Temurin ไว้ใน baseDir/runtime (Windows) คืน path ของ javaw.exe */
-async function ensureJava(baseDir, onStage = () => {}) {
+// เวอร์ชันหลักของ Java (17, 21, ...) จาก java -version
+async function javaMajor(javawPath) {
+  const exe = javawPath.replace(/javaw\.exe$/i, 'java.exe');
+  try {
+    const { stderr, stdout } = await run(exe, ['-version'], { timeout: 20000 });
+    const m = (stderr + stdout).match(/version "(\d+)(?:\.(\d+))?/);
+    if (!m) return 0;
+    return m[1] === '1' ? Number(m[2]) : Number(m[1]);
+  } catch { return 0; }
+}
+
+// หา Java 17 ที่มีอยู่แล้วในเครื่อง (Minecraft Launcher, CurseForge, ที่ติดตั้งเอง)
+async function findLocalJava17() {
+  const home = os.homedir();
+  const appData = process.env.APPDATA || path.join(home, 'AppData', 'Roaming');
+  const local = process.env.LOCALAPPDATA || path.join(home, 'AppData', 'Local');
+  const pf = [process.env.ProgramFiles || 'C:\\Program Files', process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)'];
+  const fixed = [
+    path.join(home, 'curseforge', 'minecraft', 'Install', 'java', 'java-runtime-gamma', 'bin', 'javaw.exe'),
+    path.join(appData, '.minecraft', 'runtime', 'java-runtime-gamma', 'windows-x64', 'java-runtime-gamma', 'bin', 'javaw.exe'),
+    path.join(local, 'Packages', 'Microsoft.4297127D64EC6_8wekyb3d8bbwe', 'LocalCache', 'Local', 'runtime', 'java-runtime-gamma', 'windows-x64', 'java-runtime-gamma', 'bin', 'javaw.exe'),
+    path.join(pf[1], 'Minecraft Launcher', 'runtime', 'java-runtime-gamma', 'windows-x64', 'java-runtime-gamma', 'bin', 'javaw.exe')
+  ];
+  const scanned = [];
+  for (const base of [...pf.map(p => path.join(p, 'Eclipse Adoptium')), ...pf.map(p => path.join(p, 'Java')), ...pf.map(p => path.join(p, 'Microsoft')), ...pf.map(p => path.join(p, 'Zulu'))]) {
+    try { for (const d of fs.readdirSync(base)) scanned.push(path.join(base, d, 'bin', 'javaw.exe')); } catch {}
+  }
+  for (const p of [...fixed, ...scanned]) {
+    if (!fs.existsSync(p)) continue;
+    if ((await javaMajor(p)) === 17) return p;
+  }
+  return null;
+}
+
+async function extractZip(zip, dir) {
+  await fsp.rm(dir, { recursive: true, force: true });
+  await fsp.mkdir(dir, { recursive: true });
+  // ตัวแตกไฟล์ของ Windows เอง (มีใน Windows 10/11)
+  const tar = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe');
+  if (process.platform === 'win32' && fs.existsSync(tar)) {
+    try { await run(tar, ['-xf', zip, '-C', dir]); return 'tar'; }
+    catch (e) { await fsp.rm(dir, { recursive: true, force: true }); await fsp.mkdir(dir, { recursive: true }); }
+  }
+  await require('extract-zip')(zip, { dir });
+  return 'extract-zip';
+}
+
+/** ติดตั้ง Java 17 ไว้ใน baseDir/runtime (Windows) คืน path ของ javaw.exe — ถ้าโหลดไม่ได้ ใช้ Java 17 ที่มีในเครื่อง */
+async function ensureJava(baseDir, onStage = () => {}, log = () => {}) {
   if (process.platform !== 'win32') return 'java';
   const dir = path.join(baseDir, 'runtime', 'java17');
   const ready = path.join(dir, '.comet-ready');
@@ -119,27 +175,36 @@ async function ensureJava(baseDir, onStage = () => {}) {
     const assets = await fetchJson(`https://api.adoptium.net/v3/assets/latest/17/hotspot?architecture=${arch}&image_type=jre&os=windows&vendor=eclipse`);
     const pkg = assets && assets[0] && assets[0].binary && assets[0].binary.package;
     if (pkg && pkg.link) { link = pkg.link; sha256 = pkg.checksum || null; size = pkg.size || 0; }
-  } catch {}
+  } catch (e) { log('adoptium assets api failed', String(e)); }
   const zip = path.join(baseDir, 'runtime', 'jre17.zip');
   const tmpDir = `${dir}.tmp`;
-  const extract = require('extract-zip');
-  await withRetry('ดาวน์โหลด Java', async () => {
-    onStage('กำลังดาวน์โหลด Java 17 (ครั้งแรกครั้งเดียว)...', 0);
-    await download(link, zip, {
-      sha256, size,
-      onProgress: (g, t) => { if (t) onStage(`กำลังดาวน์โหลด Java 17 (${Math.round(g / 1048576)}/${Math.round(t / 1048576)} MB)...`, g / t); }
-    });
-    onStage('กำลังแตกไฟล์ Java...', 1);
-    await fsp.rm(tmpDir, { recursive: true, force: true });
-    await extract(zip, { dir: tmpDir });
-  }, onStage, 3);
-  await fsp.rm(zip, { force: true });
-  await fsp.rm(dir, { recursive: true, force: true });
-  await fsp.rename(tmpDir, dir);
-  const java = findJava(dir, 'javaw.exe');
-  if (!java) throw new Error('ติดตั้ง Java ไม่สำเร็จ');
-  fs.writeFileSync(ready, new Date().toISOString());
-  return java;
+  try {
+    await withRetry('ดาวน์โหลด Java', async () => {
+      onStage('กำลังดาวน์โหลด Java 17 (ครั้งแรกครั้งเดียว)...', 0);
+      await download(link, zip, {
+        sha256, size,
+        onProgress: (g, t) => { if (t) onStage(`กำลังดาวน์โหลด Java 17 (${Math.round(g / 1048576)}/${Math.round(t / 1048576)} MB)...`, g / t); }
+      });
+      onStage('กำลังแตกไฟล์ Java...', 1);
+      const how = await extractZip(zip, tmpDir);
+      log('java extracted with', how, 'zip bytes', fs.statSync(zip).size, 'expected', size, 'sha256', sha256 ? 'checked' : 'none');
+      if (!findJava(tmpDir, 'javaw.exe')) throw new Error('ไม่พบ javaw.exe หลังแตกไฟล์');
+    }, onStage, 3);
+    await fsp.rm(zip, { force: true });
+    await fsp.rm(dir, { recursive: true, force: true });
+    await fsp.rename(tmpDir, dir);
+    const java = findJava(dir, 'javaw.exe');
+    if (!java) throw new Error('ติดตั้ง Java ไม่สำเร็จ');
+    fs.writeFileSync(ready, new Date().toISOString());
+    return java;
+  } catch (e) {
+    log('java download/extract failed', describeError(e));
+    await fsp.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
+    onStage('กำลังหา Java 17 ที่มีในเครื่อง...', 1);
+    const localJava = await findLocalJava17();
+    if (localJava) { log('using local java', localJava); return localJava; }
+    throw e;
+  }
 }
 
 const markerFile = (root, id) => path.join(root, 'versions', id, '.comet-ready');
@@ -259,4 +324,4 @@ async function startGame({ root, versionId, javaPath, auth, ramGb = 4, window = 
   });
 }
 
-module.exports = { installGame, startGame, ensureJava, download, resolveForgeVersion, loadXmcl, describeError };
+module.exports = { installGame, startGame, ensureJava, findLocalJava17, javaMajor, download, resolveForgeVersion, loadXmcl, describeError };

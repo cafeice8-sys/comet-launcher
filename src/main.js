@@ -336,7 +336,8 @@ async function launchGame() {
     const mc = manifest.minecraft || '1.20.1';
 
     step = 'Java';
-    const javaPath = await ensureJava(dataDir(), (t, f) => stage(t, 8 + (f || 0) * 12));
+    const javaPath = await ensureJava(dataDir(), (t, f) => stage(t, 8 + (f || 0) * 12), (...a) => log('[java]', ...a));
+    log('java path', javaPath);
     step = 'ติดตั้งเกม';
     const loader = manifest.loader || 'forge';
     let lastInstallPct = 22;
