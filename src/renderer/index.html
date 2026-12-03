@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'">
+  <title>Comet Launcher</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Prompt:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="space"></canvas>
+
+  <div class="app">
+    <!-- แถบด้านบน -->
+    <header class="top">
+      <div class="brand" data-goto="home">
+        <div class="logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="17" cy="7" r="3.5" fill="#fff" stroke="#00E5FF"/><path d="M14.5 9.5L4 20" stroke-linecap="round"/><path d="M12.5 7.5L5 15" stroke-linecap="round" opacity=".6"/><path d="M16.5 11.5L9 19" stroke-linecap="round" opacity=".6"/></svg>
+        </div>
+        <div>
+          <div class="brand-name"><span class="display">COMET</span><span class="tag">MC</span></div>
+          <div class="brand-sub" id="source-label">กำลังโหลด...</div>
+        </div>
+      </div>
+
+      <nav class="tabs">
+        <button data-tab="home" class="active">หน้าหลัก</button>
+        <button data-tab="mods">มอดในแพ็ก <span class="pill" id="mod-count">0</span></button>
+        <button data-tab="settings">ตั้งค่า</button>
+      </nav>
+
+      <div class="account" id="account"></div>
+    </header>
+
+    <main>
+      <!-- หน้าหลัก -->
+      <section class="view" id="tab-home">
+        <div class="row-top">
+          <div class="chip glass">
+            <span class="dot" id="sync-dot"></span>
+            <span id="sync-text">กำลังตรวจสอบแพ็กมอด...</span>
+            <button class="ip" id="ip-btn" hidden></button>
+          </div>
+          <div class="row-actions">
+            <button class="ghost" id="members-btn" hidden>สมาชิก / สมัครสมาชิก</button>
+            <button class="ghost" id="discord-btn" hidden>Discord</button>
+          </div>
+        </div>
+
+        <div class="hero">
+          <div class="hero-text">
+            <div class="badge">ระบบ Auto-Sync Modpack • กดปุ่มเดียวเข้าเล่นได้เลย</div>
+            <h1>ผจญภัยไร้ขีดจำกัด<br><span class="grad">ใต้แสงแห่งดาวหาง</span></h1>
+            <p id="news">ไม่ต้องลงมอดเอง รันเชอร์จะโหลดมอดทั้งหมดที่แอดมินใส่ไว้ให้อัตโนมัติ</p>
+          </div>
+          <div class="glass card">
+            <div class="card-head">
+              <h2><span class="dot-on"></span>แพ็กเซิร์ฟเวอร์ <span class="ver" id="pack-version"></span></h2>
+              <button class="link" data-goto="mods">ดูมอดทั้งหมด &rarr;</button>
+            </div>
+            <div class="mini-list" id="home-mods"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- มอดในแพ็ก -->
+      <section class="view hidden" id="tab-mods">
+        <div class="section-head">
+          <div>
+            <h2>มอดทั้งหมดในแพ็ก</h2>
+            <p class="muted">มอดบังคับจะโหลดให้ทุกคน มอดเสริมเปิด/ปิดเองได้ในเครื่องนี้</p>
+          </div>
+          <div class="row-actions">
+            <button class="ghost" id="refresh-btn">ตรวจอัปเดต</button>
+            <button class="ghost admin-only" id="upload-btn">+ เพิ่มมอด (แอดมิน)</button>
+          </div>
+        </div>
+        <div class="grid" id="mod-grid"></div>
+      </section>
+
+      <!-- ตั้งค่า -->
+      <section class="view hidden" id="tab-settings">
+        <div class="settings">
+          <div class="glass card">
+            <h2>ตัวเกม</h2>
+            <label class="field">
+              <span class="field-head"><span>หน่วยความจำ (RAM)</span><b id="ram-value">4.0 GB</b></span>
+              <input type="range" id="ram" min="2" max="16" step="0.5">
+              <span class="hint" id="ram-hint"></span>
+            </label>
+            <label class="field">
+              <span class="field-head"><span>ขนาดหน้าต่างเกม</span></span>
+              <select id="screen">
+                <option value="1280x720">1280 x 720</option>
+                <option value="1600x900">1600 x 900</option>
+                <option value="1920x1080">1920 x 1080</option>
+                <option value="fullscreen">เต็มจอ</option>
+              </select>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="auto-join">
+              <span>เข้าเซิร์ฟเวอร์อัตโนมัติเมื่อเปิดเกม</span>
+            </label>
+          </div>
+
+          <div class="glass card">
+            <h2>ไฟล์และการแก้ปัญหา</h2>
+            <div class="btn-col">
+              <button class="ghost" id="folder-btn">เปิดโฟลเดอร์เกม</button>
+              <button class="ghost" id="logs-btn">เปิดไฟล์ log ล่าสุด</button>
+              <button class="ghost danger" id="repair-btn">ลบมอดแล้วโหลดใหม่ทั้งหมด</button>
+            </div>
+            <p class="muted small" id="app-info"></p>
+          </div>
+
+          <div class="glass card admin-card">
+            <h2>สำหรับแอดมิน</h2>
+            <p class="muted small">ใส่มอดโดยลากไฟล์ .jar ไปวางในหน้า GitHub (ต้องล็อกอิน GitHub บัญชีเจ้าของ repo) ผู้เล่นทุกคนจะได้มอดเมื่อกดเข้าเล่นครั้งถัดไป</p>
+            <div class="btn-col">
+              <button class="ghost" id="admin-upload">ลากวางมอดบังคับ</button>
+              <button class="ghost" id="admin-upload-opt">ลากวางมอดเสริม</button>
+              <button class="ghost" id="admin-folder">ดู/ลบมอดบน GitHub</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- แถบล่าง -->
+    <footer class="dock">
+      <div class="pack-box glass">
+        <div class="pack-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <div class="muted tiny" id="pack-mc">Minecraft 1.20.4 • Fabric</div>
+          <div class="pack-name" id="pack-name">Comet Official Pack</div>
+        </div>
+      </div>
+
+      <div class="progress">
+        <div class="progress-top">
+          <span id="status">กำลังเตรียมรันเชอร์...</span>
+          <span class="display cyan" id="percent"></span>
+        </div>
+        <div class="bar"><div class="fill" id="bar-fill"><i></i></div></div>
+      </div>
+
+      <div class="play-wrap">
+        <button class="play" id="play">
+          <span class="play-title" id="play-title">&#9654; เข้าเล่นเกม</span>
+          <span class="play-sub" id="play-sub">ซิงค์มอดอัตโนมัติ</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="renderer.js"></script>
+</body>
+</html>

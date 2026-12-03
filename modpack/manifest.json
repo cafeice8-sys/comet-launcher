@@ -1,0 +1,16 @@
+{
+  "pack": "Comet Official Pack",
+  "version": "1.0.0",
+  "minecraft": "1.20.4",
+  "loader": "fabric",
+  "loaderVersion": "latest",
+  "server": {
+    "name": "Comet MC",
+    "host": "play.comet-mc.in.th",
+    "port": 25565
+  },
+  "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
+  "discord": "",
+  "news": "ยินดีต้อนรับสู่ Comet MC! กดปุ่มเข้าเล่นเกม รันเชอร์จะโหลดมอดให้ครบเอง",
+  "mods": []
+}

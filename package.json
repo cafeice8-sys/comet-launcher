@@ -1,0 +1,49 @@
+{
+  "name": "comet-launcher",
+  "productName": "Comet Launcher",
+  "version": "1.0.0",
+  "description": "Comet MC launcher: auto-sync modpack and play Minecraft 1.20.4 (Fabric)",
+  "main": "src/main.js",
+  "author": "Comet MC",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --publish never"
+  },
+  "dependencies": {
+    "extract-zip": "^2.0.1",
+    "minecraft-launcher-core": "^3.17.0",
+    "msmc": "^5.0.0"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "th.cometmc.launcher",
+    "productName": "Comet Launcher",
+    "artifactName": "Comet-Launcher-Setup.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "modpack/manifest.json",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Comet Launcher",
+      "deleteAppDataOnUninstall": true
+    }
+  }
+}

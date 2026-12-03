@@ -1,0 +1,20 @@
+// สะพานเชื่อมหน้าจอกับโปรเซสหลัก (หน้าจอเข้าถึงได้เฉพาะคำสั่งในนี้)
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('comet', {
+  loadPack: () => ipcRenderer.invoke('pack:load'),
+  getSettings: () => ipcRenderer.invoke('settings:get'),
+  saveSettings: (patch) => ipcRenderer.invoke('settings:save', patch),
+  setOptional: (key, on) => ipcRenderer.invoke('mods:setOptional', key, on),
+  authStatus: () => ipcRenderer.invoke('auth:status'),
+  login: () => ipcRenderer.invoke('auth:login'),
+  logout: () => ipcRenderer.invoke('auth:logout'),
+  launch: () => ipcRenderer.invoke('game:launch'),
+  repair: () => ipcRenderer.invoke('game:repair'),
+  openGameFolder: () => ipcRenderer.invoke('open:gameFolder'),
+  openLogs: () => ipcRenderer.invoke('open:logs'),
+  openExternal: (url) => ipcRenderer.invoke('open:external', url),
+  appInfo: () => ipcRenderer.invoke('app:info'),
+  onProgress: (cb) => ipcRenderer.on('launch:progress', (_e, d) => cb(d)),
+  onGameState: (cb) => ipcRenderer.on('game:state', (_e, d) => cb(d))
+});

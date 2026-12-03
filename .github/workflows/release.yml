@@ -1,0 +1,45 @@
+name: Build Windows installer
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'modpack/**'
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build installer
+        run: npx electron-builder --win nsis --publish never
+
+      - name: Read version
+        id: ver
+        shell: bash
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: Comet Launcher v${{ steps.ver.outputs.version }}
+          make_latest: true
+          body: |
+            ดาวน์โหลด **Comet-Launcher-Setup.exe** ด้านล่าง แล้วดับเบิลคลิกเพื่อติดตั้ง
+            ถ้า Windows ขึ้นหน้าจอสีฟ้า "Windows protected your PC" ให้กด More info แล้วกด Run anyway
+            ถอนการติดตั้ง: Settings > Apps > Comet Launcher > Uninstall
+          files: dist/Comet-Launcher-Setup.exe
