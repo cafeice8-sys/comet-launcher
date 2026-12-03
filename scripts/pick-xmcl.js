@@ -61,8 +61,9 @@ process.on('uncaughtException', (e) => {
   console.log(`::error title=pick-xmcl::${String(e && e.message)} | chosen=${JSON.stringify(chosen)} | trace=${trace.slice(0, 40).join(',')} | versions(core)=${JSON.stringify((allVersions['@xmcl/core'] || []).slice(0, 8))} unzip=${JSON.stringify((allVersions['@xmcl/unzip'] || []).slice(0, 8))}`);
   process.exit(1);
 });
-for (const name of ['@xmcl/core', '@xmcl/installer']) {
-  const v = resolveClean(name, '*');
+// installer ก่อน แล้ว core ตามช่วงที่ installer ต้องการ
+for (const name of ['@xmcl/installer', '@xmcl/core']) {
+  const v = resolveClean(name, pkg.dependencies[name] || '*');
   if (!v) throw new Error(`no clean version for ${name}`);
   pkg.dependencies[name] = v;
 }
