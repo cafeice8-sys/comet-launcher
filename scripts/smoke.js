@@ -2,7 +2,7 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { installGame, ensureJava, findLocalJava17, javaMajor, loadXmcl, describeError, resolveCurseForge, mapLimit, syncOverrides, download } = require('../src/game');
+const { downloadAssetsDirect, installGame, ensureJava, findLocalJava17, javaMajor, loadXmcl, describeError, resolveCurseForge, mapLimit, syncOverrides, download } = require('../src/game');
 
 const report = (title, e) => {
   const msg = (describeError(e) + ' || ' + String((e && e.stack) || e)).slice(0, 1500).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\r?\n/g, ' | ');
@@ -31,6 +31,15 @@ process.on('exit', (code) => { if (code) console.log(`::warning title=exit::code
       console.log(`::notice title=curseforge download::${r.fileName} ${fs.statSync(dest).size} bytes`);
     }
     if (bad.length) throw new Error(`CurseForge resolve failed for ${bad.length} mods: ${bad[0].err}`);
+  }
+  // ทดสอบตัวโหลดไฟล์ภาพ/เสียงสำรองแยกต่างหาก (โฟลเดอร์ใหม่)
+  {
+    const x0 = await loadXmcl();
+    const list0 = await x0.installer.listVersions();
+    const meta0 = list0.versions.find(v => v.id === manifest.minecraft);
+    const t0 = Date.now();
+    const r0 = await downloadAssetsDirect(path.join(root, 'assettest'), manifest.minecraft, meta0);
+    console.log(`::notice title=backup assets::${JSON.stringify(r0)} in ${Math.round((Date.now() - t0) / 1000)}s`);
   }
   // ไฟล์ตั้งค่า
   const ov = await syncOverrides(path.join(root, 'ovtest'), 'cafeice8-sys/comet-launcher');
