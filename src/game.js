@@ -303,7 +303,7 @@ async function installGame({ root, mc, loader = 'forge', loaderVersion = 'recomm
     const meta = list.versions.find(v => v.id === mc);
     if (!meta) throw new Error(`ไม่พบ Minecraft ${mc}`);
     await withRetry(`โหลด Minecraft ${mc}`, () => runTask(installer, installer.installVanillaTask && (() => installer.installVanillaTask(meta, root)), () => installer.installVanilla(meta, root),
-      (f) => onStage(`กำลังโหลด Minecraft ${mc} (${Math.round(f * 100)}%)...`, f * 0.6)), onStage);
+      (f) => onStage(`กำลังโหลด Minecraft ${mc} (${Math.round(f * 100)}%)...`, f * 0.6)), onStage, 7);
     fs.writeFileSync(markerFile(root, mc), new Date().toISOString());
   }
 
@@ -352,7 +352,7 @@ async function installGame({ root, mc, loader = 'forge', loaderVersion = 'recomm
   if (!fs.existsSync(markerFile(root, versionId))) {
     onStage('กำลังตรวจไฟล์เกมให้ครบ...', 0.85);
     const resolved = await core.Version.parse(root, versionId);
-    await withRetry('ตรวจไฟล์เกม', () => installer.installDependencies(resolved), onStage);
+    await withRetry('ตรวจไฟล์เกม', () => installer.installDependencies(resolved), onStage, 7);
     fs.writeFileSync(markerFile(root, versionId), new Date().toISOString());
   }
   onStage('ไฟล์เกมพร้อมแล้ว', 1);
