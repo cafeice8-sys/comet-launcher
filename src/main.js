@@ -572,6 +572,37 @@ ipcMain.handle('admin:login', async (_e, token) => {
     return { ok: false, message: friendlyGhError(e) };
   }
 });
+// แตกไฟล์ .zip ที่แอดมินลากมา แล้วคืนไฟล์ .jar ข้างใน (รวมในโฟลเดอร์ย่อย)
+ipcMain.handle('admin:unzip', async (_e, name, data) => {
+  const tmp = await fsp.mkdtemp(path.join(os.tmpdir(), 'comet-zip-'));
+  const zipPath = path.join(tmp, 'in.zip');
+  const out = path.join(tmp, 'out');
+  try {
+    await fsp.writeFile(zipPath, Buffer.from(new Uint8Array(data)));
+    await require('extract-zip')(zipPath, { dir: out });
+    const found = [];
+    const walk = async (dir) => {
+      for (const ent of await fsp.readdir(dir, { withFileTypes: true })) {
+        const p = path.join(dir, ent.name);
+        if (ent.isDirectory()) { if (ent.name !== '__MACOSX') await walk(p); }
+        else if (/\.jar$/i.test(ent.name) && !ent.name.startsWith('._')) found.push(p);
+      }
+    };
+    await walk(out);
+    const jars = [];
+    for (const p of found) {
+      const buf = await fsp.readFile(p);
+      jars.push({ fileName: path.basename(p), size: buf.length, data: buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) });
+    }
+    const isCurseForgePack = !jars.length && fs.existsSync(path.join(out, 'manifest.json'));
+    return { ok: true, jars, isCurseForgePack };
+  } catch (e) {
+    log('unzip failed', name, String(e));
+    return { ok: false, message: `แตกไฟล์ ${name} ไม่สำเร็จ (ไฟล์อาจเสียหรือไม่ใช่ zip)` };
+  } finally {
+    await fsp.rm(tmp, { recursive: true, force: true }).catch(() => {});
+  }
+});
 ipcMain.handle('admin:logout', () => { fs.rmSync(adminFile(), { force: true }); return { loggedIn: false }; });
 ipcMain.handle('admin:load', async () => {
   try { return { ok: true, ...(await adminLoad()) }; } catch (e) { return { ok: false, message: friendlyGhError(e) }; }

@@ -408,25 +408,46 @@
   async function addJarFiles(fileList) {
     if (!adminDraft) { toast('รอโหลดแพ็กจาก GitHub ก่อน'); return; }
     const files = [...fileList];
-    const jars = files.filter(f => /\.jar$/i.test(f.name));
-    if (!jars.length) { toast('รองรับเฉพาะไฟล์ .jar เท่านั้น'); return; }
+    const jarItems = [];
+    let zipCount = 0;
+    for (const f of files) {
+      if (/\.jar$/i.test(f.name)) {
+        jarItems.push({ name: f.name, size: f.size, getData: () => f.arrayBuffer() });
+      } else if (/\.zip$/i.test(f.name)) {
+        zipCount++;
+        toast(`กำลังแตกไฟล์ ${f.name}...`);
+        const r = await api.admin.unzip(f.name, await f.arrayBuffer());
+        if (!r.ok) { toast(r.message); continue; }
+        if (!r.jars.length) {
+          toast(r.isCurseForgePack
+            ? `${f.name} เป็นไฟล์ส่งออกของ CurseForge ซึ่งไม่มีไฟล์มอดอยู่ข้างใน ให้ zip โฟลเดอร์ mods แทน`
+            : `ไม่พบไฟล์ .jar ใน ${f.name}`);
+          continue;
+        }
+        r.jars.forEach(j => jarItems.push({ name: j.fileName, size: j.size, getData: async () => j.data }));
+      }
+    }
+    if (!jarItems.length) {
+      if (!zipCount) toast('รองรับเฉพาะไฟล์ .jar หรือ .zip ที่มีไฟล์ .jar อยู่ข้างใน');
+      return;
+    }
     const required = $('new-required').checked;
-    let added = 0, replaced = 0;
-    for (const f of jars) {
-      if (f.size > 95 * 1024 * 1024) { toast(`${f.name} ใหญ่เกิน 95 MB`); continue; }
-      const name = f.name.replace(/[\\/]/g, '_');
-      const data = await f.arrayBuffer();
+    let added = 0, replaced = 0, tooBig = 0;
+    for (const item of jarItems) {
+      if (item.size > 95 * 1024 * 1024) { tooBig++; continue; }
+      const name = item.name.replace(/[\\/]/g, '_');
+      const data = await item.getData();
       const existing = adminDraft.mods.find(m => m.fileName.toLowerCase() === name.toLowerCase());
       if (existing) {
-        Object.assign(existing, { data, size: f.size, removed: false });
+        Object.assign(existing, { data, size: item.size, removed: false });
         replaced++;
       } else {
-        adminDraft.mods.unshift({ fileName: name, required, origRequired: required, size: f.size, isNew: true, removed: false, data, path: null, sha: null });
+        adminDraft.mods.unshift({ fileName: name, required, origRequired: required, size: item.size, isNew: true, removed: false, data, path: null, sha: null });
         added++;
       }
     }
     renderAdmin();
-    toast(`เพิ่ม ${added} มอด${replaced ? `, แทนที่ ${replaced} ไฟล์` : ''} กด "เผยแพร่อัปเดต" เพื่อส่งให้ผู้เล่น`);
+    toast(`เพิ่ม ${added} มอด${replaced ? `, แทนที่ ${replaced} ไฟล์` : ''}${tooBig ? `, ข้าม ${tooBig} ไฟล์ที่ใหญ่เกิน 95 MB` : ''} กด "เผยแพร่อัปเดต" เพื่อส่งให้ผู้เล่น`);
   }
 
   const drop = $('drop-zone');

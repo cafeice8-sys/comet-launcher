@@ -21,6 +21,7 @@ contextBridge.exposeInMainWorld('comet', {
     logout: () => ipcRenderer.invoke('admin:logout'),
     load: () => ipcRenderer.invoke('admin:load'),
     publish: (payload) => ipcRenderer.invoke('admin:publish', payload),
+    unzip: (name, data) => ipcRenderer.invoke('admin:unzip', name, data),
     onProgress: (cb) => ipcRenderer.on('admin:progress', (_e, d) => cb(d))
   },
   onProgress: (cb) => ipcRenderer.on('launch:progress', (_e, d) => cb(d)),
