@@ -160,7 +160,7 @@ async function listRepoMods(cache) {
 }
 
 async function resolveMods(manifest) {
-  const mc = manifest.minecraft || '1.20.4';
+  const mc = manifest.minecraft || '1.20.1';
   const loader = manifest.loader || 'fabric';
   const cacheFile = path.join(dataDir(), 'resolved-cache.json');
   const cache = readJson(cacheFile, {});
@@ -390,7 +390,7 @@ async function launchGame() {
     const mods = await resolveMods(manifest);
     const broken = mods.filter(m => m.enabled && m.error);
     if (broken.length) throw new Error(`หาไฟล์มอดไม่เจอ: ${broken.map(m => m.name).join(', ')}`);
-    const mc = manifest.minecraft || '1.20.4';
+    const mc = manifest.minecraft || '1.20.1';
 
     const javaPath = await ensureJava((t, f) => stage(t, 8 + f * 17));
     stage('กำลังเตรียม Fabric...', 26);
@@ -457,7 +457,7 @@ ipcMain.handle('pack:load', async () => {
     return {
       ok: true, source,
       pack: {
-        name: manifest.pack || 'Comet Official Pack', version: manifest.version || '', minecraft: manifest.minecraft || '1.20.4',
+        name: manifest.pack || 'Comet Official Pack', version: manifest.version || '', minecraft: manifest.minecraft || '1.20.1',
         loader: manifest.loader || 'fabric', server: manifest.server || null, news: manifest.news || '',
         memberPage: /^https:\/\//.test(manifest.memberPage || '') ? manifest.memberPage : '',
         discord: /^https:\/\//.test(manifest.discord || '') ? manifest.discord : ''
