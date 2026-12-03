@@ -42,10 +42,13 @@
   // ---------- แท็บ ----------
   function showTab(name) {
     document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-    ['home', 'mods', 'settings'].forEach(v => $(`tab-${v}`).classList.toggle('hidden', v !== name));
+    ['home', 'mods', 'settings', 'admin'].forEach(v => $(`tab-${v}`).classList.toggle('hidden', v !== name));
   }
   document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
-  document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.goto)));
+  document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => {
+    if (adminMode) exitAdmin();
+    showTab(b.dataset.goto);
+  }));
 
   // ---------- บัญชี ----------
   function renderAccount() {
@@ -229,14 +232,294 @@
     loadPack();
   });
 
-  const openUpload = () => api.openExternal(info.uploadUrl);
-  $('upload-btn').addEventListener('click', openUpload);
-  $('admin-upload').addEventListener('click', openUpload);
-  $('admin-upload-opt').addEventListener('click', () => api.openExternal(info.uploadOptionalUrl));
-  $('admin-folder').addEventListener('click', () => api.openExternal(info.modsFolderUrl));
+  $('upload-btn').addEventListener('click', () => enterAdmin());
   $('refresh-btn').addEventListener('click', () => { loadPack(); toast('กำลังตรวจอัปเดตมอด...'); });
   $('members-btn').addEventListener('click', () => pack && api.openExternal(pack.memberPage));
   $('discord-btn').addEventListener('click', () => pack && api.openExternal(pack.discord));
+
+  // ---------- หลังบ้านแอดมิน ----------
+  let adminMode = false;
+  let adminAuth = { loggedIn: false };
+  let adminLive = null;   // { mods, manifest } จาก GitHub
+  let adminDraft = null;  // { mods: [...], }
+  let publishing = false;
+
+  const targetPath = (fileName, required) => `modpack/mods/${required ? '' : 'optional/'}${fileName}`;
+
+  function setView(name) {
+    ['home', 'mods', 'settings', 'admin'].forEach(v => $(`tab-${v}`).classList.toggle('hidden', v !== name));
+  }
+
+  async function enterAdmin() {
+    adminMode = true;
+    document.querySelector('.tabs').classList.add('hidden');
+    $('admin-banner').classList.remove('hidden');
+    $('mode-btn').textContent = 'กลับหน้าผู้เล่น';
+    $('mode-btn').classList.add('on');
+    $('player-dock').classList.add('hidden');
+    $('admin-dock').classList.remove('hidden');
+    setView('admin');
+    adminAuth = await api.admin.status();
+    if (!adminAuth.loggedIn) {
+      $('admin-connect').classList.remove('hidden');
+      $('admin-panel').classList.add('hidden');
+      renderAdminDock();
+      return;
+    }
+    $('admin-connect').classList.add('hidden');
+    $('admin-panel').classList.remove('hidden');
+    if (!adminLive) await loadAdmin();
+    else renderAdmin();
+  }
+
+  function exitAdmin() {
+    adminMode = false;
+    document.querySelector('.tabs').classList.remove('hidden');
+    $('admin-banner').classList.add('hidden');
+    $('mode-btn').textContent = 'มุมมองแอดมิน';
+    $('mode-btn').classList.remove('on');
+    $('admin-dock').classList.add('hidden');
+    $('player-dock').classList.remove('hidden');
+    showTab('home');
+    if (isDirty()) toast('ยังมีการแก้ไขที่ยังไม่ได้เผยแพร่ (เก็บไว้ให้แล้ว)');
+  }
+  $('mode-btn').addEventListener('click', () => (adminMode ? exitAdmin() : enterAdmin()));
+  $('admin-back').addEventListener('click', exitAdmin);
+
+  async function loadAdmin() {
+    $('admin-msg').textContent = 'กำลังโหลดแพ็กจาก GitHub...';
+    const r = await api.admin.load();
+    if (!r.ok) {
+      toast(r.message);
+      $('admin-msg').textContent = r.message;
+      return;
+    }
+    adminLive = { mods: r.mods, manifest: r.manifest || {} };
+    resetDraft();
+  }
+
+  function resetDraft() {
+    const m = adminLive.manifest;
+    adminDraft = {
+      mods: adminLive.mods.map(x => ({ ...x, origRequired: x.required, isNew: false, removed: false, data: null }))
+    };
+    $('m-news').value = m.news || '';
+    $('m-host').value = (m.server && m.server.host) || '';
+    $('m-port').value = (m.server && m.server.port) || 25565;
+    $('m-discord').value = m.discord || '';
+    $('m-member').value = m.memberPage || '';
+    renderAdmin();
+  }
+
+  function metaFromForm() {
+    return {
+      news: $('m-news').value.trim(),
+      host: $('m-host').value.trim(),
+      port: Number($('m-port').value) || 25565,
+      discord: $('m-discord').value.trim(),
+      memberPage: $('m-member').value.trim()
+    };
+  }
+  function metaChanged() {
+    if (!adminLive) return false;
+    const m = adminLive.manifest, f = metaFromForm();
+    return f.news !== (m.news || '') || f.host !== ((m.server && m.server.host) || '') || f.port !== ((m.server && Number(m.server.port)) || 25565)
+      || f.discord !== (m.discord || '') || f.memberPage !== (m.memberPage || '');
+  }
+  function isDirty() {
+    if (!adminDraft) return false;
+    return metaChanged() || adminDraft.mods.some(m => m.isNew || m.removed || m.data || m.required !== m.origRequired);
+  }
+
+  function renderAdminDock() {
+    const dirty = isDirty();
+    $('admin-discard').classList.toggle('hidden', !dirty);
+    $('admin-publish').disabled = publishing || !adminAuth.loggedIn;
+    const msg = $('admin-msg');
+    msg.classList.toggle('draft', dirty);
+    if (!adminAuth.loggedIn) msg.textContent = 'เชื่อมต่อ GitHub ก่อนจึงจะแก้แพ็กได้';
+    else if (!publishing) msg.textContent = dirty ? 'มีการแก้ไขที่ยังไม่เผยแพร่!' : 'เพิ่ม/ลบมอดเสร็จแล้ว กดเผยแพร่อัปเดตเพื่อให้ผู้เล่นทุกคนซิงค์';
+    $('a-state').textContent = dirty ? 'รอเผยแพร่ (Draft)' : 'ซิงค์ล่าสุดแล้ว';
+    $('a-state').className = dirty ? 'state-draft' : 'state-ok';
+  }
+
+  let pendingDelete = null, pendingDeleteTimer;
+  function renderAdmin() {
+    if (!adminDraft) return;
+    const live = adminDraft.mods.filter(m => !m.removed);
+    $('a-version').textContent = adminLive.manifest.version ? `v${adminLive.manifest.version}` : '-';
+    $('a-count').textContent = `${live.filter(m => m.required).length} / ${live.filter(m => !m.required).length}`;
+    $('a-login').textContent = adminAuth.login || '-';
+
+    const tbody = $('admin-table');
+    tbody.replaceChildren();
+    if (!adminDraft.mods.length) {
+      const tr = el('tr');
+      const td = el('td', 'empty', 'ยังไม่มีมอดในแพ็ก ลากไฟล์ .jar มาวางทางซ้ายเพื่อเริ่มต้น');
+      td.colSpan = 4;
+      tr.append(td);
+      tbody.append(tr);
+    }
+    adminDraft.mods.forEach((m) => {
+      const tr = el('tr', m.removed ? 'removed' : '');
+      const nameTd = el('td');
+      const nameLine = el('div', 'file-cell', m.fileName);
+      nameTd.append(nameLine);
+      if (m.isNew) nameTd.append(el('span', 'lbl new', 'ใหม่'));
+      else if (m.data) nameTd.append(el('span', 'lbl new', 'ไฟล์ใหม่ทับของเดิม'));
+
+      const typeTd = el('td');
+      const tbtn = el('button', `type-btn ${m.required ? 'req' : 'opt'}`, m.required ? 'มอดบังคับ' : 'มอดเสริม');
+      tbtn.title = 'คลิกเพื่อสลับประเภท';
+      tbtn.disabled = m.removed;
+      tbtn.addEventListener('click', () => { m.required = !m.required; renderAdmin(); });
+      typeTd.append(tbtn);
+
+      const sizeTd = el('td', 'num', formatSize(m.size) || '-');
+      const actTd = el('td', 'num');
+      if (m.removed) {
+        const undo = el('button', 'link', 'เอากลับ');
+        undo.addEventListener('click', () => { m.removed = false; renderAdmin(); });
+        actTd.append(undo);
+      } else {
+        const confirming = pendingDelete === m;
+        const del = el('button', `del-btn${confirming ? ' confirm' : ''}`, confirming ? 'ยืนยันลบ?' : 'ลบ');
+        del.addEventListener('click', () => {
+          if (pendingDelete !== m) {
+            pendingDelete = m;
+            clearTimeout(pendingDeleteTimer);
+            pendingDeleteTimer = setTimeout(() => { pendingDelete = null; renderAdmin(); }, 3000);
+            renderAdmin();
+            return;
+          }
+          pendingDelete = null;
+          if (m.isNew) adminDraft.mods = adminDraft.mods.filter(x => x !== m);
+          else m.removed = true;
+          renderAdmin();
+        });
+        actTd.append(del);
+      }
+      tr.append(nameTd, typeTd, sizeTd, actTd);
+      tbody.append(tr);
+    });
+    renderAdminDock();
+  }
+
+  async function addJarFiles(fileList) {
+    if (!adminDraft) { toast('รอโหลดแพ็กจาก GitHub ก่อน'); return; }
+    const files = [...fileList];
+    const jars = files.filter(f => /\.jar$/i.test(f.name));
+    if (!jars.length) { toast('รองรับเฉพาะไฟล์ .jar เท่านั้น'); return; }
+    const required = $('new-required').checked;
+    let added = 0, replaced = 0;
+    for (const f of jars) {
+      if (f.size > 95 * 1024 * 1024) { toast(`${f.name} ใหญ่เกิน 95 MB`); continue; }
+      const name = f.name.replace(/[\\/]/g, '_');
+      const data = await f.arrayBuffer();
+      const existing = adminDraft.mods.find(m => m.fileName.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        Object.assign(existing, { data, size: f.size, removed: false });
+        replaced++;
+      } else {
+        adminDraft.mods.unshift({ fileName: name, required, origRequired: required, size: f.size, isNew: true, removed: false, data, path: null, sha: null });
+        added++;
+      }
+    }
+    renderAdmin();
+    toast(`เพิ่ม ${added} มอด${replaced ? `, แทนที่ ${replaced} ไฟล์` : ''} กด "เผยแพร่อัปเดต" เพื่อส่งให้ผู้เล่น`);
+  }
+
+  const drop = $('drop-zone');
+  ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', (e) => addJarFiles(e.dataTransfer.files));
+  $('jar-input').addEventListener('change', (e) => { addJarFiles(e.target.files); e.target.value = ''; });
+  window.addEventListener('dragover', (e) => e.preventDefault());
+  window.addEventListener('drop', (e) => e.preventDefault());
+  ['m-news', 'm-host', 'm-port', 'm-discord', 'm-member'].forEach(id => $(id).addEventListener('input', renderAdminDock));
+
+  $('admin-reload').addEventListener('click', async () => {
+    if (isDirty()) { toast('ยกเลิกการแก้ไขก่อน แล้วค่อยโหลดใหม่'); return; }
+    await loadAdmin();
+    toast('โหลดแพ็กล่าสุดจาก GitHub แล้ว');
+  });
+  $('admin-discard').addEventListener('click', () => { resetDraft(); toast('ยกเลิกการแก้ไขแล้ว'); });
+
+  function bumpVersion(v) {
+    const parts = String(v || '1.0.0').split('.').map(n => parseInt(n, 10) || 0);
+    while (parts.length < 3) parts.push(0);
+    parts[2] += 1;
+    return parts.slice(0, 3).join('.');
+  }
+
+  $('admin-publish').addEventListener('click', async () => {
+    if (publishing) return;
+    if (!isDirty()) { toast('ยังไม่มีการเปลี่ยนแปลงให้เผยแพร่'); return; }
+    const meta = metaFromForm();
+    if (meta.discord && !/^https:\/\//.test(meta.discord)) { toast('ลิงก์ Discord ต้องขึ้นต้นด้วย https://'); return; }
+    if (meta.memberPage && !/^https:\/\//.test(meta.memberPage)) { toast('ลิงก์หน้าสมาชิกต้องขึ้นต้นด้วย https://'); return; }
+
+    const adds = [], deletes = [], moves = [];
+    for (const m of adminDraft.mods) {
+      if (m.removed) { if (m.path) deletes.push(m.path); continue; }
+      if (m.data) {
+        adds.push({ fileName: m.fileName, required: m.required, data: m.data });
+        if (m.path && m.path !== targetPath(m.fileName, m.required)) deletes.push(m.path);
+      } else if (m.path && m.required !== m.origRequired) {
+        moves.push({ from: m.path, sha: m.sha, required: m.required });
+      }
+    }
+    const base = adminLive.manifest || {};
+    const manifest = {
+      ...base,
+      version: bumpVersion(base.version),
+      news: meta.news,
+      server: { ...(base.server || {}), host: meta.host, port: meta.port },
+      discord: meta.discord,
+      memberPage: meta.memberPage
+    };
+
+    publishing = true;
+    renderAdminDock();
+    $('admin-publish').textContent = 'กำลังเผยแพร่...';
+    const r = await api.admin.publish({ adds, deletes, moves, manifest });
+    publishing = false;
+    $('admin-publish').textContent = 'เผยแพร่อัปเดต (Push Update)';
+    if (!r.ok) {
+      renderAdminDock();
+      $('admin-msg').textContent = r.message;
+      toast(r.message);
+      return;
+    }
+    spawn(); spawn();
+    toast(`เผยแพร่แพ็ก v${manifest.version} สำเร็จ! ผู้เล่นจะได้อัปเดตเมื่อกดเข้าเล่น`);
+    await loadAdmin();
+    loadPack();
+  });
+  api.admin.onProgress(({ text }) => { $('admin-msg').textContent = text; });
+
+  $('token-link').addEventListener('click', () => api.openExternal(info.tokenUrl));
+  $('token-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('token-submit');
+    btn.disabled = true;
+    btn.textContent = 'กำลังตรวจสอบ...';
+    const r = await api.admin.login($('token-input').value);
+    btn.disabled = false;
+    btn.textContent = 'เชื่อมต่อ';
+    if (!r.ok) { toast(r.message); return; }
+    $('token-input').value = '';
+    toast(`เชื่อมต่อ GitHub (${r.login}) แล้ว`);
+    adminLive = null;
+    await enterAdmin();
+  });
+  $('admin-logout').addEventListener('click', async () => {
+    adminAuth = await api.admin.logout();
+    adminLive = null;
+    adminDraft = null;
+    toast('ออกจากระบบแอดมินแล้ว');
+    enterAdmin();
+  });
 
   // ---------- เข้าเล่น ----------
   const playTitle = (t) => { $('play-title').textContent = t; };

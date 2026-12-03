@@ -15,19 +15,23 @@
 
 ## ใส่มอด (สำหรับแอดมิน)
 
-ลากไฟล์ `.jar` ไปวางในโฟลเดอร์บน GitHub แล้วกด **Commit changes** ผู้เล่นทุกคนจะได้มอดเมื่อกดเข้าเล่นครั้งถัดไป
+### วิธีที่ 1: ในรันเชอร์ (แนะนำ)
+
+1. เปิด Comet Launcher แล้วกด **มุมมองแอดมิน** มุมขวาบน
+2. ครั้งแรกจะให้ใส่ "โทเคน" GitHub ทำตามขั้นตอนในหน้านั้น (ทำครั้งเดียว):
+   [สร้างโทเคน](https://github.com/settings/personal-access-tokens/new) > Repository access: **Only select repositories** > **comet-launcher** > Permissions: **Contents = Read and write** > Generate token
+3. ลากไฟล์ `.jar` มาวาง สลับมอดบังคับ/เสริม ลบมอด แก้ข่าวหน้าแรก, IP, ลิงก์ Discord ได้ในหน้าเดียว
+4. กด **เผยแพร่อัปเดต** ผู้เล่นทุกคนจะได้แพ็กใหม่เมื่อกดเข้าเล่นครั้งถัดไป
+
+### วิธีที่ 2: บนเว็บ GitHub
 
 | ต้องการ | ลากไฟล์ไปที่ |
 | --- | --- |
 | มอดบังคับ (ทุกคนต้องมี) | [modpack/mods](https://github.com/cafeice8-sys/comet-launcher/upload/main/modpack/mods) |
 | มอดเสริม (ผู้เล่นเปิด/ปิดเองได้) | [modpack/mods/optional](https://github.com/cafeice8-sys/comet-launcher/upload/main/modpack/mods/optional) |
 
-- **ลบมอด:** เปิดไฟล์ใน [modpack/mods](https://github.com/cafeice8-sys/comet-launcher/tree/main/modpack/mods) แล้วกดไอคอนถังขยะ รันเชอร์ของผู้เล่นจะลบไฟล์นั้นออกเอง
-- **อัปเดตมอด:** ลบไฟล์เวอร์ชันเก่า แล้วลากเวอร์ชันใหม่ไปวาง
 - มอดต้องเป็น **Fabric สำหรับ 1.20.1** และหลายมอดต้องใช้ **Fabric API** ด้วย อย่าลืมใส่
-- GitHub รับไฟล์ที่ลากวางได้ไม่เกิน 25 MB ต่อไฟล์
-
-แก้ข่าวหน้าแรก, IP เซิร์ฟเวอร์, ลิงก์ Discord และลิงก์หน้าสมาชิกได้ที่ [modpack/manifest.json](modpack/manifest.json)
+- ลากวางบนเว็บได้ไม่เกิน 25 MB ต่อไฟล์ (ในรันเชอร์ได้ถึง 95 MB)
 
 ## ออกเวอร์ชันใหม่ของตัวรันเชอร์
 

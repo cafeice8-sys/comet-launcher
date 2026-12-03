@@ -493,7 +493,143 @@ ipcMain.handle('open:external', (_e, url) => {
   if (typeof url === 'string' && /^https:\/\//.test(url)) return shell.openExternal(url);
   return null;
 });
+// ---------- ระบบแอดมิน (แก้แพ็กบน GitHub จากในรันเชอร์) ----------
+const adminFile = () => path.join(dataDir(), 'admin.json');
+const getAdminToken = () => {
+  const a = readJson(adminFile(), null);
+  try { return a && a.token ? decryptStr(a.token) : null; } catch { return null; }
+};
+
+async function gh(method, url, body, token = getAdminToken()) {
+  if (!token) throw new Error('ยังไม่ได้เชื่อมต่อ GitHub แอดมิน');
+  const res = await fetch(`https://api.github.com${url}`, {
+    method,
+    headers: {
+      'User-Agent': UA, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28',
+      Authorization: `Bearer ${token}`, ...(body ? { 'Content-Type': 'application/json' } : {})
+    },
+    body: body ? JSON.stringify(body) : undefined,
+    signal: AbortSignal.timeout(120000)
+  });
+  const text = await res.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch {}
+  if (!res.ok) {
+    const e = new Error((data && data.message) || `GitHub HTTP ${res.status}`);
+    e.status = res.status;
+    throw e;
+  }
+  return data;
+}
+
+const isModPath = (p) => typeof p === 'string' && /^modpack\/mods\/(optional\/)?[^/]+\.jar$/i.test(p);
+const modPathFor = (fileName, required) => {
+  const name = safeJarName(fileName);
+  if (!name) throw new Error(`ชื่อไฟล์ไม่ถูกต้อง: ${fileName}`);
+  return `modpack/mods/${required ? '' : 'optional/'}${name}`;
+};
+
+async function adminLoad() {
+  const listDir = async (dir) => {
+    try { return await gh('GET', `/repos/${REPO}/contents/${dir}?ref=main`); }
+    catch (e) { if (e.status === 404) return []; throw e; }
+  };
+  const root = await listDir('modpack/mods');
+  const opt = root.some(i => i.type === 'dir' && i.name === 'optional') ? await listDir('modpack/mods/optional') : [];
+  const mods = [
+    ...root.filter(i => i.type === 'file' && /\.jar$/i.test(i.name)).map(i => ({ path: i.path, fileName: i.name, sha: i.sha, size: i.size, required: true })),
+    ...opt.filter(i => i.type === 'file' && /\.jar$/i.test(i.name)).map(i => ({ path: i.path, fileName: i.name, sha: i.sha, size: i.size, required: false }))
+  ];
+  let manifest = readJson(BUNDLED_MANIFEST, {});
+  try {
+    const f = await gh('GET', `/repos/${REPO}/contents/modpack/manifest.json?ref=main`);
+    manifest = JSON.parse(Buffer.from(f.content, 'base64').toString('utf8'));
+  } catch (e) { log('admin manifest read failed', String(e)); }
+  return { mods, manifest };
+}
+
+// รวมทุกการเปลี่ยนแปลงเป็น commit เดียวบน GitHub
+async function adminPublish({ adds = [], deletes = [], moves = [], manifest }) {
+  const ref = await gh('GET', `/repos/${REPO}/git/ref/heads/main`);
+  const baseSha = ref.object.sha;
+  const baseCommit = await gh('GET', `/repos/${REPO}/git/commits/${baseSha}`);
+  const tree = [];
+  const changes = [];
+
+  for (let i = 0; i < adds.length; i++) {
+    const a = adds[i];
+    const filePath = modPathFor(a.fileName, a.required);
+    const buf = Buffer.from(new Uint8Array(a.data));
+    if (buf.length > 95 * 1024 * 1024) throw new Error(`${a.fileName} ใหญ่เกิน 95 MB`);
+    send('admin:progress', { text: `กำลังอัปโหลด ${a.fileName} (${i + 1}/${adds.length})...` });
+    const blob = await gh('POST', `/repos/${REPO}/git/blobs`, { content: buf.toString('base64'), encoding: 'base64' });
+    tree.push({ path: filePath, mode: '100644', type: 'blob', sha: blob.sha });
+    changes.push(`+ ${a.fileName}`);
+  }
+  for (const m of moves) {
+    if (!isModPath(m.from) || !m.sha) continue;
+    const to = modPathFor(path.posix.basename(m.from), m.required);
+    if (to === m.from) continue;
+    tree.push({ path: to, mode: '100644', type: 'blob', sha: m.sha });
+    tree.push({ path: m.from, mode: '100644', type: 'blob', sha: null });
+    changes.push(`~ ${path.posix.basename(m.from)} → ${m.required ? 'บังคับ' : 'เสริม'}`);
+  }
+  for (const p of deletes) {
+    if (!isModPath(p)) continue;
+    tree.push({ path: p, mode: '100644', type: 'blob', sha: null });
+    changes.push(`- ${path.posix.basename(p)}`);
+  }
+  if (manifest && typeof manifest === 'object') {
+    tree.push({ path: 'modpack/manifest.json', mode: '100644', type: 'blob', content: `${JSON.stringify(manifest, null, 2)}\n` });
+    changes.push(`pack v${manifest.version || ''}`);
+  }
+  if (!tree.length) return { ok: true, nothing: true };
+
+  send('admin:progress', { text: 'กำลังเผยแพร่อัปเดต...' });
+  const newTree = await gh('POST', `/repos/${REPO}/git/trees`, { base_tree: baseCommit.tree.sha, tree });
+  const commit = await gh('POST', `/repos/${REPO}/git/commits`, {
+    message: `อัปเดตแพ็กมอด ${manifest && manifest.version ? 'v' + manifest.version : ''}\n\n${changes.join('\n')}`.trim(),
+    tree: newTree.sha, parents: [baseSha]
+  });
+  await gh('PATCH', `/repos/${REPO}/git/refs/heads/main`, { sha: commit.sha });
+  return { ok: true, commitUrl: commit.html_url || `https://github.com/${REPO}/commit/${commit.sha}` };
+}
+
+function friendlyGhError(e) {
+  if (e.status === 401) return 'โทเคนไม่ถูกต้องหรือหมดอายุ สร้างโทเคนใหม่แล้วเชื่อมต่ออีกครั้ง';
+  if (e.status === 403 || e.status === 404) return 'โทเคนนี้ไม่มีสิทธิ์แก้ไข repo comet-launcher (ต้องตั้ง Contents: Read and write)';
+  if (e.status === 409) return 'มีคนแก้แพ็กพร้อมกัน กดโหลดใหม่แล้วลองอีกครั้ง';
+  return String(e.message || e);
+}
+
+ipcMain.handle('admin:status', () => {
+  const a = readJson(adminFile(), null);
+  return a && a.token ? { loggedIn: true, login: a.login } : { loggedIn: false };
+});
+ipcMain.handle('admin:login', async (_e, token) => {
+  token = String(token || '').trim();
+  if (!token) return { ok: false, message: 'ใส่โทเคนก่อน' };
+  try {
+    const repo = await gh('GET', `/repos/${REPO}`, null, token);
+    if (!repo.permissions || !repo.permissions.push) return { ok: false, message: 'โทเคนนี้ไม่มีสิทธิ์เขียน repo comet-launcher' };
+    let login = REPO.split('/')[0];
+    try { login = (await gh('GET', '/user', null, token)).login || login; } catch {}
+    writeJson(adminFile(), { token: encryptStr(token), login });
+    return { ok: true, login };
+  } catch (e) {
+    return { ok: false, message: friendlyGhError(e) };
+  }
+});
+ipcMain.handle('admin:logout', () => { fs.rmSync(adminFile(), { force: true }); return { loggedIn: false }; });
+ipcMain.handle('admin:load', async () => {
+  try { return { ok: true, ...(await adminLoad()) }; } catch (e) { return { ok: false, message: friendlyGhError(e) }; }
+});
+ipcMain.handle('admin:publish', async (_e, payload) => {
+  try { return await adminPublish(payload || {}); } catch (e) { log('admin publish error', String(e && (e.stack || e))); return { ok: false, message: friendlyGhError(e) }; }
+});
+
 ipcMain.handle('app:info', () => ({
+  tokenUrl: 'https://github.com/settings/personal-access-tokens/new',
   version: app.getVersion(), dataDir: dataDir(), repo: REPO,
   uploadUrl: `https://github.com/${REPO}/upload/main/modpack/mods`,
   uploadOptionalUrl: `https://github.com/${REPO}/upload/main/modpack/mods/optional`,

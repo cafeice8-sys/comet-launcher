@@ -29,7 +29,12 @@
         <button data-tab="settings">ตั้งค่า</button>
       </nav>
 
-      <div class="account" id="account"></div>
+      <div class="admin-banner hidden" id="admin-banner"><span class="dot-admin"></span>ระบบหลังบ้านแอดมิน</div>
+
+      <div class="right-tools">
+        <button class="mode-btn" id="mode-btn">มุมมองแอดมิน</button>
+        <div class="account" id="account"></div>
+      </div>
     </header>
 
     <main>
@@ -113,13 +118,75 @@
             <p class="muted small" id="app-info"></p>
           </div>
 
-          <div class="glass card admin-card">
-            <h2>สำหรับแอดมิน</h2>
-            <p class="muted small">ใส่มอดโดยลากไฟล์ .jar ไปวางในหน้า GitHub (ต้องล็อกอิน GitHub บัญชีเจ้าของ repo) ผู้เล่นทุกคนจะได้มอดเมื่อกดเข้าเล่นครั้งถัดไป</p>
-            <div class="btn-col">
-              <button class="ghost" id="admin-upload">ลากวางมอดบังคับ</button>
-              <button class="ghost" id="admin-upload-opt">ลากวางมอดเสริม</button>
-              <button class="ghost" id="admin-folder">ดู/ลบมอดบน GitHub</button>
+        </div>
+      </section>
+
+      <!-- หลังบ้านแอดมิน -->
+      <section class="view hidden" id="tab-admin">
+        <!-- ยังไม่เชื่อมต่อ GitHub -->
+        <div class="admin-connect glass card hidden" id="admin-connect">
+          <h2><span class="dot-admin"></span>เข้าสู่ระบบแอดมิน</h2>
+          <p class="muted">หลังบ้านแก้แพ็กมอดบน GitHub โดยตรง ต้องใช้ "โทเคน" ของบัญชี GitHub เจ้าของ repo (ทำครั้งเดียว เครื่องนี้จะจำไว้)</p>
+          <ol class="steps">
+            <li>กด <button class="link" id="token-link">เปิดหน้าสร้างโทเคน</button> (ต้องล็อกอิน GitHub ในเบราว์เซอร์)</li>
+            <li>ตั้งชื่ออะไรก็ได้ ช่อง Expiration เลือก <b>No expiration</b> หรือ 1 ปี</li>
+            <li>Repository access เลือก <b>Only select repositories</b> แล้วเลือก <b>comet-launcher</b></li>
+            <li>Permissions &gt; Repository permissions &gt; <b>Contents</b> เลือก <b>Read and write</b></li>
+            <li>กด <b>Generate token</b> แล้วคัดลอกโทเคน (ขึ้นต้นด้วย github_pat_) มาวางด้านล่าง</li>
+          </ol>
+          <form class="token-row" id="token-form">
+            <input type="password" id="token-input" placeholder="วางโทเคน github_pat_..." autocomplete="off" spellcheck="false">
+            <button type="submit" class="btn-login" id="token-submit">เชื่อมต่อ</button>
+          </form>
+          <p class="muted small">โทเคนเก็บแบบเข้ารหัสในเครื่องนี้เท่านั้น อย่าส่งให้คนอื่น</p>
+        </div>
+
+        <!-- แผงแอดมิน -->
+        <div class="admin-panel hidden" id="admin-panel">
+          <div class="stats">
+            <div class="glass stat"><span class="muted tiny">เวอร์ชันแพ็ก (Live)</span><b class="display cyan" id="a-version">-</b></div>
+            <div class="glass stat"><span class="muted tiny">มอดบังคับ / เสริม</span><b class="display" id="a-count">0 / 0</b></div>
+            <div class="glass stat"><span class="muted tiny">สถานะ</span><b id="a-state" class="state-ok">ซิงค์ล่าสุดแล้ว</b></div>
+            <div class="glass stat"><span class="muted tiny">บัญชี GitHub</span><b id="a-login">-</b><button class="btn-text" id="admin-logout">ออกจากระบบแอดมิน</button></div>
+          </div>
+
+          <div class="admin-grid">
+            <div class="glass card">
+              <h2><span class="dot-on"></span>เพิ่มมอดเข้าแพ็ก</h2>
+              <p class="muted small">ลากไฟล์ .jar มาวาง (หลายไฟล์ได้) มอดต้องเป็น Fabric 1.20.1</p>
+              <label class="drop" id="drop-zone">
+                <input type="file" id="jar-input" accept=".jar" multiple hidden>
+                <span class="drop-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6h.1a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <b>ลากไฟล์ <span class="cyan">.jar</span> มาวางที่นี่</b>
+                <span class="muted small">หรือคลิกเพื่อเลือกไฟล์</span>
+              </label>
+              <label class="toggle"><input type="checkbox" id="new-required" checked><span>ไฟล์ที่เพิ่มเป็น "มอดบังคับ"</span></label>
+            </div>
+
+            <div class="glass card table-card">
+              <div class="card-head">
+                <h2>ตารางจัดการมอดในแพ็ก</h2>
+                <button class="link" id="admin-reload">โหลดใหม่จาก GitHub</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>ไฟล์มอด</th><th>ประเภท</th><th class="num">ขนาด</th><th class="num">จัดการ</th></tr></thead>
+                  <tbody id="admin-table"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="glass card">
+              <h2>ข้อมูลเซิร์ฟเวอร์</h2>
+              <label class="field"><span>ข่าว / ข้อความหน้าแรก</span><textarea id="m-news" rows="3"></textarea></label>
+              <div class="two">
+                <label class="field"><span>IP เซิร์ฟเวอร์</span><input type="text" id="m-host" spellcheck="false"></label>
+                <label class="field"><span>พอร์ต</span><input type="number" id="m-port" min="1" max="65535"></label>
+              </div>
+              <label class="field"><span>ลิงก์ Discord (https://...)</span><input type="text" id="m-discord" spellcheck="false"></label>
+              <label class="field"><span>ลิงก์หน้าสมาชิก (https://...)</span><input type="text" id="m-member" spellcheck="false"></label>
             </div>
           </div>
         </div>
@@ -127,7 +194,7 @@
     </main>
 
     <!-- แถบล่าง -->
-    <footer class="dock">
+    <footer class="dock" id="player-dock">
       <div class="pack-box glass">
         <div class="pack-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" stroke-linecap="round"/></svg>
@@ -151,6 +218,16 @@
           <span class="play-title" id="play-title">&#9654; เข้าเล่นเกม</span>
           <span class="play-sub" id="play-sub">ซิงค์มอดอัตโนมัติ</span>
         </button>
+      </div>
+    </footer>
+
+    <!-- แถบล่างของแอดมิน -->
+    <footer class="dock admin-dock hidden" id="admin-dock">
+      <div class="admin-msg" id="admin-msg">เพิ่ม/ลบมอดเสร็จแล้ว กดเผยแพร่อัปเดตเพื่อให้ผู้เล่นทุกคนซิงค์</div>
+      <div class="row-actions">
+        <button class="ghost danger hidden" id="admin-discard">ยกเลิกการแก้ไข</button>
+        <button class="ghost" id="admin-back">กลับหน้าผู้เล่น</button>
+        <button class="publish" id="admin-publish">เผยแพร่อัปเดต (Push Update)</button>
       </div>
     </footer>
   </div>

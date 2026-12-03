@@ -15,6 +15,14 @@ contextBridge.exposeInMainWorld('comet', {
   openLogs: () => ipcRenderer.invoke('open:logs'),
   openExternal: (url) => ipcRenderer.invoke('open:external', url),
   appInfo: () => ipcRenderer.invoke('app:info'),
+  admin: {
+    status: () => ipcRenderer.invoke('admin:status'),
+    login: (token) => ipcRenderer.invoke('admin:login', token),
+    logout: () => ipcRenderer.invoke('admin:logout'),
+    load: () => ipcRenderer.invoke('admin:load'),
+    publish: (payload) => ipcRenderer.invoke('admin:publish', payload),
+    onProgress: (cb) => ipcRenderer.on('admin:progress', (_e, d) => cb(d))
+  },
   onProgress: (cb) => ipcRenderer.on('launch:progress', (_e, d) => cb(d)),
   onGameState: (cb) => ipcRenderer.on('game:state', (_e, d) => cb(d))
 });
