@@ -19,7 +19,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - uses: actions/setup-java@v4
         with:
@@ -27,7 +27,12 @@ jobs:
           java-version: '17'
 
       - name: Install dependencies
-        run: npm install
+        shell: bash
+        run: |
+          if ! npm install --no-audit --no-fund > npm.log 2>&1; then
+            echo "::error title=npm install failed::$(grep -E 'ERR|error|notarget|ETARGET|ERESOLVE|peer' npm.log | head -25 | tr '\r\n' '  ')"
+            exit 1
+          fi
 
       - name: Smoke test (install Minecraft + mod loader)
         timeout-minutes: 25
