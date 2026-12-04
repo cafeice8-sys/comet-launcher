@@ -342,6 +342,49 @@ async function downloadAssetsDirect(root, mc, meta, onStage = () => {}) {
 
 const markerFile = (root, id) => path.join(root, 'versions', id, '.comet-ready');
 
+function withTimeout(promise, ms, message) {
+  let t;
+  return Promise.race([promise, new Promise((_, rej) => { t = setTimeout(() => rej(new Error(message)), ms); })]).finally(() => clearTimeout(t));
+}
+
+function forgeStepName(step) {
+  const s = String(step || '').toLowerCase();
+  if (s.includes('postprocess') || s.includes('process')) return 'แปลงไฟล์เกม (ขั้นนี้นานสุด อาจ 2-5 นาที)';
+  if (s.includes('installer') || s.includes('downloadforge')) return 'โหลดตัวติดตั้ง';
+  if (s.includes('librar') || s.includes('dependenc')) return 'โหลดไลบรารี';
+  if (s.includes('json') || s.includes('profile') || s.includes('version')) return 'เตรียมไฟล์';
+  return 'กำลังทำงาน';
+}
+
+// รันงานของ XMCL พร้อมตัวเฝ้าค้าง: ถ้าไม่มีความคืบหน้าเลยนานเกินกำหนด ยกเลิกแล้วโยน error (ให้ withRetry ลองใหม่)
+async function runWatched(task, stallMs, onStep) {
+  let last = Date.now();
+  let current = task.path || task.name || '';
+  let timer;
+  const tick = (t) => {
+    last = Date.now();
+    if (t && (t.path || t.name)) current = t.path || t.name;
+    if (onStep) onStep(current, task.total > 0 ? Math.min(1, task.progress / task.total) : null);
+  };
+  const stall = new Promise((_, rej) => {
+    timer = setInterval(() => {
+      if (Date.now() - last > stallMs) {
+        clearInterval(timer);
+        try { task.cancel(); } catch {}
+        rej(new Error(`ติดตั้งค้างที่ขั้น "${forgeStepName(current)}" นานเกิน ${Math.round(stallMs / 60000)} นาที (${current})`));
+      }
+    }, 5000);
+  });
+  try {
+    return await Promise.race([
+      task.startAndWait({ onStart: tick, onUpdate: tick, onSucceed: tick, onFailed: tick }),
+      stall
+    ]);
+  } finally {
+    clearInterval(timer);
+  }
+}
+
 async function runTask(installer, makeTask, fallback, onFraction) {
   try {
     if (typeof makeTask === 'function') {
@@ -410,9 +453,18 @@ async function installGame({ root, mc, loader = 'forge', loaderVersion = 'recomm
       } else {
         onStage(`กำลังติดตั้ง Forge ${forgeVer} (ครั้งแรกอาจใช้เวลาหลายนาที)...`, 0.62);
         const forgeLib = path.join(root, 'libraries', 'net', 'minecraftforge', 'forge', `${mc}-${forgeVer}`);
+        let attempt = 0;
         versionId = await withRetry('ติดตั้ง Forge', async () => {
+          attempt++;
+          const opts = { java: installJava };
+          // ลองใหม่: เพิ่มเซิร์ฟเวอร์สำรองสำหรับไฟล์ของ Forge (ไฟล์ถูกตรวจ sha1 อยู่แล้ว)
+          if (attempt >= 2) opts.mavenHost = ['https://maven.minecraftforge.net/', 'https://bmclapi2.bangbang93.com/maven/'];
           try {
-            return await installer.installForge({ mcversion: mc, version: forgeVer }, root, { java: installJava });
+            if (typeof installer.installForgeTask === 'function') {
+              const task = installer.installForgeTask({ mcversion: mc, version: forgeVer }, root, opts);
+              return await runWatched(task, 6 * 60 * 1000, (step, f) => onStage(`กำลังติดตั้ง Forge: ${forgeStepName(step)}${f != null ? ` (${Math.round(f * 100)}%)` : ''}...`, 0.62 + (f || 0) * 0.2));
+            }
+            return await withTimeout(installer.installForge({ mcversion: mc, version: forgeVer }, root, opts), 20 * 60 * 1000, 'ติดตั้ง Forge นานเกิน 20 นาที');
           } catch (e) {
             // ลบตัวติดตั้งเฉพาะเมื่อดูเหมือนไฟล์เสีย (ถ้าไฟล์ถูกล็อกอยู่ อย่าไปยุ่ง)
             if (/zip|central directory|comment length|end of|checksum|sha1/i.test(String(e && e.message))) {

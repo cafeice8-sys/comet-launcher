@@ -7,8 +7,14 @@ const { deriveKey } = require('../src/vault');
 
 const secret = process.env.COMET_MOD_SECRET || '';
 if (secret.length < 12) {
-  console.log('::error title=ยังไม่ได้ตั้งรหัสลับ::เพิ่ม repository secret ชื่อ COMET_MOD_SECRET (ยาวอย่างน้อย 12 ตัว) ที่ Settings > Secrets and variables > Actions');
-  process.exit(1);
+  // รันเชอร์ที่ต้องเปิดมอดที่ล็อก (v1.4.0 ขึ้นไป) ต้องมีกุญแจ — รุ่นก่อนหน้า build ได้โดยไม่มีระบบล็อก
+  const version = require('../package.json').version.split('.').map(n => parseInt(n, 10) || 0);
+  const needsKey = version[0] > 1 || (version[0] === 1 && version[1] >= 4);
+  const msg = 'ยังไม่ได้ตั้งรหัสลับ COMET_MOD_SECRET (Settings > Secrets and variables > Actions)';
+  if (needsKey) { console.log(`::error title=ยังไม่ได้ตั้งรหัสลับ::${msg}`); process.exit(1); }
+  console.log(`::warning title=ระบบล็อกมอดยังไม่เปิด::${msg}`);
+  try { fs.rmSync(path.join(__dirname, '..', 'src', 'vault-key.js'), { force: true }); } catch {}
+  process.exit(0);
 }
 const key = deriveKey(secret);
 const mask = crypto.randomBytes(32);
