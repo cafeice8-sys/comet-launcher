@@ -1,0 +1,58 @@
+name: Build Comet Guard (mod lock)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'guard-mod/**'
+      - 'scripts/guard-test*'
+      - 'scripts/guard-keyserver.js'
+      - '.github/workflows/guard-mod.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+
+      - name: Build guard
+        working-directory: guard-mod
+        run: |
+          set +e
+          gradle build --no-daemon --stacktrace > build.log 2>&1
+          code=$?
+          if [ $code -ne 0 ]; then
+            grep -E "error:|What went wrong|Could not|FAILURE|Caused by" -A2 build.log | head -40 | while IFS= read -r line; do echo "::error title=gradle::${line}"; done
+            tail -30 build.log
+            exit 1
+          fi
+          ls -la build/libs
+
+      - name: Test on a real Forge 1.20.1 server
+        timeout-minutes: 25
+        run: bash scripts/guard-test.sh
+
+      - name: Upload guard jar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          JAR=$(ls guard-mod/build/libs/comet-guard-*.jar | head -1)
+          echo "::notice title=guard jar::$(basename "$JAR") $(sha1sum "$JAR" | cut -d' ' -f1) $(stat -c %s "$JAR")"
+          gh release upload modpack-files "$JAR" --clobber -R "${{ github.repository }}"
