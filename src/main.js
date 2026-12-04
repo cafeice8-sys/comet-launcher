@@ -10,6 +10,7 @@ const { pipeline } = require('stream/promises');
 const net = require('net');
 const { installGame, startGame, ensureJava, describeError, resolveCurseForge, mapLimit, syncOverrides, download: verifiedDownload, isValidZip } = require('./game');
 const vault = require('./vault');
+const { checkModJar } = require('./modcheck');
 
 // ---------- ค่าตั้งต้น ----------
 const REPO = 'cafeice8-sys/comet-launcher';
@@ -680,6 +681,20 @@ async function adminPublish({ adds = [], deletes = [], moves = [], releaseDelete
   manifest = { ...manifest, mods: Array.isArray(manifest.mods) ? [...manifest.mods] : [], vault: Array.isArray(manifest.vault) ? [...manifest.vault] : [] };
   const changes = [];
   const vaultKey = vault.loadKey();
+
+  // กันมอดผิดเวอร์ชัน/ผิดตัวโหลด (เช่นมอด 1.19.2 หรือ Fabric) ทำเกมทุกคนเปิดไม่ได้
+  const mcVer = manifest.minecraft || '1.20.1';
+  const loaderName = manifest.loader || 'forge';
+  const bad = [];
+  for (const a of adds) {
+    const fn = safeJarName(a.fileName);
+    if (!fn || !a.data) continue;
+    const problem = checkModJar(Buffer.from(new Uint8Array(a.data)), mcVer, loaderName);
+    if (problem) bad.push(`• ${fn}: ${problem}`);
+  }
+  if (bad.length) {
+    return { ok: false, message: `ยังไม่ได้เผยแพร่ — มอดบางไฟล์ใช้กับแพ็กนี้ไม่ได้ (Minecraft ${mcVer} ${loaderName}):\n${bad.join('\n')}\nลบไฟล์พวกนี้ออกจากรายการ แล้วกดเผยแพร่อีกครั้ง` };
+  }
 
   if (adds.length) {
     const release = await ensureModRelease();

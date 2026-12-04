@@ -6,7 +6,6 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraftforge.client.event.ScreenEvent;
-import net.minecraftforge.client.gui.ModListScreen;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,9 +20,8 @@ public final class ClientHooks {
         }
     }
 
-    /** ซ่อนปุ่ม "Open mods folder" ในหน้ารายชื่อมอด */
+    /** ซ่อนปุ่ม "Open mods folder" ทุกหน้า (หน้ารายชื่อมอด, หน้าแจ้งมอดมีปัญหา ฯลฯ) */
     public static void onScreenInit(ScreenEvent.Init.Post event) {
-        if (!(event.getScreen() instanceof ModListScreen)) return;
         List<GuiEventListener> remove = new ArrayList<>();
         for (GuiEventListener l : event.getListenersList()) {
             if (l instanceof AbstractWidget w && isOpenModsFolder(w.getMessage())) {
