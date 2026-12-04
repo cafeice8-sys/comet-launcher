@@ -552,7 +552,7 @@
     publishing = true;
     renderAdminDock();
     $('admin-publish').textContent = 'กำลังเผยแพร่...';
-    const r = await api.admin.publish({ adds, deletes, moves, releaseDeletes, manifest });
+    const r = await api.admin.publish({ adds, deletes, moves, releaseDeletes, manifest, baseVersion: base.version || '' });
     publishing = false;
     $('admin-publish').textContent = 'เผยแพร่อัปเดต (Push Update)';
     if (!r.ok) {

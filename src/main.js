@@ -676,8 +676,18 @@ async function uploadModAsset(release, fileName, buf) {
 }
 
 // อัปโหลดมอดใหม่ไปที่ Releases แล้วรวมการเปลี่ยนแปลงอื่นเป็น commit เดียว
-async function adminPublish({ adds = [], deletes = [], moves = [], releaseDeletes = [], manifest }) {
+async function adminPublish({ adds = [], deletes = [], moves = [], releaseDeletes = [], manifest, baseVersion }) {
   if (!manifest || typeof manifest !== 'object') throw new Error('ข้อมูลแพ็กไม่ครบ');
+  // กันเผยแพร่ทับงานที่คนอื่น (หรือหน้าต่างอื่น) เพิ่งเผยแพร่ไป
+  if (baseVersion !== undefined) {
+    try {
+      const f = await gh('GET', `/repos/${REPO}/contents/modpack/manifest.json?ref=main`);
+      const live = JSON.parse(Buffer.from(f.content, 'base64').toString('utf8'));
+      if (String(live.version || '') !== String(baseVersion || '')) {
+        return { ok: false, conflict: true, message: `แพ็กถูกแก้ไปแล้วเป็น v${live.version} ระหว่างที่เปิดหน้านี้อยู่ — กดโหลดข้อมูลแพ็กใหม่ (หรือเปิดแท็บแอดมินใหม่) แล้วทำรายการอีกครั้ง` };
+      }
+    } catch (e) { log('admin publish version check failed', String(e)); }
+  }
   manifest = { ...manifest, mods: Array.isArray(manifest.mods) ? [...manifest.mods] : [], vault: Array.isArray(manifest.vault) ? [...manifest.vault] : [] };
   const changes = [];
   const vaultKey = vault.loadKey();

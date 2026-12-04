@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -712,14 +712,12 @@
       "category": "มอดบังคับ"
     },
     {
-      "name": "oculus mc1.19.2 1.6.9a",
-      "fileName": "oculus-mc1.19.2-1.6.9a.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx8qz99b-oculus-mc1.19.2-1.6.9a.jar",
-      "sha1": "be4e14cb03ba5c931f8b73323ee8893ff5a2dd4b",
-      "size": 3503720,
-      "assetId": 831300835,
+      "curseforge": {
+        "projectID": 581495,
+        "fileID": 6020952
+      },
       "required": true,
-      "category": "มอดบังคับ"
+      "name": "Oculus (shaders) 1.20.1-1.8.0"
     }
   ]
 }
