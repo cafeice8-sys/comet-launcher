@@ -92,4 +92,4 @@ function plainReason(buf) {
   return null;
 }
 
-module.exports = { deriveKey, encrypt, decrypt, loadKey, plainReason, zipEntries };
+module.exports = { deriveKey, encrypt, decrypt, loadKey, plainReason, zipEntries, readZipEntry };

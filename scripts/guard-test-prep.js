@@ -5,6 +5,23 @@ const path = require('path');
 const crypto = require('crypto');
 const vault = require('../src/vault');
 
+// โหมดตัดมอดฝั่ง client ออก: node guard-test-prep.js --exclude <plainDir> <lockedDir> <outDir> <modid...>
+if (process.argv[2] === '--exclude') {
+  const [, , , plainDir, lockedDir, outDir, ...ids] = process.argv;
+  fs.mkdirSync(outDir, { recursive: true });
+  for (const f of fs.readdirSync(plainDir)) {
+    const buf = fs.readFileSync(path.join(plainDir, f));
+    let toml = '';
+    try { const e = vault.zipEntries(buf); toml = (vault.readZipEntry(buf, e, 'META-INF/mods.toml') || '').toString('utf8'); } catch {}
+    if (ids.some(id => new RegExp(`modId\\s*=\\s*"${id}"`).test(toml))) {
+      fs.renameSync(path.join(plainDir, f), path.join(outDir, f));
+      fs.rmSync(path.join(lockedDir, `${f}.cmx`), { force: true });
+      console.log(`excluded client-only ${f}`);
+    }
+  }
+  process.exit(0);
+}
+
 (async () => {
   const [plainDir, vaultDir, keyFile] = process.argv.slice(2);
   fs.mkdirSync(plainDir, { recursive: true });

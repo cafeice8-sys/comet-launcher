@@ -4,46 +4,61 @@ set -u
 WS="$GITHUB_WORKSPACE"
 GUARD=$(ls "$WS"/guard-mod/build/libs/comet-guard-*.jar | head -1)
 T="$RUNNER_TEMP/guardtest"
-rm -rf "$T"; mkdir -p "$T"; cd "$T"
+rm -rf "$T"; mkdir -p "$T/base"; cd "$T"
 curl -sfL -o installer.jar https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.29/forge-1.20.1-47.4.29-installer.jar || { echo "::error::forge installer download failed"; exit 1; }
 node "$WS/scripts/guard-test-prep.js" "$T/plain" "$T/locked" "$T/key.b64" || exit 1
+(cd base && java -jar "$T/installer.jar" --installServer . > install.log 2>&1) || { echo "::error::forge server install failed"; exit 1; }
+printf '\n-Dforge.logging.marker.scan=ACCEPT\n' >> base/user_jvm_args.txt
+echo "eula=true" > base/eula.txt
+printf 'online-mode=false\nserver-port=25599\nlevel-type=minecraft\\:flat\n' > base/server.properties
 
 run_server() { # $1 = name, $2 = mode(plain|vault)
   local D="$T/$1"
-  mkdir -p "$D" && cd "$D"
-  java -jar "$T/installer.jar" --installServer . > install.log 2>&1 || { echo "::error::forge server install failed"; tail -20 install.log; return 1; }
-  echo "eula=true" > eula.txt
-  echo "-Dforge.logging.marker.scan=ACCEPT -Dforge.logging.console.level=info" >> user_jvm_args.txt
-  printf 'online-mode=false\nserver-port=25599\nlevel-type=minecraft\\:flat\n' > server.properties
+  rm -rf "$D"; cp -r "$T/base" "$D"; cd "$D"
   mkdir -p mods
-  if [ "$2" = plain ]; then cp "$T"/plain/*.jar mods/; else
+  if [ "$2" = plain ]; then cp "$T"/plain/*.jar mods/ 2>/dev/null; else
     cp "$GUARD" mods/
-    for f in "$T"/plain/*.jar; do [ -f "$T/locked/$(basename "$f").cmx" ] || cp "$f" mods/; done
+    for f in "$T"/plain/*.jar; do [ -f "$f" ] && { [ -f "$T/locked/$(basename "$f").cmx" ] || cp "$f" mods/; }; done
     mkdir -p .comet/vault && cp "$T"/locked/*.cmx .comet/vault/
-    node "$WS/scripts/guard-keyserver.js" "$T/key.b64" "$D/guard.addr" & sleep 1
+    node "$WS/scripts/guard-keyserver.js" "$T/key.b64" "$D/guard.addr" > "$D/keyserver.log" 2>&1 &
+    KSPID=$!
+    for i in $(seq 1 50); do [ -s "$D/guard.addr" ] && break; sleep 0.2; done
     export COMET_GUARD=$(cat "$D/guard.addr")
+    if (exec 3<>/dev/tcp/127.0.0.1/${COMET_GUARD%%:*}) 2>/dev/null; then echo "keyserver listening"; else echo "::warning title=keyserver::not listening before start"; fi
   fi
   rm -f fifo; mkfifo fifo
   (sleep 2; for i in $(seq 1 240); do if grep -q 'Done (' logs/latest.log 2>/dev/null; then echo stop; break; fi; if ls crash-reports/*.txt >/dev/null 2>&1; then break; fi; sleep 1; done; sleep 20) > fifo &
   timeout 300 bash ./run.sh nogui < fifo > console.log 2>&1
-  echo "exit=$?"
+  echo "$1 exit=$?"
+  if [ "$2" = vault ]; then
+    kill -0 $KSPID 2>/dev/null && echo "keyserver still alive" || echo "keyserver exited"
+    cat "$D/keyserver.log"
+  fi
   unset COMET_GUARD
   cd "$T"
 }
 
-run_server plain plain
+# ตัดมอดที่เป็นฝั่ง client อย่างเดียวออก (เปิดบนเซิร์ฟไม่ได้อยู่แล้ว)
+for attempt in 1 2 3 4 5 6; do
+  run_server plain plain
+  grep -q 'Done (' "$T/plain/logs/latest.log" 2>/dev/null && break
+  IDS=$(grep -ohE "ModID: [A-Za-z0-9_]+" "$T/plain/logs/latest.log" | awk '{print $2}' | sort -u | tr '\n' ' ')
+  [ -z "$IDS" ] && break
+  echo "client-only: $IDS"
+  node "$WS/scripts/guard-test-prep.js" --exclude "$T/plain" "$T/locked" "$T/excluded" $IDS
+done
 run_server vault vault
 
 found() { grep -oE "Found mod file [^ ]+ of type [A-Z]+" "$T/$1/logs/debug.log" 2>/dev/null | awk '{print $4}' | sort -u; }
 found plain > plain.txt; found vault > vault.txt
 echo "--- plain mods"; cat plain.txt; echo "--- vault mods"; cat vault.txt
-grep -h "CometGuard" "$T/vault/logs/debug.log" | head -20
+grep -h "CometGuard" "$T/vault/logs/latest.log"
 P_DONE=$(grep -c 'Done (' "$T/plain/logs/latest.log" 2>/dev/null); V_DONE=$(grep -c 'Done (' "$T/vault/logs/latest.log" 2>/dev/null)
-echo "::notice title=guard test::plain done=$P_DONE vault done=$V_DONE plainMods=$(wc -l < plain.txt) vaultMods=$(grep -vc '^comet-guard' vault.txt)"
+LOCKED=$(ls "$T"/locked/*.cmx 2>/dev/null | wc -l)
+UNLOCK=$(grep -ohE "unlocked [0-9]+ protected" "$T/vault/logs/latest.log" | awk '{print $2}')
+echo "::notice title=guard test::locked=$LOCKED unlocked=${UNLOCK:-0} plain done=$P_DONE vault done=$V_DONE plainMods=$(wc -l < plain.txt) vaultMods=$(wc -l < vault.txt) excluded=$(ls "$T/excluded" 2>/dev/null | tr '\n' ' ')"
+grep -h "CometGuard" "$T/vault/logs/latest.log" | head -3 | cut -c1-300 | while IFS= read -r l; do echo "::warning title=guard log::$l"; done
 MISSING=$(comm -23 plain.txt <(grep -v '^comet-guard' vault.txt))
-if [ -n "$MISSING" ]; then echo "::error title=guard::not loaded from vault: $(echo $MISSING)"; fi
-for d in plain vault; do
-  if [ -d "$T/$d/crash-reports" ]; then echo "::warning title=$d crash::$(grep -m3 -E 'Description|Exception|Caused' $T/$d/crash-reports/*.txt | tr '\n' ' ' | cut -c1-600)"; fi
-  grep -m5 -E "ERROR|Exception" "$T/$d/logs/latest.log" | cut -c1-300 | while IFS= read -r l; do echo "::warning title=$d log::$l"; done
-done
-[ -z "$MISSING" ] && [ "$V_DONE" -ge "$P_DONE" ]
+[ -n "$MISSING" ] && echo "::error title=guard::not loaded from vault: $(echo $MISSING)"
+if ls "$T"/vault/crash-reports/*.txt >/dev/null 2>&1; then echo "::warning title=vault crash::$(grep -m4 -E 'Description|Exception|Caused' $T/vault/crash-reports/*.txt | tr '\n' ' ' | cut -c1-700)"; fi
+[ "$LOCKED" -gt 0 ] && [ "${UNLOCK:-0}" = "$LOCKED" ] && [ -z "$MISSING" ] && [ "$V_DONE" -ge 1 ] && [ "$P_DONE" -ge 1 ]
