@@ -13,6 +13,7 @@ public class DaohangMenu {
         // ทำงานเฉพาะฝั่งผู้เล่น (client)
         if (FMLEnvironment.dist == Dist.CLIENT) {
             MinecraftForge.EVENT_BUS.addListener(ClientHooks::onScreenOpening);
+            MinecraftForge.EVENT_BUS.addListener(ClientHooks::onScreenInit);
         }
     }
 }
