@@ -13,7 +13,7 @@ echo "eula=true" > base/eula.txt
 printf 'online-mode=false\nserver-port=25599\nlevel-type=minecraft\\:flat\n' > base/server.properties
 
 run_server() { # $1 = name, $2 = mode(plain|vault)
-  local D="$T/$1"
+  local D="$T/run-$1"
   rm -rf "$D"; cp -r "$T/base" "$D"; cd "$D"
   mkdir -p mods
   if [ "$2" = plain ]; then cp "$T"/plain/*.jar mods/ 2>/dev/null; else
@@ -41,8 +41,8 @@ run_server() { # $1 = name, $2 = mode(plain|vault)
 # ตัดมอดที่เป็นฝั่ง client อย่างเดียวออก (เปิดบนเซิร์ฟไม่ได้อยู่แล้ว)
 for attempt in 1 2 3 4 5 6; do
   run_server plain plain
-  grep -q 'Done (' "$T/plain/logs/latest.log" 2>/dev/null && break
-  IDS=$(grep -ohE "ModID: [A-Za-z0-9_]+" "$T/plain/logs/latest.log" | awk '{print $2}' | sort -u | tr '\n' ' ')
+  grep -q 'Done (' "$T/run-plain/logs/latest.log" 2>/dev/null && break
+  IDS=$(grep -ohE "ModID: [A-Za-z0-9_]+" "$T/run-plain/logs/latest.log" | awk '{print $2}' | sort -u | tr '\n' ' ')
   [ -z "$IDS" ] && break
   echo "client-only: $IDS"
   echo "::notice title=attempt $attempt::client-only modids: $IDS"
@@ -50,17 +50,17 @@ for attempt in 1 2 3 4 5 6; do
 done
 run_server vault vault
 
-found() { grep -oE "Found mod file [^ ]+ of type [A-Z]+" "$T/$1/logs/debug.log" 2>/dev/null | awk '{print $4}' | sort -u; }
+found() { grep -oE "Found mod file [^ ]+ of type [A-Z]+" "$T/run-$1/logs/debug.log" 2>/dev/null | awk '{print $4}' | sort -u; }
 found plain > plain.txt; found vault > vault.txt
 echo "--- plain mods"; cat plain.txt; echo "--- vault mods"; cat vault.txt
-grep -h "CometGuard" "$T/vault/logs/latest.log"
-P_DONE=$(grep -c 'Done (' "$T/plain/logs/latest.log" 2>/dev/null); V_DONE=$(grep -c 'Done (' "$T/vault/logs/latest.log" 2>/dev/null)
+grep -h "CometGuard" "$T/run-vault/logs/latest.log"
+P_DONE=$(grep -c 'Done (' "$T/run-plain/logs/latest.log" 2>/dev/null); V_DONE=$(grep -c 'Done (' "$T/run-vault/logs/latest.log" 2>/dev/null)
 LOCKED=$(ls "$T"/locked/*.cmx 2>/dev/null | wc -l)
-UNLOCK=$(grep -ohE "unlocked [0-9]+ protected" "$T/vault/logs/latest.log" | awk '{print $2}')
+UNLOCK=$(grep -ohE "unlocked [0-9]+ protected" "$T/run-vault/logs/latest.log" | awk '{print $2}')
 echo "::notice title=guard test::locked=$LOCKED unlocked=${UNLOCK:-0} plain done=$P_DONE vault done=$V_DONE plainMods=$(wc -l < plain.txt) vaultMods=$(wc -l < vault.txt) excluded=$(ls "$T/excluded" 2>/dev/null | tr '\n' ' ')"
 echo "::notice title=mod lists::plain=[$(tr '\n' ' ' < plain.txt)] vault=[$(tr '\n' ' ' < vault.txt)] plainDir=[$(ls "$T/plain" | tr '\n' ' ')]"
-grep -h "CometGuard" "$T/vault/logs/latest.log" | head -3 | cut -c1-300 | while IFS= read -r l; do echo "::warning title=guard log::$l"; done
+grep -h "CometGuard" "$T/run-vault/logs/latest.log" | head -3 | cut -c1-300 | while IFS= read -r l; do echo "::warning title=guard log::$l"; done
 MISSING=$(comm -23 plain.txt <(grep -v '^comet-guard' vault.txt))
 [ -n "$MISSING" ] && echo "::error title=guard::not loaded from vault: $(echo $MISSING)"
-if ls "$T"/vault/crash-reports/*.txt >/dev/null 2>&1; then echo "::warning title=vault crash::$(grep -m4 -E 'Description|Exception|Caused' $T/vault/crash-reports/*.txt | tr '\n' ' ' | cut -c1-700)"; fi
+if ls "$T"/run-vault/crash-reports/*.txt >/dev/null 2>&1; then echo "::warning title=vault crash::$(grep -m4 -E 'Description|Exception|Caused' $T/run-vault/crash-reports/*.txt | tr '\n' ' ' | cut -c1-700)"; fi
 [ "$LOCKED" -gt 0 ] && [ "${UNLOCK:-0}" = "$LOCKED" ] && [ -z "$MISSING" ] && [ "$V_DONE" -ge 1 ] && [ "$P_DONE" -ge 1 ]
