@@ -60,6 +60,13 @@ jobs:
       - name: Build installer
         run: npx electron-builder --win nsis --publish never
 
+      - name: Check auto-update files
+        shell: bash
+        run: |
+          ls -la dist
+          test -f dist/latest.yml || { echo "::error::dist/latest.yml missing (auto-update)"; exit 1; }
+          cat dist/latest.yml
+
       - name: Read version
         id: ver
         shell: bash
@@ -75,4 +82,7 @@ jobs:
             ดาวน์โหลด **Comet-Launcher-Setup.exe** ด้านล่าง แล้วดับเบิลคลิกเพื่อติดตั้ง
             ถ้า Windows ขึ้นหน้าจอสีฟ้า "Windows protected your PC" ให้กด More info แล้วกด Run anyway
             ถอนการติดตั้ง: Settings > Apps > Comet Launcher > Uninstall
-          files: dist/Comet-Launcher-Setup.exe
+          files: |
+            dist/Comet-Launcher-Setup.exe
+            dist/Comet-Launcher-Setup.exe.blockmap
+            dist/latest.yml

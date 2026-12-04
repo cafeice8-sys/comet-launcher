@@ -250,3 +250,16 @@ tr.removed td { opacity: .45; text-decoration: line-through; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .admin-grid { grid-template-columns: 1fr; }
 }
+
+/* แถบอัปเดตรันเชอร์ */
+.update-bar { position: fixed; top: 84px; left: 50%; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 12px;
+  padding: 9px 10px 9px 16px; border-radius: 999px; background: rgba(10, 24, 42, 0.92); border: 1px solid rgba(56, 210, 235, 0.45);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(56, 210, 235, 0.18); font-size: 13px; color: #cffafe; backdrop-filter: blur(10px); }
+.update-bar[hidden] { display: none; }
+.update-dot { width: 8px; height: 8px; border-radius: 50%; background: #38d2eb; box-shadow: 0 0 10px #38d2eb; animation: updPulse 1.6s ease-in-out infinite; }
+.update-bar.ready { border-color: rgba(244, 196, 98, 0.6); color: #fef3c7; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 24px rgba(244, 196, 98, 0.25); }
+.update-bar.ready .update-dot { background: #f4c462; box-shadow: 0 0 10px #f4c462; }
+.update-bar button { border: 0; border-radius: 999px; padding: 6px 14px; font: inherit; font-weight: 700; cursor: pointer;
+  color: #1a1206; background: linear-gradient(180deg, #fde68a, #f4c462); }
+.update-bar button:hover { filter: brightness(1.08); }
+@keyframes updPulse { 0%, 100% { opacity: .45; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.1); } }

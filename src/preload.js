@@ -15,6 +15,9 @@ contextBridge.exposeInMainWorld('comet', {
   openLogs: () => ipcRenderer.invoke('open:logs'),
   openExternal: (url) => ipcRenderer.invoke('open:external', url),
   appInfo: () => ipcRenderer.invoke('app:info'),
+  updateState: () => ipcRenderer.invoke('app:updateState'),
+  installUpdate: () => ipcRenderer.invoke('app:installUpdate'),
+  onUpdate: (cb) => ipcRenderer.on('app:update', (_e, d) => cb(d)),
   admin: {
     status: () => ipcRenderer.invoke('admin:status'),
     login: (token) => ipcRenderer.invoke('admin:login', token),

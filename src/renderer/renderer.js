@@ -630,6 +630,30 @@
   $('play').addEventListener('click', play);
 
   api.onProgress(({ text, percent }) => setProgress(text, percent));
+  // อัปเดตรันเชอร์อัตโนมัติ
+  const updBar = document.getElementById('updateBar');
+  const updText = document.getElementById('updateText');
+  const updBtn = document.getElementById('updateBtn');
+  const showUpdate = (u) => {
+    if (!u) return;
+    updBar.hidden = false;
+    if (u.state === 'ready') {
+      updBar.classList.add('ready');
+      updText.textContent = `รันเชอร์เวอร์ชันใหม่ v${u.version} พร้อมแล้ว`;
+      updBtn.hidden = false;
+    } else {
+      updText.textContent = `กำลังโหลดรันเชอร์เวอร์ชันใหม่${u.version ? ` v${u.version}` : ''}${u.percent ? ` (${u.percent}%)` : ''}...`;
+    }
+  };
+  if (api.onUpdate) api.onUpdate(showUpdate);
+  if (api.updateState) api.updateState().then(showUpdate).catch(() => {});
+  updBtn.addEventListener('click', async () => {
+    updBtn.disabled = true;
+    const r = await api.installUpdate();
+    if (!r || !r.ok) { updBtn.disabled = false; if (typeof toast === 'function') toast((r && r.message) || 'อัปเดตไม่สำเร็จ'); }
+    else updText.textContent = 'กำลังติดตั้งอัปเดต รันเชอร์จะเปิดใหม่เอง...';
+  });
+
   api.onLaunchFailed(({ message }) => {
     busy = false;
     gameOpen = false;

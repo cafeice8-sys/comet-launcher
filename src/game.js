@@ -361,19 +361,24 @@ async function runWatched(task, stallMs, onStep) {
   let last = Date.now();
   let current = task.path || task.name || '';
   let timer;
+  const started = Date.now();
+  const report = () => {
+    if (onStep) onStep(current, task.total > 0 ? Math.min(1, task.progress / task.total) : null, Math.round((Date.now() - started) / 1000));
+  };
   const tick = (t) => {
     last = Date.now();
     if (t && (t.path || t.name)) current = t.path || t.name;
-    if (onStep) onStep(current, task.total > 0 ? Math.min(1, task.progress / task.total) : null);
+    report();
   };
   const stall = new Promise((_, rej) => {
     timer = setInterval(() => {
+      report(); // ให้หน้าจอเห็นว่ายังทำงานอยู่ (เวลาเดินทุกวินาที)
       if (Date.now() - last > stallMs) {
         clearInterval(timer);
         try { task.cancel(); } catch {}
         rej(new Error(`ติดตั้งค้างที่ขั้น "${forgeStepName(current)}" นานเกิน ${Math.round(stallMs / 60000)} นาที (${current})`));
       }
-    }, 5000);
+    }, 1000);
   });
   try {
     return await Promise.race([
@@ -462,7 +467,8 @@ async function installGame({ root, mc, loader = 'forge', loaderVersion = 'recomm
           try {
             if (typeof installer.installForgeTask === 'function') {
               const task = installer.installForgeTask({ mcversion: mc, version: forgeVer }, root, opts);
-              return await runWatched(task, 6 * 60 * 1000, (step, f) => onStage(`กำลังติดตั้ง Forge: ${forgeStepName(step)}${f != null ? ` (${Math.round(f * 100)}%)` : ''}...`, 0.62 + (f || 0) * 0.2));
+              const clock = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+              return await runWatched(task, 6 * 60 * 1000, (step, f, sec) => onStage(`กำลังติดตั้ง Forge${attempt > 1 ? ` (รอบ ${attempt})` : ''}: ${forgeStepName(step)} · ${clock(sec || 0)}`, 0.62 + (f || 0) * 0.2));
             }
             return await withTimeout(installer.installForge({ mcversion: mc, version: forgeVer }, root, opts), 20 * 60 * 1000, 'ติดตั้ง Forge นานเกิน 20 นาที');
           } catch (e) {

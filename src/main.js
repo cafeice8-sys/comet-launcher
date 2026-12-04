@@ -409,7 +409,8 @@ async function launchGame() {
     stage('กำลังตรวจสอบแพ็กมอดจากเซิร์ฟเวอร์...', 5);
     const { manifest } = await loadManifest();
     if (manifest.minLauncher && newerThan(manifest.minLauncher, app.getVersion())) {
-      throw new Error(`แพ็กนี้ต้องใช้รันเชอร์ v${manifest.minLauncher} ขึ้นไป ดาวน์โหลดรันเชอร์ใหม่ที่ https://github.com/${REPO}/releases/latest`);
+      if (updateReady) throw new Error(`แพ็กนี้ต้องใช้รันเชอร์ v${manifest.minLauncher} ขึ้นไป กดปุ่ม "รีสตาร์ตเพื่ออัปเดต" ด้านบนก่อน`);
+      throw new Error(`แพ็กนี้ต้องใช้รันเชอร์ v${manifest.minLauncher} ขึ้นไป รอรันเชอร์อัปเดตตัวเองสักครู่ หรือดาวน์โหลดใหม่ที่ https://github.com/${REPO}/releases/latest`);
     }
     const mods = await resolveMods(manifest);
     const broken = mods.filter(m => m.enabled && m.error);
@@ -807,6 +808,31 @@ ipcMain.handle('admin:publish', async (_e, payload) => {
   try { return await adminPublish(payload || {}); } catch (e) { log('admin publish error', String(e && (e.stack || e))); return { ok: false, message: friendlyGhError(e) }; }
 });
 
+// ---------- อัปเดตรันเชอร์อัตโนมัติ (จาก GitHub Releases) ----------
+let autoUpdater = null;
+let updateReady = null;
+function setupUpdater() {
+  try { ({ autoUpdater } = require('electron-updater')); } catch (e) { log('updater unavailable', String(e)); return; }
+  if (!app.isPackaged) return;
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.logger = { info: (m) => log('updater', String(m)), warn: (m) => log('updater warn', String(m)), error: (m) => log('updater error', String(m)), debug: () => {} };
+  autoUpdater.on('update-available', (i) => send('app:update', { state: 'downloading', version: i.version, percent: 0 }));
+  autoUpdater.on('download-progress', (p) => send('app:update', { state: 'downloading', percent: Math.round(p.percent || 0) }));
+  autoUpdater.on('update-downloaded', (i) => { updateReady = i.version; send('app:update', { state: 'ready', version: i.version }); });
+  autoUpdater.on('error', (e) => log('updater error', String(e && e.message || e)));
+  const check = () => autoUpdater.checkForUpdates().catch((e) => log('update check failed', String(e && e.message || e)));
+  setTimeout(check, 4000);
+  setInterval(check, 30 * 60 * 1000);
+}
+ipcMain.handle('app:updateState', () => (updateReady ? { state: 'ready', version: updateReady } : null));
+ipcMain.handle('app:installUpdate', () => {
+  if (!updateReady || !autoUpdater) return { ok: false, message: 'ยังไม่มีอัปเดต' };
+  if (gameRunning) return { ok: false, message: 'ปิดเกมก่อน แล้วค่อยกดอัปเดต' };
+  setImmediate(() => autoUpdater.quitAndInstall(true, true));
+  return { ok: true };
+});
+
 ipcMain.handle('app:info', () => ({
   tokenUrl: 'https://github.com/settings/personal-access-tokens/new',
   version: app.getVersion(), dataDir: dataDir(), repo: REPO,
@@ -849,6 +875,7 @@ if (!app.requestSingleInstanceLock()) {
   app.whenReady().then(() => {
     Menu.setApplicationMenu(null);
     createWindow();
+    setupUpdater();
   });
   app.on('window-all-closed', () => app.quit());
 }
