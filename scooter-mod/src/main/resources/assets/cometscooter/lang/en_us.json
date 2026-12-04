@@ -1,0 +1,9 @@
+{
+  "item.cometscooter.scooter": "E-Scooter",
+  "entity.cometscooter.scooter": "E-Scooter",
+  "tooltip.cometscooter.scooter.1": "Place it on the ground, right-click to stand on it",
+  "tooltip.cometscooter.scooter.2": "W go · S brake/reverse · A D steer · Shift get off",
+  "tooltip.cometscooter.scooter.3": "Dye: change the light colour · Shift + right-click: pick up",
+  "hud.cometscooter.speed": "⚡ %s km/h",
+  "hud.cometscooter.help": "W go · S brake/reverse · A D steer · Shift get off"
+}

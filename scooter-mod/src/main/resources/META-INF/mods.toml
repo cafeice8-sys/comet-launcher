@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="cometscooter"
+version="1.0.0"
+displayName="Comet Scooter"
+authors="Comet MC"
+description='''สกู๊ตเตอร์ไฟฟ้าแบบยืนขี่ ขับด้วย W A S D ไฟ LED เปลี่ยนสีได้ด้วยสีย้อม'''
+
+[[dependencies.cometscooter]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.cometscooter]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"

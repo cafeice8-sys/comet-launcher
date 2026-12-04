@@ -1,0 +1,9 @@
+{
+  "item.cometscooter.scooter": "สกู๊ตเตอร์ไฟฟ้า",
+  "entity.cometscooter.scooter": "สกู๊ตเตอร์ไฟฟ้า",
+  "tooltip.cometscooter.scooter.1": "วางบนพื้น แล้วคลิกขวาเพื่อขึ้นยืน",
+  "tooltip.cometscooter.scooter.2": "W เร่ง · S เบรก/ถอย · A D เลี้ยว · Shift ลง",
+  "tooltip.cometscooter.scooter.3": "ใช้สีย้อม: เปลี่ยนสีไฟ · Shift + คลิกขวา: เก็บใส่กระเป๋า",
+  "hud.cometscooter.speed": "⚡ %s km/h",
+  "hud.cometscooter.help": "W เร่ง · S เบรก/ถอย · A D เลี้ยว · Shift ลง"
+}
