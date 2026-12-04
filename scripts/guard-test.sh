@@ -45,6 +45,7 @@ for attempt in 1 2 3 4 5 6; do
   IDS=$(grep -ohE "ModID: [A-Za-z0-9_]+" "$T/plain/logs/latest.log" | awk '{print $2}' | sort -u | tr '\n' ' ')
   [ -z "$IDS" ] && break
   echo "client-only: $IDS"
+  echo "::notice title=attempt $attempt::client-only modids: $IDS"
   node "$WS/scripts/guard-test-prep.js" --exclude "$T/plain" "$T/locked" "$T/excluded" $IDS
 done
 run_server vault vault
@@ -57,6 +58,7 @@ P_DONE=$(grep -c 'Done (' "$T/plain/logs/latest.log" 2>/dev/null); V_DONE=$(grep
 LOCKED=$(ls "$T"/locked/*.cmx 2>/dev/null | wc -l)
 UNLOCK=$(grep -ohE "unlocked [0-9]+ protected" "$T/vault/logs/latest.log" | awk '{print $2}')
 echo "::notice title=guard test::locked=$LOCKED unlocked=${UNLOCK:-0} plain done=$P_DONE vault done=$V_DONE plainMods=$(wc -l < plain.txt) vaultMods=$(wc -l < vault.txt) excluded=$(ls "$T/excluded" 2>/dev/null | tr '\n' ' ')"
+echo "::notice title=mod lists::plain=[$(tr '\n' ' ' < plain.txt)] vault=[$(tr '\n' ' ' < vault.txt)] plainDir=[$(ls "$T/plain" | tr '\n' ' ')]"
 grep -h "CometGuard" "$T/vault/logs/latest.log" | head -3 | cut -c1-300 | while IFS= read -r l; do echo "::warning title=guard log::$l"; done
 MISSING=$(comm -23 plain.txt <(grep -v '^comet-guard' vault.txt))
 [ -n "$MISSING" ] && echo "::error title=guard::not loaded from vault: $(echo $MISSING)"
