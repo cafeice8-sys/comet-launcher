@@ -1,13 +1,13 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "host": "play.comet-mc.in.th",
-    "port": 25565
+    "host": "play.mcsv.me",
+    "port": 11827
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -698,6 +698,16 @@
       "sha1": "8f3476e21e553fd18637c5fce8339eb61a190b23",
       "size": 47030180,
       "assetId": 828179040,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "Daohang Menu (หน้าเมนู DAOHANG)",
+      "fileName": "daohangmenu-1.0.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/daohangmenu-1.0.0.jar",
+      "sha1": "bd1b1b57640c42448775ff6c96cc8764bbb1e104",
+      "size": 1543591,
+      "assetId": 830160606,
       "required": true,
       "category": "มอดบังคับ"
     }

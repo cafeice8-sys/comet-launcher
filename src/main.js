@@ -37,11 +37,18 @@ function writeJson(file, data) {
 const totalRamGb = () => Math.max(2, Math.floor(os.totalmem() / 1024 ** 3));
 function defaultSettings() {
   const gb = totalRamGb();
-  return { ram: gb >= 16 ? 6 : gb >= 8 ? 4 : 3, fullscreen: false, width: 1280, height: 720, autoJoin: true, optional: {} };
+  return { ram: gb >= 16 ? 6 : gb >= 8 ? 4 : 3, fullscreen: false, width: 1280, height: 720, autoJoin: false, optional: {} };
 }
 const settingsFile = () => path.join(dataDir(), 'settings.json');
 function getSettings() {
-  return { ...defaultSettings(), ...readJson(settingsFile(), {}) };
+  const saved = readJson(settingsFile(), {});
+  // v1.3: เกมมีหน้าเมนู DAOHANG ที่มีปุ่ม PLAY แล้ว ปิดการเข้าเซิร์ฟอัตโนมัติหนึ่งครั้ง (เปิดคืนได้ในหน้าตั้งค่า)
+  if ((saved.menuMigration || 0) < 1) {
+    saved.autoJoin = false;
+    saved.menuMigration = 1;
+    try { writeJson(settingsFile(), saved); } catch {}
+  }
+  return { ...defaultSettings(), ...saved };
 }
 function saveSettings(patch) {
   const next = { ...getSettings(), ...patch };

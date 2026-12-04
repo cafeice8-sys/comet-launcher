@@ -464,7 +464,7 @@ async function startGame({ root, versionId, javaPath, auth, ramGb = 4, window = 
     resolution: window.fullscreen ? { fullscreen: true } : { width: window.width || 1280, height: window.height || 720 },
     launcherName: 'comet-launcher',
     launcherBrand: 'comet-launcher',
-    ...(server && server.host ? { quickPlayMultiplayer: `${server.host}:${server.port || 25565}` } : {}),
+    extraMCArgs: server && server.host ? ['--quickPlayMultiplayer', `${server.host}:${server.port || 25565}`] : [],
     extraExecOption: { detached: false }
   });
 }
