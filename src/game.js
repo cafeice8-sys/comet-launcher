@@ -414,7 +414,11 @@ async function installGame({ root, mc, loader = 'forge', loaderVersion = 'recomm
           try {
             return await installer.installForge({ mcversion: mc, version: forgeVer }, root, { java: installJava });
           } catch (e) {
-            await fsp.rm(forgeLib, { recursive: true, force: true }); // ลบตัวติดตั้งที่อาจโหลดมาไม่ครบ แล้วลองใหม่
+            // ลบตัวติดตั้งเฉพาะเมื่อดูเหมือนไฟล์เสีย (ถ้าไฟล์ถูกล็อกอยู่ อย่าไปยุ่ง)
+            if (/zip|central directory|comment length|end of|checksum|sha1/i.test(String(e && e.message))) {
+              await new Promise(r => setTimeout(r, 1500));
+              await fsp.rm(forgeLib, { recursive: true, force: true }).catch(() => {});
+            }
             throw e;
           }
         }, onStage);
