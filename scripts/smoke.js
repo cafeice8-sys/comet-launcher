@@ -41,6 +41,16 @@ process.on('exit', (code) => { if (code) console.log(`::warning title=exit::code
     const r0 = await downloadAssetsDirect(path.join(root, 'assettest'), manifest.minecraft, meta0);
     console.log(`::notice title=backup assets::${JSON.stringify(r0)} in ${Math.round((Date.now() - t0) / 1000)}s`);
   }
+  // มอดที่อัปโหลดผ่านแอดมิน: โหลดทุกไฟล์แล้วตรวจ sha1 (ทดสอบตัวโหลดใน runtime ของ Electron)
+  {
+    const up = (manifest.mods || []).filter(m => m.url && m.sha1);
+    let ok = 0;
+    for (const m of up) {
+      await download(m.url, path.join(root, 'uptest', m.fileName), { sha1: m.sha1 });
+      ok++;
+    }
+    console.log(`::notice title=uploaded mods::${ok}/${up.length} verified (runtime: ${process.versions.electron ? 'electron ' + process.versions.electron : 'node ' + process.versions.node})`);
+  }
   // ไฟล์ตั้งค่า
   const ov = await syncOverrides(path.join(root, 'ovtest'), 'cafeice8-sys/comet-launcher');
   console.log(`::notice title=overrides::${JSON.stringify(ov)}`);

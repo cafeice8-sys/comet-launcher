@@ -86,23 +86,65 @@ async function download(url, dest, { onProgress, sha256, sha1, size } = {}) {
   const wantHash = String(sha256 || sha1 || '').toLowerCase();
   await fsp.mkdir(path.dirname(dest), { recursive: true });
   const tmp = `${dest}.part`;
-  const body = Readable.fromWeb(res.body);
-  body.on('data', (chunk) => {
-    got += chunk.length;
-    if (hash) hash.update(chunk);
-    if (onProgress) onProgress(got, total);
-  });
-  await pipeline(body, fs.createWriteStream(tmp));
-  if (total && got !== total) {
+  // อ่านทีละก้อนแล้วเขียนต่อท้ายไฟล์เองตามลำดับ (ไม่ใช้ stream ซ้อนกัน ซึ่งเคยทำให้ข้อมูลซ้ำใน Electron)
+  const fh = await fsp.open(tmp, 'w');
+  try {
+    const reader = res.body.getReader();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      const buf = Buffer.from(value.buffer, value.byteOffset, value.byteLength);
+      let off = 0;
+      while (off < buf.length) {
+        const { bytesWritten } = await fh.write(buf, off, buf.length - off);
+        off += bytesWritten;
+      }
+      got += buf.length;
+      if (hash) hash.update(buf);
+      if (onProgress) onProgress(got, total);
+    }
+  } finally {
+    await fh.close();
+  }
+  const onDisk = (await fsp.stat(tmp)).size;
+  if (onDisk !== got || (total && got !== total)) {
     await fsp.rm(tmp, { force: true });
-    throw new Error(`ไฟล์ดาวน์โหลดไม่ครบ (${got}/${total} bytes)`);
+    throw new Error(`ไฟล์ดาวน์โหลดไม่ครบ (${onDisk}/${total || got} bytes)`);
   }
   if (hash && hash.digest('hex') !== wantHash) {
     await fsp.rm(tmp, { force: true });
     throw new Error('ไฟล์ดาวน์โหลดเสีย (checksum ไม่ตรง)');
   }
+  if (/\.(jar|zip)$/i.test(dest) && !isValidZip(tmp)) {
+    await fsp.rm(tmp, { force: true });
+    throw new Error(`ไฟล์ ${path.basename(dest)} เสีย (zip ไม่สมบูรณ์)`);
+  }
   await fsp.rm(dest, { force: true });
   await fsp.rename(tmp, dest);
+}
+
+// ตรวจว่าไฟล์ .jar/.zip สมบูรณ์ (มี End of Central Directory ถูกต้องที่ท้ายไฟล์)
+function isValidZip(file) {
+  let fd;
+  try {
+    const stat = fs.statSync(file);
+    if (stat.size < 22) return false;
+    const len = Math.min(stat.size, 65557);
+    const buf = Buffer.alloc(len);
+    fd = fs.openSync(file, 'r');
+    fs.readSync(fd, buf, 0, len, stat.size - len);
+    for (let i = len - 22; i >= 0; i--) {
+      if (buf.readUInt32LE(i) === 0x06054b50) {
+        const commentLen = buf.readUInt16LE(i + 20);
+        return i + 22 + commentLen === len;
+      }
+    }
+    return false;
+  } catch {
+    return false;
+  } finally {
+    if (fd !== undefined) try { fs.closeSync(fd); } catch {}
+  }
 }
 
 function findJava(dir, exe) {
@@ -423,4 +465,4 @@ async function startGame({ root, versionId, javaPath, auth, ramGb = 4, window = 
   });
 }
 
-module.exports = { downloadAssetsDirect, installGame, startGame, ensureJava, resolveCurseForge, mapLimit, syncOverrides, findLocalJava17, javaMajor, download, resolveForgeVersion, loadXmcl, describeError };
+module.exports = { isValidZip, downloadAssetsDirect, installGame, startGame, ensureJava, resolveCurseForge, mapLimit, syncOverrides, findLocalJava17, javaMajor, download, resolveForgeVersion, loadXmcl, describeError };

@@ -39,7 +39,10 @@ jobs:
 
       - name: Smoke test (install Minecraft + mod loader)
         timeout-minutes: 25
-        run: node scripts/smoke.js
+        shell: bash
+        env:
+          ELECTRON_RUN_AS_NODE: '1'
+        run: npx electron scripts/smoke.js
 
       - name: Build installer
         run: npx electron-builder --win nsis --publish never

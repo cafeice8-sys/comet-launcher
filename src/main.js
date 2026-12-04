@@ -7,7 +7,7 @@ const os = require('os');
 const crypto = require('crypto');
 const { Readable } = require('stream');
 const { pipeline } = require('stream/promises');
-const { installGame, startGame, ensureJava, describeError, resolveCurseForge, mapLimit, syncOverrides, download: verifiedDownload } = require('./game');
+const { installGame, startGame, ensureJava, describeError, resolveCurseForge, mapLimit, syncOverrides, download: verifiedDownload, isValidZip } = require('./game');
 
 // ---------- ค่าตั้งต้น ----------
 const REPO = 'cafeice8-sys/comet-launcher';
@@ -217,10 +217,18 @@ async function fileMatches(file, m) {
   if (!fs.existsSync(file)) return false;
   if (m.sha1) return (await sha1Of(file)) === m.sha1;
   if (m.gitSha) return (await gitShaOf(file)) === m.gitSha;
-  return true;
+  return isValidZip(file);
 }
 
 async function syncMods(mods, progress) {
+  // ไฟล์ที่โหลดด้วยรันเชอร์เวอร์ชันก่อน 1.2.4 อาจเสียโดยไม่รู้ตัว ล้างทิ้งหนึ่งครั้งแล้วโหลดใหม่
+  const s = getSettings();
+  if ((s.downloadFix || 0) < 1) {
+    await fsp.rm(modsDir(), { recursive: true, force: true });
+    await fsp.rm(path.join(dataDir(), 'runtime'), { recursive: true, force: true });
+    saveSettings({ downloadFix: 1 });
+    log('cleared mods/runtime downloaded by older launcher');
+  }
   await fsp.mkdir(modsDir(), { recursive: true });
   const wanted = mods.filter(m => m.enabled && !m.error);
   const wantedNames = new Set(wanted.map(m => m.fileName));
