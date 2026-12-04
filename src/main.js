@@ -7,7 +7,9 @@ const os = require('os');
 const crypto = require('crypto');
 const { Readable } = require('stream');
 const { pipeline } = require('stream/promises');
+const net = require('net');
 const { installGame, startGame, ensureJava, describeError, resolveCurseForge, mapLimit, syncOverrides, download: verifiedDownload, isValidZip } = require('./game');
+const vault = require('./vault');
 
 // ---------- ค่าตั้งต้น ----------
 const REPO = 'cafeice8-sys/comet-launcher';
@@ -18,6 +20,9 @@ const UA = `comet-launcher/${app.getVersion()} (github.com/${REPO})`;
 const dataDir = () => app.getPath('userData');
 const gameRoot = () => path.join(dataDir(), 'minecraft');
 const modsDir = () => path.join(gameRoot(), 'mods');
+// มอดที่ล็อกไว้ เก็บแบบเข้ารหัส (.cmx) แยกจากโฟลเดอร์ mods — เปิดได้เฉพาะตอนเล่นผ่าน Comet Launcher
+const vaultDir = () => path.join(gameRoot(), '.comet', 'vault');
+const localPathOf = (m) => (m.protected ? path.join(vaultDir(), `${m.fileName}.cmx`) : path.join(modsDir(), m.fileName));
 const logFile = () => path.join(dataDir(), 'logs', 'latest-launch.log');
 
 let win = null;
@@ -181,9 +186,15 @@ async function resolveMods(manifest) {
     installed: fs.existsSync(path.join(modsDir(), m.fileName))
   }));
 
-  const listed = await mapLimit(manifest.mods || [], 8, async (m) => {
+  const vaultMods = (Array.isArray(manifest.vault) ? manifest.vault : []).filter(m => m && m.url && m.fileName).map(m => ({ ...m, protected: true }));
+  const entries = [...(manifest.mods || []), ...vaultMods];
+  // มอดระบบป้องกัน (ถอดรหัสมอดที่ล็อกตอนเปิดเกม) ต้องมีเมื่อแพ็กมีมอดที่ล็อก
+  if (vaultMods.length && manifest.guard && manifest.guard.url) {
+    entries.push({ name: 'Comet Guard (ระบบป้องกันมอด)', category: 'ระบบ', required: true, url: manifest.guard.url, fileName: manifest.guard.fileName, sha1: manifest.guard.sha1, size: manifest.guard.size });
+  }
+  const listed = await mapLimit(entries, 8, async (m) => {
     const key = m.curseforge ? `cf:${m.curseforge.projectID}:${m.curseforge.fileID}`
-      : m.modrinth ? `mr:${m.modrinth}${m.versionId ? '@' + m.versionId : ''}` : `url:${m.url}`;
+      : m.modrinth ? `mr:${m.modrinth}${m.versionId ? '@' + m.versionId : ''}` : m.protected ? `vault:${m.fileName}` : `url:${m.url}`;
     const base = { key, name: m.name || m.modrinth || '', category: m.category || (m.required !== false ? 'มอดบังคับ' : 'มอดเสริม'), required: m.required !== false };
     let file = null;
     try {
@@ -191,7 +202,7 @@ async function resolveMods(manifest) {
         file = cache[key] && cache[key].url ? cache[key] : { ...(await resolveCurseForge(m.curseforge.projectID, m.curseforge.fileID)), sha1: null, size: 0, version: '' };
       } else if (m.modrinth) file = await resolveModrinth(m, mc, loader);
       else if (m.url && /^https:\/\//.test(m.url)) {
-        file = { url: m.url, fileName: safeJarName(m.fileName || decodeURIComponent(m.url.split('?')[0].split('/').pop())), sha1: m.sha1 || null, size: m.size || 0, version: m.version || '' };
+        file = { url: m.url, fileName: safeJarName(m.fileName || decodeURIComponent(m.url.split('?')[0].split('/').pop())), sha1: m.sha1 || null, size: m.size || 0, version: m.version || '', protected: !!m.protected };
       } else throw new Error('ไม่มีลิงก์ดาวน์โหลด');
       if (!file.fileName) throw new Error('ชื่อไฟล์ไม่ใช่ .jar');
       cache[key] = file;
@@ -202,7 +213,8 @@ async function resolveMods(manifest) {
     }
     if (!base.name) base.name = prettyName(file.fileName || 'มอด');
     const enabled = base.required || settings.optional[key] !== false;
-    const installed = fs.existsSync(path.join(modsDir(), file.fileName));
+    file = { ...file, protected: !!m.protected };
+    const installed = fs.existsSync(localPathOf(file));
     return { ...base, ...file, enabled, installed };
   });
   writeJson(cacheFile, cache);
@@ -236,8 +248,10 @@ async function syncMods(mods, progress) {
     log('cleared mods downloaded by older launcher');
   }
   await fsp.mkdir(modsDir(), { recursive: true });
+  await fsp.mkdir(vaultDir(), { recursive: true });
   const wanted = mods.filter(m => m.enabled && !m.error);
-  const wantedNames = new Set(wanted.map(m => m.fileName));
+  const wantedNames = new Set(wanted.filter(m => !m.protected).map(m => m.fileName));
+  const wantedVault = new Set(wanted.filter(m => m.protected).map(m => `${m.fileName}.cmx`));
 
   // ลบไฟล์ที่ไม่อยู่ในแพ็กแล้ว (โฟลเดอร์ mods นี้รันเชอร์ดูแลเอง)
   for (const f of await fsp.readdir(modsDir())) {
@@ -246,10 +260,16 @@ async function syncMods(mods, progress) {
       log('removed mod', f);
     }
   }
+  for (const f of await fsp.readdir(vaultDir())) {
+    if (!wantedVault.has(f)) {
+      await fsp.rm(path.join(vaultDir(), f), { recursive: true, force: true });
+      log('removed protected mod', f);
+    }
+  }
 
   for (let i = 0; i < wanted.length; i++) {
     const m = wanted[i];
-    const dest = path.join(modsDir(), m.fileName);
+    const dest = localPathOf(m);
     if (await fileMatches(dest, m)) continue;
     progress(`กำลังดาวน์โหลดมอด (${i + 1}/${wanted.length}): ${m.name}`, (i / wanted.length));
     await verifiedDownload(m.url, dest, { onProgress: (got, total) => {
@@ -325,6 +345,44 @@ async function getLaunchAuth() {
   }
 }
 
+// ---------- ส่งกุญแจมอดที่ล็อกให้เกม (ผ่าน 127.0.0.1 ใช้ได้ครั้งเดียว) ----------
+function startKeyServer(key) {
+  const token = crypto.randomBytes(24).toString('hex');
+  return new Promise((resolve, reject) => {
+    let served = false;
+    const server = net.createServer((sock) => {
+      sock.setTimeout(10000, () => sock.destroy());
+      sock.on('error', () => {});
+      let buf = '';
+      sock.on('data', (d) => {
+        buf += d.toString('latin1');
+        if (buf.length > 200) return sock.destroy();
+        if (!buf.includes('\n')) return;
+        const t = Buffer.from(buf.split('\n')[0].trim(), 'latin1');
+        const ok = !served && t.length === token.length && crypto.timingSafeEqual(t, Buffer.from(token, 'latin1'));
+        if (!ok) return sock.destroy();
+        served = true;
+        sock.end(`${key.toString('base64')}\n`);
+        server.close();
+        log('vault key delivered to game');
+      });
+    });
+    const timer = setTimeout(() => server.close(), 10 * 60 * 1000);
+    server.on('close', () => clearTimeout(timer));
+    server.on('error', reject);
+    server.listen(0, '127.0.0.1', () => resolve({
+      env: { COMET_GUARD: `${server.address().port}:${token}` },
+      close: () => { try { server.close(); } catch {} }
+    }));
+  });
+}
+
+const newerThan = (a, b) => {
+  const pa = String(a).split('.').map(n => parseInt(n, 10) || 0), pb = String(b).split('.').map(n => parseInt(n, 10) || 0);
+  for (let i = 0; i < 3; i++) { if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) > (pb[i] || 0); }
+  return false;
+};
+
 // ---------- เปิดเกม ----------
 function send(channel, data) {
   if (win && !win.isDestroyed()) win.webContents.send(channel, data);
@@ -350,6 +408,9 @@ async function launchGame() {
     step = 'ตรวจแพ็กมอด';
     stage('กำลังตรวจสอบแพ็กมอดจากเซิร์ฟเวอร์...', 5);
     const { manifest } = await loadManifest();
+    if (manifest.minLauncher && newerThan(manifest.minLauncher, app.getVersion())) {
+      throw new Error(`แพ็กนี้ต้องใช้รันเชอร์ v${manifest.minLauncher} ขึ้นไป ดาวน์โหลดรันเชอร์ใหม่ที่ https://github.com/${REPO}/releases/latest`);
+    }
     const mods = await resolveMods(manifest);
     const broken = mods.filter(m => m.enabled && m.error);
     if (broken.length) throw new Error(`หาไฟล์มอดไม่เจอ: ${broken.map(m => m.name).join(', ')}`);
@@ -374,6 +435,16 @@ async function launchGame() {
     } catch (e) { log('overrides failed (ใช้ไฟล์เดิม)', describeError(e)); }
     step = 'เปิดเกม';
 
+    // มอดที่ล็อกไว้: เตรียมส่งกุญแจให้ comet-guard ในเกม
+    let keyServer = null;
+    const gameEnv = {};
+    if (mods.some(m => m.enabled && !m.error && m.protected)) {
+      const key = vault.loadKey();
+      if (!key) throw new Error('รันเชอร์ตัวนี้เปิดมอดที่ล็อกไว้ไม่ได้ ดาวน์โหลดรันเชอร์ตัวล่าสุดแล้วลองใหม่');
+      keyServer = await startKeyServer(key);
+      Object.assign(gameEnv, keyServer.env, { COMET_VAULT: vaultDir() });
+    }
+
     const s = getSettings();
     const srv = manifest.server;
     const mcAuth = {
@@ -385,9 +456,10 @@ async function launchGame() {
     const proc = await startGame({
       root: gameRoot(), versionId, javaPath, auth: mcAuth, ramGb: s.ram,
       window: { fullscreen: s.fullscreen, width: s.width, height: s.height },
-      server: s.autoJoin && srv && srv.host ? srv : null
-    });
-    if (!proc) throw new Error('เปิดเกมไม่สำเร็จ ดูรายละเอียดในไฟล์ log');
+      server: s.autoJoin && srv && srv.host ? srv : null,
+      env: gameEnv
+    }).catch((e) => { if (keyServer) keyServer.close(); throw e; });
+    if (!proc) { if (keyServer) keyServer.close(); throw new Error('เปิดเกมไม่สำเร็จ ดูรายละเอียดในไฟล์ log'); }
 
     let started = false;
     const onData = (d) => {
@@ -403,6 +475,7 @@ async function launchGame() {
     if (proc.stdout) proc.stdout.on('data', onData);
     if (proc.stderr) proc.stderr.on('data', onData);
     proc.on('error', (e) => {
+      if (keyServer) keyServer.close();
       log('process error', String(e));
       if (!gameStarted) {
         gameRunning = false;
@@ -412,6 +485,7 @@ async function launchGame() {
       }
     });
     proc.on('exit', (code) => {
+      if (keyServer) keyServer.close();
       log('game closed', code);
       gameRunning = false;
       send('game:state', { running: false, code, crashed: code !== 0 && code !== null });
@@ -465,6 +539,7 @@ ipcMain.handle('game:launch', () => launchGame());
 ipcMain.handle('game:repair', async () => {
   if (gameRunning) return { ok: false, message: 'ปิดเกมก่อน' };
   await fsp.rm(modsDir(), { recursive: true, force: true });
+  await fsp.rm(vaultDir(), { recursive: true, force: true });
   await fsp.rm(path.join(dataDir(), 'resolved-cache.json'), { force: true });
   await fsp.rm(path.join(dataDir(), 'runtime'), { recursive: true, force: true });
   const versionsDir = path.join(gameRoot(), 'versions');
@@ -537,6 +612,11 @@ async function adminLoad() {
     ...(Array.isArray(manifest.mods) ? manifest.mods : []).filter(m => m && m.url && m.fileName).map(m => ({
       source: 'release', fileName: m.fileName, url: m.url, sha1: m.sha1 || null, size: m.size || 0,
       assetId: m.assetId || null, required: m.required !== false, name: m.name || ''
+    })),
+    // มอดที่ล็อกไว้ (เข้ารหัส)
+    ...(Array.isArray(manifest.vault) ? manifest.vault : []).filter(m => m && m.url && m.fileName).map(m => ({
+      source: 'vault', fileName: m.fileName, url: m.url, sha1: m.sha1 || null, size: m.size || 0,
+      assetId: m.assetId || null, required: m.required !== false, name: m.name || ''
     }))
   ];
   // มอด CurseForge: หาชื่อไฟล์ (ใช้ cache เดียวกับฝั่งผู้เล่น)
@@ -596,8 +676,9 @@ async function uploadModAsset(release, fileName, buf) {
 // อัปโหลดมอดใหม่ไปที่ Releases แล้วรวมการเปลี่ยนแปลงอื่นเป็น commit เดียว
 async function adminPublish({ adds = [], deletes = [], moves = [], releaseDeletes = [], manifest }) {
   if (!manifest || typeof manifest !== 'object') throw new Error('ข้อมูลแพ็กไม่ครบ');
-  manifest = { ...manifest, mods: Array.isArray(manifest.mods) ? [...manifest.mods] : [] };
+  manifest = { ...manifest, mods: Array.isArray(manifest.mods) ? [...manifest.mods] : [], vault: Array.isArray(manifest.vault) ? [...manifest.vault] : [] };
   const changes = [];
+  const vaultKey = vault.loadKey();
 
   if (adds.length) {
     const release = await ensureModRelease();
@@ -608,13 +689,19 @@ async function adminPublish({ adds = [], deletes = [], moves = [], releaseDelete
       const buf = Buffer.from(new Uint8Array(a.data));
       if (buf.length > MAX_MOD_BYTES) throw new Error(`${fileName} ใหญ่เกิน 500 MB`);
       send('admin:progress', { text: `กำลังอัปโหลด ${fileName} (${i + 1}/${adds.length}, ${Math.round(buf.length / 1048576 * 10) / 10} MB)...` });
-      const asset = await uploadModAsset(release, fileName, buf);
-      manifest.mods.push({
+      // ล็อกมอด: เข้ารหัสก่อนอัปโหลด (ยกเว้นมอดระบบที่ Forge ต้องเห็นไฟล์จริง)
+      const reason = vaultKey && manifest.guard && manifest.guard.url ? vault.plainReason(buf) : 'ไม่มีระบบล็อก';
+      const lock = !reason;
+      const body = lock ? vault.encrypt(vaultKey, buf) : buf;
+      const asset = await uploadModAsset(release, lock ? `${fileName}.cmx` : fileName, body);
+      const entry = {
         name: prettyName(fileName), fileName, url: asset.browser_download_url,
-        sha1: crypto.createHash('sha1').update(buf).digest('hex'), size: buf.length, assetId: asset.id,
+        sha1: crypto.createHash('sha1').update(body).digest('hex'), size: body.length, assetId: asset.id,
         required: !!a.required, category: a.required ? 'มอดบังคับ' : 'มอดเสริม'
-      });
-      changes.push(`+ ${fileName}`);
+      };
+      (lock ? manifest.vault : manifest.mods).push(entry);
+      if (!lock) log('publish without lock', fileName, reason);
+      changes.push(`+ ${fileName}${lock ? ' (ล็อก)' : ''}`);
     }
   }
 
@@ -636,6 +723,7 @@ async function adminPublish({ adds = [], deletes = [], moves = [], releaseDelete
     changes.push(`- ${path.posix.basename(p)}`);
   }
   if (releaseDeletes.length) changes.push(`- ${releaseDeletes.length} ไฟล์ใน Releases`);
+  if (!manifest.vault.length) delete manifest.vault;
   tree.push({ path: 'modpack/manifest.json', mode: '100644', type: 'blob', content: `${JSON.stringify(manifest, null, 2)}\n` });
 
   send('admin:progress', { text: 'กำลังเผยแพร่อัปเดต...' });

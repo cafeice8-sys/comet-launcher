@@ -400,6 +400,7 @@
       const nameLine = el('div', 'file-cell', m.fileName);
       nameTd.append(nameLine);
       if (m.source === 'curseforge') nameTd.append(el('span', 'lbl opt', 'CurseForge'));
+      if (m.source === 'vault') nameTd.append(el('span', 'lbl opt', '🔒 ล็อก'));
       if (m.isNew) nameTd.append(el('span', 'lbl new', 'ใหม่'));
       else if (m.data) nameTd.append(el('span', 'lbl new', 'ไฟล์ใหม่ทับของเดิม'));
 
@@ -517,17 +518,17 @@
     if (meta.discord && !/^https:\/\//.test(meta.discord)) { toast('ลิงก์ Discord ต้องขึ้นต้นด้วย https://'); return false; }
     if (meta.memberPage && !/^https:\/\//.test(meta.memberPage)) { toast('ลิงก์หน้าสมาชิกต้องขึ้นต้นด้วย https://'); return false; }
 
-    const adds = [], deletes = [], moves = [], releaseDeletes = [], keepRelease = [], keepCurseforge = [];
+    const adds = [], deletes = [], moves = [], releaseDeletes = [], keepRelease = [], keepCurseforge = [], keepVault = [];
     for (const m of adminDraft.mods) {
       if (m.source === 'curseforge') {
         if (!m.removed) keepCurseforge.push({ ...(m.name ? { name: m.name } : {}), curseforge: { projectID: m.projectID, fileID: m.fileID }, required: m.required });
         continue;
       }
-      if (m.source === 'release') {
+      if (m.source === 'release' || m.source === 'vault') {
         if ((m.removed || m.data) && m.assetId) releaseDeletes.push(m.assetId);
         if (m.removed) continue;
         if (m.data) adds.push({ fileName: m.fileName, required: m.required, data: m.data });
-        else keepRelease.push({
+        else (m.source === 'vault' ? keepVault : keepRelease).push({
           name: m.name || m.fileName.replace(/\.jar$/i, ''), fileName: m.fileName, url: m.url, sha1: m.sha1, size: m.size,
           assetId: m.assetId, required: m.required, category: m.required ? 'มอดบังคับ' : 'มอดเสริม'
         });
@@ -551,7 +552,8 @@
       server: { ...(base.server || {}), host: meta.host, port: meta.port },
       discord: meta.discord,
       memberPage: meta.memberPage,
-      mods: [...otherMods, ...keepCurseforge, ...keepRelease]
+      mods: [...otherMods, ...keepCurseforge, ...keepRelease],
+      vault: keepVault
     };
 
     publishing = true;

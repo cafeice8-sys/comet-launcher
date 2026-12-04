@@ -449,7 +449,7 @@ async function installGame({ root, mc, loader = 'forge', loaderVersion = 'recomm
 }
 
 /** เปิดเกม คืน ChildProcess */
-async function startGame({ root, versionId, javaPath, auth, ramGb = 4, window = {}, server = null }) {
+async function startGame({ root, versionId, javaPath, auth, ramGb = 4, window = {}, server = null, env = null }) {
   const { core } = await loadXmcl();
   return core.launch({
     gamePath: root,
@@ -465,7 +465,7 @@ async function startGame({ root, versionId, javaPath, auth, ramGb = 4, window = 
     launcherName: 'comet-launcher',
     launcherBrand: 'comet-launcher',
     extraMCArgs: server && server.host ? ['--quickPlayMultiplayer', `${server.host}:${server.port || 25565}`] : [],
-    extraExecOption: { detached: false }
+    extraExecOption: env && Object.keys(env).length ? { detached: false, env: { ...process.env, ...env } } : { detached: false }
   });
 }
 

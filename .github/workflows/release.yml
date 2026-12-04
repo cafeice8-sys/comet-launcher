@@ -7,6 +7,11 @@ on:
       - 'modpack/**'
       - 'menu-mod/**'
       - '.github/workflows/menu-mod.yml'
+      - 'guard-mod/**'
+      - '.github/workflows/guard-mod.yml'
+      - '.github/workflows/protect-mods.yml'
+      - 'scripts/guard-*'
+      - 'scripts/protect-mods.js'
       - '**.md'
   workflow_dispatch:
 
@@ -45,6 +50,12 @@ jobs:
         env:
           ELECTRON_RUN_AS_NODE: '1'
         run: npx electron scripts/smoke.js
+
+      - name: Embed mod lock key
+        shell: bash
+        env:
+          COMET_MOD_SECRET: ${{ secrets.COMET_MOD_SECRET }}
+        run: node scripts/gen-vault-key.js
 
       - name: Build installer
         run: npx electron-builder --win nsis --publish never
