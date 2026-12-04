@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.7",
+  "version": "1.1.8",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -693,11 +693,11 @@
     },
     {
       "name": "Daohang Menu (หน้าเมนู DAOHANG)",
-      "fileName": "daohangmenu-1.1.1.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/daohangmenu-1.1.1.jar",
-      "sha1": "b08aaf4e073e883e94b5b94d06323f7d5d5f0f95",
-      "size": 2699383,
-      "assetId": 831148024,
+      "fileName": "daohangmenu-1.1.2.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/daohangmenu-1.1.2.jar",
+      "sha1": "4034dd2a8836bbcc38bf19e50a1e434c4e264e97",
+      "size": 2699353,
+      "assetId": 831306592,
       "required": true,
       "category": "มอดบังคับ"
     },
