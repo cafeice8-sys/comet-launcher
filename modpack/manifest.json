@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -612,16 +612,6 @@
       "category": "มอดบังคับ"
     },
     {
-      "name": "warpgate 1.0.0",
-      "fileName": "warpgate-1.0.0.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7t7xrq-warpgate-1.0.0.jar",
-      "sha1": "c022c1ac692295adfbade581c3a8bc0fcd36fae3",
-      "size": 107676,
-      "assetId": 828178070,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
       "name": "teamswitch 1.3.0",
       "fileName": "teamswitch-1.3.0.jar",
       "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7t7z0d-teamswitch-1.3.0.jar",
@@ -708,6 +698,26 @@
       "sha1": "b08aaf4e073e883e94b5b94d06323f7d5d5f0f95",
       "size": 2699383,
       "assetId": 831148024,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "oculus mc1.19.2 1.6.9a",
+      "fileName": "oculus-mc1.19.2-1.6.9a.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx8qp3ih-oculus-mc1.19.2-1.6.9a.jar",
+      "sha1": "be4e14cb03ba5c931f8b73323ee8893ff5a2dd4b",
+      "size": 3503720,
+      "assetId": 831272501,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "warpgate 1.0.2",
+      "fileName": "warpgate-1.0.2.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx8qp5ju-warpgate-1.0.2.jar",
+      "sha1": "b0981b132dac258b52d1d26d2a907fa7d64393eb",
+      "size": 118731,
+      "assetId": 831272700,
       "required": true,
       "category": "มอดบังคับ"
     }
