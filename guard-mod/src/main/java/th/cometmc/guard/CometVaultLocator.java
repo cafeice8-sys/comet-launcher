@@ -94,7 +94,8 @@ public class CometVaultLocator extends AbstractJarFileModLocator {
         String guard = System.getenv("COMET_GUARD");
         if (guard == null || !guard.contains(":")) return null;
         int sep = guard.indexOf(':');
-        try (Socket socket = new Socket(InetAddress.getLoopbackAddress(), Integer.parseInt(guard.substring(0, sep)))) {
+        // ต้องเป็น 127.0.0.1 ตรง ๆ (Minecraft ตั้ง preferIPv6Addresses=system ทำให้ loopback อาจกลายเป็น ::1)
+        try (Socket socket = new Socket(InetAddress.getByAddress(new byte[] {127, 0, 0, 1}), Integer.parseInt(guard.substring(0, sep)))) {
             socket.setSoTimeout(10000);
             OutputStream os = socket.getOutputStream();
             os.write((guard.substring(sep + 1) + "\n").getBytes(StandardCharsets.US_ASCII));
