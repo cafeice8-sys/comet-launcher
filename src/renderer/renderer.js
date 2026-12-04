@@ -114,15 +114,8 @@
     $('pack-mc').textContent = `Minecraft ${pack.minecraft} • ${({ forge: 'Forge', fabric: 'Fabric' })[pack.loader] || pack.loader}`;
     if (pack.news) $('news').textContent = pack.news;
 
-    const ip = $('ip-btn');
-    if (pack.server && pack.server.host) {
-      const addr = pack.server.port && pack.server.port !== 25565 ? `${pack.server.host}:${pack.server.port}` : pack.server.host;
-      ip.textContent = `IP: ${addr}`;
-      ip.hidden = false;
-      ip.onclick = async () => {
-        try { await navigator.clipboard.writeText(addr); toast(`คัดลอก IP "${addr}" แล้ว`); } catch { toast(addr); }
-      };
-    }
+    // ไม่แสดง IP เซิร์ฟในรันเชอร์ (เข้าเซิร์ฟผ่านปุ่ม PLAY ในเกมแทน)
+    $('ip-btn').hidden = true;
     $('members-btn').hidden = !pack.memberPage;
     $('discord-btn').hidden = !pack.discord;
 
