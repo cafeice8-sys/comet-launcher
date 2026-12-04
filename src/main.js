@@ -225,9 +225,8 @@ async function syncMods(mods, progress) {
   const s = getSettings();
   if ((s.downloadFix || 0) < 1) {
     await fsp.rm(modsDir(), { recursive: true, force: true });
-    await fsp.rm(path.join(dataDir(), 'runtime'), { recursive: true, force: true });
     saveSettings({ downloadFix: 1 });
-    log('cleared mods/runtime downloaded by older launcher');
+    log('cleared mods downloaded by older launcher');
   }
   await fsp.mkdir(modsDir(), { recursive: true });
   const wanted = mods.filter(m => m.enabled && !m.error);
@@ -396,7 +395,15 @@ async function launchGame() {
     };
     if (proc.stdout) proc.stdout.on('data', onData);
     if (proc.stderr) proc.stderr.on('data', onData);
-    proc.on('error', (e) => log('process error', String(e)));
+    proc.on('error', (e) => {
+      log('process error', String(e));
+      if (!gameStarted) {
+        gameRunning = false;
+        // Java หายหรือเสีย: ให้ติดตั้งใหม่รอบหน้า
+        if (String(e && e.code) === 'ENOENT') fs.rmSync(path.join(dataDir(), 'runtime', 'java17', '.comet-ready'), { force: true });
+        send('launch:failed', { message: `[เปิดเกม] ${String((e && e.message) || e)} (กดเข้าเล่นอีกครั้ง)` });
+      }
+    });
     proc.on('exit', (code) => {
       log('game closed', code);
       gameRunning = false;
