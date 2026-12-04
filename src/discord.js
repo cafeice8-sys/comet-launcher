@@ -27,7 +27,7 @@ function authorize(cfg, parent) {
   })}`;
   return new Promise((resolve, reject) => {
     const w = new BrowserWindow({
-      width: 520, height: 780, parent: parent || undefined, modal: !!parent, show: true, autoHideMenuBar: true,
+      width: 1000, height: 740, minWidth: 940, parent: parent || undefined, modal: !!parent, show: true, autoHideMenuBar: true,
       title: 'เข้าสู่ระบบด้วย Discord', backgroundColor: '#1e1f22',
       webPreferences: { partition: 'persist:discord', contextIsolation: true, nodeIntegration: false, sandbox: true }
     });
