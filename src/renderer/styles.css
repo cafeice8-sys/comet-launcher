@@ -263,3 +263,31 @@ tr.removed td { opacity: .45; text-decoration: line-through; }
   color: #1a1206; background: linear-gradient(180deg, #fde68a, #f4c462); }
 .update-bar button:hover { filter: brightness(1.08); }
 @keyframes updPulse { 0%, 100% { opacity: .45; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.1); } }
+
+/* ---------- Discord ---------- */
+.dc-gate { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 40%, rgba(88, 101, 242, 0.22), rgba(3, 7, 17, 0.92) 60%); backdrop-filter: blur(8px); }
+.dc-gate[hidden] { display: none; }
+.dc-card { width: min(420px, 90vw); padding: 34px 32px 26px; border-radius: 22px; text-align: center;
+  background: rgba(14, 18, 34, 0.94); border: 1px solid rgba(124, 135, 255, 0.35); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(88, 101, 242, 0.18); }
+.dc-logo { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 20px; display: flex; align-items: center; justify-content: center;
+  background: #5865f2; box-shadow: 0 0 28px rgba(88, 101, 242, 0.55); }
+.dc-logo svg { width: 36px; height: 36px; }
+.dc-card h2 { margin: 0 0 8px; font-size: 22px; color: #fff; }
+.dc-card p { margin: 0 0 18px; color: #b9c2e4; font-size: 14px; line-height: 1.6; }
+.dc-btn { width: 100%; padding: 13px 18px; border: 0; border-radius: 12px; font: inherit; font-weight: 700; font-size: 15px; color: #fff; cursor: pointer;
+  background: #5865f2; box-shadow: 0 8px 22px rgba(88, 101, 242, 0.4); transition: filter .15s, transform .15s; }
+.dc-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.dc-btn:disabled { opacity: .6; cursor: default; transform: none; }
+.dc-row { display: flex; justify-content: center; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
+.dc-link { background: none; border: 0; color: #a5b4fc; font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.dc-link[hidden] { display: none; }
+.dc-user { display: flex; align-items: center; justify-content: center; gap: 10px; margin: -4px 0 16px; color: #e0e7ff; font-weight: 600; }
+.dc-user[hidden] { display: none; }
+.dc-user img, .acct-dc img { width: 32px; height: 32px; border-radius: 50%; }
+.acct-dc { display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; border-radius: 999px; margin-right: 8px;
+  background: rgba(88, 101, 242, 0.16); border: 1px solid rgba(124, 135, 255, 0.35); color: #e0e7ff; font-size: 12px; font-weight: 600; cursor: pointer; }
+.acct-dc img { width: 26px; height: 26px; }
+.acct-dc.bad { border-color: rgba(248, 113, 113, 0.5); background: rgba(248, 113, 113, 0.12); }
+.btn-dc { margin-right: 8px; padding: 8px 14px; border: 0; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 700; color: #fff; background: #5865f2; cursor: pointer; }
+.account { display: flex; align-items: center; }

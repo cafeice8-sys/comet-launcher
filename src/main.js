@@ -1,5 +1,5 @@
 // Comet Launcher — โปรเซสหลัก (ดาวน์โหลด Java/Fabric/มอด, ล็อกอิน Microsoft, เปิดเกม)
-const { app, BrowserWindow, ipcMain, shell, safeStorage, Menu } = require('electron');
+const { app, BrowserWindow, ipcMain, shell, safeStorage, Menu, session } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const fsp = fs.promises;
@@ -10,6 +10,7 @@ const { pipeline } = require('stream/promises');
 const net = require('net');
 const { installGame, startGame, ensureJava, describeError, resolveCurseForge, mapLimit, syncOverrides, download: verifiedDownload, isValidZip } = require('./game');
 const vault = require('./vault');
+const discord = require('./discord');
 const { checkModJar } = require('./modcheck');
 
 // ---------- ค่าตั้งต้น ----------
@@ -284,6 +285,50 @@ async function syncMods(mods, progress) {
   }
 }
 
+// ---------- บัญชี Discord (ต้องอยู่ในดิสเซิร์ฟถึงจะเล่นได้) ----------
+const discordFile = () => path.join(dataDir(), 'discord.json');
+async function discordStatus({ fresh = false, manifest = null } = {}) {
+  const m = manifest || (await loadManifest()).manifest;
+  const cfg = discord.configOf(m);
+  const invite = /^https:\/\//.test(m.discord || '') ? m.discord : '';
+  if (!cfg) return { enabled: false };
+  const base = { enabled: true, required: cfg.required, invite };
+  const saved = readJson(discordFile(), null);
+  if (!saved || !saved.token) return { ...base, loggedIn: false, ok: false, reason: 'เข้าสู่ระบบด้วย Discord ก่อนเล่น' };
+  if (!saved.expiresAt || saved.expiresAt < Date.now()) return { ...base, loggedIn: false, ok: false, user: saved.user, reason: 'การเข้าสู่ระบบ Discord หมดอายุ กดเข้าสู่ระบบใหม่' };
+  if (!fresh && saved.checkedAt && Date.now() - saved.checkedAt < 10 * 60 * 1000 && saved.guildId === cfg.guildId) {
+    return { ...base, loggedIn: true, ok: !!saved.ok, user: saved.user, reason: saved.reason || '' };
+  }
+  let token;
+  try { token = decryptStr(saved.token); } catch { token = null; }
+  if (!token) return { ...base, loggedIn: false, ok: false, reason: 'เข้าสู่ระบบด้วย Discord ก่อนเล่น' };
+  let r;
+  try { r = await discord.verify(cfg, token); } catch (e) {
+    // เน็ตมีปัญหา: ใช้ผลล่าสุดที่เคยผ่าน (ไม่เกิน 1 วัน)
+    if (saved.ok && saved.checkedAt && Date.now() - saved.checkedAt < 24 * 3600 * 1000) return { ...base, loggedIn: true, ok: true, user: saved.user };
+    return { ...base, loggedIn: true, ok: false, user: saved.user, reason: `เช็ก Discord ไม่สำเร็จ: ${e.message}` };
+  }
+  if (r.expired) { fs.rmSync(discordFile(), { force: true }); return { ...base, loggedIn: false, ok: false, user: saved.user, reason: r.reason }; }
+  writeJson(discordFile(), { ...saved, user: r.user || saved.user, ok: r.ok, reason: r.reason || '', checkedAt: Date.now(), guildId: cfg.guildId });
+  return { ...base, loggedIn: true, ok: r.ok, user: r.user || saved.user, reason: r.reason || '', notMember: !!r.notMember };
+}
+async function discordLogin() {
+  const { manifest } = await loadManifest();
+  const cfg = discord.configOf(manifest);
+  if (!cfg) return { ok: false, message: 'แอดมินยังไม่ได้ตั้งค่าเข้าสู่ระบบด้วย Discord' };
+  const { token, expiresAt } = await discord.authorize(cfg, win);
+  writeJson(discordFile(), { token: encryptStr(token), expiresAt, checkedAt: 0 });
+  log('discord login ok');
+  return { ok: true, ...(await discordStatus({ fresh: true, manifest })) };
+}
+ipcMain.handle('discord:status', async () => { try { return await discordStatus(); } catch (e) { return { enabled: false, error: String(e.message || e) }; } });
+ipcMain.handle('discord:login', async () => { try { return await discordLogin(); } catch (e) { return { ok: false, message: String(e.message || e) }; } });
+ipcMain.handle('discord:logout', async () => {
+  fs.rmSync(discordFile(), { force: true });
+  try { await session.fromPartition('persist:discord').clearStorageData(); } catch {}
+  try { return await discordStatus(); } catch { return { enabled: true, loggedIn: false }; }
+});
+
 // ---------- บัญชี Microsoft ----------
 const authFile = () => path.join(dataDir(), 'auth.json');
 let msmcModule = null;
@@ -402,6 +447,18 @@ async function launchGame() {
     fs.writeFileSync(logFile(), '');
     log('launcher', app.getVersion(), os.platform(), os.release());
 
+    step = 'บัญชี Discord';
+    {
+      const { manifest: m0 } = await loadManifest();
+      const dcfg = discord.configOf(m0);
+      if (dcfg && dcfg.required) {
+        stage('กำลังตรวจสอบบัญชี Discord...', 1);
+        const st = await discordStatus({ fresh: true, manifest: m0 });
+        if (!st.ok) throw new Error(st.reason || 'เข้าสู่ระบบด้วย Discord ก่อนเล่น');
+        log('discord ok', st.user && st.user.id);
+      }
+    }
+
     step = 'บัญชี Microsoft';
     stage('กำลังยืนยันบัญชี Microsoft...', 2);
     const authorization = await getLaunchAuth();
@@ -517,7 +574,8 @@ ipcMain.handle('pack:load', async () => {
         name: manifest.pack || 'Comet Official Pack', version: manifest.version || '', minecraft: manifest.minecraft || '1.20.1',
         loader: manifest.loader || 'forge', server: manifest.server || null, news: manifest.news || '',
         memberPage: /^https:\/\//.test(manifest.memberPage || '') ? manifest.memberPage : '',
-        discord: /^https:\/\//.test(manifest.discord || '') ? manifest.discord : ''
+        discord: /^https:\/\//.test(manifest.discord || '') ? manifest.discord : '',
+        discordAuth: discord.configOf(manifest) ? { required: discord.configOf(manifest).required } : null
       },
       mods
     };

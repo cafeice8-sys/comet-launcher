@@ -9,6 +9,11 @@ contextBridge.exposeInMainWorld('comet', {
   authStatus: () => ipcRenderer.invoke('auth:status'),
   login: () => ipcRenderer.invoke('auth:login'),
   logout: () => ipcRenderer.invoke('auth:logout'),
+  discord: {
+    status: () => ipcRenderer.invoke('discord:status'),
+    login: () => ipcRenderer.invoke('discord:login'),
+    logout: () => ipcRenderer.invoke('discord:logout')
+  },
   launch: () => ipcRenderer.invoke('game:launch'),
   repair: () => ipcRenderer.invoke('game:repair'),
   openGameFolder: () => ipcRenderer.invoke('open:gameFolder'),

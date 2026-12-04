@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cdn.discordapp.com; connect-src 'none'">
   <title>Comet Launcher</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Prompt:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
@@ -187,6 +187,13 @@
               </div>
               <label class="field"><span>ลิงก์ Discord (https://...)</span><input type="text" id="m-discord" spellcheck="false"></label>
               <label class="field"><span>ลิงก์หน้าสมาชิก (https://...)</span><input type="text" id="m-member" spellcheck="false"></label>
+              <div class="muted tiny" style="margin-top:10px">เข้าสู่ระบบด้วย Discord (เว้นว่าง = ปิด)</div>
+              <div class="two">
+                <label class="field"><span>Discord Client ID</span><input type="text" id="m-dc-client" spellcheck="false" placeholder="ตัวเลข 17-20 หลัก"></label>
+                <label class="field"><span>Server ID ของดิส</span><input type="text" id="m-dc-guild" spellcheck="false" placeholder="ตัวเลข 17-20 หลัก"></label>
+              </div>
+              <label class="field"><span>Role ID ที่เล่นได้ (คั่นด้วย , — เว้นว่าง = สมาชิกทุกคน)</span><input type="text" id="m-dc-roles" spellcheck="false"></label>
+              <label class="check" style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="m-dc-required"> <span>บังคับเข้าสู่ระบบ Discord ก่อนเล่น</span></label>
             </div>
           </div>
         </div>
@@ -230,6 +237,22 @@
         <button class="publish" id="admin-publish">เผยแพร่อัปเดต (Push Update)</button>
       </div>
     </footer>
+  </div>
+
+  <!-- ประตูเข้าสู่ระบบ Discord -->
+  <div class="dc-gate" id="dcGate" hidden>
+    <div class="dc-card">
+      <div class="dc-logo"><svg viewBox="0 0 24 24" fill="#fff"><path d="M20.32 4.37A19.8 19.8 0 0 0 15.4 2.85a.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-1.99a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.1c.36.7.77 1.36 1.23 1.99a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.09-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42Z"/></svg></div>
+      <h2>เข้าสู่ระบบด้วย Discord</h2>
+      <p id="dcGateText">เซิร์ฟนี้สำหรับสมาชิกดิสเซิร์ฟ Comet MC — เข้าสู่ระบบด้วย Discord เพื่อเริ่มเล่น</p>
+      <div class="dc-user" id="dcGateUser" hidden></div>
+      <button class="dc-btn" id="dcGateLogin">เข้าสู่ระบบด้วย Discord</button>
+      <div class="dc-row">
+        <button class="dc-link" id="dcGateInvite" hidden>เข้าดิสเซิร์ฟ</button>
+        <button class="dc-link" id="dcGateRetry" hidden>ตรวจอีกครั้ง</button>
+        <button class="dc-link" id="dcGateSwitch" hidden>ใช้บัญชีอื่น</button>
+      </div>
+    </div>
   </div>
 
   <div class="update-bar" id="updateBar" hidden>

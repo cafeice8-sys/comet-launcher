@@ -51,9 +51,72 @@
   }));
 
   // ---------- บัญชี ----------
+  // ---------- Discord ----------
+  let dc = { enabled: false };
+  function renderDiscordChip(box) {
+    if (!dc.enabled) return;
+    if (dc.loggedIn && dc.user) {
+      const chip = el('div', `acct-dc${dc.ok ? '' : ' bad'}`);
+      const img = document.createElement('img');
+      img.src = dc.user.avatar; img.alt = '';
+      chip.append(img, el('span', '', dc.user.name));
+      chip.title = dc.ok ? 'Discord • กดเพื่อตรวจสถานะอีกครั้ง' : (dc.reason || '');
+      chip.addEventListener('click', () => refreshDiscord(true));
+      box.append(chip);
+    } else {
+      const b = el('button', 'btn-dc', 'เข้าสู่ระบบ Discord');
+      b.addEventListener('click', doDiscordLogin);
+      box.append(b);
+    }
+  }
+  function renderDiscordGate() {
+    const gate = $('dcGate');
+    const block = dc.enabled && dc.required && !dc.ok;
+    gate.hidden = !block;
+    if (!block) return;
+    $('dcGateText').textContent = dc.reason || 'เซิร์ฟนี้สำหรับสมาชิกดิสเซิร์ฟ — เข้าสู่ระบบด้วย Discord เพื่อเริ่มเล่น';
+    const u = $('dcGateUser');
+    u.replaceChildren();
+    if (dc.loggedIn && dc.user) {
+      const img = document.createElement('img');
+      img.src = dc.user.avatar; img.alt = '';
+      u.append(img, el('span', '', dc.user.name));
+      u.hidden = false;
+    } else u.hidden = true;
+    $('dcGateLogin').hidden = !!dc.loggedIn;
+    $('dcGateRetry').hidden = !dc.loggedIn;
+    $('dcGateSwitch').hidden = !dc.loggedIn;
+    $('dcGateInvite').hidden = !dc.invite;
+  }
+  async function refreshDiscord(showToast) {
+    try { dc = await api.discord.status(); } catch { dc = { enabled: false }; }
+    renderAccount();
+    renderDiscordGate();
+    if (showToast && dc.enabled) toast(dc.ok ? `Discord: ${dc.user ? dc.user.name : ''} ✓` : (dc.reason || 'ยังเข้าเล่นไม่ได้'));
+  }
+  async function doDiscordLogin() {
+    const btn = $('dcGateLogin');
+    btn.disabled = true;
+    btn.textContent = 'กำลังเปิดหน้าต่าง Discord...';
+    const r = await api.discord.login();
+    btn.disabled = false;
+    btn.textContent = 'เข้าสู่ระบบด้วย Discord';
+    if (r && r.ok) {
+      dc = r;
+      renderAccount();
+      renderDiscordGate();
+      toast(dc.ok ? `ยินดีต้อนรับ ${dc.user ? dc.user.name : ''}!` : (dc.reason || ''));
+    } else toast((r && r.message) || 'เข้าสู่ระบบ Discord ไม่สำเร็จ');
+  }
+  $('dcGateLogin').addEventListener('click', doDiscordLogin);
+  $('dcGateRetry').addEventListener('click', () => refreshDiscord(true));
+  $('dcGateInvite').addEventListener('click', () => { if (dc.invite) api.openExternal(dc.invite); });
+  $('dcGateSwitch').addEventListener('click', async () => { dc = await api.discord.logout(); renderAccount(); renderDiscordGate(); });
+
   function renderAccount() {
     const box = $('account');
     box.replaceChildren();
+    renderDiscordChip(box);
     if (!auth.loggedIn) {
       const b = el('button', 'btn-login', 'เข้าสู่ระบบ Microsoft');
       b.addEventListener('click', doLogin);
@@ -335,6 +398,11 @@
     $('m-port').value = (m.server && m.server.port) || 25565;
     $('m-discord').value = m.discord || '';
     $('m-member').value = m.memberPage || '';
+    const da = m.discordAuth || {};
+    $('m-dc-client').value = da.clientId || '';
+    $('m-dc-guild').value = da.guildId || '';
+    $('m-dc-roles').value = (da.roles || []).join(', ');
+    $('m-dc-required').checked = da.clientId ? da.required !== false : true;
     renderAdmin();
   }
 
@@ -344,14 +412,22 @@
       host: $('m-host').value.trim(),
       port: Number($('m-port').value) || 25565,
       discord: $('m-discord').value.trim(),
-      memberPage: $('m-member').value.trim()
+      memberPage: $('m-member').value.trim(),
+      dcClient: $('m-dc-client').value.trim(),
+      dcGuild: $('m-dc-guild').value.trim(),
+      dcRoles: $('m-dc-roles').value.split(/[\s,]+/).filter(Boolean),
+      dcRequired: $('m-dc-required').checked
     };
+  }
+  function discordAuthOf(f) {
+    return f.dcClient && f.dcGuild ? { clientId: f.dcClient, guildId: f.dcGuild, roles: f.dcRoles, required: f.dcRequired } : null;
   }
   function metaChanged() {
     if (!adminLive) return false;
     const m = adminLive.manifest, f = metaFromForm();
     return f.news !== (m.news || '') || f.host !== ((m.server && m.server.host) || '') || f.port !== ((m.server && Number(m.server.port)) || 25565)
-      || f.discord !== (m.discord || '') || f.memberPage !== (m.memberPage || '');
+      || f.discord !== (m.discord || '') || f.memberPage !== (m.memberPage || '')
+      || JSON.stringify(discordAuthOf(f)) !== JSON.stringify(m.discordAuth && m.discordAuth.clientId ? { clientId: m.discordAuth.clientId, guildId: m.discordAuth.guildId, roles: m.discordAuth.roles || [], required: m.discordAuth.required !== false } : null);
   }
   function isDirty() {
     if (!adminDraft) return false;
@@ -486,7 +562,8 @@
   $('jar-input').addEventListener('change', (e) => { addJarFiles(e.target.files); e.target.value = ''; });
   window.addEventListener('dragover', (e) => e.preventDefault());
   window.addEventListener('drop', (e) => e.preventDefault());
-  ['m-news', 'm-host', 'm-port', 'm-discord', 'm-member'].forEach(id => $(id).addEventListener('input', renderAdminDock));
+  ['m-news', 'm-host', 'm-port', 'm-discord', 'm-member', 'm-dc-client', 'm-dc-guild', 'm-dc-roles', 'm-dc-required'].forEach(id => $(id).addEventListener('input', renderAdminDock));
+  $('m-dc-required').addEventListener('change', renderAdminDock);
 
   $('admin-reload').addEventListener('click', async () => {
     if (isDirty()) { toast('ยกเลิกการแก้ไขก่อน แล้วค่อยโหลดใหม่'); return; }
@@ -510,6 +587,8 @@
     const meta = metaFromForm();
     if (meta.discord && !/^https:\/\//.test(meta.discord)) { toast('ลิงก์ Discord ต้องขึ้นต้นด้วย https://'); return false; }
     if (meta.memberPage && !/^https:\/\//.test(meta.memberPage)) { toast('ลิงก์หน้าสมาชิกต้องขึ้นต้นด้วย https://'); return false; }
+    if ((meta.dcClient || meta.dcGuild) && !(/^\d{15,22}$/.test(meta.dcClient) && /^\d{15,22}$/.test(meta.dcGuild))) { toast('Discord Client ID และ Server ID ต้องเป็นตัวเลขทั้งคู่'); return false; }
+    if (meta.dcRoles.some(r => !/^\d{15,22}$/.test(r))) { toast('Role ID ต้องเป็นตัวเลข'); return false; }
 
     const adds = [], deletes = [], moves = [], releaseDeletes = [], keepRelease = [], keepCurseforge = [], keepVault = [];
     for (const m of adminDraft.mods) {
@@ -545,6 +624,7 @@
       server: { ...(base.server || {}), host: meta.host, port: meta.port },
       discord: meta.discord,
       memberPage: meta.memberPage,
+      discordAuth: discordAuthOf(meta) || undefined,
       mods: [...otherMods, ...keepCurseforge, ...keepRelease],
       vault: keepVault
     };
@@ -616,6 +696,7 @@
       }
       setProgress(r.message || 'เปิดเกมไม่สำเร็จ', 0);
       toast(r.message || 'เปิดเกมไม่สำเร็จ');
+      if (/Discord|ดิส/.test(r.message || '')) refreshDiscord(false);
       return;
     }
     loadPack();
@@ -654,6 +735,7 @@
     playTitle('▶ เข้าเล่นเกม');
     setProgress(message, 0);
     toast(message);
+    if (/Discord|ดิส/.test(message || '')) refreshDiscord(false);
   });
   api.onGameState((s) => {
     if (s.running) {
@@ -726,5 +808,6 @@
     renderAccount();
     renderSettings();
     await loadPack();
+    await refreshDiscord(false);
   })();
 }
