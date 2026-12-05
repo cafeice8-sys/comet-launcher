@@ -2,7 +2,9 @@ package th.cometmc.daohangmenu;
 
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraftforge.client.event.ScreenEvent;
@@ -13,9 +15,14 @@ import java.util.List;
 public final class ClientHooks {
     private ClientHooks() {}
 
-    /** แทนหน้า Title Screen ของเกมด้วยหน้า DAOHANG */
+    /**
+     * แทนหน้า Title Screen ของเกมด้วยหน้า DAOHANG
+     * และแทนหน้า "Play Multiplayer" (รายชื่อเซิร์ฟ / Direct Connection / Add Server) ด้วยหน้า DAOHANG เช่นกัน
+     * — เกมเปิดหน้านี้เองตอนกด Disconnect หรือโดนเตะออกจากเซิร์ฟ
+     */
     public static void onScreenOpening(ScreenEvent.Opening event) {
-        if (event.getNewScreen() instanceof TitleScreen) {
+        Screen next = event.getNewScreen();
+        if (next instanceof TitleScreen || next instanceof JoinMultiplayerScreen) {
             event.setNewScreen(new DaohangTitleScreen());
         }
     }
