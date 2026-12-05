@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.15",
+  "version": "1.1.16",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -616,16 +616,6 @@
       "sha1": "def26bb0161c378a3187c228fe7d72159fc02765",
       "size": 10823,
       "assetId": 828177991,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "nexiafestival 1.20.1 1.1.0 (1)",
-      "fileName": "nexiafestival-1.20.1-1.1.0 (1).jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7t8410-nexiafestival-1.20.1-1.1.0__1_.jar",
-      "sha1": "c643108798ba5eba8a6e3dcbec244c000ad36f86",
-      "size": 751449,
-      "assetId": 828178679,
       "required": true,
       "category": "มอดบังคับ"
     },
