@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.8",
+  "version": "1.1.9",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -602,6 +602,14 @@
       "required": true
     },
     {
+      "name": "Oculus (shaders) 1.20.1-1.8.0",
+      "curseforge": {
+        "projectID": 581495,
+        "fileID": 6020952
+      },
+      "required": true
+    },
+    {
       "name": "daohang 1.0.0",
       "fileName": "daohang-1.0.0.jar",
       "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7t7wrm-daohang-1.0.0.jar",
@@ -712,12 +720,94 @@
       "category": "มอดบังคับ"
     },
     {
-      "curseforge": {
-        "projectID": 581495,
-        "fileID": 6020952
-      },
+      "name": "dd curtains forge 1.20.1 1.0.6",
+      "fileName": "dd_curtains-forge-1.20.1-1.0.6.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxay8s5g-dd_curtains-forge-1.20.1-1.0.6.jar",
+      "sha1": "032bfa62dd2729407d62af4b9267e72ba9e52660",
+      "size": 4815522,
+      "assetId": 838388045,
       "required": true,
-      "name": "Oculus (shaders) 1.20.1-1.8.0"
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "teamswitch 1.4.2",
+      "fileName": "teamswitch-1.4.2.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxay8unv-teamswitch-1.4.2.jar",
+      "sha1": "cdf55ae19dea4e191c50f99d610fdd2cc4439898",
+      "size": 75791,
+      "assetId": 838388180,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "daohang shabu 1.2.0",
+      "fileName": "daohang-shabu-1.2.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxay8vuu-daohang-shabu-1.2.0.jar",
+      "sha1": "0ca9433c1ab12133e234f4876a137a1e63bc496a",
+      "size": 162073,
+      "assetId": 838388229,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "daohanggame 1.0.0",
+      "fileName": "daohanggame-1.0.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxay8x8x-daohanggame-1.0.0.jar",
+      "sha1": "c50efdd9d1ac62b4e99eb9e27968e5fe651cd19f",
+      "size": 237180,
+      "assetId": 838388306,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "dao hang Team 3.9.2",
+      "fileName": "dao hang Team 3.9.2.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxay8xw7-dao_hang_Team_3.9.2.jar",
+      "sha1": "27ba00875ad7d0b67e7c06fc8e10da728cf27e41",
+      "size": 6147165,
+      "assetId": 838388362,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "daohang woo 1.20.1 1.0.0",
+      "fileName": "daohang-woo-1.20.1-1.0.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxay907i-daohang-woo-1.20.1-1.0.0.jar",
+      "sha1": "44329b99d57f2a68e508ec701edabb83468ae941",
+      "size": 30516,
+      "assetId": 838388472,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "mcef forge 2.1.6 1.20.1",
+      "fileName": "mcef-forge-2.1.6-1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxay90tz-mcef-forge-2.1.6-1.20.1.jar",
+      "sha1": "6d9fa1433d509be242d1d74282d02a0fbebde110",
+      "size": 218417,
+      "assetId": 838388520,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "plasmovoice forge 1.20.1 2.1.17   Copy (3)",
+      "fileName": "plasmovoice-forge-1.20.1-2.1.17 - Copy (3).jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxay92bu-plasmovoice-forge-1.20.1-2.1.17_-_Copy__3_.jar",
+      "sha1": "fe20735a263a94c3d60dcaae00faac227550f5e8",
+      "size": 12351692,
+      "assetId": 838388592,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "plasmovoice forge 1.20.1 2.1.17   Copy",
+      "fileName": "plasmovoice-forge-1.20.1-2.1.17 - Copy.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxay9464-plasmovoice-forge-1.20.1-2.1.17_-_Copy.jar",
+      "sha1": "fe20735a263a94c3d60dcaae00faac227550f5e8",
+      "size": 12351692,
+      "assetId": 838388739,
+      "required": true,
+      "category": "มอดบังคับ"
     }
   ]
 }
