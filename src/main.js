@@ -44,7 +44,7 @@ function writeJson(file, data) {
 const totalRamGb = () => Math.max(2, Math.floor(os.totalmem() / 1024 ** 3));
 function defaultSettings() {
   const gb = totalRamGb();
-  return { ram: gb >= 16 ? 6 : gb >= 8 ? 4 : 3, fullscreen: false, width: 1280, height: 720, autoJoin: false, optional: {} };
+  return { ram: gb >= 16 ? 6 : gb >= 8 ? 4 : 3, fullscreen: false, width: 1280, height: 720, autoJoin: false, hideOnPlay: true, optional: {} };
 }
 const settingsFile = () => path.join(dataDir(), 'settings.json');
 function getSettings() {
@@ -431,6 +431,7 @@ const newerThan = (a, b) => {
 
 // ---------- เปิดเกม ----------
 function send(channel, data) {
+  if (channel === 'launch:failed' && win && !win.isDestroyed() && !win.isVisible()) win.show();
   if (win && !win.isDestroyed()) win.webContents.send(channel, data);
 }
 function stage(text, percent) {
@@ -528,7 +529,8 @@ async function launchGame() {
         gameStarted = true;
         stage('เปิด Minecraft แล้ว! ขอให้สนุกกับการผจญภัย', 100);
         send('game:state', { running: true });
-        if (win && !win.isDestroyed()) win.minimize();
+        // ซ่อนรันเชอร์ระหว่างเล่น (กลับมาเองตอนปิดเกม)
+        if (win && !win.isDestroyed()) { if (getSettings().hideOnPlay !== false) win.hide(); else win.minimize(); }
       }
     };
     if (proc.stdout) proc.stdout.on('data', onData);
@@ -548,7 +550,7 @@ async function launchGame() {
       log('game closed', code);
       gameRunning = false;
       send('game:state', { running: false, code, crashed: code !== 0 && code !== null });
-      if (win && !win.isDestroyed()) { win.restore(); win.focus(); }
+      if (win && !win.isDestroyed()) { win.show(); if (win.isMinimized()) win.restore(); win.focus(); }
     });
 
     stage('กำลังเปิด Minecraft...', 96);
@@ -954,7 +956,7 @@ process.on('unhandledRejection', (e) => onFatal('unhandledRejection', e));
 if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
-  app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
+  app.on('second-instance', () => { if (win) { win.show(); if (win.isMinimized()) win.restore(); win.focus(); } });
   app.whenReady().then(() => {
     Menu.setApplicationMenu(null);
     createWindow();

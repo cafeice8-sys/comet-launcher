@@ -291,3 +291,16 @@ tr.removed td { opacity: .45; text-decoration: line-through; }
 .acct-dc.bad { border-color: rgba(248, 113, 113, 0.5); background: rgba(248, 113, 113, 0.12); }
 .btn-dc { margin-right: 8px; padding: 8px 14px; border: 0; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 700; color: #fff; background: #5865f2; cursor: pointer; }
 .account { display: flex; align-items: center; }
+
+/* ค้นหามอด */
+.mod-search { position: relative; display: flex; align-items: center; min-width: 260px; }
+.mod-search svg { position: absolute; left: 11px; width: 16px; height: 16px; color: #67e8f9; pointer-events: none; }
+.mod-search input { width: 100%; padding: 8px 74px 8px 34px; border-radius: 12px; font: inherit; font-size: 13px; color: #E2E8F0;
+  background: rgba(13, 21, 40, .8); border: 1px solid rgba(0, 229, 255, .25); outline: none; transition: .2s; }
+.mod-search input:focus { border-color: rgba(0, 229, 255, .7); box-shadow: 0 0 0 3px rgba(0, 229, 255, .12); }
+.mod-search input::-webkit-search-cancel-button { filter: invert(1) hue-rotate(160deg); cursor: pointer; }
+.mod-search-count { position: absolute; right: 30px; font-size: 11px; color: #94a3b8; pointer-events: none; }
+.mod-filter { cursor: pointer; }
+.mod-filter option { background: #0b1426; }
+.mod mark { background: rgba(0, 229, 255, .28); color: #fff; border-radius: 3px; padding: 0 1px; }
+.mod[hidden], .empty[hidden] { display: none !important; }

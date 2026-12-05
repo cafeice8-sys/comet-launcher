@@ -76,11 +76,23 @@
             <p class="muted">มอดบังคับจะโหลดให้ทุกคน มอดเสริมเปิด/ปิดเองได้ในเครื่องนี้</p>
           </div>
           <div class="row-actions">
+            <div class="mod-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+              <input type="search" id="mod-search" placeholder="ค้นหามอด... (Ctrl+F)" spellcheck="false" autocomplete="off">
+              <span class="mod-search-count" id="mod-search-count"></span>
+            </div>
+            <select class="ghost mod-filter" id="mod-filter">
+              <option value="all">ทั้งหมด</option>
+              <option value="req">บังคับ</option>
+              <option value="opt">มอดเสริม</option>
+              <option value="issue">มีปัญหา/รอโหลด</option>
+            </select>
             <button class="ghost" id="refresh-btn">ตรวจอัปเดต</button>
             <button class="ghost admin-only" id="upload-btn">+ เพิ่มมอด (แอดมิน)</button>
           </div>
         </div>
         <div class="grid" id="mod-grid"></div>
+        <div class="empty" id="mod-search-empty" hidden>ไม่เจอมอดที่ค้นหา ลองพิมพ์คำอื่น</div>
       </section>
 
       <!-- ตั้งค่า -->
@@ -105,6 +117,10 @@
             <label class="toggle">
               <input type="checkbox" id="auto-join">
               <span>เข้าเซิร์ฟเวอร์อัตโนมัติเมื่อเปิดเกม</span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="hide-on-play">
+              <span>ซ่อนรันเชอร์ระหว่างเล่น (กลับมาเองเมื่อปิดเกม)</span>
             </label>
           </div>
 

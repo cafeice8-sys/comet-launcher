@@ -245,9 +245,55 @@
         foot.append(del);
       }
       card.append(top, el('div', 'mini-file', m.error ? m.error : (m.fileName || '')), foot);
+      card.dataset.search = normSearch([m.name, m.fileName, m.category, m.version].filter(Boolean).join(' '));
+      card.dataset.kind = m.error || (m.enabled && !m.installed) ? 'issue' : m.required ? 'req' : 'opt';
+      card.dataset.name = m.name || '';
       grid.append(card);
     });
+    applyModSearch();
   }
+
+  // ---------- ค้นหามอด ----------
+  const normSearch = (t) => String(t || '').toLowerCase().replace(/[-_+.\[\]()]+/g, ' ').replace(/\s+/g, ' ').trim();
+  function applyModSearch() {
+    const q = normSearch($('mod-search').value);
+    const words = q ? q.split(' ') : [];
+    const kind = $('mod-filter').value;
+    const cards = [...$('mod-grid').querySelectorAll('.mod')];
+    let shown = 0;
+    for (const c of cards) {
+      const okText = words.every(w => c.dataset.search.includes(w));
+      const okKind = kind === 'all' || c.dataset.kind === kind;
+      c.hidden = !(okText && okKind);
+      const nameEl = c.querySelector('.mod-name');
+      if (nameEl) {
+        const name = c.dataset.name;
+        nameEl.replaceChildren();
+        const first = words.find(w => name.toLowerCase().includes(w));
+        if (first && !c.hidden) {
+          const i = name.toLowerCase().indexOf(first);
+          const mk = document.createElement('mark');
+          mk.textContent = name.slice(i, i + first.length);
+          nameEl.append(name.slice(0, i), mk, name.slice(i + first.length));
+        } else nameEl.textContent = name;
+      }
+      if (!c.hidden) shown++;
+    }
+    const filtered = words.length || kind !== 'all';
+    $('mod-search-count').textContent = filtered ? `${shown}/${cards.length}` : '';
+    $('mod-search-empty').hidden = !(filtered && cards.length && !shown);
+  }
+  $('mod-search').addEventListener('input', applyModSearch);
+  $('mod-filter').addEventListener('change', applyModSearch);
+  $('mod-search').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.target.value = ''; applyModSearch(); } });
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
+      e.preventDefault();
+      showTab('mods');
+      $('mod-search').focus();
+      $('mod-search').select();
+    }
+  });
   function label(m) {
     if (m.error) return el('span', 'lbl err', 'หาไฟล์ไม่เจอ');
     if (m.enabled && !m.installed) return el('span', 'lbl new', 'รอดาวน์โหลด');
@@ -264,6 +310,7 @@
     $('screen').value = settings.fullscreen ? 'fullscreen' : `${settings.width}x${settings.height}`;
     if (!$('screen').value) $('screen').value = '1280x720';
     $('auto-join').checked = !!settings.autoJoin;
+    $('hide-on-play').checked = settings.hideOnPlay !== false;
   }
   $('ram').addEventListener('input', (e) => { $('ram-value').textContent = `${Number(e.target.value).toFixed(1)} GB`; });
   $('ram').addEventListener('change', async (e) => {
@@ -276,6 +323,7 @@
     settings = await api.saveSettings(patch);
   });
   $('auto-join').addEventListener('change', async (e) => { settings = await api.saveSettings({ autoJoin: e.target.checked }); });
+  $('hide-on-play').addEventListener('change', async (e) => { settings = await api.saveSettings({ hideOnPlay: e.target.checked }); });
   $('folder-btn').addEventListener('click', () => api.openGameFolder());
   $('logs-btn').addEventListener('click', () => api.openLogs());
 

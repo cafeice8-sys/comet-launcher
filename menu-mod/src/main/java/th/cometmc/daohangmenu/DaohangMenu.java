@@ -14,6 +14,7 @@ public class DaohangMenu {
         if (FMLEnvironment.dist == Dist.CLIENT) {
             MinecraftForge.EVENT_BUS.addListener(ClientHooks::onScreenOpening);
             MinecraftForge.EVENT_BUS.addListener(ClientHooks::onScreenInit);
+            MinecraftForge.EVENT_BUS.addListener(WindowFit::onClientTick);
         }
     }
 }
