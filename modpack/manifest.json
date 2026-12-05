@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.9",
+  "version": "1.1.10",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -636,16 +636,6 @@
       "sha1": "211b06adfc4df65d1e74673c2351030639cb2c61",
       "size": 46953,
       "assetId": 828178280,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "nexiaphone forge 1.20.1 1.5.2",
-      "fileName": "nexiaphone-forge-1.20.1-1.5.2.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7t81cl-nexiaphone-forge-1.20.1-1.5.2.jar",
-      "sha1": "53a7b7e2fed9c70ef77d3c6ed4fc292d647806e5",
-      "size": 2014107,
-      "assetId": 828178376,
       "required": true,
       "category": "มอดบังคับ"
     },
