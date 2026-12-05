@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.14",
+  "version": "1.1.15",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -616,16 +616,6 @@
       "sha1": "def26bb0161c378a3187c228fe7d72159fc02765",
       "size": 10823,
       "assetId": 828177991,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "nexiaoptimize forge 1.20.1 0.2.4 keyfix (1)",
-      "fileName": "nexiaoptimize-forge-1.20.1-0.2.4-keyfix (1).jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7t82tv-nexiaoptimize-forge-1.20.1-0.2.4-keyfix__1_.jar",
-      "sha1": "3ba477cad55db7057a1092b1b8749a491cabc4de",
-      "size": 623604,
-      "assetId": 828178506,
       "required": true,
       "category": "มอดบังคับ"
     },
