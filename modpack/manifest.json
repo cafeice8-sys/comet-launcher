@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.16",
+  "version": "1.1.17",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -756,6 +756,26 @@
       "sha1": "e06c86ef4a91fe5473b1f8eb1fd8a0597a6f163b",
       "size": 6144537,
       "assetId": 838469438,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "worldedit mod 7.2.15",
+      "fileName": "worldedit-mod-7.2.15.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxbtp9de-worldedit-mod-7.2.15.jar",
+      "sha1": "9c52765ca56f917ef8cbafc20e9a4f45c346508f",
+      "size": 5825402,
+      "assetId": 840864616,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "WI Zoom 1.5 MC1.20.1 Forge",
+      "fileName": "WI-Zoom-1.5-MC1.20.1-Forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxbtpaid-WI-Zoom-1.5-MC1.20.1-Forge.jar",
+      "sha1": "de100712cf2b7187a23f5cd726b93e576592979b",
+      "size": 141897,
+      "assetId": 840864722,
       "required": true,
       "category": "มอดบังคับ"
     }
