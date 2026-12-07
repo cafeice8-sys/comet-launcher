@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.18",
+  "version": "1.1.19",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -806,6 +806,16 @@
       "sha1": "cfd851ffd2c3b451a96a19207dc6e084c1dfec73",
       "size": 555625,
       "assetId": 846513808,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "copycats 3.0.10 mc.1.20.1 forge",
+      "fileName": "copycats-3.0.10+mc.1.20.1-forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxdj9322-copycats-3.0.10%2Bmc.1.20.1-forge.jar",
+      "sha1": "939d4ca4ac42b93c05a5fb92e629fb8cff060dc9",
+      "size": 2003713,
+      "assetId": 846597530,
       "required": true,
       "category": "มอดบังคับ"
     }
