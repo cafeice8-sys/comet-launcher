@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.17",
+  "version": "1.1.18",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -776,6 +776,36 @@
       "sha1": "de100712cf2b7187a23f5cd726b93e576592979b",
       "size": 141897,
       "assetId": 840864722,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "Camerapture 1.10.12 mc1.20.1 forge",
+      "fileName": "Camerapture-1.10.12+mc1.20.1-forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxdifke3-Camerapture-1.10.12%2Bmc1.20.1-forge.jar",
+      "sha1": "32be993335016cd0ed02573c580b8f094240b311",
+      "size": 2157918,
+      "assetId": 846513596,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "appliedenergistics2 19.2.20",
+      "fileName": "appliedenergistics2-19.2.20.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxdiflaw-appliedenergistics2-19.2.20.jar",
+      "sha1": "6ea9ea3e1c036a1f036173f3f38d4f7badaf1d28",
+      "size": 8242323,
+      "assetId": 846513675,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "simplylight 1.20.1 1.4.6 build.50",
+      "fileName": "simplylight-1.20.1-1.4.6-build.50.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxdifn5i-simplylight-1.20.1-1.4.6-build.50.jar",
+      "sha1": "cfd851ffd2c3b451a96a19207dc6e084c1dfec73",
+      "size": 555625,
+      "assetId": 846513808,
       "required": true,
       "category": "มอดบังคับ"
     }
