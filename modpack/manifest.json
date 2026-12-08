@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.28",
+  "version": "1.1.29",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -856,6 +856,16 @@
       "sha1": "2f65edcf4faed33979d5dec81597b472abf17325",
       "size": 873714,
       "assetId": 849784179,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "fusion 1.3.17 forge mc1.20.1",
+      "fileName": "fusion-1.3.17-forge-mc1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxeinnkp-fusion-1.3.17-forge-mc1.20.1.jar",
+      "sha1": "b39e99583d30acf9fabf72b74915c052094ff3ad",
+      "size": 1158543,
+      "assetId": 849791569,
       "required": true,
       "category": "มอดบังคับ"
     }
