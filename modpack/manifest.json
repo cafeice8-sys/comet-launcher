@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.24",
+  "version": "1.1.25",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -846,6 +846,16 @@
       "sha1": "f80f9eed728966adcfbcc848633e789645057281",
       "size": 206584,
       "assetId": 849747482,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "supermartijn642corelib 1.1.27 forge mc1.20.1",
+      "fileName": "supermartijn642corelib-1.1.27-forge-mc1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxeibtos-supermartijn642corelib-1.1.27-forge-mc1.20.1.jar",
+      "sha1": "e2218c2f3381f395149f40a72aa8598a3c6f70e6",
+      "size": 783485,
+      "assetId": 849761075,
       "required": true,
       "category": "มอดบังคับ"
     }
