@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.30",
+  "version": "1.1.31",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -806,16 +806,6 @@
       "sha1": "939d4ca4ac42b93c05a5fb92e629fb8cff060dc9",
       "size": 2003713,
       "assetId": 846597530,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "plasmovoice forge 1.20.1 2.1.13",
-      "fileName": "plasmovoice-forge-1.20.1-2.1.13.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxei0nbk-plasmovoice-forge-1.20.1-2.1.13.jar",
-      "sha1": "1c9e872e8873bc8bbcf84166beaeb0259dda10e3",
-      "size": 12299890,
-      "assetId": 849728760,
       "required": true,
       "category": "มอดบังคับ"
     },
