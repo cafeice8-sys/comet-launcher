@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.22",
+  "version": "1.1.23",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -846,6 +846,16 @@
       "sha1": "816c1bb15c3686f67143dabced87bd4811cc43d2",
       "size": 1016666,
       "assetId": 849734761,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "supermartijn642configlib 1.1.8 forge mc1.20",
+      "fileName": "supermartijn642configlib-1.1.8-forge-mc1.20.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxei6szf-supermartijn642configlib-1.1.8-forge-mc1.20.jar",
+      "sha1": "f80f9eed728966adcfbcc848633e789645057281",
+      "size": 206584,
+      "assetId": 849747482,
       "required": true,
       "category": "มอดบังคับ"
     }
