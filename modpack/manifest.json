@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.25",
+  "version": "1.1.26",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -826,16 +826,6 @@
       "sha1": "1c9e872e8873bc8bbcf84166beaeb0259dda10e3",
       "size": 12299890,
       "assetId": 849728760,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "continuity 3.0.0 1.20.1.forge",
-      "fileName": "continuity-3.0.0+1.20.1.forge.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxei2kjm-continuity-3.0.0%2B1.20.1.forge.jar",
-      "sha1": "816c1bb15c3686f67143dabced87bd4811cc43d2",
-      "size": 1016666,
-      "assetId": 849734761,
       "required": true,
       "category": "มอดบังคับ"
     },
