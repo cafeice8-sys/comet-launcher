@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.32",
+  "version": "1.1.33",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -563,13 +563,6 @@
       "curseforge": {
         "projectID": 1038103,
         "fileID": 7088013
-      },
-      "required": true
-    },
-    {
-      "curseforge": {
-        "projectID": 467028,
-        "fileID": 8890188
       },
       "required": true
     },
