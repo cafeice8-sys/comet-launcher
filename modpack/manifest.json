@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.36",
+  "version": "1.1.37",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -869,6 +869,16 @@
       "sha1": "bffc5f4d6ae0a906222990c9d0fa8a632b2aa8ed",
       "size": 2463633,
       "assetId": 855604314,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "letsdo furniture forge 1.0.4",
+      "fileName": "letsdo-furniture-forge-1.0.4.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxg6x4s0-letsdo-furniture-forge-1.0.4.jar",
+      "sha1": "272cdaa252b23888ad7fae6959bdfe89317a35bd",
+      "size": 2816299,
+      "assetId": 855611896,
       "required": true,
       "category": "มอดบังคับ"
     }
