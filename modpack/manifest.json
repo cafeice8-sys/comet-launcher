@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.37",
+  "version": "1.1.38",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -879,6 +879,16 @@
       "sha1": "272cdaa252b23888ad7fae6959bdfe89317a35bd",
       "size": 2816299,
       "assetId": 855611896,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "movingelevators 1.4.13 forge mc1.20.1",
+      "fileName": "movingelevators-1.4.13-forge-mc1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxg7b98g-movingelevators-1.4.13-forge-mc1.20.1.jar",
+      "sha1": "b277264ee1e6db4e681593b45ef8fbe4cffe8b97",
+      "size": 332184,
+      "assetId": 855653526,
       "required": true,
       "category": "มอดบังคับ"
     }
