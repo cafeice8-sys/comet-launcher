@@ -14,15 +14,24 @@ if (secret.length < 12) {
   if (needsKey) { console.log(`::error title=ยังไม่ได้ตั้งรหัสลับ::${msg}`); process.exit(1); }
   console.log(`::warning title=ระบบล็อกมอดยังไม่เปิด::${msg}`);
   try { fs.rmSync(path.join(__dirname, '..', 'src', 'vault-key.js'), { force: true }); } catch {}
+  try { fs.rmSync(path.join(__dirname, '..', 'src', 'obf-key.js'), { force: true }); } catch {}
   process.exit(0);
 }
-const key = deriveKey(secret);
-const mask = crypto.randomBytes(32);
-const mixed = Buffer.from(key.map((b, i) => b ^ mask[i]));
-const parts = [mask.toString('base64'), mixed.toString('base64')];
-const src = `// generated at build time — do not commit
+
+function embed(outFile, key) {
+  const mask = crypto.randomBytes(32);
+  const mixed = Buffer.from(key.map((b, i) => b ^ mask[i]));
+  const parts = [mask.toString('base64'), mixed.toString('base64')];
+  const src = `// generated at build time — do not commit
 const p = ${JSON.stringify(parts)};
 module.exports = () => { const a = Buffer.from(p[0], 'base64'), b = Buffer.from(p[1], 'base64'); return Buffer.from(a.map((x, i) => x ^ b[i])); };
 `;
-fs.writeFileSync(path.join(__dirname, '..', 'src', 'vault-key.js'), src);
-console.log('vault key embedded, fingerprint', crypto.createHash('sha256').update(key).digest('hex').slice(0, 8));
+  fs.writeFileSync(path.join(__dirname, '..', 'src', outFile), src);
+  return crypto.createHash('sha256').update(key).digest('hex').slice(0, 8);
+}
+
+const vaultKey = deriveKey(secret);
+// กุญแจซ่อน IP เซิร์ฟ: แยกจากกุญแจมอด (คนละ label) จาก secret เดียวกัน
+const obfKey = crypto.createHash('sha256').update(`comet-server-obf-v1|${secret}`, 'utf8').digest();
+console.log('vault key embedded', embed('vault-key.js', vaultKey));
+console.log('obf key embedded', embed('obf-key.js', obfKey));

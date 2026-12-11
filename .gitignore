@@ -2,3 +2,4 @@ node_modules/
 dist/
 *.log
 src/vault-key.js
+src/obf-key.js

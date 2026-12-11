@@ -11,6 +11,7 @@ const net = require('net');
 const { installGame, startGame, ensureJava, describeError, resolveCurseForge, mapLimit, syncOverrides, download: verifiedDownload, isValidZip } = require('./game');
 const vault = require('./vault');
 const discord = require('./discord');
+const obf = require('./obf');
 const { checkModJar } = require('./modcheck');
 
 // ---------- ค่าตั้งต้น ----------
@@ -493,6 +494,17 @@ async function launchGame() {
     try {
       await syncOverrides(gameRoot(), REPO, (t, f) => stage(t, 90 + (f || 0) * 3), (...a) => log('[overrides]', ...a));
     } catch (e) { log('overrides failed (ใช้ไฟล์เดิม)', describeError(e)); }
+
+    // เขียนไฟล์ IP เซิร์ฟให้เมนู DAOHANG ในเกม (ถอดรหัสจาก manifest ตอนเปิด ไม่เก็บ IP เป็นข้อความธรรมดาในรีโป)
+    const resolvedSrv = obf.resolveServer(manifest.server);
+    if (resolvedSrv && resolvedSrv.host) {
+      try {
+        const cfgDir = path.join(gameRoot(), 'config');
+        fs.mkdirSync(cfgDir, { recursive: true });
+        fs.writeFileSync(path.join(cfgDir, 'daohangmenu-server.txt'),
+          `# สร้างโดย Comet Launcher ตอนเปิดเกม\n${resolvedSrv.host}:${resolvedSrv.port}\n`, 'utf8');
+      } catch (e) { log('write server file failed', String(e)); }
+    }
     step = 'เปิดเกม';
 
     // มอดที่ล็อกไว้: เตรียมส่งกุญแจให้ comet-guard ในเกม
@@ -506,7 +518,7 @@ async function launchGame() {
     }
 
     const s = getSettings();
-    const srv = manifest.server;
+    const srv = resolvedSrv;
     const mcAuth = {
       accessToken: authorization.access_token,
       uuid: authorization.uuid,
@@ -577,7 +589,7 @@ ipcMain.handle('pack:load', async () => {
       ok: true, source,
       pack: {
         name: manifest.pack || 'Comet Official Pack', version: manifest.version || '', minecraft: manifest.minecraft || '1.20.1',
-        loader: manifest.loader || 'forge', server: manifest.server || null, news: manifest.news || '',
+        loader: manifest.loader || 'forge', server: manifest.server ? { name: (obf.resolveServer(manifest.server) || {}).name || manifest.server.name || 'Comet MC' } : null, news: manifest.news || '',
         memberPage: /^https:\/\//.test(manifest.memberPage || '') ? manifest.memberPage : '',
         discord: /^https:\/\//.test(manifest.discord || '') ? manifest.discord : '',
         discordAuth: discord.configOf(manifest) ? { required: discord.configOf(manifest).required } : null
@@ -701,6 +713,11 @@ async function adminLoad() {
     return { source: 'curseforge', projectID: m.curseforge.projectID, fileID: m.curseforge.fileID, fileName, size: 0, required: m.required !== false, name: m.name || '' };
   });
   writeJson(cacheFile, cache);
+  // แอดมินเท่านั้น: ถอดรหัส IP เพื่อให้แก้ในฟอร์มได้ (ไม่ถูกส่งให้ผู้เล่นทั่วไป)
+  if (manifest.server && manifest.server.enc) {
+    const r = obf.resolveServer(manifest.server);
+    if (r && r.host) manifest = { ...manifest, server: { name: r.name, host: r.host, port: r.port } };
+  }
   return { mods: [...mods, ...cfMods], manifest };
 }
 
@@ -813,6 +830,15 @@ async function adminPublish({ adds = [], deletes = [], moves = [], releaseDelete
   }
   if (releaseDeletes.length) changes.push(`- ${releaseDeletes.length} ไฟล์ใน Releases`);
   if (!manifest.vault.length) delete manifest.vault;
+  // ซ่อน IP เซิร์ฟ: เก็บแบบเข้ารหัสใน manifest สาธารณะ (เฉพาะเมื่อ build มีกุญแจจาก COMET_MOD_SECRET)
+  if (manifest.server && (manifest.server.host || manifest.server.enc)) {
+    const r = obf.resolveServer(manifest.server);
+    if (r && r.host && obf.hasKey()) {
+      manifest.server = { name: r.name || 'Comet MC', enc: obf.encServer(`${r.host}:${r.port}`) };
+    } else if (r && r.host) {
+      manifest.server = { name: r.name || 'Comet MC', host: r.host, port: r.port }; // ยังไม่มีกุญแจ: เก็บแบบเดิม
+    }
+  }
   tree.push({ path: 'modpack/manifest.json', mode: '100644', type: 'blob', content: `${JSON.stringify(manifest, null, 2)}\n` });
 
   send('admin:progress', { text: 'กำลังเผยแพร่อัปเดต...' });

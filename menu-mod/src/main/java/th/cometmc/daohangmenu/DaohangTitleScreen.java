@@ -43,7 +43,8 @@ import java.util.Random;
  * ทุกอย่างวางในพิกัดดีไซน์ 1920x1080 แล้วย่อขยายตามความสูงจอ
  */
 public class DaohangTitleScreen extends Screen {
-    private static final String DEFAULT_SERVER = "play.mcsv.me:11827";
+    // ไม่ฝัง IP ไว้ในมอด (กันคนแกะไฟล์เห็น) — Comet Launcher จะเขียน config/daohangmenu-server.txt ให้ตอนเปิดเกม
+    private static final String DEFAULT_SERVER = "";
     private static final float DH = 1080f;
 
     private static ResourceLocation tex(String name) {
@@ -590,6 +591,7 @@ public class DaohangTitleScreen extends Screen {
             case "play" -> {
                 String addr = serverAddress();
                 this.server = addr;
+                if (addr == null || addr.isEmpty()) break; // ยังไม่มี IP (ต้องเปิดผ่าน Comet Launcher) — ไม่ทำอะไร
                 ServerData data = new ServerData("Daohang", addr, false);
                 ConnectScreen.startConnecting(this, this.minecraft, ServerAddress.parseString(addr), data, false);
             }
@@ -633,8 +635,6 @@ public class DaohangTitleScreen extends Screen {
                     String t = line.trim();
                     if (!t.isEmpty() && !t.startsWith("#")) return t;
                 }
-            } else {
-                Files.writeString(file, "# IP เซิร์ฟเวอร์ที่ปุ่ม PLAY จะพาเข้า\n" + DEFAULT_SERVER + "\n", StandardCharsets.UTF_8);
             }
         } catch (Exception ignored) {
         }
