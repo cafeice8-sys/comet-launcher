@@ -1,0 +1,28 @@
+name: Hide server IP (encrypt in manifest)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  hide:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Encrypt server IP
+        env:
+          COMET_MOD_SECRET: ${{ secrets.COMET_MOD_SECRET }}
+        run: node scripts/hide-server.js
+      - name: Publish manifest
+        run: |
+          git config user.name "comet-bot"
+          git config user.email "comet-bot@users.noreply.github.com"
+          git add modpack/manifest.json
+          if git diff --cached --quiet; then echo "nothing to change"; exit 0; fi
+          git commit -qm "ปิด IP เซิร์ฟ: เข้ารหัสใน manifest (v$(node -p "require('./modpack/manifest.json').version"))"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
