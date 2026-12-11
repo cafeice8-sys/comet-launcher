@@ -1,13 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.39",
+  "version": "1.1.40",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "host": "play.mcsv.me",
-    "port": 11827
+    "enc": "Q1NWMd4VqB2Zw09OkOOShAbVyvyB52PZs51gaYgP/7TpE7AfLxjT0ciU7jtQMIIQDdI="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
