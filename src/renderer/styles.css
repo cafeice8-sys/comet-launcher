@@ -309,3 +309,6 @@ tr.removed td { opacity: .45; text-decoration: line-through; }
 [hidden] { display: none !important; }
 @keyframes updIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .update-bar:not([hidden]) { animation: updIn .35s ease-out; }
+
+.stat-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
+.stat-links .btn-text { padding: 0; }
