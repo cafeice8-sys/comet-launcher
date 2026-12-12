@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.45",
+  "version": "1.1.46",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMZbSnthut2Mj+fCD1GAoA5H33BARujqZISlLf8QbDTWdqTFXwZ61mJGaqty00XM="
+    "enc": "Q1NWMVwxrPqtz43+1jNKlL2htyX5PiAFLAxL9asoQi+Id79nyvtNiF8sL1svmrW9nPw="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -902,16 +902,6 @@
       "category": "มอดบังคับ"
     },
     {
-      "name": "daohangvending 1.4.0",
-      "fileName": "daohangvending-1.4.0.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkcn760-daohangvending-1.4.0.jar",
-      "sha1": "f6e8f55d9f6ad9e8345bf1a0db369f3cf82ff13e",
-      "size": 785956,
-      "assetId": 869879298,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
       "name": "daohangroti 1.0.0",
       "fileName": "daohangroti-1.0.0.jar",
       "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkcn8gf-daohangroti-1.0.0.jar",
@@ -938,6 +928,16 @@
       "sha1": "09386bb54969b19f4279a6b4f7b7bd2d32a69b7b",
       "size": 9927163,
       "assetId": 871744882,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "daohangvending 1.4.1",
+      "fileName": "daohangvending-1.4.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkymina-daohangvending-1.4.1.jar",
+      "sha1": "71ff8f324a7551cb2207c922a1998ace43766f56",
+      "size": 786588,
+      "assetId": 871952429,
       "required": true,
       "category": "มอดบังคับ"
     }
