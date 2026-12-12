@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.46",
+  "version": "1.1.47",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMVwxrPqtz43+1jNKlL2htyX5PiAFLAxL9asoQi+Id79nyvtNiF8sL1svmrW9nPw="
+    "enc": "Q1NWMTWFGDORZ752XKOmvWr56aeCSCftxIWlwiREcESJlgzrLURAM57LSAejLHn6I+I="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -938,6 +938,46 @@
       "sha1": "71ff8f324a7551cb2207c922a1998ace43766f56",
       "size": 786588,
       "assetId": 871952429,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "Furniture Beetle 1.20.1 0.7.0",
+      "fileName": "Furniture-Beetle-1.20.1-0.7.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkyvz6z-Furniture-Beetle-1.20.1-0.7.0.jar",
+      "sha1": "ba49144979d69bf58efc45444bc86e1f8344b74c",
+      "size": 607388,
+      "assetId": 871976697,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "kaleidoscopetavern 1.2.0 forge mc1.20.1",
+      "fileName": "kaleidoscopetavern-1.2.0-forge+mc1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkyw0xw-kaleidoscopetavern-1.2.0-forge%2Bmc1.20.1.jar",
+      "sha1": "2e8f6370fb4acae9796705b6e84716c4a398b9c5",
+      "size": 1749797,
+      "assetId": 871976867,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "unusual furniture 1.1.1 forge 1.20.1",
+      "fileName": "unusual_furniture-1.1.1-forge-1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkyw2nn-unusual_furniture-1.1.1-forge-1.20.1.jar",
+      "sha1": "e825024be7e6f1a11023737c7627a508e2fe0935",
+      "size": 2907462,
+      "assetId": 871976990,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "homestyle 1.10.73 1.20.1 forge",
+      "fileName": "homestyle-1.10.73-1.20.1-forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkyw4dl-homestyle-1.10.73-1.20.1-forge.jar",
+      "sha1": "14400fb726e02989b5eca1c76eac2139a09a4c29",
+      "size": 8363067,
+      "assetId": 871977128,
       "required": true,
       "category": "มอดบังคับ"
     }
