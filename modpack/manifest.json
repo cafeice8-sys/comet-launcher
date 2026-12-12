@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.41",
+  "version": "1.1.42",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMQ9YZgwT0RrBPnb8doMsfsMEEoI+OR28w5PDeD3v+gbbUXKcJt/CzffLwiOVZmg="
+    "enc": "Q1NWMX8UKoKdhhpURbu1xGWhRbGyme1dCyw5qnI3cv76RU20VeUs8jZBwIA08VhBDEg="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -862,16 +862,6 @@
       "category": "มอดบังคับ"
     },
     {
-      "name": "daohang orbit forge 1.20.1 3.14.0",
-      "fileName": "daohang-orbit-forge-1.20.1-3.14.0.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkcmzew-daohang-orbit-forge-1.20.1-3.14.0.jar",
-      "sha1": "0513df671e76b4247b79e7801d4cca21a7d22bc5",
-      "size": 7288409,
-      "assetId": 869878811,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
       "name": "daohanggame 1.4.0",
       "fileName": "daohanggame-1.4.0.jar",
       "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkcn1ou-daohanggame-1.4.0.jar",
@@ -938,6 +928,16 @@
       "sha1": "9e3ebcdbf285c1eb1c2f47acee9b8c9fa4716f42",
       "size": 27551,
       "assetId": 869879502,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "daohang orbit forge 1.20.1 3.14.1",
+      "fileName": "daohang-orbit-forge-1.20.1-3.14.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkhd13j-daohang-orbit-forge-1.20.1-3.14.1.jar",
+      "sha1": "dbfa500c871bf9b85bea2a7a34884caed82a4fed",
+      "size": 7293335,
+      "assetId": 870324397,
       "required": true,
       "category": "มอดบังคับ"
     }
