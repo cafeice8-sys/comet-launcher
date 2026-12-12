@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.40",
+  "version": "1.1.41",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMd4VqB2Zw09OkOOShAbVyvyB52PZs51gaYgP/7TpE7AfLxjT0ciU7jtQMIIQDdI="
+    "enc": "Q1NWMQ9YZgwT0RrBPnb8doMsfsMEEoI+OR28w5PDeD3v+gbbUXKcJt/CzffLwiOVZmg="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -692,16 +692,6 @@
       "category": "มอดบังคับ"
     },
     {
-      "name": "daohanggame 1.0.0",
-      "fileName": "daohanggame-1.0.0.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxay8x8x-daohanggame-1.0.0.jar",
-      "sha1": "c50efdd9d1ac62b4e99eb9e27968e5fe651cd19f",
-      "size": 237180,
-      "assetId": 838388306,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
       "name": "dao hang Team 3.9.2",
       "fileName": "dao hang Team 3.9.2.jar",
       "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxay8xw7-dao_hang_Team_3.9.2.jar",
@@ -712,32 +702,12 @@
       "category": "มอดบังคับ"
     },
     {
-      "name": "daohang woo 1.20.1 1.0.0",
-      "fileName": "daohang-woo-1.20.1-1.0.0.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxay907i-daohang-woo-1.20.1-1.0.0.jar",
-      "sha1": "44329b99d57f2a68e508ec701edabb83468ae941",
-      "size": 30516,
-      "assetId": 838388472,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
       "name": "mcef forge 2.1.6 1.20.1",
       "fileName": "mcef-forge-2.1.6-1.20.1.jar",
       "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxay90tz-mcef-forge-2.1.6-1.20.1.jar",
       "sha1": "6d9fa1433d509be242d1d74282d02a0fbebde110",
       "size": 218417,
       "assetId": 838388520,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "daohang orbit forge 1.20.1 3.9.3",
-      "fileName": "daohang-orbit-forge-1.20.1-3.9.3.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxaz62yz-daohang-orbit-forge-1.20.1-3.9.3.jar",
-      "sha1": "e06c86ef4a91fe5473b1f8eb1fd8a0597a6f163b",
-      "size": 6144537,
-      "assetId": 838469438,
       "required": true,
       "category": "มอดบังคับ"
     },
@@ -888,6 +858,86 @@
       "sha1": "b277264ee1e6db4e681593b45ef8fbe4cffe8b97",
       "size": 332184,
       "assetId": 855653526,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "daohang orbit forge 1.20.1 3.14.0",
+      "fileName": "daohang-orbit-forge-1.20.1-3.14.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkcmzew-daohang-orbit-forge-1.20.1-3.14.0.jar",
+      "sha1": "0513df671e76b4247b79e7801d4cca21a7d22bc5",
+      "size": 7288409,
+      "assetId": 869878811,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "daohanggame 1.4.0",
+      "fileName": "daohanggame-1.4.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkcn1ou-daohanggame-1.4.0.jar",
+      "sha1": "7a99b95c6ab969f2292642700eba7ab566890953",
+      "size": 1948647,
+      "assetId": 869879012,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "DaohangCyberBed 1.3.0",
+      "fileName": "DaohangCyberBed-1.3.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkcn3cs-DaohangCyberBed-1.3.0.jar",
+      "sha1": "df6b3f333af7f682c9deaaa540e212c67a0f6ff2",
+      "size": 330845,
+      "assetId": 869879090,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "daohangcards 1.0.1",
+      "fileName": "daohangcards-1.0.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkcn4kt-daohangcards-1.0.1.jar",
+      "sha1": "79c6e6f849e9b276ab49bf1c4cf5248e4a7f0434",
+      "size": 81725,
+      "assetId": 869879150,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "warpgate 1.0.4",
+      "fileName": "warpgate-1.0.4.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkcn5d1-warpgate-1.0.4.jar",
+      "sha1": "037bb612738ad3deec1da17270f6fb48a719b763",
+      "size": 318298,
+      "assetId": 869879207,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "galacticcola 1.2.0 forge 1.20.1",
+      "fileName": "galacticcola-1.2.0-forge-1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkcn6j1-galacticcola-1.2.0-forge-1.20.1.jar",
+      "sha1": "74892890e322af51f7994a6d14a4b9edbb2e7052",
+      "size": 66812,
+      "assetId": 869879270,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "daohangvending 1.4.0",
+      "fileName": "daohangvending-1.4.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkcn760-daohangvending-1.4.0.jar",
+      "sha1": "f6e8f55d9f6ad9e8345bf1a0db369f3cf82ff13e",
+      "size": 785956,
+      "assetId": 869879298,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "daohangroti 1.0.0",
+      "fileName": "daohangroti-1.0.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkcn8gf-daohangroti-1.0.0.jar",
+      "sha1": "9e3ebcdbf285c1eb1c2f47acee9b8c9fa4716f42",
+      "size": 27551,
+      "assetId": 869879502,
       "required": true,
       "category": "มอดบังคับ"
     }
