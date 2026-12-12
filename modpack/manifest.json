@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.42",
+  "version": "1.1.43",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMX8UKoKdhhpURbu1xGWhRbGyme1dCyw5qnI3cv76RU20VeUs8jZBwIA08VhBDEg="
+    "enc": "Q1NWMeERu+zIyTeKmlbSeXpgNt9YFlgEM8jOhPi4J7gIVwpRUQCtPbIjQ/o6bIeGcx4="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -892,16 +892,6 @@
       "category": "มอดบังคับ"
     },
     {
-      "name": "warpgate 1.0.4",
-      "fileName": "warpgate-1.0.4.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkcn5d1-warpgate-1.0.4.jar",
-      "sha1": "037bb612738ad3deec1da17270f6fb48a719b763",
-      "size": 318298,
-      "assetId": 869879207,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
       "name": "galacticcola 1.2.0 forge 1.20.1",
       "fileName": "galacticcola-1.2.0-forge-1.20.1.jar",
       "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkcn6j1-galacticcola-1.2.0-forge-1.20.1.jar",
@@ -938,6 +928,16 @@
       "sha1": "dbfa500c871bf9b85bea2a7a34884caed82a4fed",
       "size": 7293335,
       "assetId": 870324397,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "warpgate 1.0.5",
+      "fileName": "warpgate-1.0.5.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkib1ix-warpgate-1.0.5.jar",
+      "sha1": "1a48bacb892b1da5ee087a71af19170cbf78a57a",
+      "size": 445611,
+      "assetId": 870414485,
       "required": true,
       "category": "มอดบังคับ"
     }
