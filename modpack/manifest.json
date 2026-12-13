@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.53",
+  "version": "1.1.54",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMTZwZdChK9WFq24dBB+PS9wikZ2EmCDimobPO44exzYBp9Sxa+j5rIFSg4UHjJk="
+    "enc": "Q1NWMQSmne5P/3r3Zfg829+c7Wxr8qnqKQlwxpqkfNQeYQtGZR/mbAKDU+2jecKgwi0="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -972,12 +972,12 @@
       "category": "มอดบังคับ"
     },
     {
-      "name": "daohang orbit forge 1.20.1 3.19.0",
-      "fileName": "daohang-orbit-forge-1.20.1-3.19.0.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxlv4kui-daohang-orbit-forge-1.20.1-3.19.0.jar",
-      "sha1": "59dd59d30a2e3cf4a1d83078088da9baa79db908",
-      "size": 10013583,
-      "assetId": 874675967,
+      "name": "daohang orbit forge 1.20.1 3.19.1",
+      "fileName": "daohang-orbit-forge-1.20.1-3.19.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxlvm2ei-daohang-orbit-forge-1.20.1-3.19.1.jar",
+      "sha1": "ac570e36f37e52756325106f4f2d820a04b2b1a7",
+      "size": 10013541,
+      "assetId": 874723029,
       "required": true,
       "category": "มอดบังคับ"
     }
