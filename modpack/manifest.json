@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.56",
+  "version": "1.1.57",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMYRkAHHJOEPUr9MFlszJfQClGZ45LCQlnLVSlYwxd85ZJWv7VHCEezPfhNqMM/s="
+    "enc": "Q1NWMZxKXD/hA9mw0kGiNI4wJjNowQ0D8Mw7r280pcygu8AZIxmwuudgaatg7fR9zM4="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -978,16 +978,6 @@
       "sha1": "9976b0fef23ce9bc684036639858cef90a72aa8b",
       "size": 10014918,
       "assetId": 874757184,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "vettura 1.2.8",
-      "fileName": "vettura-1.2.8.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxmm7wiy-vettura-1.2.8.jar",
-      "sha1": "6349c542e9179c754a144ec929996251a3a14f45",
-      "size": 30318687,
-      "assetId": 877314940,
       "required": true,
       "category": "มอดบังคับ"
     }
