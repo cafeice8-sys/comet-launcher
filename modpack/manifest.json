@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.58",
+  "version": "1.1.59",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMcGDg7F6tMogh8qlCi7RKo7gwMjvzNbUS69D7bdMZmK7LuORrQ11m1yKEekVpHM="
+    "enc": "Q1NWMX7s6Hn/tE5io6xf9ZqKg8mNWDau/+Jrvck83i6PRKT8P2/2FELbL0TXNSskckQ="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -988,6 +988,26 @@
       "sha1": "f72d7202645d9ea60da9725060ecb4a0b56ba021",
       "size": 2406439,
       "assetId": 891806526,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "bones uprising 1.1.0",
+      "fileName": "bones_uprising-1.1.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxqu7cf7-bones_uprising-1.1.0.jar",
+      "sha1": "4d1a5c33b92dcefc7adee21f8a3624a835a2f4c4",
+      "size": 335635,
+      "assetId": 893231409,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "Ant King 1.2 Forge 1.20.1",
+      "fileName": "Ant-King-1.2-Forge-1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxqu7dnz-Ant-King-1.2-Forge-1.20.1.jar",
+      "sha1": "fbb825c3342c081b446de1912b5ffe432e662422",
+      "size": 5086560,
+      "assetId": 893231516,
       "required": true,
       "category": "มอดบังคับ"
     }
