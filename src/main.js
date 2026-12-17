@@ -270,20 +270,45 @@ async function syncMods(mods, progress) {
     }
   }
 
+  const cacheFile = path.join(dataDir(), 'resolved-cache.json');
+  const skipped = [];
   for (let i = 0; i < wanted.length; i++) {
     const m = wanted[i];
     const dest = localPathOf(m);
     if (await fileMatches(dest, m)) continue;
-    progress(`กำลังดาวน์โหลดมอด (${i + 1}/${wanted.length}): ${m.name}`, (i / wanted.length));
-    await verifiedDownload(m.url, dest, { onProgress: (got, total) => {
-      if (total) progress(`กำลังดาวน์โหลดมอด (${i + 1}/${wanted.length}): ${m.name}`, (i + got / total) / wanted.length);
-    } });
-    if ((m.sha1 || m.gitSha) && !(await fileMatches(dest, m))) {
-      await fsp.rm(dest, { force: true });
-      throw new Error(`ไฟล์ ${m.fileName} เสีย (hash ไม่ตรง) ลองใหม่อีกครั้ง`);
+    const label = `กำลังดาวน์โหลดมอด (${i + 1}/${wanted.length}): ${m.name}`;
+    const onProgress = (got, total) => { if (total) progress(label, (i + got / total) / wanted.length); };
+    progress(label, i / wanted.length);
+    try {
+      try {
+        await verifiedDownload(m.url, dest, { onProgress });
+      } catch (e) {
+        // ลิงก์เก่าตาย (มอด CurseForge ย้ายไฟล์ หรือแอดมินเพิ่งอัปเดต) — ขอลิงก์ใหม่แล้วลองอีกครั้ง ไม่ต้องให้ค้างทั้งแพ็ก
+        const cf = /^cf:(\d+):(\d+)$/.exec(m.key || '');
+        if (!cf) throw e;
+        log('re-resolving mod after download error', m.fileName, String(e.message || e));
+        const fresh = await resolveCurseForge(Number(cf[1]), Number(cf[2]));
+        if (!fresh || !fresh.url) throw e;
+        m.url = fresh.url;
+        const cache = readJson(cacheFile, {});
+        cache[m.key] = { ...(cache[m.key] || {}), ...fresh };
+        writeJson(cacheFile, cache);
+        await verifiedDownload(fresh.url, dest, { onProgress });
+      }
+      if ((m.sha1 || m.gitSha) && !(await fileMatches(dest, m))) {
+        await fsp.rm(dest, { force: true });
+        throw new Error(`ไฟล์ ${m.fileName} เสีย (hash ไม่ตรง)`);
+      }
+      log('downloaded mod', m.fileName);
+    } catch (e) {
+      // โหลดมอดตัวนี้ไม่ได้จริง ๆ (ลิงก์ถูกลบ ฯลฯ) — ข้ามไปก่อน เพื่อไม่ให้ทั้งแพ็กค้าง
+      await fsp.rm(dest, { force: true }).catch(() => {});
+      log('skip mod (download failed)', m.fileName, String(e.message || e));
+      skipped.push(m.name || m.fileName);
     }
-    log('downloaded mod', m.fileName);
   }
+  if (skipped.length) log('skipped mods that could not be downloaded', skipped.join(', '));
+  return { skipped };
 }
 
 // ---------- บัญชี Discord (ต้องอยู่ในดิสเซิร์ฟถึงจะเล่นได้) ----------
@@ -613,11 +638,22 @@ ipcMain.handle('auth:login', async () => {
 });
 ipcMain.handle('auth:logout', () => { fs.rmSync(authFile(), { force: true }); return authStatus(); });
 ipcMain.handle('game:launch', () => launchGame());
+// รีเซ็ตมอด (เร็ว): ล้างเฉพาะมอด + แคช แล้วโหลดมอดใหม่ ไม่แตะ Java/Forge
+ipcMain.handle('game:reset', async () => {
+  if (gameRunning) return { ok: false, message: 'ปิดเกมก่อน' };
+  await fsp.rm(modsDir(), { recursive: true, force: true });
+  await fsp.rm(vaultDir(), { recursive: true, force: true });
+  await fsp.rm(path.join(dataDir(), 'resolved-cache.json'), { force: true });
+  await fsp.rm(path.join(dataDir(), 'manifest-cache.json'), { force: true });
+  log('reset mods (kept java + forge)');
+  return { ok: true };
+});
 ipcMain.handle('game:repair', async () => {
   if (gameRunning) return { ok: false, message: 'ปิดเกมก่อน' };
   await fsp.rm(modsDir(), { recursive: true, force: true });
   await fsp.rm(vaultDir(), { recursive: true, force: true });
   await fsp.rm(path.join(dataDir(), 'resolved-cache.json'), { force: true });
+  await fsp.rm(path.join(dataDir(), 'manifest-cache.json'), { force: true });
   await fsp.rm(path.join(dataDir(), 'runtime'), { recursive: true, force: true });
   const versionsDir = path.join(gameRoot(), 'versions');
   if (fs.existsSync(versionsDir)) {

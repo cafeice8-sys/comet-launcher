@@ -332,14 +332,33 @@
     if (!repairArmed) {
       repairArmed = true;
       $('repair-btn').textContent = 'กดอีกครั้งเพื่อยืนยัน';
-      setTimeout(() => { repairArmed = false; $('repair-btn').textContent = 'ซ่อมไฟล์เกม (ตรวจและโหลดใหม่)'; }, 3000);
+      setTimeout(() => { repairArmed = false; $('repair-btn').textContent = 'ซ่อมทั้งหมด (รวม Java + Forge · ช้า)'; }, 3000);
       return;
     }
     repairArmed = false;
-    $('repair-btn').textContent = 'ซ่อมไฟล์เกม (ตรวจและโหลดใหม่)';
+    $('repair-btn').textContent = 'ซ่อมทั้งหมด (รวม Java + Forge · ช้า)';
     const r = await api.repair();
     toast(r.ok ? 'ล้างไฟล์ที่อาจเสียแล้ว กดเข้าเล่นเพื่อโหลดใหม่' : r.message);
     loadPack();
+  });
+
+  let resetArmed = false;
+  const resetLabel = 'รีเซ็ตมอด (โหลดมอดใหม่ · เร็ว)';
+  $('reset-btn').addEventListener('click', async () => {
+    if (!resetArmed) {
+      resetArmed = true;
+      $('reset-btn').textContent = 'กดอีกครั้งเพื่อยืนยันรีเซ็ตมอด';
+      setTimeout(() => { resetArmed = false; $('reset-btn').textContent = resetLabel; }, 3000);
+      return;
+    }
+    resetArmed = false;
+    $('reset-btn').textContent = 'กำลังรีเซ็ต...';
+    $('reset-btn').disabled = true;
+    const r = await api.reset();
+    $('reset-btn').disabled = false;
+    $('reset-btn').textContent = resetLabel;
+    toast(r.ok ? 'รีเซ็ตมอดแล้ว กดเข้าเล่นเพื่อโหลดมอดใหม่' : (r.message || 'รีเซ็ตไม่สำเร็จ'));
+    if (r.ok) loadPack();
   });
 
   $('upload-btn').addEventListener('click', () => enterAdmin());

@@ -15,6 +15,7 @@ contextBridge.exposeInMainWorld('comet', {
     logout: () => ipcRenderer.invoke('discord:logout')
   },
   launch: () => ipcRenderer.invoke('game:launch'),
+  reset: () => ipcRenderer.invoke('game:reset'),
   repair: () => ipcRenderer.invoke('game:repair'),
   openGameFolder: () => ipcRenderer.invoke('open:gameFolder'),
   openLogs: () => ipcRenderer.invoke('open:logs'),
