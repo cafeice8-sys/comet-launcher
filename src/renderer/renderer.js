@@ -899,15 +899,48 @@
     if (u.state === 'ready') {
       updBar.classList.add('ready');
       updText.textContent = `รันเชอร์เวอร์ชันใหม่ v${u.version} พร้อมแล้ว`;
-      updBtn.textContent = 'อัปเดตเลย (ไม่กี่วินาที)';
+      updBtn.textContent = 'อัปเดตเลย';
       updBtn.hidden = false;
+      scheduleAutoInstall();
     } else {
       updText.textContent = `กำลังโหลดรันเชอร์เวอร์ชันใหม่${u.version ? ` v${u.version}` : ''}${u.percent ? ` (${u.percent}%)` : ''}...`;
     }
   };
+  // อัปเดตเองอัตโนมัติ: โหลดเสร็จแล้วนับถอยหลัง 5 วิแล้วติดตั้งเลย (ไม่ทำตอนเล่นเกม/กำลังโหลดมอด/แอดมินแก้แพ็กค้าง)
+  const updLater = document.getElementById('updateLater');
+  let autoTimer = null, autoCancelled = false;
+  const canAutoUpdate = () => !busy && !gameOpen && !publishing && !(adminMode && isDirty());
+  function scheduleAutoInstall() {
+    if (autoTimer || autoCancelled) return;
+    const waitIdle = () => {
+      autoTimer = null;
+      if (autoCancelled) return;
+      if (!canAutoUpdate()) { autoTimer = setTimeout(waitIdle, 15000); return; }
+      let n = 5;
+      updLater.hidden = false;
+      const tick = () => {
+        autoTimer = null;
+        if (autoCancelled) return;
+        if (!canAutoUpdate()) { updText.textContent = 'มีรันเชอร์เวอร์ชันใหม่ จะอัปเดตเองเมื่อว่าง'; updLater.hidden = true; autoTimer = setTimeout(waitIdle, 15000); return; }
+        if (n <= 0) { updLater.hidden = true; updBtn.click(); return; }
+        updText.textContent = `กำลังอัปเดตรันเชอร์อัตโนมัติใน ${n} วินาที...`;
+        n--;
+        autoTimer = setTimeout(tick, 1000);
+      };
+      tick();
+    };
+    autoTimer = setTimeout(waitIdle, 1200);
+  }
+  updLater.addEventListener('click', (e) => {
+    e.stopPropagation();
+    autoCancelled = true;
+    clearTimeout(autoTimer);
+    updLater.hidden = true;
+    updText.textContent = 'อัปเดตจะติดตั้งเองตอนปิดรันเชอร์';
+  });
   if (api.onUpdate) api.onUpdate(showUpdate);
   if (api.updateState) api.updateState().then(showUpdate).catch(() => {});
-  updBar.addEventListener('click', (e) => { if (updBar.classList.contains('ready') && e.target !== updBtn && !updBtn.disabled) updBtn.click(); });
+  updBar.addEventListener('click', (e) => { if (updBar.classList.contains('ready') && e.target !== updBtn && e.target !== updLater && !updBtn.disabled) updBtn.click(); });
   updBtn.addEventListener('click', async () => {
     if (gameOpen) { toast('ปิดเกมก่อน แล้วค่อยกดอัปเดต'); return; }
     updBtn.disabled = true;

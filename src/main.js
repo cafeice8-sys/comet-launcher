@@ -1005,7 +1005,7 @@ function setupUpdater() {
   autoUpdater.on('error', (e) => log('updater error', String(e && e.message || e)));
   const check = () => autoUpdater.checkForUpdates().catch((e) => log('update check failed', String(e && e.message || e)));
   setTimeout(check, 4000);
-  setInterval(check, 30 * 60 * 1000);
+  setInterval(check, 15 * 60 * 1000);
 }
 ipcMain.handle('app:updateState', () => (updateReady ? { state: 'ready', version: updateReady } : null));
 ipcMain.handle('app:installUpdate', () => {

@@ -196,3 +196,4 @@ body[data-mode="admin"] #tab-admin { bottom: 72px; }
 
 .dc-sub { margin-top: 10px; }
 .dc-req { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+.update-bar button.later { background: rgba(255, 255, 255, .1); color: #fef3c7; font-weight: 600; }
