@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.63",
+  "version": "1.1.64",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -37,13 +37,6 @@
       "curseforge": {
         "projectID": 348521,
         "fileID": 5729105
-      },
-      "required": true
-    },
-    {
-      "curseforge": {
-        "projectID": 1810254,
-        "fileID": 9648911
       },
       "required": true
     },
@@ -219,13 +212,6 @@
       "curseforge": {
         "projectID": 889079,
         "fileID": 8641553
-      },
-      "required": true
-    },
-    {
-      "curseforge": {
-        "projectID": 901503,
-        "fileID": 8283203
       },
       "required": true
     },
@@ -652,16 +638,6 @@
       "category": "มอดบังคับ"
     },
     {
-      "name": "warpgate 1.0.2",
-      "fileName": "warpgate-1.0.2.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx8qp5ju-warpgate-1.0.2.jar",
-      "sha1": "b0981b132dac258b52d1d26d2a907fa7d64393eb",
-      "size": 118731,
-      "assetId": 831272700,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
       "name": "dd curtains forge 1.20.1 1.0.6",
       "fileName": "dd_curtains-forge-1.20.1-1.0.6.jar",
       "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxay8s5g-dd_curtains-forge-1.20.1-1.0.6.jar",
@@ -818,16 +794,6 @@
       "sha1": "1c9e872e8873bc8bbcf84166beaeb0259dda10e3",
       "size": 12299890,
       "assetId": 849878549,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "plasmovoice forge 1.20.1 2.1.0",
-      "fileName": "plasmovoice-forge-1.20.1-2.1.0.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxejnohu-plasmovoice-forge-1.20.1-2.1.0.jar",
-      "sha1": "e7f17189953f404b3bac65f67a7b37c412568b7a",
-      "size": 11896547,
-      "assetId": 849893672,
       "required": true,
       "category": "มอดบังคับ"
     },
