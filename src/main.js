@@ -13,6 +13,7 @@ const vault = require('./vault');
 const discord = require('./discord');
 const obf = require('./obf');
 const { checkModJar } = require('./modcheck');
+const skins = require('./skins');
 
 // ---------- ค่าตั้งต้น ----------
 const REPO = 'cafeice8-sys/comet-launcher';
@@ -655,6 +656,7 @@ ipcMain.handle('pack:refresh', async () => {
     refreshing = false;
   }
 });
+skins.register(ipcMain, { gameRoot, dataDir, authStatus, log, isBusy: () => gameRunning });
 ipcMain.handle('settings:get', () => ({ settings: getSettings(), maxRam: totalRamGb() }));
 ipcMain.handle('settings:save', (_e, patch) => saveSettings(patch || {}));
 ipcMain.handle('mods:setOptional', (_e, key, on) => {
@@ -1024,7 +1026,7 @@ ipcMain.handle('app:info', () => ({
 // ---------- หน้าต่าง ----------
 function createWindow() {
   win = new BrowserWindow({
-    width: 1120, height: 720, minWidth: 900, minHeight: 620,
+    width: 1180, height: 740, minWidth: 900, minHeight: 620,
     backgroundColor: '#05070E', title: 'Comet Launcher', autoHideMenuBar: true,
     icon: path.join(__dirname, '..', 'build', 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true }

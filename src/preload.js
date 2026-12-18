@@ -15,6 +15,17 @@ contextBridge.exposeInMainWorld('comet', {
     login: () => ipcRenderer.invoke('discord:login'),
     logout: () => ipcRenderer.invoke('discord:logout')
   },
+  skin: {
+    get: () => ipcRenderer.invoke('skin:get'),
+    set: (data, name, slim) => ipcRenderer.invoke('skin:set', { data, name, slim }),
+    setModel: (slim) => ipcRenderer.invoke('skin:setModel', slim)
+  },
+  figura: {
+    list: () => ipcRenderer.invoke('figura:list'),
+    read: (rel) => ipcRenderer.invoke('figura:read', rel),
+    import: (name, data) => ipcRenderer.invoke('figura:import', name, data),
+    bind: (rel) => ipcRenderer.invoke('figura:bind', rel)
+  },
   launch: () => ipcRenderer.invoke('game:launch'),
   reset: () => ipcRenderer.invoke('game:reset'),
   repair: () => ipcRenderer.invoke('game:repair'),

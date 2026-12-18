@@ -2,13 +2,21 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cdn.discordapp.com; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.discordapp.com; connect-src 'none'; worker-src 'none'">
   <title>Comet Launcher</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Prompt:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Prompt:wght@300;400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="stage.css">
 </head>
 <body>
   <canvas id="space"></canvas>
+  <!-- ฉากตัวละคร 3D (อยู่หลังทุกหน้า) -->
+  <div class="stage" id="stage">
+    <div id="bgs"></div>
+    <svg class="rings" id="rings"></svg>
+    <div class="giant" id="giant"></div>
+    <canvas id="gl"></canvas>
+  </div>
 
   <div class="app">
     <!-- แถบด้านบน -->
@@ -38,39 +46,71 @@
     </header>
 
     <main>
-      <!-- หน้าหลัก -->
-      <section class="view" id="tab-home">
-        <div class="row-top">
-          <div class="chip glass">
-            <span class="dot" id="sync-dot"></span>
-            <span id="sync-text">กำลังตรวจสอบแพ็กมอด...</span>
-            <button class="ip" id="ip-btn" hidden></button>
-          </div>
-          <div class="row-actions">
-            <button class="ghost refresh-btn" id="refresh-btn" title="เช็กและโหลดมอดใหม่ที่แอดมินเพิ่งอัปเดต (F5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>Refresh</span></button>
-            <button class="ghost" id="members-btn" hidden>สมาชิก / สมัครสมาชิก</button>
-            <button class="ghost" id="discord-btn" hidden>Discord</button>
+      <!-- หน้าหลัก: ตัวละคร 3D -->
+      <section class="view home" id="tab-home">
+        <div class="h-copy">
+          <div class="h-no fade" id="hNo" data-n="01"><hr><span id="hLab"></span></div>
+          <h2 class="fade" id="hTtl"></h2>
+          <p class="fade" id="hDsc"></p>
+          <div class="h-skin">
+            <div class="h-btns">
+              <button type="button" class="h-pill" id="pickSkin">เลือกไฟล์สกิน <span>＋</span></button>
+              <div class="fig-wrap">
+                <button type="button" class="h-pill" id="pickFig">อวาตาร์ Figura <span>✦</span></button>
+                <div class="fig-menu" id="figMenu" hidden></div>
+              </div>
+            </div>
+            <div class="h-line"><span class="k">สกิน</span><span id="skinSlot"></span></div>
+            <div class="h-line"><span class="k">Figura</span><span id="figSlot"></span></div>
+            <div class="h-line tgl"><div class="tg" id="slimTg"><i></i></div>แขนเล็ก (Slim)</div>
+            <div class="h-line tgl"><div class="tg" id="vanTg"><i></i></div>ซ่อนร่างเดิม (โชว์แค่ชุด Figura)</div>
+            <div class="h-tip">ลากไฟล์มาวางได้เลย · สกิน .png · อวาตาร์ Figura .zip</div>
+            <input type="file" id="skinFile" accept=".png,image/png" hidden>
+            <input type="file" id="figFile" accept=".zip,.bbmodel" multiple hidden>
           </div>
         </div>
 
-        <div class="hero">
-          <div class="hero-text">
-            <div class="badge">ระบบ Auto-Sync Modpack • กดปุ่มเดียวเข้าเล่นได้เลย</div>
-            <h1>ผจญภัยไร้ขีดจำกัด<br><span class="grad">ใต้แสงแห่งดาวหาง</span></h1>
-            <p id="news">ไม่ต้องลงมอดเอง รันเชอร์จะโหลดมอดทั้งหมดที่แอดมินใส่ไว้ให้อัตโนมัติ</p>
+        <div class="h-cfg" id="player-dock">
+          <div class="h-hd"><b id="pack-name">COMET PACK</b><span id="pack-version"></span></div>
+          <div class="h-sub" id="pack-mc">Minecraft 1.20.1 • Forge</div>
+          <p class="h-news" id="news" hidden></p>
+          <div class="h-sec">
+            <div class="h-lab"><span>หน่วยความจำ (RAM)</span><b id="cfg-ram-v">-</b></div>
+            <div class="h-sw" id="cfg-ram"></div>
           </div>
-          <div class="glass card">
-            <div class="card-head">
-              <h2><span class="dot-on"></span>แพ็กเซิร์ฟเวอร์ <span class="ver" id="pack-version"></span></h2>
-              <button class="link" data-goto="mods">ดูมอดทั้งหมด &rarr;</button>
+          <div class="h-sec">
+            <div class="h-row"><span>เข้าเซิร์ฟอัตโนมัติ</span><div class="tg" id="cfg-autojoin" role="switch" tabindex="0"><i></i></div></div>
+            <div class="h-row"><span>ซ่อนรันเชอร์ตอนเล่น</span><div class="tg" id="cfg-hide" role="switch" tabindex="0"><i></i></div></div>
+          </div>
+          <div class="h-sec">
+            <div class="h-statrow">
+              <div class="h-stat"><span class="dot" id="sync-dot"></span><span id="sync-text">กำลังตรวจสอบแพ็กมอด...</span></div>
+              <button class="h-rf" id="refresh-btn" title="เช็กและโหลดมอดใหม่ที่แอดมินเพิ่งอัปเดต (F5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>Refresh</span></button>
             </div>
-            <div class="mini-list" id="home-mods"></div>
+            <div class="h-links">
+              <button class="ip" id="ip-btn" hidden></button>
+              <button class="h-link" id="members-btn" hidden>สมาชิก</button>
+              <button class="h-link" id="discord-btn" hidden>Discord</button>
+            </div>
           </div>
+          <div class="h-prog">
+            <div class="progress-top"><span id="status">กำลังเตรียมรันเชอร์...</span><span class="display" id="percent"></span></div>
+            <div class="bar"><div class="fill" id="bar-fill"><i></i></div></div>
+          </div>
+          <button class="h-go" id="play">
+            <span class="h-go-t"><span class="play-title" id="play-title">เข้าเล่นเกม</span><span class="play-sub" id="play-sub">ซิงค์มอดอัตโนมัติ</span></span>
+            <span class="h-go-a">→</span>
+          </button>
         </div>
+
+        <div class="h-dte"><div class="tg on" id="autoRot" role="switch" tabindex="0"><i></i></div><div>DRAG TO EXPLORE<small>ลากเพื่อหมุนตัว · เลื่อนเมาส์เพื่อเปลี่ยนท่า</small></div></div>
+        <div class="h-thumbs" id="thumbs"></div>
+        <div class="h-counter"><button class="ar" id="prevPose" aria-label="ท่าก่อนหน้า">‹</button><span id="cnum">01 / 05</span><span class="dots" id="dots"></span><button class="ar" id="nextPose" aria-label="ท่าถัดไป">›</button></div>
+        <div class="skin-drop" id="skinDrop">วางไฟล์เพื่อใส่ให้ตัวละคร<small>สกิน .png · อวาตาร์ Figura .zip</small></div>
       </section>
 
       <!-- มอดในแพ็ก -->
-      <section class="view hidden" id="tab-mods">
+      <section class="view page hidden" id="tab-mods">
         <div class="section-head">
           <div>
             <h2>มอดทั้งหมดในแพ็ก</h2>
@@ -88,7 +128,7 @@
               <option value="opt">มอดเสริม</option>
               <option value="issue">มีปัญหา/รอโหลด</option>
             </select>
-            <button class="ghost" id="refresh-btn">ตรวจอัปเดต</button>
+            <button class="ghost" id="mods-refresh-btn">Refresh (F5)</button>
             <button class="ghost admin-only" id="upload-btn">+ เพิ่มมอด (แอดมิน)</button>
           </div>
         </div>
@@ -97,7 +137,7 @@
       </section>
 
       <!-- ตั้งค่า -->
-      <section class="view hidden" id="tab-settings">
+      <section class="view page hidden" id="tab-settings">
         <div class="settings">
           <div class="glass card">
             <h2>ตัวเกม</h2>
@@ -123,6 +163,10 @@
               <input type="checkbox" id="hide-on-play">
               <span>ซ่อนรันเชอร์ระหว่างเล่น (กลับมาเองเมื่อปิดเกม)</span>
             </label>
+            <label class="toggle">
+              <input type="checkbox" id="lite-mode">
+              <span>โหมดประหยัด (ตัวละครขยับน้อยลง · เหมาะกับเครื่องสเปกต่ำ)</span>
+            </label>
           </div>
 
           <div class="glass card">
@@ -140,7 +184,7 @@
       </section>
 
       <!-- หลังบ้านแอดมิน -->
-      <section class="view hidden" id="tab-admin">
+      <section class="view page hidden" id="tab-admin">
         <!-- ยังไม่เชื่อมต่อ GitHub -->
         <div class="admin-connect glass card hidden" id="admin-connect">
           <h2><span class="dot-admin"></span>เข้าสู่ระบบแอดมิน</h2>
@@ -188,7 +232,21 @@
                 <h2>ตารางจัดการมอดในแพ็ก</h2>
                 <button class="link" id="admin-reload">โหลดใหม่จาก GitHub</button>
               </div>
+              <div class="admin-tools">
+                <div class="mod-search">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+                  <input type="search" id="admin-search" placeholder="ค้นหามอดในแพ็ก... (Ctrl+F)" spellcheck="false" autocomplete="off">
+                  <span class="mod-search-count" id="admin-search-count"></span>
+                </div>
+                <select class="ghost mod-filter" id="admin-filter">
+                  <option value="all">ทั้งหมด</option>
+                  <option value="req">บังคับ</option>
+                  <option value="opt">มอดเสริม</option>
+                  <option value="changed">แก้ไขค้าง (ใหม่/ลบ)</option>
+                </select>
+              </div>
               <div class="table-wrap">
+                <div class="empty" id="admin-search-empty" hidden>ไม่เจอมอดที่ค้นหา</div>
                 <table>
                   <thead><tr><th>ไฟล์มอด</th><th>ประเภท</th><th class="num">ขนาด</th><th class="num">จัดการ</th></tr></thead>
                   <tbody id="admin-table"></tbody>
@@ -205,46 +263,18 @@
               </div>
               <label class="field"><span>ลิงก์ Discord (https://...)</span><input type="text" id="m-discord" spellcheck="false"></label>
               <label class="field"><span>ลิงก์หน้าสมาชิก (https://...)</span><input type="text" id="m-member" spellcheck="false"></label>
-              <div class="muted tiny" style="margin-top:10px">เข้าสู่ระบบด้วย Discord (เว้นว่าง = ปิด)</div>
+              <div class="muted tiny dc-sub">เข้าสู่ระบบด้วย Discord (เว้นว่าง = ปิด)</div>
               <div class="two">
                 <label class="field"><span>Discord Client ID</span><input type="text" id="m-dc-client" spellcheck="false" placeholder="ตัวเลข 17-20 หลัก"></label>
                 <label class="field"><span>Server ID ของดิส</span><input type="text" id="m-dc-guild" spellcheck="false" placeholder="ตัวเลข 17-20 หลัก"></label>
               </div>
               <label class="field"><span>Role ID ที่เล่นได้ (คั่นด้วย , — เว้นว่าง = สมาชิกทุกคน)</span><input type="text" id="m-dc-roles" spellcheck="false"></label>
-              <label class="check" style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="m-dc-required"> <span>บังคับเข้าสู่ระบบ Discord ก่อนเล่น</span></label>
+              <label class="check dc-req"><input type="checkbox" id="m-dc-required"> <span>บังคับเข้าสู่ระบบ Discord ก่อนเล่น</span></label>
             </div>
           </div>
         </div>
       </section>
     </main>
-
-    <!-- แถบล่าง -->
-    <footer class="dock" id="player-dock">
-      <div class="pack-box glass">
-        <div class="pack-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" stroke-linecap="round"/></svg>
-        </div>
-        <div>
-          <div class="muted tiny" id="pack-mc">Minecraft 1.20.1 • Forge</div>
-          <div class="pack-name" id="pack-name">Comet Official Pack</div>
-        </div>
-      </div>
-
-      <div class="progress">
-        <div class="progress-top">
-          <span id="status">กำลังเตรียมรันเชอร์...</span>
-          <span class="display cyan" id="percent"></span>
-        </div>
-        <div class="bar"><div class="fill" id="bar-fill"><i></i></div></div>
-      </div>
-
-      <div class="play-wrap">
-        <button class="play" id="play">
-          <span class="play-title" id="play-title">&#9654; เข้าเล่นเกม</span>
-          <span class="play-sub" id="play-sub">ซิงค์มอดอัตโนมัติ</span>
-        </button>
-      </div>
-    </footer>
 
     <!-- แถบล่างของแอดมิน -->
     <footer class="dock admin-dock hidden" id="admin-dock">
@@ -276,9 +306,12 @@
   <div class="update-bar" id="updateBar" hidden>
     <span class="update-dot"></span>
     <span id="updateText">กำลังโหลดรันเชอร์เวอร์ชันใหม่...</span>
-    <button id="updateBtn" hidden>รีสตาร์ตเพื่ออัปเดต</button>
+    <button id="updateBtn" hidden>อัปเดตเลย</button>
   </div>
   <div class="toast" id="toast"></div>
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="stage.js"></script>
   <script src="renderer.js"></script>
 </body>
 </html>

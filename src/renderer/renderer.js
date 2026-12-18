@@ -27,6 +27,8 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
   }
+  window.cometToast = toast;
+  const stage = () => (window.CometStage && window.CometStage.ok ? window.CometStage : null);
   function setProgress(text, percent) {
     $('status').textContent = text;
     $('percent').textContent = percent === null || percent === undefined ? '' : `${percent}%`;
@@ -43,6 +45,7 @@
   function showTab(name) {
     document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
     ['home', 'mods', 'settings', 'admin'].forEach(v => $(`tab-${v}`).classList.toggle('hidden', v !== name));
+    if (stage()) stage().setActive(name === 'home');
   }
   document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
   document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => {
@@ -131,6 +134,7 @@
     out.addEventListener('click', async () => {
       auth = await api.logout();
       renderAccount();
+      if (stage()) stage().reloadSkin();
       toast('ออกจากระบบแล้ว');
     });
     wrap.append(txt, out);
@@ -142,6 +146,7 @@
     if (r.ok) {
       auth = r;
       renderAccount();
+      if (stage()) stage().reloadSkin();
       toast(`ยินดีต้อนรับ ${r.name}!`);
       return true;
     }
@@ -175,7 +180,8 @@
     $('pack-version').textContent = pack.version ? `v${pack.version}` : '';
     $('pack-name').textContent = pack.name;
     $('pack-mc').textContent = `Minecraft ${pack.minecraft} • ${({ forge: 'Forge', fabric: 'Fabric' })[pack.loader] || pack.loader}`;
-    if (pack.news) $('news').textContent = pack.news;
+    $('news').textContent = pack.news || '';
+    $('news').hidden = !pack.news;
 
     // ไม่แสดง IP เซิร์ฟในรันเชอร์ (เข้าเซิร์ฟผ่านปุ่ม PLAY ในเกมแทน)
     $('ip-btn').hidden = true;
@@ -199,8 +205,8 @@
       $('play-sub').textContent = pending.length ? `ซิงค์ ${pending.length} มอดใหม่ & เข้าเล่นทันที` : 'ซิงค์มอดอัตโนมัติ';
     }
 
-    // หน้าหลัก: มอดล่าสุด
-    const home = $('home-mods');
+    // หน้าหลัก: มอดล่าสุด (มีเฉพาะธีมเก่า)
+    const home = $('home-mods') || document.createElement('div');
     home.replaceChildren();
     const sorted = [...active].sort((a, b) => (a.installed ? 1 : 0) - (b.installed ? 1 : 0)).slice(0, 5);
     if (!sorted.length) home.append(el('div', 'empty', 'ยังไม่มีมอดในแพ็ก'));
@@ -289,6 +295,7 @@
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
       e.preventDefault();
+      if (adminMode) { $('admin-search').focus(); $('admin-search').select(); return; }
       showTab('mods');
       $('mod-search').focus();
       $('mod-search').select();
@@ -311,10 +318,47 @@
     if (!$('screen').value) $('screen').value = '1280x720';
     $('auto-join').checked = !!settings.autoJoin;
     $('hide-on-play').checked = settings.hideOnPlay !== false;
+    renderQuickSettings();
   }
+  // แผงขวาหน้าหลัก: RAM / สวิตช์ ด่วน (ตัวเดียวกับหน้าตั้งค่า)
+  function renderQuickSettings() {
+    if (!settings) return;
+    const box = $('cfg-ram');
+    const opts = [4, 6, 8, 12, 16].filter(v => v <= maxRam);
+    if (!opts.length) opts.push(Math.max(2, Math.floor(maxRam)));
+    const curRam = Number(settings.ram);
+    box.replaceChildren(...opts.map(v => {
+      const b = el('button', Math.abs(curRam - v) < .01 ? 'on' : '', String(v));
+      b.type = 'button';
+      b.title = `${v} GB`;
+      b.addEventListener('click', async () => {
+        settings = await api.saveSettings({ ram: v });
+        renderSettings();
+        toast(`ตั้ง RAM เป็น ${v} GB แล้ว`);
+      });
+      return b;
+    }));
+    $('cfg-ram-v').textContent = `${curRam % 1 ? curRam.toFixed(1) : curRam} GB`;
+    $('cfg-autojoin').classList.toggle('on', !!settings.autoJoin);
+    $('cfg-hide').classList.toggle('on', settings.hideOnPlay !== false);
+    if ($('lite-mode') && stage()) $('lite-mode').checked = stage().isLite();
+  }
+  const quickToggle = (id, keyName, invertDefault) => {
+    const fire = async () => {
+      const on = !$(id).classList.contains('on');
+      settings = await api.saveSettings({ [keyName]: on });
+      renderSettings();
+    };
+    $(id).addEventListener('click', fire);
+    $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fire(); } });
+  };
+  quickToggle('cfg-autojoin', 'autoJoin');
+  quickToggle('cfg-hide', 'hideOnPlay');
+  if ($('lite-mode')) $('lite-mode').addEventListener('change', (e) => { if (stage()) stage().setLite(e.target.checked); toast(e.target.checked ? 'เปิดโหมดประหยัดแล้ว' : 'ปิดโหมดประหยัดแล้ว'); });
   $('ram').addEventListener('input', (e) => { $('ram-value').textContent = `${Number(e.target.value).toFixed(1)} GB`; });
   $('ram').addEventListener('change', async (e) => {
     settings = await api.saveSettings({ ram: Number(e.target.value) });
+    renderQuickSettings();
     toast(`ตั้ง RAM เป็น ${Number(settings.ram).toFixed(1)} GB แล้ว`);
   });
   $('screen').addEventListener('change', async (e) => {
@@ -322,8 +366,8 @@
     const patch = v === 'fullscreen' ? { fullscreen: true } : { fullscreen: false, width: Number(v.split('x')[0]), height: Number(v.split('x')[1]) };
     settings = await api.saveSettings(patch);
   });
-  $('auto-join').addEventListener('change', async (e) => { settings = await api.saveSettings({ autoJoin: e.target.checked }); });
-  $('hide-on-play').addEventListener('change', async (e) => { settings = await api.saveSettings({ hideOnPlay: e.target.checked }); });
+  $('auto-join').addEventListener('change', async (e) => { settings = await api.saveSettings({ autoJoin: e.target.checked }); renderQuickSettings(); });
+  $('hide-on-play').addEventListener('change', async (e) => { settings = await api.saveSettings({ hideOnPlay: e.target.checked }); renderQuickSettings(); });
   $('folder-btn').addEventListener('click', () => api.openGameFolder());
   $('logs-btn').addEventListener('click', () => api.openLogs());
 
@@ -362,7 +406,6 @@
   });
 
   $('upload-btn').addEventListener('click', () => enterAdmin());
-  $('refresh-btn').addEventListener('click', () => { loadPack(); toast('กำลังตรวจอัปเดตมอด...'); });
   $('members-btn').addEventListener('click', () => pack && api.openExternal(pack.memberPage));
   $('discord-btn').addEventListener('click', () => pack && api.openExternal(pack.discord));
 
@@ -408,6 +451,8 @@
 
   async function enterAdmin() {
     adminMode = true;
+    document.body.dataset.mode = 'admin';
+    if (stage()) stage().setActive(false);
     document.querySelector('.tabs').classList.add('hidden');
     $('admin-banner').classList.remove('hidden');
     $('mode-btn').textContent = 'กลับหน้าผู้เล่น';
@@ -431,6 +476,7 @@
 
   function exitAdmin() {
     adminMode = false;
+    document.body.dataset.mode = '';
     document.querySelector('.tabs').classList.remove('hidden');
     $('admin-banner').classList.add('hidden');
     $('mode-btn').textContent = 'มุมมองแอดมิน';
@@ -572,10 +618,44 @@
         actTd.append(del);
       }
       tr.append(nameTd, typeTd, sizeTd, actTd);
+      tr.dataset.search = normSearch([m.fileName, m.name, m.source].filter(Boolean).join(' '));
+      tr.dataset.kind = `${m.required ? 'req' : 'opt'}${m.isNew || m.removed || m.data || m.required !== m.origRequired ? ' changed' : ''}`;
+      tr.dataset.name = m.fileName || '';
       tbody.append(tr);
     });
+    applyAdminSearch();
     renderAdminDock();
   }
+
+  // ---------- ค้นหามอดในหลังบ้าน ----------
+  function applyAdminSearch() {
+    const q = normSearch($('admin-search').value);
+    const words = q ? q.split(' ') : [];
+    const kind = $('admin-filter').value;
+    const rows = [...$('admin-table').querySelectorAll('tr')].filter(r => r.dataset.search !== undefined);
+    let shown = 0;
+    for (const r of rows) {
+      const ok = words.every(w => r.dataset.search.includes(w)) && (kind === 'all' || r.dataset.kind.split(' ').includes(kind));
+      r.hidden = !ok;
+      const cell = r.querySelector('.file-cell');
+      if (cell) {
+        const name = r.dataset.name, first = words.find(w => name.toLowerCase().includes(w));
+        cell.replaceChildren();
+        if (first && ok) {
+          const i = name.toLowerCase().indexOf(first), mk = document.createElement('mark');
+          mk.textContent = name.slice(i, i + first.length);
+          cell.append(name.slice(0, i), mk, name.slice(i + first.length));
+        } else cell.textContent = name;
+      }
+      if (ok) shown++;
+    }
+    const filtered = words.length || kind !== 'all';
+    $('admin-search-count').textContent = filtered ? `${shown}/${rows.length}` : '';
+    $('admin-search-empty').hidden = !(filtered && rows.length && !shown);
+  }
+  $('admin-search').addEventListener('input', applyAdminSearch);
+  $('admin-filter').addEventListener('change', applyAdminSearch);
+  $('admin-search').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.target.value = ''; applyAdminSearch(); } });
 
   async function addJarFiles(fileList) {
     if (!adminDraft) { toast('รอโหลดแพ็กจาก GitHub ก่อน'); return; }
@@ -756,7 +836,7 @@
     if (!r.ok) {
       busy = false;
       $('play').disabled = false;
-      playTitle('▶ เข้าเล่นเกม');
+      playTitle('เข้าเล่นเกม');
       if (r.needLogin) {
         auth = { loggedIn: false };
         renderAccount();
@@ -803,6 +883,7 @@
     if (bad.length) setTimeout(() => toast(`โหลดไม่ได้ ${bad.length} มอด: ${bad.slice(0, 3).join(', ')}${bad.length > 3 ? '…' : ''} (กดรีเซ็ตมอดในหน้าตั้งค่าถ้ายังมีปัญหา)`), 2600);
   }
   $('refresh-btn').addEventListener('click', refreshMods);
+  $('mods-refresh-btn').addEventListener('click', refreshMods);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'F5') { e.preventDefault(); refreshMods(); }
   });
@@ -818,6 +899,7 @@
     if (u.state === 'ready') {
       updBar.classList.add('ready');
       updText.textContent = `รันเชอร์เวอร์ชันใหม่ v${u.version} พร้อมแล้ว`;
+      updBtn.textContent = 'อัปเดตเลย (ไม่กี่วินาที)';
       updBtn.hidden = false;
     } else {
       updText.textContent = `กำลังโหลดรันเชอร์เวอร์ชันใหม่${u.version ? ` v${u.version}` : ''}${u.percent ? ` (${u.percent}%)` : ''}...`;
@@ -825,18 +907,20 @@
   };
   if (api.onUpdate) api.onUpdate(showUpdate);
   if (api.updateState) api.updateState().then(showUpdate).catch(() => {});
+  updBar.addEventListener('click', (e) => { if (updBar.classList.contains('ready') && e.target !== updBtn && !updBtn.disabled) updBtn.click(); });
   updBtn.addEventListener('click', async () => {
+    if (gameOpen) { toast('ปิดเกมก่อน แล้วค่อยกดอัปเดต'); return; }
     updBtn.disabled = true;
     const r = await api.installUpdate();
     if (!r || !r.ok) { updBtn.disabled = false; if (typeof toast === 'function') toast((r && r.message) || 'อัปเดตไม่สำเร็จ'); }
-    else updText.textContent = 'กำลังติดตั้งอัปเดต รันเชอร์จะเปิดใหม่เอง...';
+    else { updText.textContent = 'กำลังติดตั้งอัปเดต รันเชอร์จะเปิดใหม่เองใน 2–3 วินาที...'; updBtn.hidden = true; }
   });
 
   api.onLaunchFailed(({ message }) => {
     busy = false;
     gameOpen = false;
     $('play').disabled = false;
-    playTitle('▶ เข้าเล่นเกม');
+    playTitle('เข้าเล่นเกม');
     setProgress(message, 0);
     toast(message);
     if (/Discord|ดิส/.test(message || '')) refreshDiscord(false);
@@ -852,7 +936,7 @@
     gameOpen = false;
     busy = false;
     $('play').disabled = false;
-    playTitle('▶ เข้าเล่นเกม');
+    playTitle('เข้าเล่นเกม');
     if (s.crashed) {
       setProgress('เกมปิดตัวผิดปกติ เปิดไฟล์ log ในหน้าตั้งค่าเพื่อดูสาเหตุ', 0);
       toast('เกมปิดตัวผิดปกติ ลองลด Shaders หรือเพิ่ม RAM');
@@ -897,7 +981,7 @@
   }
   window.addEventListener('resize', resize);
   resize();
-  if (!reduce) { spawn(); frame(); }
+  if (!reduce && !stage()) { spawn(); frame(); }
 
   // ---------- เริ่มต้น ----------
   (async () => {
