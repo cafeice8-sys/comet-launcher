@@ -3,6 +3,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('comet', {
   loadPack: () => ipcRenderer.invoke('pack:load'),
+  refreshPack: () => ipcRenderer.invoke('pack:refresh'),
   getSettings: () => ipcRenderer.invoke('settings:get'),
   saveSettings: (patch) => ipcRenderer.invoke('settings:save', patch),
   setOptional: (key, on) => ipcRenderer.invoke('mods:setOptional', key, on),

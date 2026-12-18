@@ -272,6 +272,7 @@ async function syncMods(mods, progress) {
 
   const cacheFile = path.join(dataDir(), 'resolved-cache.json');
   const skipped = [];
+  let downloaded = 0;
   for (let i = 0; i < wanted.length; i++) {
     const m = wanted[i];
     const dest = localPathOf(m);
@@ -300,6 +301,7 @@ async function syncMods(mods, progress) {
         throw new Error(`ไฟล์ ${m.fileName} เสีย (hash ไม่ตรง)`);
       }
       log('downloaded mod', m.fileName);
+      downloaded++;
     } catch (e) {
       // โหลดมอดตัวนี้ไม่ได้จริง ๆ (ลิงก์ถูกลบ ฯลฯ) — ข้ามไปก่อน เพื่อไม่ให้ทั้งแพ็กค้าง
       await fsp.rm(dest, { force: true }).catch(() => {});
@@ -308,7 +310,7 @@ async function syncMods(mods, progress) {
     }
   }
   if (skipped.length) log('skipped mods that could not be downloaded', skipped.join(', '));
-  return { skipped };
+  return { skipped, downloaded };
 }
 
 // ---------- บัญชี Discord (ต้องอยู่ในดิสเซิร์ฟถึงจะเล่นได้) ----------
@@ -466,6 +468,7 @@ function stage(text, percent) {
 
 async function launchGame() {
   if (gameRunning) return { ok: false, message: 'เกมกำลังทำงานอยู่' };
+  if (refreshing) return { ok: false, message: 'รอรีเฟรชมอดให้เสร็จก่อน แล้วค่อยกดเข้าเล่น' };
   gameRunning = true;
   gameStarted = false;
   let step = 'เริ่มต้น';
@@ -623,6 +626,33 @@ ipcMain.handle('pack:load', async () => {
     };
   } catch (e) {
     return { ok: false, message: String(e.message || e) };
+  }
+});
+// รีเฟรช: ดึงรายการมอดล่าสุดจากเซิร์ฟ แล้วโหลดเฉพาะมอดที่เพิ่ม/เปลี่ยน + ลบมอดที่แอดมินเอาออก (ไม่ต้องเปิดเกม ไม่ลบของเดิมทั้งหมด)
+let refreshing = false;
+ipcMain.handle('pack:refresh', async () => {
+  if (gameRunning) return { ok: false, message: 'ปิดเกมก่อนค่อยรีเฟรช' };
+  if (refreshing) return { ok: false, message: 'กำลังรีเฟรชอยู่' };
+  refreshing = true;
+  try {
+    const prev = (readJson(path.join(dataDir(), 'manifest-cache.json'), null) || {}).version || '';
+    stage('กำลังเช็กมอดใหม่จากเซิร์ฟเวอร์...', 3);
+    const { manifest, source } = await loadManifest();
+    if (source !== 'online') throw new Error('ต่อเซิร์ฟเวอร์ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่');
+    const mods = await resolveMods(manifest);
+    const broken = mods.filter(m => m.enabled && m.error).map(m => m.name);
+    const before = new Set((await fsp.readdir(modsDir()).catch(() => [])).filter(f => /\.jar$/i.test(f)));
+    const { skipped, downloaded } = await syncMods(mods, (t, f) => stage(t, 8 + f * 90));
+    const after = new Set((await fsp.readdir(modsDir()).catch(() => [])).filter(f => /\.jar$/i.test(f)));
+    const removed = [...before].filter(f => !after.has(f)).length;
+    stage(downloaded || removed ? 'รีเฟรชเสร็จ อัปเดตมอดล่าสุดแล้ว' : 'มอดล่าสุดอยู่แล้ว', 100);
+    log('refresh done', prev, '->', manifest.version, 'downloaded', downloaded, 'removed', removed);
+    return { ok: true, version: manifest.version || '', prev, downloaded, removed, broken, skipped };
+  } catch (e) {
+    log('refresh error', String((e && e.stack) || e));
+    return { ok: false, message: String((e && e.message) || e) };
+  } finally {
+    refreshing = false;
   }
 });
 ipcMain.handle('settings:get', () => ({ settings: getSettings(), maxRam: totalRamGb() }));

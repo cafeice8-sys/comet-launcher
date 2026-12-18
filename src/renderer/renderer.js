@@ -770,6 +770,43 @@
   }
   $('play').addEventListener('click', play);
 
+  // ---------- Refresh: เช็กมอดใหม่จากเซิร์ฟ แล้วโหลดเฉพาะที่เปลี่ยน ----------
+  async function refreshMods() {
+    if (gameOpen) { toast('ปิดเกมก่อนค่อยรีเฟรช'); return; }
+    if (busy) { toast('รอให้งานที่ทำอยู่เสร็จก่อน'); return; }
+    const b = $('refresh-btn');
+    busy = true;
+    $('play').disabled = true;
+    b.disabled = true;
+    b.classList.add('spin');
+    b.querySelector('span').textContent = 'กำลังรีเฟรช...';
+    $('sync-text').textContent = 'กำลังเช็กมอดใหม่จากเซิร์ฟเวอร์...';
+    let r;
+    try { r = await api.refreshPack(); } catch (e) { r = { ok: false, message: String((e && e.message) || e) }; }
+    busy = false;
+    $('play').disabled = false;
+    b.disabled = false;
+    b.classList.remove('spin');
+    b.querySelector('span').textContent = 'Refresh';
+    await loadPack();
+    if (!r.ok) {
+      setProgress(r.message || 'รีเฟรชไม่สำเร็จ', 0);
+      toast(r.message || 'รีเฟรชไม่สำเร็จ');
+      return;
+    }
+    const parts = [];
+    if (r.downloaded) parts.push(`โหลดมอดใหม่ ${r.downloaded} ไฟล์`);
+    if (r.removed) parts.push(`ลบมอดที่เลิกใช้ ${r.removed} ไฟล์`);
+    const ver = r.version ? ` · แพ็ก v${r.version}` : '';
+    toast((parts.length ? parts.join(' · ') : 'มอดล่าสุดอยู่แล้ว ไม่มีอะไรใหม่') + ver);
+    const bad = [...(r.skipped || []), ...(r.broken || [])];
+    if (bad.length) setTimeout(() => toast(`โหลดไม่ได้ ${bad.length} มอด: ${bad.slice(0, 3).join(', ')}${bad.length > 3 ? '…' : ''} (กดรีเซ็ตมอดในหน้าตั้งค่าถ้ายังมีปัญหา)`), 2600);
+  }
+  $('refresh-btn').addEventListener('click', refreshMods);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'F5') { e.preventDefault(); refreshMods(); }
+  });
+
   api.onProgress(({ text, percent }) => setProgress(text, percent));
   // อัปเดตรันเชอร์อัตโนมัติ
   const updBar = document.getElementById('updateBar');
