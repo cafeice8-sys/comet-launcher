@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.60",
+  "version": "1.1.61",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMfeZxkMXPRPo+LhDSizspx5RmDHtb99209ZU/loVaVCyM8GFmFeeWrCK17h5ifQ="
+    "enc": "Q1NWMeI8kljqsf/6Cu5Sd1NrpG8LLgH4ULm/+x26bny+KmQv/UfFKoWoBMBNWZeNgos="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -998,6 +998,16 @@
       "sha1": "fbb825c3342c081b446de1912b5ffe432e662422",
       "size": 5086560,
       "assetId": 893231516,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "daohangidentity 1.4.0 forge 1.20.1",
+      "fileName": "daohangidentity-1.4.0-forge-1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxsb8o3z-daohangidentity-1.4.0-forge-1.20.1.jar",
+      "sha1": "b53ad17388276283f53e9cb9107af0a5fa2abc9a",
+      "size": 75432,
+      "assetId": 898767981,
       "required": true,
       "category": "มอดบังคับ"
     }
