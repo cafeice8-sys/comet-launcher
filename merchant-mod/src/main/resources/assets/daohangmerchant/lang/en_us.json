@@ -57,5 +57,19 @@
   "daohangmerchant.edit.current_skin": "Current skin",
   "daohangmerchant.edit.uploading": "Uploading skin...",
   "daohangmerchant.edit.bad_file": "Not a usable skin file",
-  "daohangmerchant.edit.imported": "Added %s skin(s)"
+  "daohangmerchant.edit.imported": "Added %s skin(s)",
+  "daohangmerchant.sao.tab_shop": "Items",
+  "daohangmerchant.sao.tab_log": "Bought",
+  "daohangmerchant.sao.bag": "Bag",
+  "daohangmerchant.sao.pay": "Pay with",
+  "daohangmerchant.sao.coins_short": "Coins",
+  "daohangmerchant.sao.none_title": "No item selected",
+  "daohangmerchant.sao.pick": "Please select an item",
+  "daohangmerchant.sao.log_empty": "Nothing bought yet",
+  "daohangmerchant.sao.buy_tip": "Buy",
+  "daohangmerchant.sao.close_tip": "Close",
+  "daohangmerchant.sao.sub": "%s per buy · %s left",
+  "daohangmerchant.sao.per": "%s per purchase",
+  "daohangmerchant.sao.left": "%s left",
+  "daohangmerchant.sao.log_line": "x%s  −%s UCR"
 }

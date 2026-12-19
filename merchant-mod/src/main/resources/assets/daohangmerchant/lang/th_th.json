@@ -57,5 +57,19 @@
   "daohangmerchant.edit.current_skin": "สกินปัจจุบัน",
   "daohangmerchant.edit.uploading": "กำลังส่งสกิน...",
   "daohangmerchant.edit.bad_file": "ไฟล์นี้ไม่ใช่สกินที่ใช้ได้",
-  "daohangmerchant.edit.imported": "เพิ่มสกิน %s ไฟล์"
+  "daohangmerchant.edit.imported": "เพิ่มสกิน %s ไฟล์",
+  "daohangmerchant.sao.tab_shop": "สินค้า",
+  "daohangmerchant.sao.tab_log": "ซื้อแล้ว",
+  "daohangmerchant.sao.bag": "กระเป๋า",
+  "daohangmerchant.sao.pay": "จ่ายด้วย",
+  "daohangmerchant.sao.coins_short": "เหรียญ",
+  "daohangmerchant.sao.none_title": "ยังไม่ได้เลือกสินค้า",
+  "daohangmerchant.sao.pick": "กรุณาเลือกสินค้า",
+  "daohangmerchant.sao.log_empty": "ยังไม่มีรายการที่ซื้อ",
+  "daohangmerchant.sao.buy_tip": "ซื้อ",
+  "daohangmerchant.sao.close_tip": "ปิด",
+  "daohangmerchant.sao.sub": "ชุดละ %s · คงเหลือ %s",
+  "daohangmerchant.sao.per": "ชุดละ %s ชิ้น",
+  "daohangmerchant.sao.left": "คงเหลือ %s",
+  "daohangmerchant.sao.log_line": "x%s  −%s UCR"
 }

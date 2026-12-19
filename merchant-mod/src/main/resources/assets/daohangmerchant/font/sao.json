@@ -1,0 +1,22 @@
+{
+  "providers": [
+    {
+      "type": "ttf",
+      "file": "daohangmerchant:prompt-latin-400-normal.ttf",
+      "size": 12.5,
+      "oversample": 4.0,
+      "shift": [0.0, -1.6]
+    },
+    {
+      "type": "ttf",
+      "file": "daohangmerchant:prompt-thai-400-normal.ttf",
+      "size": 12.5,
+      "oversample": 4.0,
+      "shift": [0.0, -1.6]
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:default"
+    }
+  ]
+}
