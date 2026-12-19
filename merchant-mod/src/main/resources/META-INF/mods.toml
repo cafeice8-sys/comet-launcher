@@ -1,0 +1,34 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="daohangmerchant"
+version="1.0.0"
+displayName="Daohang Merchant"
+authors="DAOHANG STUDIO"
+description='''
+NPC ขายของของ Dao Hang — ตั้งร้านได้เอง จ่ายด้วย UCR (Vault หรือเหรียญ) ใส่สกิน HD จากตู้ Dao Hang Skin / MagicSkin ได้
+Daohang shop NPCs: admin-configured shops paid in UCR, HD skins in the Dao Hang Skin (MagicSkin) format.
+'''
+
+[[dependencies.daohangmerchant]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.daohangmerchant]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.daohangmerchant]]
+modId="hyperphone"
+mandatory=true
+versionRange="[3.0,)"
+ordering="AFTER"
+side="BOTH"

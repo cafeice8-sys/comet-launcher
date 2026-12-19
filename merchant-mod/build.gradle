@@ -1,0 +1,42 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '[6.0.16,6.2)'
+}
+
+version = '1.0.0'
+group = 'com.daohang.merchant'
+
+base {
+    archivesName = 'daohangmerchant'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.0'
+    // Daohang Orbit (UCR wallet + coins). Downloaded by the workflow; provided at runtime by the modpack.
+    compileOnly files('libs/daohang-orbit.jar')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+            'Specification-Title'   : 'daohangmerchant',
+            'Specification-Vendor'  : 'Daohang Studio',
+            'Specification-Version' : '1',
+            'Implementation-Title'  : project.name,
+            'Implementation-Version': project.jar.archiveVersion,
+            'Implementation-Vendor' : 'Daohang Studio'
+        ])
+    }
+    finalizedBy 'reobfJar'
+}
