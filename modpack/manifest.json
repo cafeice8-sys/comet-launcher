@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.67",
+  "version": "1.1.68",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMRRMxAPg2KlP9XTAVsSRfpnJp50NKQO7GeQPu+jSsSOYVbIEofnJUgjLUMk/xBY="
+    "enc": "Q1NWMU52BFyFQH/MMqUZPtVHAmBWpU5BhYAXO4PQVyWdnw81IIeq1hn/DqLNOdrcNmE="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -974,16 +974,6 @@
       "sha1": "e49f1c1848fd8f24ace0f171bc4a17d58c5e60d9",
       "size": 10085289,
       "assetId": 898839269,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "wo traveloptics 1.4.0 forge 1.20.1",
-      "fileName": "wo_traveloptics-1.4.0-forge-1.20.1.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxvo6nx6-wo_traveloptics-1.4.0-forge-1.20.1.jar",
-      "sha1": "dad3f261bd90af5e9896eb5a637a59098d5f591d",
-      "size": 446564,
-      "assetId": 910017479,
       "required": true,
       "category": "มอดบังคับ"
     },
