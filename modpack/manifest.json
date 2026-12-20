@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.65",
+  "version": "1.1.66",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMdzOwDAdUL7ERrFp01n3VZoVChgr3YN8f1lJbuBFoIML8/1AgqThuyuSvRBT7ds="
+    "enc": "Q1NWMV73S1fnivmQm278+QtxdbxP8topaOi37oSNOB9FB68zPbiB2FaRKUS97IOylik="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -988,16 +988,6 @@
       "category": "มอดบังคับ"
     },
     {
-      "name": "sophisticatedbackpacks 1.20.1 3.26.26.2283",
-      "fileName": "sophisticatedbackpacks-1.20.1-3.26.26.2283.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxvo6ph5-sophisticatedbackpacks-1.20.1-3.26.26.2283.jar",
-      "sha1": "8ad83514cd77e5b7531adbef8882df172ed3e19b",
-      "size": 1350454,
-      "assetId": 910017604,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
       "name": "playerinteraction 1.0.0 1.20.1 forge",
       "fileName": "playerinteraction-1.0.0-1.20.1-forge.jar",
       "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxvo6r3m-playerinteraction-1.0.0-1.20.1-forge.jar",
@@ -1014,16 +1004,6 @@
       "sha1": "578a4d4b2369c71c4cddbcca670c6e96f23a175f",
       "size": 640924,
       "assetId": 910017804,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "handson delight forge 1.20.1 1.9.1",
-      "fileName": "handson_delight-forge-1.20.1-1.9.1.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxvo6tj4-handson_delight-forge-1.20.1-1.9.1.jar",
-      "sha1": "3035032945be6abf8094d54a34c8cbd6dca90bd6",
-      "size": 1751663,
-      "assetId": 910017854,
       "required": true,
       "category": "มอดบังคับ"
     },
