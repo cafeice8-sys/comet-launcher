@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.64",
+  "version": "1.1.65",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMQ/yT35OXTZJd6IYYA6JNZlqH81Xn5a1ZHnDjadNOPMhYwnSOFkENb1OmakRb5s="
+    "enc": "Q1NWMdzOwDAdUL7ERrFp01n3VZoVChgr3YN8f1lJbuBFoIML8/1AgqThuyuSvRBT7ds="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -974,6 +974,66 @@
       "sha1": "e49f1c1848fd8f24ace0f171bc4a17d58c5e60d9",
       "size": 10085289,
       "assetId": 898839269,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "wo traveloptics 1.4.0 forge 1.20.1",
+      "fileName": "wo_traveloptics-1.4.0-forge-1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxvo6nx6-wo_traveloptics-1.4.0-forge-1.20.1.jar",
+      "sha1": "dad3f261bd90af5e9896eb5a637a59098d5f591d",
+      "size": 446564,
+      "assetId": 910017479,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "sophisticatedbackpacks 1.20.1 3.26.26.2283",
+      "fileName": "sophisticatedbackpacks-1.20.1-3.26.26.2283.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxvo6ph5-sophisticatedbackpacks-1.20.1-3.26.26.2283.jar",
+      "sha1": "8ad83514cd77e5b7531adbef8882df172ed3e19b",
+      "size": 1350454,
+      "assetId": 910017604,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "playerinteraction 1.0.0 1.20.1 forge",
+      "fileName": "playerinteraction-1.0.0-1.20.1-forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxvo6r3m-playerinteraction-1.0.0-1.20.1-forge.jar",
+      "sha1": "b5aeacbd9d602f3e6d9b194f35efc063415e8410",
+      "size": 1471067,
+      "assetId": 910017699,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "reddens stone lanterns 1.0.3 fabric1.20.1",
+      "fileName": "reddens_stone_lanterns_1.0.3-fabric1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxvo6spt-reddens_stone_lanterns_1.0.3-fabric1.20.1.jar",
+      "sha1": "578a4d4b2369c71c4cddbcca670c6e96f23a175f",
+      "size": 640924,
+      "assetId": 910017804,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "handson delight forge 1.20.1 1.9.1",
+      "fileName": "handson_delight-forge-1.20.1-1.9.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxvo6tj4-handson_delight-forge-1.20.1-1.9.1.jar",
+      "sha1": "3035032945be6abf8094d54a34c8cbd6dca90bd6",
+      "size": 1751663,
+      "assetId": 910017854,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "reforged armors forge 1.20.1 1.0.0",
+      "fileName": "reforged_armors-forge-1.20.1-1.0.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxvo6vcg-reforged_armors-forge-1.20.1-1.0.0.jar",
+      "sha1": "ba2f925fdbf3f205755cb1ad38fbbef29bceda03",
+      "size": 94296,
+      "assetId": 910017963,
       "required": true,
       "category": "มอดบังคับ"
     }
