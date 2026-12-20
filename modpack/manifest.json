@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.69",
+  "version": "1.1.70",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMWIkarmWUSDZ70N8RdE6W7lAuf0Wex2c3/+NqUfSYAgXhar2I1kHekEHucOLrlw="
+    "enc": "Q1NWMXl/zdWoqXdxIY07WtRE+FYlHtewFPPHhaQHXBNN+ZphibBf5JfITt+1ZstJxR8="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -984,6 +984,16 @@
       "sha1": "ba2f925fdbf3f205755cb1ad38fbbef29bceda03",
       "size": 94296,
       "assetId": 910017963,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "magicskin 1.0.0 1.20.1 forge",
+      "fileName": "magicskin-1.0.0-1.20.1-forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxvoy4uv-magicskin-1.0.0-1.20.1-forge.jar",
+      "sha1": "14c78f4ad3d0d4d551672a66a0570b139b3facfb",
+      "size": 376425,
+      "assetId": 910093936,
       "required": true,
       "category": "มอดบังคับ"
     }
