@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.80",
+  "version": "1.1.81",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMY2C0OKQk6aPoir15SPXctOOD3IyOo7KS5gk1DCBjGf2cYaM3ktxeJrUq0gwztY="
+    "enc": "Q1NWMV4wf5mF4qZBQiXpiDEDgxWvZtTg2aAk/84Qu04yVtW4FoIY95G3wj5c6bW0hE4="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -1084,6 +1084,36 @@
       "sha1": "1a8ba86606705c2c2ea4ca6bfd9f9add177cd7cd",
       "size": 268536,
       "assetId": 913664172,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "figura 0.1.6 siruapi 1.20.1 forge mc (1)",
+      "fileName": "figura-0.1.6-siruapi+1.20.1-forge-mc (1).jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxx07ff5-figura-0.1.6-siruapi%2B1.20.1-forge-mc__1_.jar",
+      "sha1": "f72d7202645d9ea60da9725060ecb4a0b56ba021",
+      "size": 2406439,
+      "assetId": 914767226,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "coroutil forge 1.20.1 1.3.7",
+      "fileName": "coroutil-forge-1.20.1-1.3.7.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxx07h5x-coroutil-forge-1.20.1-1.3.7.jar",
+      "sha1": "7f5f0b62a638b6053c95919cbe8c2bea2e0c93d0",
+      "size": 64187,
+      "assetId": 914767376,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "figura extra fight 0.0.41 epf 20.9.7 forge 1.20.1 (1)",
+      "fileName": "figura_extra_fight-0.0.41-epf-20.9.7-forge+1.20.1 (1).jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxx07i3j-figura_extra_fight-0.0.41-epf-20.9.7-forge%2B1.20.1__1_.jar",
+      "sha1": "5b8536622dba4469e8273bf82e15ee9166f0b411",
+      "size": 41770,
+      "assetId": 914767462,
       "required": true,
       "category": "มอดบังคับ"
     }
