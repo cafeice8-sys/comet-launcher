@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.77",
+  "version": "1.1.78",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMdTNSCsJsGge66uXQQZsKVvDaJj0I/roANl+w3gZxSjmYUb/7XsdrCwap4n+FIU="
+    "enc": "Q1NWMfREI8OXnFFVoxtptcR1mtLxu1O+YrqwhVpsDWPhFnCgS8dR0Y6mI38k4zXQ8fU="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -1064,16 +1064,6 @@
       "sha1": "ca68c29d37e658d25e4281194b2b94d980268d89",
       "size": 1045192,
       "assetId": 913663812,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "watut forge 1.20.1 1.2.3",
-      "fileName": "watut-forge-1.20.1-1.2.3.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxwoant5-watut-forge-1.20.1-1.2.3.jar",
-      "sha1": "d376debf1f96f37dbedf56919baeb7da2dcef9ab",
-      "size": 435496,
-      "assetId": 913663906,
       "required": true,
       "category": "มอดบังคับ"
     },
