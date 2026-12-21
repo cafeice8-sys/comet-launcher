@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.112",
+  "version": "1.1.113",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMT0cGOS6GV+ECXequFtkFFP9FzK6z3ijQVephoU/8OnKGVmrtMvjRrJhLWHaqPY="
+    "enc": "Q1NWMShPRv5pqMjdzYfQGKKO7FZZP56atEelGFl8zHv94aNi3c+H8a89JlPrNlkvYZY="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -27,16 +27,6 @@
       "sha1": "8f3476e21e553fd18637c5fce8339eb61a190b23",
       "size": 47030180,
       "assetId": 828179040,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "warpgate 1.0.5",
-      "fileName": "warpgate-1.0.5.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkib1ix-warpgate-1.0.5.jar",
-      "sha1": "1a48bacb892b1da5ee087a71af19170cbf78a57a",
-      "size": 445611,
-      "assetId": 870414485,
       "required": true,
       "category": "มอดบังคับ"
     },
