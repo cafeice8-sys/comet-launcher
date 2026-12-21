@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.74",
+  "version": "1.1.75",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMTYsMZ2gyIttiE5JZ66YKYIqli9HUIp6nTYozT3UvnmrH4yt+LIgUvDQJeKnXeU="
+    "enc": "Q1NWMekg4511hm8R3/x/VCyBr1UIcAGkepq0I9gPf6b1/BsSIpv4yS6smgqHndlAHww="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -1014,6 +1014,26 @@
       "sha1": "b99cb2c78e94ef8f0071ea88e7002a42051068ae",
       "size": 53821862,
       "assetId": 913536019,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "epic fight avalon 20.12.6.5",
+      "fileName": "epic_fight_avalon-20.12.6.5.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxwn1p1b-epic_fight_avalon-20.12.6.5.jar",
+      "sha1": "f83685fa026aa1bf779e48930c23ae64ccd7b138",
+      "size": 645350,
+      "assetId": 913547570,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "epic fight 20.15.4 mc1.20.1 forge",
+      "fileName": "epic-fight-20.15.4-mc1.20.1-forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxwn1pxp-epic-fight-20.15.4-mc1.20.1-forge.jar",
+      "sha1": "2faa55f58baac2bfdb4f97c0839e78fce860b94e",
+      "size": 8325323,
+      "assetId": 913547643,
       "required": true,
       "category": "มอดบังคับ"
     }
