@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.95",
+  "version": "1.1.96",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMQnb6MX9EZscsIlYeoLfxtE/f05YjjZTRJDdRnB9J6Me60gH+VQsTfidMoC0oOo="
+    "enc": "Q1NWMT9nZeW5qfFd5Pq8+XjhqiP/GeBiEiADz0JaXN8sEhVN0vmpsR/EpG1wb5r40m8="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -317,13 +317,6 @@
       "curseforge": {
         "projectID": 549225,
         "fileID": 7573740
-      },
-      "required": true
-    },
-    {
-      "curseforge": {
-        "projectID": 979809,
-        "fileID": 9239318
       },
       "required": true
     },
