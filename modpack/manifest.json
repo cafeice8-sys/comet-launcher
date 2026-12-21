@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.101",
+  "version": "1.1.102",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMTL8zpkzJasr8bJg/ytG0UA8h1j8sp1mlzQL5evDB4MxFXUQnhbbc15udBAHj8c="
+    "enc": "Q1NWMQSn3sgtDUdMFR+U84UitFF0LmCTIWzS8MGf4XLM49zDlbDcenNOVZvjCANXPVA="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -1047,6 +1047,16 @@
       "sha1": "e9c51a0413882ed03447e618907a6f6713d9cbef",
       "size": 1209175,
       "assetId": 916730873,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "epic fight 20.14.17 mc1.20.1 forge",
+      "fileName": "epic-fight-20.14.17-mc1.20.1-forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxhiorh-epic-fight-20.14.17-mc1.20.1-forge.jar",
+      "sha1": "faa8eddad9d80adb9c4ba81fd0a8a21c81989d3d",
+      "size": 8071119,
+      "assetId": 916759590,
       "required": true,
       "category": "มอดบังคับ"
     }
