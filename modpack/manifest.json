@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.111",
+  "version": "1.1.112",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMQeotGPamD3ZtbyhrdzXs/CjwUnifvCWCK4jSTgAY58NFFlSTQLbLnBZvGIjpk0="
+    "enc": "Q1NWMT0cGOS6GV+ECXequFtkFFP9FzK6z3ijQVephoU/8OnKGVmrtMvjRrJhLWHaqPY="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -817,6 +817,16 @@
       "sha1": "a52918a500ff421180a1cbd1a0cabee712134ec4",
       "size": 580602,
       "assetId": 917159410,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "threateningly mobs 1.1.1 forge 1.20.1",
+      "fileName": "threateningly_mobs-1.1.1-forge-1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxl10u1-threateningly_mobs-1.1.1-forge-1.20.1.jar",
+      "sha1": "b2f09dd8d11e5caa393b34f778c55f65a51eb965",
+      "size": 10136081,
+      "assetId": 917176746,
       "required": true,
       "category": "มอดบังคับ"
     }
