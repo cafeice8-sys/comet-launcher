@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.86",
+  "version": "1.1.87",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMbX9GBuzpW8xfp5bcz2B03dUBHxvPxt6pK3L7IP1xc0/oWqmxCXbN0noSgPJfus="
+    "enc": "Q1NWMSUmU+V7qTw0hXdeJlhV38DqIriewUrCTYNmkS7lTBevWeSLda8xVTX7AJikOgw="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -1084,6 +1084,16 @@
       "sha1": "7388a40f4c86c1af73c452b2eaf92893205c3dec",
       "size": 2338069,
       "assetId": 914898915,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "figura 0.1.6 siruapi 1.20.1 forge mc (1)",
+      "fileName": "figura-0.1.6-siruapi+1.20.1-forge-mc (1).jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxx1p3l5-figura-0.1.6-siruapi%2B1.20.1-forge-mc__1_.jar",
+      "sha1": "f72d7202645d9ea60da9725060ecb4a0b56ba021",
+      "size": 2406439,
+      "assetId": 914927376,
       "required": true,
       "category": "มอดบังคับ"
     }
