@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.109",
+  "version": "1.1.110",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMdNu84iAqLdfTuQhmdt0vTtv0TWJPAYYDsmUFJkqpMC9+Ht8eyG7OgkbLgb9i9c="
+    "enc": "Q1NWMRKkMddLv/QhkPcARwdvVJ2xgOsNOCZlVwGKiWuVSNdLtL8Ya8K5YpI5twt9Jqw="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -37,6 +37,796 @@
       "sha1": "1a48bacb892b1da5ee087a71af19170cbf78a57a",
       "size": 445611,
       "assetId": 870414485,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "Ant King 1.2 Forge 1.20.1",
+      "fileName": "Ant-King-1.2-Forge-1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkr6tq-Ant-King-1.2-Forge-1.20.1.jar",
+      "sha1": "fbb825c3342c081b446de1912b5ffe432e662422",
+      "size": 5086560,
+      "assetId": 917146366,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "another furniture forge 1.20.1 3.0.4",
+      "fileName": "another_furniture-forge-1.20.1-3.0.4.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkr96f-another_furniture-forge-1.20.1-3.0.4.jar",
+      "sha1": "bffc5f4d6ae0a906222990c9d0fa8a632b2aa8ed",
+      "size": 2463633,
+      "assetId": 917146637,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "alexscaves 2.0.2",
+      "fileName": "alexscaves-2.0.2.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkrazk-alexscaves-2.0.2.jar",
+      "sha1": "a1e5c7b7c7eadda4c8e954acbcbaf75a7b500d53",
+      "size": 74871657,
+      "assetId": 917146842,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "aaa particles forge 1.20.1 2.3.4",
+      "fileName": "aaa_particles-forge-1.20.1-2.3.4.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkrha6-aaa_particles-forge-1.20.1-2.3.4.jar",
+      "sha1": "3d5d1adc13297a99ab9c6ef2cda910ef4109634f",
+      "size": 5821797,
+      "assetId": 917147532,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "aaa particles world forge 1.20.1 2.0.0",
+      "fileName": "aaa_particles_world-forge-1.20.1-2.0.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkrjwm-aaa_particles_world-forge-1.20.1-2.0.0.jar",
+      "sha1": "9641308bd78212cf6559858b346f59a83f12e76c",
+      "size": 5257257,
+      "assetId": 917147816,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "yuushya 1.20.1 forge 2.2.3",
+      "fileName": "yuushya-1.20.1-forge-2.2.3.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkro9o-yuushya-1.20.1-forge-2.2.3.jar",
+      "sha1": "6b0b56d34c8466afd76097a7002f7ab18bd96b1c",
+      "size": 23411995,
+      "assetId": 917148222,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "yet another furniture 1.0pre3 forge 1.20.1",
+      "fileName": "yet-another-furniture-1.0pre3+forge-1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkrrnl-yet-another-furniture-1.0pre3%2Bforge-1.20.1.jar",
+      "sha1": "01df9a0b0e806f5735458b98bda50800a929fdef",
+      "size": 3977379,
+      "assetId": 917148674,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "XeKr's Decoration 1.20.1 Forge 0.9.8",
+      "fileName": "XeKr's Decoration-1.20.1-Forge-0.9.8.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkrtct-XeKr_s_Decoration-1.20.1-Forge-0.9.8.jar",
+      "sha1": "a6234ad3ecdf4fc440306c26c011c3a8f65b8c32",
+      "size": 2206825,
+      "assetId": 917148846,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "WI Zoom 1.5 MC1.20.1 Forge",
+      "fileName": "WI-Zoom-1.5-MC1.20.1-Forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkrv60-WI-Zoom-1.5-MC1.20.1-Forge.jar",
+      "sha1": "de100712cf2b7187a23f5cd726b93e576592979b",
+      "size": 141897,
+      "assetId": 917148988,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "VIX 1.20 1.3.8 all",
+      "fileName": "VIX-1.20-1.3.8-all.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkrw4x-VIX-1.20-1.3.8-all.jar",
+      "sha1": "1027f0e58a26b9f5a00eb7a1cef9bbde312f372a",
+      "size": 1748131,
+      "assetId": 917149109,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "TerraBlender forge 1.20.1 3.0.1.10",
+      "fileName": "TerraBlender-forge-1.20.1-3.0.1.10.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkryc9-TerraBlender-forge-1.20.1-3.0.1.10.jar",
+      "sha1": "3bd99fb59e8b06b04e78b5153790c1e08b2be5dc",
+      "size": 107532,
+      "assetId": 917149275,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "SereneShrubbery Forge 1.20.1 v2.4.0",
+      "fileName": "SereneShrubbery-Forge-1.20.1-v2.4.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkrzdo-SereneShrubbery-Forge-1.20.1-v2.4.0.jar",
+      "sha1": "5c6c0bfb8975b2b93887bdf3c28d7e5e7b91fd3c",
+      "size": 863004,
+      "assetId": 917149359,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "resourcefullib forge 1.20.1 2.1.29",
+      "fileName": "resourcefullib-forge-1.20.1-2.1.29.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxks03n-resourcefullib-forge-1.20.1-2.1.29.jar",
+      "sha1": "6fc590a7c56a720fec57e290cbb0a106efbb3ffa",
+      "size": 432753,
+      "assetId": 917149418,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "player animation lib forge 1.0.2 rc1 1.20",
+      "fileName": "player-animation-lib-forge-1.0.2-rc1+1.20.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxks1a1-player-animation-lib-forge-1.0.2-rc1%2B1.20.jar",
+      "sha1": "16808f94a41d45d8e986b4e4ea6b02ba57fa058a",
+      "size": 181437,
+      "assetId": 917149510,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "plasmovoice forge 1.20.1 2.1.17",
+      "fileName": "plasmovoice-forge-1.20.1-2.1.17.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxks2bs-plasmovoice-forge-1.20.1-2.1.17.jar",
+      "sha1": "a2bfe43a4c5b5077626d7f0af89fbe9972ba723f",
+      "size": 12337455,
+      "assetId": 917149568,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "Pehkui 3.8.2 1.20.1 forge",
+      "fileName": "Pehkui-3.8.2+1.20.1-forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxks6dr-Pehkui-3.8.2%2B1.20.1-forge.jar",
+      "sha1": "4bc816efdd8e5e2a97423313674401351710e403",
+      "size": 671605,
+      "assetId": 917149867,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "neapolitan 1.20.1 5.1.0",
+      "fileName": "neapolitan-1.20.1-5.1.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxks7u0-neapolitan-1.20.1-5.1.0.jar",
+      "sha1": "6b18edd438c0ec10d47f6c2d66026948d39e2bda",
+      "size": 4797150,
+      "assetId": 917149981,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "MushroomQuest Forge 1.20.1 v4.3.2",
+      "fileName": "MushroomQuest-Forge-1.20.1-v4.3.2.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxksa2i-MushroomQuest-Forge-1.20.1-v4.3.2.jar",
+      "sha1": "bf4101fb9c606aa76786f7f2604269e49abdd1e6",
+      "size": 1430186,
+      "assetId": 917150141,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "MouseTweaks forge mc1.20.1 2.25.1",
+      "fileName": "MouseTweaks-forge-mc1.20.1-2.25.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxksbqq-MouseTweaks-forge-mc1.20.1-2.25.1.jar",
+      "sha1": "d751153e722a4e014691c83f39f5b07c6ec5333c",
+      "size": 76237,
+      "assetId": 917150255,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "moonlight 1.20 2.16.40 forge",
+      "fileName": "moonlight-1.20-2.16.40-forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkscea-moonlight-1.20-2.16.40-forge.jar",
+      "sha1": "4d136d57ce5f7903eba6b4d8e7cd21bf20e00962",
+      "size": 1426982,
+      "assetId": 917150295,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "MOAdecor BATH 1.20.1",
+      "fileName": "MOAdecor BATH 1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxksdx0-MOAdecor_BATH_1.20.1.jar",
+      "sha1": "857d3ff8173cdacb0aa45964a8ebcb9a4167c8a7",
+      "size": 1196202,
+      "assetId": 917150381,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "mcef forge 2.1.6 1.20.1",
+      "fileName": "mcef-forge-2.1.6-1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxksfi3-mcef-forge-2.1.6-1.20.1.jar",
+      "sha1": "6d9fa1433d509be242d1d74282d02a0fbebde110",
+      "size": 218417,
+      "assetId": 917150520,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "magicskin 1.0.0 1.20.1 forge",
+      "fileName": "magicskin-1.0.0-1.20.1-forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxksgpd-magicskin-1.0.0-1.20.1-forge.jar",
+      "sha1": "14c78f4ad3d0d4d551672a66a0570b139b3facfb",
+      "size": 376425,
+      "assetId": 917150620,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "konkrete forge 1.8.0 MC 1.20 1.20.1",
+      "fileName": "konkrete_forge_1.8.0_MC_1.20-1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxksi0c-konkrete_forge_1.8.0_MC_1.20-1.20.1.jar",
+      "sha1": "2019d821bed9071daabed43979433a5473ceee49",
+      "size": 625185,
+      "assetId": 917150730,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "Kiwi 1.20.1 Forge 11.10.3",
+      "fileName": "Kiwi-1.20.1-Forge-11.10.3.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxksk0i-Kiwi-1.20.1-Forge-11.10.3.jar",
+      "sha1": "1380034abc414f84fbfaf4a39ceea359db0723c0",
+      "size": 1677733,
+      "assetId": 917150857,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "ImmediatelyFast Forge 1.5.6 1.20.4",
+      "fileName": "ImmediatelyFast-Forge-1.5.6-1.20.4.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxksl9n-ImmediatelyFast-Forge-1.5.6-1.20.4.jar",
+      "sha1": "a26bba8e847880a7cfb11aafbd81b0aabd85f19d",
+      "size": 532088,
+      "assetId": 917150917,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "GlitchCore forge 1.20.1 0.0.1.1",
+      "fileName": "GlitchCore-forge-1.20.1-0.0.1.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxksmt4-GlitchCore-forge-1.20.1-0.0.1.1.jar",
+      "sha1": "1a0aaf7c33b9acb26bf75899a43e8941cac1f6e7",
+      "size": 87550,
+      "assetId": 917151038,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "geckolib forge 1.20.1 4.8.6",
+      "fileName": "geckolib-forge-1.20.1-4.8.6.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxksnmv-geckolib-forge-1.20.1-4.8.6.jar",
+      "sha1": "ca68c29d37e658d25e4281194b2b94d980268d89",
+      "size": 1045192,
+      "assetId": 917151101,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "fusion 1.3.18 forge mc1.20.1",
+      "fileName": "fusion-1.3.18-forge-mc1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxksohl-fusion-1.3.18-forge-mc1.20.1.jar",
+      "sha1": "3668624aeef11db3764572744e22bfe6ceade2aa",
+      "size": 1158861,
+      "assetId": 917151156,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "Furniture Beetle 1.20.1 0.7.0",
+      "fileName": "Furniture-Beetle-1.20.1-0.7.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxksq6x-Furniture-Beetle-1.20.1-0.7.0.jar",
+      "sha1": "ba49144979d69bf58efc45444bc86e1f8344b74c",
+      "size": 607388,
+      "assetId": 917151288,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "fullbrightnesstoggle 1.20.1 5.1",
+      "fileName": "fullbrightnesstoggle-1.20.1-5.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxksrpa-fullbrightnesstoggle-1.20.1-5.1.jar",
+      "sha1": "e5d09816338423031cbc991608853fefd13eb927",
+      "size": 48306,
+      "assetId": 917151401,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "ferritecore 6.0.1 forge",
+      "fileName": "ferritecore-6.0.1-forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkssj2-ferritecore-6.0.1-forge.jar",
+      "sha1": "417fb6ce8f52abf40bd9d0390371790f9576f8ba",
+      "size": 123034,
+      "assetId": 917151452,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "farmersoplenty 1.0.1 1.20.1 forge",
+      "fileName": "farmersoplenty-1.0.1-1.20.1-forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxksti3-farmersoplenty-1.0.1-1.20.1-forge.jar",
+      "sha1": "ac6c6a090f56d9f87d1b6e8148a72b61ce3305a5",
+      "size": 165978,
+      "assetId": 917151524,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "FarmersDelight 1.20.1 1.3.4",
+      "fileName": "FarmersDelight-1.20.1-1.3.4.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxksu8f-FarmersDelight-1.20.1-1.3.4.jar",
+      "sha1": "26f615fd35f652021f5b0f1cba68afa7d578fe15",
+      "size": 3311051,
+      "assetId": 917151570,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "fabric api 0.92.6 1.11.15 1.20.1",
+      "fileName": "fabric-api-0.92.6+1.11.15+1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkswcc-fabric-api-0.92.6%2B1.11.15%2B1.20.1.jar",
+      "sha1": "dbf2d4fcc80895e2c3d56d015a806c94fd3910d0",
+      "size": 3065815,
+      "assetId": 917151702,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "EpicFight Resurrection forge1.20.1 0.20.12.2",
+      "fileName": "EpicFight-Resurrection-forge1.20.1-0.20.12.2.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxksy4i-EpicFight-Resurrection-forge1.20.1-0.20.12.2.jar",
+      "sha1": "418e4329ad4c6a2fa81bdff093b21bded6d64e68",
+      "size": 19348884,
+      "assetId": 917151844,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "epic fight invincible lib 20.14.8.2 mc1.20.1 forge",
+      "fileName": "epic-fight-invincible-lib-20.14.8.2-mc1.20.1-forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkt0kh-epic-fight-invincible-lib-20.14.8.2-mc1.20.1-forge.jar",
+      "sha1": "1a8ba86606705c2c2ea4ca6bfd9f9add177cd7cd",
+      "size": 268536,
+      "assetId": 917152045,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "epicfight extra 1.2.1 mc1.20.1 forge all",
+      "fileName": "epicfight-extra-1.2.1-mc1.20.1-forge-all.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkt1c1-epicfight-extra-1.2.1-mc1.20.1-forge-all.jar",
+      "sha1": "860911038fea6fbdf2a03f61abb4b0db5cb1d30a",
+      "size": 23712049,
+      "assetId": 917152100,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "EpicfightDawnDay 20.15.1.22.0",
+      "fileName": "EpicfightDawnDay-20.15.1.22.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkt4pf-EpicfightDawnDay-20.15.1.22.0.jar",
+      "sha1": "9785bb32e50f9c0b88d0f93d493fb9dfb0b52307",
+      "size": 46979092,
+      "assetId": 917152479,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "Epicfight ClashBlade 1.20.1 2.1",
+      "fileName": "Epicfight-ClashBlade-1.20.1-2.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkt8mx-Epicfight-ClashBlade-1.20.1-2.1.jar",
+      "sha1": "f6c8dd62f22af6f94ec028b3807c3fa39fa09ba1",
+      "size": 136852,
+      "assetId": 917152831,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "epic fight 20.15.4 mc1.20.1 forge",
+      "fileName": "epic-fight-20.15.4-mc1.20.1-forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkt9vn-epic-fight-20.15.4-mc1.20.1-forge.jar",
+      "sha1": "2faa55f58baac2bfdb4f97c0839e78fce860b94e",
+      "size": 8325323,
+      "assetId": 917152988,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "EpicFight Nightfall 3.4.2 all",
+      "fileName": "EpicFight Nightfall-3.4.2-all.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxktcao-EpicFight_Nightfall-3.4.2-all.jar",
+      "sha1": "b99cb2c78e94ef8f0071ea88e7002a42051068ae",
+      "size": 53821862,
+      "assetId": 917153244,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "epic fight avalon 20.12.6.5",
+      "fileName": "epic_fight_avalon-20.12.6.5.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkthwe-epic_fight_avalon-20.12.6.5.jar",
+      "sha1": "f83685fa026aa1bf779e48930c23ae64ccd7b138",
+      "size": 645350,
+      "assetId": 917153718,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "emotecraft for MC1.20.1 2.2.7 b.build.50 forge",
+      "fileName": "emotecraft-for-MC1.20.1-2.2.7-b.build.50-forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxktjer-emotecraft-for-MC1.20.1-2.2.7-b.build.50-forge.jar",
+      "sha1": "fcff067375cfe917cbf235218f49ceb58e598a5c",
+      "size": 680255,
+      "assetId": 917153835,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "embeddium 0.3.31 mc1.20.1",
+      "fileName": "embeddium-0.3.31+mc1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxktktk-embeddium-0.3.31%2Bmc1.20.1.jar",
+      "sha1": "bb2fa8f3e493af16af9160d049f96c614a1faf2f",
+      "size": 1320675,
+      "assetId": 917153945,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "DynamicTreesNeapolitan 1.20.1 1.3.2",
+      "fileName": "DynamicTreesNeapolitan-1.20.1-1.3.2.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxktmfi-DynamicTreesNeapolitan-1.20.1-1.3.2.jar",
+      "sha1": "cb815ee2cddba0ca3ad6f413d72f0428637cf0f4",
+      "size": 139462,
+      "assetId": 917154070,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "DynamicTreesDefiledLands 1.20.1 1.0.1",
+      "fileName": "DynamicTreesDefiledLands-1.20.1-1.0.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxktn6p-DynamicTreesDefiledLands-1.20.1-1.0.1.jar",
+      "sha1": "af58faccb0b3762c029d75f230fd5100359202e6",
+      "size": 20837,
+      "assetId": 917154138,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "DynamicTrees 1.20.1 1.4.11",
+      "fileName": "DynamicTrees-1.20.1-1.4.11.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxktnsj-DynamicTrees-1.20.1-1.4.11.jar",
+      "sha1": "54b922ba139e914484b47ddfb21d83ab91c5f376",
+      "size": 3761924,
+      "assetId": 917154191,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "DustyDecorations 1.20.1Forge V1.13",
+      "fileName": "DustyDecorations_1.20.1Forge_V1.13.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxktpv5-DustyDecorations_1.20.1Forge_V1.13.jar",
+      "sha1": "e0611ef10f809f093c2ae8b91f2bf12739e73afa",
+      "size": 5074483,
+      "assetId": 917154299,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "dummmmmmy 1.20 2.0.12 forge",
+      "fileName": "dummmmmmy-1.20-2.0.12-forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxktrih-dummmmmmy-1.20-2.0.12-forge.jar",
+      "sha1": "3b6da54436955ea2ca6e8891ef69d0f6621ab878",
+      "size": 839685,
+      "assetId": 917154394,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "displaydelight 1.7.0",
+      "fileName": "displaydelight-1.7.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxktt6h-displaydelight-1.7.0.jar",
+      "sha1": "ee5cd8126ec4053a6a50ae1f2af434b91ab6d42e",
+      "size": 1163304,
+      "assetId": 917154492,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "DevilMineCraft 1.0.5 no startup",
+      "fileName": "DevilMineCraft-1.0.5-no-startup.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxktutl-DevilMineCraft-1.0.5-no-startup.jar",
+      "sha1": "31c268ab92bbf1221d68274cd08a0f8ce446521f",
+      "size": 92971867,
+      "assetId": 917154639,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "delightfulburgers 1.20.1",
+      "fileName": "delightfulburgers-1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxku245-delightfulburgers-1.20.1.jar",
+      "sha1": "6cb9c2a1486e63b9a7225c8ea02654a0d9b84ee4",
+      "size": 15907,
+      "assetId": 917155210,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "Delightful 1.20.1 3.8.1",
+      "fileName": "Delightful-1.20.1-3.8.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxku2u7-Delightful-1.20.1-3.8.1.jar",
+      "sha1": "4fff88037d3535158e0ab19525887768e9fc647a",
+      "size": 1774007,
+      "assetId": 917155260,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "defiledlands forge 1.11 1.20.1",
+      "fileName": "defiledlands-forge-1.11-1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxku4qy-defiledlands-forge-1.11-1.20.1.jar",
+      "sha1": "13f60e48c664e21328fa157496ec9251b48872c9",
+      "size": 1124816,
+      "assetId": 917155431,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "dd curtains forge 1.20.1 1.0.6",
+      "fileName": "dd_curtains-forge-1.20.1-1.0.6.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxku6ai-dd_curtains-forge-1.20.1-1.0.6.jar",
+      "sha1": "032bfa62dd2729407d62af4b9267e72ba9e52660",
+      "size": 4815522,
+      "assetId": 917155553,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "curios forge 5.14.1 1.20.1",
+      "fileName": "curios-forge-5.14.1+1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxku8at-curios-forge-5.14.1%2B1.20.1.jar",
+      "sha1": "452175b95ad3db6ff58bb8968f6bf7a9d1e0f480",
+      "size": 398066,
+      "assetId": 917155725,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "create 1.20.1 6.0.8",
+      "fileName": "create-1.20.1-6.0.8.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxku9hn-create-1.20.1-6.0.8.jar",
+      "sha1": "b13d912b9247a38d66d11598c121442585a1c1e9",
+      "size": 19170905,
+      "assetId": 917155834,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "cosmeticarmorreworked 1.20.1 v1a",
+      "fileName": "cosmeticarmorreworked-1.20.1-v1a.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkuey0-cosmeticarmorreworked-1.20.1-v1a.jar",
+      "sha1": "afd9fa3fe95e8c086e8d439df403ed1e5ea5cbea",
+      "size": 88752,
+      "assetId": 917156237,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "copycats 3.0.10 mc.1.20.1 forge",
+      "fileName": "copycats-3.0.10+mc.1.20.1-forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkufwn-copycats-3.0.10%2Bmc.1.20.1-forge.jar",
+      "sha1": "939d4ca4ac42b93c05a5fb92e629fb8cff060dc9",
+      "size": 2003713,
+      "assetId": 917156312,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "Connector 1.0.0 beta.49 1.20.1",
+      "fileName": "Connector-1.0.0-beta.49+1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkuhro-Connector-1.0.0-beta.49%2B1.20.1.jar",
+      "sha1": "328ed70459bbae96e8f9cf4d90d7a4169decaf1d",
+      "size": 5046108,
+      "assetId": 917156454,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "ConnectedGlass 1.20.1 v03",
+      "fileName": "ConnectedGlass_1.20.1_v03.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkukdw-ConnectedGlass_1.20.1_v03.jar",
+      "sha1": "4e992dba0b2b48d13fd2208ec5de9fe6d201c51e",
+      "size": 26426,
+      "assetId": 917156660,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "collective 1.20.1 9.5",
+      "fileName": "collective-1.20.1-9.5.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkul2g-collective-1.20.1-9.5.jar",
+      "sha1": "39965820dfe355a46e0d0ef9fd59a1c6f7209c88",
+      "size": 1240500,
+      "assetId": 917156709,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "cluttered [Forge] 3.0.3 1.20.1",
+      "fileName": "cluttered-[Forge]-3.0.3-1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkulwk-cluttered-_Forge_-3.0.3-1.20.1.jar",
+      "sha1": "c1dca582de21cc540f1a84188db40d65d14c8153",
+      "size": 5551679,
+      "assetId": 917156797,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "cloth config 11.1.165 forge",
+      "fileName": "cloth-config-11.1.165-forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkun5u-cloth-config-11.1.165-forge.jar",
+      "sha1": "9649282f21d2c8c5a9b7be819b42a68f16fb4194",
+      "size": 1182234,
+      "assetId": 917156941,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "citadel 2.6.3 1.20.1",
+      "fileName": "citadel-2.6.3-1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkuonq-citadel-2.6.3-1.20.1.jar",
+      "sha1": "fb0b1fa96ce28e4be77b38ad95d83c3da7ec8316",
+      "size": 3185275,
+      "assetId": 917157119,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "chipped forge 1.20.1 3.0.7",
+      "fileName": "chipped-forge-1.20.1-3.0.7.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkupnj-chipped-forge-1.20.1-3.0.7.jar",
+      "sha1": "25ee2a0846059d8f21d28b94b7e0229b60cb5499",
+      "size": 15060263,
+      "assetId": 917157205,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "chat heads 0.15.7 forge 1.20",
+      "fileName": "chat_heads-0.15.7-forge-1.20.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkuski-chat_heads-0.15.7-forge-1.20.jar",
+      "sha1": "80582e413216eb014d83252b05c731a4a151fe9b",
+      "size": 724902,
+      "assetId": 917157464,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "carryon forge 1.20.1 2.1.6",
+      "fileName": "carryon-forge-1.20.1-2.1.6.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkuu5h-carryon-forge-1.20.1-2.1.6.jar",
+      "sha1": "f803f41158e8b577f9ed8364e1f4b45b2b4db555",
+      "size": 555157,
+      "assetId": 917157610,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "Camerapture 1.10.12 mc1.20.1 forge",
+      "fileName": "Camerapture-1.10.12+mc1.20.1-forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkuvnx-Camerapture-1.10.12%2Bmc1.20.1-forge.jar",
+      "sha1": "32be993335016cd0ed02573c580b8f094240b311",
+      "size": 2157918,
+      "assetId": 917157772,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "butchery 5.3.1 forge 1.20.1",
+      "fileName": "butchery-5.3.1-forge-1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkuxkq-butchery-5.3.1-forge-1.20.1.jar",
+      "sha1": "6d13f93b8ca637c8c7c1132b95836f4fedea6b4f",
+      "size": 18734666,
+      "assetId": 917157964,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "born in chaos [Forge]1.20.1 1.7.5",
+      "fileName": "born_in_chaos_[Forge]1.20.1_1.7.5.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkv2s4-born_in_chaos__Forge_1.20.1_1.7.5.jar",
+      "sha1": "4d616e1ccef4c55e14b04ca63228d826f4fdda5e",
+      "size": 11839865,
+      "assetId": 917158383,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "blueprint 1.20.1 7.1.5",
+      "fileName": "blueprint-1.20.1-7.1.5.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkv5si-blueprint-1.20.1-7.1.5.jar",
+      "sha1": "78d5ce605ee1c19396fa59c45f541b99e1086768",
+      "size": 1160817,
+      "assetId": 917158623,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "BiomesOPlenty 1.20.1 18.0.0.592",
+      "fileName": "BiomesOPlenty-1.20.1-18.0.0.592.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkv6mq-BiomesOPlenty-1.20.1-18.0.0.592.jar",
+      "sha1": "15072eb39c35a3f845d4bb04690d4b7f1808a980",
+      "size": 21800460,
+      "assetId": 917158686,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "BetterBeaches forge 1.20.1 1.0.2",
+      "fileName": "BetterBeaches-forge-1.20.1-1.0.2.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkv9qk-BetterBeaches-forge-1.20.1-1.0.2.jar",
+      "sha1": "25ccde030810d063603224d6cc84857ff756386b",
+      "size": 3544281,
+      "assetId": 917158915,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "beautify 2.0.2",
+      "fileName": "beautify-2.0.2.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkvbpi-beautify-2.0.2.jar",
+      "sha1": "497ab2ebccbf89f15845428cf0e26ca5d9c4ce76",
+      "size": 838292,
+      "assetId": 917159072,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "balm forge 1.20.1 7.3.44",
+      "fileName": "balm-forge-1.20.1-7.3.44.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkvdac-balm-forge-1.20.1-7.3.44.jar",
+      "sha1": "b3f8a6a5823d3b4f2dce19c8aea9373e24bcb443",
+      "size": 561741,
+      "assetId": 917159209,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "athena forge 1.20.1 3.1.2",
+      "fileName": "athena-forge-1.20.1-3.1.2.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkvelo-athena-forge-1.20.1-3.1.2.jar",
+      "sha1": "2acee24454af859988a691f0506271a465f68f7b",
+      "size": 91808,
+      "assetId": 917159319,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "architectury 9.2.14 forge",
+      "fileName": "architectury-9.2.14-forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxkvfmj-architectury-9.2.14-forge.jar",
+      "sha1": "a52918a500ff421180a1cbd1a0cabee712134ec4",
+      "size": 580602,
+      "assetId": 917159410,
       "required": true,
       "category": "มอดบังคับ"
     }
