@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.108",
+  "version": "1.1.109",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMe5CLQXYS+tO3I2HTcdm7oSoETzo1K8xtOKapcPNNnfuEQSBiXY/cSQgxXNXrXQ="
+    "enc": "Q1NWMdNu84iAqLdfTuQhmdt0vTtv0TWJPAYYDsmUFJkqpMC9+Ht8eyG7OgkbLgb9i9c="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -21,42 +21,12 @@
       "required": true
     },
     {
-      "name": "daohang 1.0.0",
-      "fileName": "daohang-1.0.0.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7t7wrm-daohang-1.0.0.jar",
-      "sha1": "def26bb0161c378a3187c228fe7d72159fc02765",
-      "size": 10823,
-      "assetId": 828177991,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "fullpill 1.0.0",
-      "fileName": "fullpill-1.0.0.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7t871g-fullpill-1.0.0.jar",
-      "sha1": "fa78c08955a0761b8f04479f1fb9f1194d136d97",
-      "size": 12283,
-      "assetId": 828178965,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
       "name": "Axiom 5.4.2 for MC1.20.1",
       "fileName": "Axiom-5.4.2-for-MC1.20.1.jar",
       "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7t87zn-Axiom-5.4.2-for-MC1.20.1.jar",
       "sha1": "8f3476e21e553fd18637c5fce8339eb61a190b23",
       "size": 47030180,
       "assetId": 828179040,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "Daohang Menu (หน้าเมนู DAOHANG)",
-      "fileName": "daohangmenu-1.1.5.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/daohangmenu-1.1.5.jar",
-      "sha1": "48de708255daa22d7b2f05ad52ad14530c08ce00",
-      "size": 2701096,
-      "assetId": 864922364,
       "required": true,
       "category": "มอดบังคับ"
     },
