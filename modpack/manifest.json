@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.94",
+  "version": "1.1.95",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMTD0JGhlUtUk1swoWiBL024SJpDuXxLAIbVut7r8+yzggSlCjeVsQgFzuIVGvcc="
+    "enc": "Q1NWMQnb6MX9EZscsIlYeoLfxtE/f05YjjZTRJDdRnB9J6Me60gH+VQsTfidMoC0oOo="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -1058,72 +1058,12 @@
       "category": "มอดบังคับ"
     },
     {
-      "name": "epic fight 20.14.17 mc1.20.1 forge",
-      "fileName": "epic-fight-20.14.17-mc1.20.1-forge.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxdks7m-epic-fight-20.14.17-mc1.20.1-forge.jar",
-      "sha1": "faa8eddad9d80adb9c4ba81fd0a8a21c81989d3d",
-      "size": 8071119,
-      "assetId": 916271922,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
       "name": "aaa particles forge 1.20.1 2.2.3",
       "fileName": "aaa_particles-forge-1.20.1-2.2.3.jar",
       "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxdkvba-aaa_particles-forge-1.20.1-2.2.3.jar",
       "sha1": "cc77d1217cb53644240b8778a9e40b977f8a29cb",
       "size": 5253752,
       "assetId": 916272229,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "epicfight extra 1.2.1 mc1.20.1 forge all",
-      "fileName": "epicfight-extra-1.2.1-mc1.20.1-forge-all.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxdl3c0-epicfight-extra-1.2.1-mc1.20.1-forge-all.jar",
-      "sha1": "860911038fea6fbdf2a03f61abb4b0db5cb1d30a",
-      "size": 23712049,
-      "assetId": 916273098,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "EpicFight Nightfall 3.4.0",
-      "fileName": "EpicFight Nightfall-3.4.0.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxdl7ii-EpicFight_Nightfall-3.4.0.jar",
-      "sha1": "f4a2051e0977e03dfa81b55f849c940b03e17970",
-      "size": 53100071,
-      "assetId": 916273462,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "epic fight avalon 20.12.6.4",
-      "fileName": "epic_fight_avalon-20.12.6.4.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxdlcml-epic_fight_avalon-20.12.6.4.jar",
-      "sha1": "0843f9e18063532304ab85ec5da310ae2d425c35",
-      "size": 645196,
-      "assetId": 916273964,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "Epicfight ClashBlade 1.20.1 2.1",
-      "fileName": "Epicfight-ClashBlade-1.20.1-2.1.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxdlgob-Epicfight-ClashBlade-1.20.1-2.1.jar",
-      "sha1": "f6c8dd62f22af6f94ec028b3807c3fa39fa09ba1",
-      "size": 136852,
-      "assetId": 916274300,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "EpicFight Nightfall 3.4.2 all",
-      "fileName": "EpicFight Nightfall-3.4.2-all.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxdu7gd-EpicFight_Nightfall-3.4.2-all.jar",
-      "sha1": "b99cb2c78e94ef8f0071ea88e7002a42051068ae",
-      "size": 53821862,
-      "assetId": 916303323,
       "required": true,
       "category": "มอดบังคับ"
     }
