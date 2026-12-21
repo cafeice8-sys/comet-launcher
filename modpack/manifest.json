@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.85",
+  "version": "1.1.86",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMaaIT5oJawwOizrtV4tVfgEBfCeLwRjUKrj82it6Pme8FTxh/EyktnARaUyJElY="
+    "enc": "Q1NWMbX9GBuzpW8xfp5bcz2B03dUBHxvPxt6pK3L7IP1xc0/oWqmxCXbN0noSgPJfus="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -984,16 +984,6 @@
       "sha1": "14c78f4ad3d0d4d551672a66a0570b139b3facfb",
       "size": 376425,
       "assetId": 910093936,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "epicfight extra 1.2.1 mc1.20.1 forge all",
-      "fileName": "epicfight-extra-1.2.1-mc1.20.1-forge-all.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxwmx5hn-epicfight-extra-1.2.1-mc1.20.1-forge-all.jar",
-      "sha1": "860911038fea6fbdf2a03f61abb4b0db5cb1d30a",
-      "size": 23712049,
-      "assetId": 913535741,
       "required": true,
       "category": "มอดบังคับ"
     },
