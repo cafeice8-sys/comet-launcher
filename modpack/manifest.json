@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.72",
+  "version": "1.1.73",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMc8kPpazLJj4BgBs25N8SuLOUhtp3BtpjpNCppgWVd7x7t7vA0MA/zNhp/wNFdQ="
+    "enc": "Q1NWMVH6Scs16bJbtdaTFPriXJ6KReUJ14iclw1e063F+dO6cZg4iUN9pJ6W2Ag65Oo="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -994,6 +994,16 @@
       "sha1": "14c78f4ad3d0d4d551672a66a0570b139b3facfb",
       "size": 376425,
       "assetId": 910093936,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "EpicFight Nightfall 3.4.2 all",
+      "fileName": "EpicFight Nightfall-3.4.2-all.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxwmtv6v-EpicFight_Nightfall-3.4.2-all.jar",
+      "sha1": "b99cb2c78e94ef8f0071ea88e7002a42051068ae",
+      "size": 53821862,
+      "assetId": 913526226,
       "required": true,
       "category": "มอดบังคับ"
     }
