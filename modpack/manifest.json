@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.76",
+  "version": "1.1.77",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMV8yF0/pmRlvaBv0T72V4bKeNJWWg1fSLnQGvPUideZlxp21QI2HmmKJaxnPGq8="
+    "enc": "Q1NWMdTNSCsJsGge66uXQQZsKVvDaJj0I/roANl+w3gZxSjmYUb/7XsdrCwap4n+FIU="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -1044,6 +1044,56 @@
       "sha1": "f824a71dc99c1d72b14d2d3a4c9b459c0c91bfc2",
       "size": 20412,
       "assetId": 913570071,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "falchionmoveset 20.14.0",
+      "fileName": "falchionmoveset-20.14.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxwoalev-falchionmoveset-20.14.0.jar",
+      "sha1": "12fca2bc7c178c1d28aa0bb22191c636e8f0d7b2",
+      "size": 127553,
+      "assetId": 913663766,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "geckolib forge 1.20.1 4.8.6 (1)",
+      "fileName": "geckolib-forge-1.20.1-4.8.6 (1).jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxwoam62-geckolib-forge-1.20.1-4.8.6__1_.jar",
+      "sha1": "ca68c29d37e658d25e4281194b2b94d980268d89",
+      "size": 1045192,
+      "assetId": 913663812,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "watut forge 1.20.1 1.2.3",
+      "fileName": "watut-forge-1.20.1-1.2.3.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxwoant5-watut-forge-1.20.1-1.2.3.jar",
+      "sha1": "d376debf1f96f37dbedf56919baeb7da2dcef9ab",
+      "size": 435496,
+      "assetId": 913663906,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "WeaponsOfMiracles 2.0.171 mc1.20.1 forge",
+      "fileName": "WeaponsOfMiracles-2.0.171-mc1.20.1-forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxwoap54-WeaponsOfMiracles-2.0.171-mc1.20.1-forge.jar",
+      "sha1": "25eaf24b3062a4491565936a5588cb22223a9ffe",
+      "size": 20945819,
+      "assetId": 913664010,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "epic fight invincible lib 20.14.8.2 mc1.20.1 forge",
+      "fileName": "epic-fight-invincible-lib-20.14.8.2-mc1.20.1-forge.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxwoarjr-epic-fight-invincible-lib-20.14.8.2-mc1.20.1-forge.jar",
+      "sha1": "1a8ba86606705c2c2ea4ca6bfd9f9add177cd7cd",
+      "size": 268536,
+      "assetId": 913664172,
       "required": true,
       "category": "มอดบังคับ"
     }
