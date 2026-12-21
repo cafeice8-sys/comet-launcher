@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.92",
+  "version": "1.1.93",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMUOjRD4BdNPY1VSmSq89it/9BzkzsS8IV99CA1FRhBI5g5oZ2OD67D6prWquFYA="
+    "enc": "Q1NWMZbYQU3DHmJ1koSxOpJ0pie1R4jY+wVOZEhZBSM+NqAYHlEJMVJCDYXn4UN15zg="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -1074,16 +1074,6 @@
       "sha1": "cc77d1217cb53644240b8778a9e40b977f8a29cb",
       "size": 5253752,
       "assetId": 916272229,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "EpicFight Resurrection forge1.20.1 0.20.12.2",
-      "fileName": "EpicFight-Resurrection-forge1.20.1-0.20.12.2.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxdkxmf-EpicFight-Resurrection-forge1.20.1-0.20.12.2.jar",
-      "sha1": "418e4329ad4c6a2fa81bdff093b21bded6d64e68",
-      "size": 19348884,
-      "assetId": 916272450,
       "required": true,
       "category": "มอดบังคับ"
     },
