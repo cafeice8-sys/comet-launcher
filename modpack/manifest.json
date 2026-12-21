@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.110",
+  "version": "1.1.111",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMRKkMddLv/QhkPcARwdvVJ2xgOsNOCZlVwGKiWuVSNdLtL8Ya8K5YpI5twt9Jqw="
+    "enc": "Q1NWMQeotGPamD3ZtbyhrdzXs/CjwUnifvCWCK4jSTgAY58NFFlSTQLbLnBZvGIjpk0="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -357,16 +357,6 @@
       "sha1": "417fb6ce8f52abf40bd9d0390371790f9576f8ba",
       "size": 123034,
       "assetId": 917151452,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "farmersoplenty 1.0.1 1.20.1 forge",
-      "fileName": "farmersoplenty-1.0.1-1.20.1-forge.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxksti3-farmersoplenty-1.0.1-1.20.1-forge.jar",
-      "sha1": "ac6c6a090f56d9f87d1b6e8148a72b61ce3305a5",
-      "size": 165978,
-      "assetId": 917151524,
       "required": true,
       "category": "มอดบังคับ"
     },
