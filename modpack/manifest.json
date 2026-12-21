@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.96",
+  "version": "1.1.97",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMT9nZeW5qfFd5Pq8+XjhqiP/GeBiEiADz0JaXN8sEhVN0vmpsR/EpG1wb5r40m8="
+    "enc": "Q1NWMeGTzcY8nYKtaNTUgxEWcOG4K/jx4FytZgqckgHdc6C2ZfphsPxEQ1Ofy5F0t+4="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -1007,16 +1007,6 @@
       "sha1": "ca68c29d37e658d25e4281194b2b94d980268d89",
       "size": 1045192,
       "assetId": 913663812,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "WeaponsOfMiracles 2.0.171 mc1.20.1 forge",
-      "fileName": "WeaponsOfMiracles-2.0.171-mc1.20.1-forge.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxwoap54-WeaponsOfMiracles-2.0.171-mc1.20.1-forge.jar",
-      "sha1": "25eaf24b3062a4491565936a5588cb22223a9ffe",
-      "size": 20945819,
-      "assetId": 913664010,
       "required": true,
       "category": "มอดบังคับ"
     },
