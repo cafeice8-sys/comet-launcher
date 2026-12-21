@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.103",
+  "version": "1.1.104",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMceUz6pI1zDlVu0oSw3B7I9A1aGC61BzNYRLLhfDuobkDa2l3AH8co8vEdzGUko="
+    "enc": "Q1NWMd3v05FYBlVgY/c/PqgZm8ViP2Gc5OaJrqCy+0VjX89g9TOGwd1i6+saWIlNzao="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -1067,6 +1067,16 @@
       "sha1": "c3f970329fc9801911a66379a36ce16bca3e3f60",
       "size": 20929381,
       "assetId": 916818291,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "falchionmoveset 20.14.0",
+      "fileName": "falchionmoveset-20.14.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxi2biq-falchionmoveset-20.14.0.jar",
+      "sha1": "12fca2bc7c178c1d28aa0bb22191c636e8f0d7b2",
+      "size": 127553,
+      "assetId": 916828287,
       "required": true,
       "category": "มอดบังคับ"
     }
