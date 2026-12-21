@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.91",
+  "version": "1.1.92",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMT0+ZkQWGdVa3eM8RrU5RjQoa7On8OqUjuuxc8pudnJ6soG2VOieDrS770hc3lA="
+    "enc": "Q1NWMUOjRD4BdNPY1VSmSq89it/9BzkzsS8IV99CA1FRhBI5g5oZ2OD67D6prWquFYA="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -1124,16 +1124,6 @@
       "sha1": "f6c8dd62f22af6f94ec028b3807c3fa39fa09ba1",
       "size": 136852,
       "assetId": 916274300,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "EpicfightDd 20.14.1.19.2",
-      "fileName": "EpicfightDd-20.14.1.19.2.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxxdlhyg-EpicfightDd-20.14.1.19.2.jar",
-      "sha1": "0e5f3b19071d1971a100d1211c44a5d2836eee76",
-      "size": 37534944,
-      "assetId": 916274442,
       "required": true,
       "category": "มอดบังคับ"
     },
