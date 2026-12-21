@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.107",
+  "version": "1.1.108",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMV0fVxLFttxUpVloAkYDvD0x3yjPvLQw0Og9xreIGCyVM+k3VxL7VTM5xvVOts0="
+    "enc": "Q1NWMe5CLQXYS+tO3I2HTcdm7oSoETzo1K8xtOKapcPNNnfuEQSBiXY/cSQgxXNXrXQ="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -61,52 +61,12 @@
       "category": "มอดบังคับ"
     },
     {
-      "name": "dd curtains forge 1.20.1 1.0.6",
-      "fileName": "dd_curtains-forge-1.20.1-1.0.6.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxay8s5g-dd_curtains-forge-1.20.1-1.0.6.jar",
-      "sha1": "032bfa62dd2729407d62af4b9267e72ba9e52660",
-      "size": 4815522,
-      "assetId": 838388045,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "teamswitch 1.4.2",
-      "fileName": "teamswitch-1.4.2.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxay8unv-teamswitch-1.4.2.jar",
-      "sha1": "cdf55ae19dea4e191c50f99d610fdd2cc4439898",
-      "size": 75791,
-      "assetId": 838388180,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "daohang shabu 1.2.0",
-      "fileName": "daohang-shabu-1.2.0.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxay8vuu-daohang-shabu-1.2.0.jar",
-      "sha1": "0ca9433c1ab12133e234f4876a137a1e63bc496a",
-      "size": 162073,
-      "assetId": 838388229,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
       "name": "warpgate 1.0.5",
       "fileName": "warpgate-1.0.5.jar",
       "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkib1ix-warpgate-1.0.5.jar",
       "sha1": "1a48bacb892b1da5ee087a71af19170cbf78a57a",
       "size": 445611,
       "assetId": 870414485,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "Furniture Beetle 1.20.1 0.7.0",
-      "fileName": "Furniture-Beetle-1.20.1-0.7.0.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxkyvz6z-Furniture-Beetle-1.20.1-0.7.0.jar",
-      "sha1": "ba49144979d69bf58efc45444bc86e1f8344b74c",
-      "size": 607388,
-      "assetId": 871976697,
       "required": true,
       "category": "มอดบังคับ"
     }
