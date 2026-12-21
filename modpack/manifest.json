@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.87",
+  "version": "1.1.88",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMSUmU+V7qTw0hXdeJlhV38DqIriewUrCTYNmkS7lTBevWeSLda8xVTX7AJikOgw="
+    "enc": "Q1NWMa4lJ9he56S9ZUsqJ1PYSjpqHnNUsLbvd/m2zxuHY0a/ReDX1VjnYZ3vOpQsXI8="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -988,36 +988,6 @@
       "category": "มอดบังคับ"
     },
     {
-      "name": "EpicFight Nightfall 3.4.2 all",
-      "fileName": "EpicFight Nightfall-3.4.2-all.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxwmx8tt-EpicFight_Nightfall-3.4.2-all.jar",
-      "sha1": "b99cb2c78e94ef8f0071ea88e7002a42051068ae",
-      "size": 53821862,
-      "assetId": 913536019,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "epic fight avalon 20.12.6.5",
-      "fileName": "epic_fight_avalon-20.12.6.5.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxwn1p1b-epic_fight_avalon-20.12.6.5.jar",
-      "sha1": "f83685fa026aa1bf779e48930c23ae64ccd7b138",
-      "size": 645350,
-      "assetId": 913547570,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "epic fight 20.15.4 mc1.20.1 forge",
-      "fileName": "epic-fight-20.15.4-mc1.20.1-forge.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxwn1pxp-epic-fight-20.15.4-mc1.20.1-forge.jar",
-      "sha1": "2faa55f58baac2bfdb4f97c0839e78fce860b94e",
-      "size": 8325323,
-      "assetId": 913547643,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
       "name": "packetfixer forge 1.4.5 1.19 to 1.20.1",
       "fileName": "packetfixer-forge-1.4.5-1.19-to-1.20.1.jar",
       "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxwnatsd-packetfixer-forge-1.4.5-1.19-to-1.20.1.jar",
@@ -1054,16 +1024,6 @@
       "sha1": "25eaf24b3062a4491565936a5588cb22223a9ffe",
       "size": 20945819,
       "assetId": 913664010,
-      "required": true,
-      "category": "มอดบังคับ"
-    },
-    {
-      "name": "epic fight invincible lib 20.14.8.2 mc1.20.1 forge",
-      "fileName": "epic-fight-invincible-lib-20.14.8.2-mc1.20.1-forge.jar",
-      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxwoarjr-epic-fight-invincible-lib-20.14.8.2-mc1.20.1-forge.jar",
-      "sha1": "1a8ba86606705c2c2ea4ca6bfd9f9add177cd7cd",
-      "size": 268536,
-      "assetId": 913664172,
       "required": true,
       "category": "มอดบังคับ"
     },
