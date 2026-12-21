@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.83",
+  "version": "1.1.84",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMUcRfR+FD01pb3ni88UkcqvH7ZIRwaGoxy+2TRRsFls9gl7FW3Ah4hwZwNn1poQ="
+    "enc": "Q1NWMas4vVY1c7XnXIWNaEK55/igVENnPJsTBVJal42cX71GtvEyJ/lkyIKfh3rBlK0="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -1094,6 +1094,16 @@
       "sha1": "5b8536622dba4469e8273bf82e15ee9166f0b411",
       "size": 41770,
       "assetId": 914767462,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "figura 0.1.5 1.20.1 forge mc (1)",
+      "fileName": "figura-0.1.5+1.20.1-forge-mc (1).jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mxx1f1hr-figura-0.1.5%2B1.20.1-forge-mc__1_.jar",
+      "sha1": "7388a40f4c86c1af73c452b2eaf92893205c3dec",
+      "size": 2338069,
+      "assetId": 914898915,
       "required": true,
       "category": "มอดบังคับ"
     }
