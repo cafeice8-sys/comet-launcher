@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.114",
+  "version": "1.1.115",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -12,6 +12,14 @@
   "discord": "",
   "news": "ยินดีต้อนรับสู่ Comet MC! กดปุ่มเข้าเล่นเกม รันเชอร์จะโหลดมอดให้ครบเอง",
   "mods": [
+    {
+      "name": "Packet Fixer 2.0.0 (แก้หลุด Payload 32767)",
+      "curseforge": {
+        "projectID": 689467,
+        "fileID": 6195870
+      },
+      "required": true
+    },
     {
       "name": "Oculus (shaders) 1.20.1-1.8.0",
       "curseforge": {
