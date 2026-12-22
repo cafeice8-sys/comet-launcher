@@ -613,6 +613,7 @@ async function launchGame() {
       log('game closed', code);
       gameRunning = false;
       send('game:state', { running: false, code, crashed: code !== 0 && code !== null });
+      if (updaterCheck) setTimeout(updaterCheck, 1500); // เช็กอัปเดตทันทีหลังปิดเกม
       if (win && !win.isDestroyed()) { win.setSkipTaskbar(false); win.show(); if (win.isMinimized()) win.restore(); win.focus(); }
     });
 
@@ -1027,6 +1028,7 @@ ipcMain.handle('admin:publish', async (_e, payload) => {
 // ---------- อัปเดตรันเชอร์อัตโนมัติ (จาก GitHub Releases) ----------
 let autoUpdater = null;
 let updateReady = null;
+let updaterCheck = null;
 function setupUpdater() {
   try { ({ autoUpdater } = require('electron-updater')); } catch (e) { log('updater unavailable', String(e)); return; }
   if (!app.isPackaged) return;
@@ -1038,8 +1040,9 @@ function setupUpdater() {
   autoUpdater.on('update-downloaded', (i) => { updateReady = i.version; send('app:update', { state: 'ready', version: i.version }); });
   autoUpdater.on('error', (e) => log('updater error', String(e && e.message || e)));
   const check = () => autoUpdater.checkForUpdates().catch((e) => log('update check failed', String(e && e.message || e)));
+  updaterCheck = check;
   setTimeout(check, 4000);
-  setInterval(check, 15 * 60 * 1000);
+  setInterval(check, 5 * 60 * 1000);
 }
 ipcMain.handle('app:updateState', () => (updateReady ? { state: 'ready', version: updateReady } : null));
 ipcMain.handle('app:installUpdate', () => {
