@@ -161,7 +161,7 @@
     /* ===== Figura (.bbmodel ใน .zip หรือโฟลเดอร์) ===== */
     let figura = null, figRel = null;
     const FIG_KEYS = [['Head', 'head'], ['Body', 'body'], ['RightArm', 'rArm'], ['LeftArm', 'lArm'], ['RightLeg', 'rLeg'], ['LeftLeg', 'lLeg'], ['Cape', 'body'], ['LeftElytra', 'body'], ['RightElytra', 'body']];
-    const FIG_SKIP = /^(World|Hud|Gui|Camera|Skull|Portrait|Arrow|Item|Trident|LeftItemPivot|RightItemPivot|HelmetItemPivot|LeftSpyglass|RightSpyglass|LeftParrot|RightParrot)/;
+    const FIG_SKIP = /^(World|Hud|Gui|Camera|Skull|☠|Portrait|Arrow|Item|Trident|LeftItemPivot|RightItemPivot|HelmetItemPivot|LeftSpyglass|RightSpyglass|LeftParrot|RightParrot|Firstperson|FirstPerson|Fp|Hidden|Ghost)/i;
     const FIG_BLANK = new THREE.MeshBasicMaterial({ visible: false });
     const d2r = (a) => (a || [0, 0, 0]).map(v => v * Math.PI / 180);
     function figTextures(model, pngs) {
@@ -215,7 +215,7 @@
       by.forEach((a, tx) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(a.p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(a.u, 2)); g.computeVertexNormals(); grp.add(new THREE.Mesh(g, tx.mat)); });
       return grp;
     }
-    function figParse(model, texs) {
+    function figParse(model, texs, hidden) {
       const groups = {}, elems = {}, out = [];
       (model.groups || []).forEach(g => { groups[g.uuid] = g; }); (model.elements || []).forEach(e => { elems[e.uuid] = e; });
       const elemObj = (e) => {
@@ -230,9 +230,9 @@
           o.position.set(eo[0] - parentOrigin[0], eo[1] - parentOrigin[1], eo[2] - parentOrigin[2]); target.add(o); return;
         }
         const g = Object.assign({}, groups[node.uuid] || {}, node.name ? node : {}), name = g.name || '';
-        if (g.visibility === false || g.export === false || FIG_SKIP.test(name)) return;
+        if (g.visibility === false || g.export === false || FIG_SKIP.test(name) || (hidden && hidden.has(name))) return;
         const go = new THREE.Group(), r = d2r(g.rotation), og = g.origin || [0, 0, 0]; go.rotation.set(r[0], r[1], r[2], 'ZYX');
-        const k = FIG_KEYS.find(x => name.startsWith(x[0]));
+        const k = FIG_KEYS.find(x => name.toLowerCase().startsWith(x[0].toLowerCase()));
         if (k) { go.position.set(...og); out.push({ bone: k[1], obj: go }); }
         else { go.position.set(og[0] - parentOrigin[0], og[1] - parentOrigin[1], og[2] - parentOrigin[2]); target.add(go); }
         (node.children || []).forEach(c => build(c, og, go));
@@ -267,10 +267,14 @@
         else if (base.endsWith('.png')) pngs[base] = 'data:image/png;base64,' + await en.base64();
       }
       if (!models.length) throw new Error('ไม่พบไฟล์ .bbmodel ในอวาตาร์นี้');
+      const hide = new Set(), hiddenParts = new Set();
+      lua.forEach(s => {
+        for (const m of s.matchAll(/vanilla_model\.([A-Z_]+)\s*:\s*setVisible\(\s*false\s*\)/g)) hide.add(m[1]);
+        // ส่วนโมเดลที่สคริปต์ซ่อนไว้ เช่น models.model.Skull:setVisible(false)
+        for (const m of s.matchAll(/models(?:\.[\w]+|\[\s*["'][^"']+["']\s*\])*\.([\w]+)\s*:\s*setVisible\(\s*false\s*\)/g)) hiddenParts.add(m[1]);
+      });
       const parts = [];
-      for (const m of models) { const texs = await figTextures(m, pngs); parts.push(...figParse(m, texs)); }
-      const hide = new Set();
-      lua.forEach(s => { for (const m of s.matchAll(/vanilla_model\.([A-Z_]+)\s*:\s*setVisible\(\s*false\s*\)/g)) hide.add(m[1]); });
+      for (const m of models) { const texs = await figTextures(m, pngs); parts.push(...figParse(m, texs, hiddenParts)); }
       return { name, parts, hide, hideAll: $('vanTg').classList.contains('on'), count: models.length };
     }
     const u8 = (d) => (d instanceof Uint8Array ? d : new Uint8Array(d));
