@@ -507,7 +507,7 @@ async function installGame({ root, mc, loader = 'forge', loaderVersion = 'recomm
 }
 
 /** เปิดเกม คืน ChildProcess */
-async function startGame({ root, versionId, javaPath, auth, ramGb = 4, window = {}, server = null, env = null }) {
+async function startGame({ root, versionId, javaPath, auth, ramGb = 4, window = {}, server = null, env = null, jvmArgs = [] }) {
   const { core } = await loadXmcl();
   return core.launch({
     gamePath: root,
@@ -517,8 +517,9 @@ async function startGame({ root, versionId, javaPath, auth, ramGb = 4, window = 
     accessToken: auth.accessToken,
     userType: 'msa',
     properties: {},
-    minMemory: 1024,
+    minMemory: Math.round(ramGb * 1024), // Xms = Xmx: ไม่ต้องขยายหน่วยความจำระหว่างเล่น (ลดกระตุก)
     maxMemory: Math.round(ramGb * 1024),
+    extraJVMArgs: jvmArgs,
     resolution: window.fullscreen ? { fullscreen: true } : { width: window.width || 1280, height: window.height || 720 },
     launcherName: 'comet-launcher',
     launcherBrand: 'comet-launcher',

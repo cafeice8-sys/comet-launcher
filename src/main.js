@@ -14,6 +14,7 @@ const discord = require('./discord');
 const obf = require('./obf');
 const { checkModJar } = require('./modcheck');
 const skins = require('./skins');
+const perf = require('./perf');
 
 // ---------- ค่าตั้งต้น ----------
 const REPO = 'cafeice8-sys/comet-launcher';
@@ -191,7 +192,10 @@ async function resolveMods(manifest) {
   }));
 
   const vaultMods = (Array.isArray(manifest.vault) ? manifest.vault : []).filter(m => m && m.url && m.fileName).map(m => ({ ...m, protected: true }));
-  const entries = [...(manifest.mods || []), ...vaultMods];
+  // ปรับลื่นอัตโนมัติ: เติมมอดพื้นฐานที่แพ็กยังไม่มี (แอดมินไม่ต้องจำ)
+  const perfMods = perf.missingPerfMods(manifest, repoMods.map(m => m.fileName || ''));
+  if (perfMods.length) log('auto performance mods', perfMods.map(m => m.name).join(', '));
+  const entries = [...(manifest.mods || []), ...perfMods, ...vaultMods];
   // มอดระบบป้องกัน (ถอดรหัสมอดที่ล็อกตอนเปิดเกม) ต้องมีเมื่อแพ็กมีมอดที่ล็อก
   if (vaultMods.length && manifest.guard && manifest.guard.url) {
     entries.push({ name: 'Comet Guard (ระบบป้องกันมอด)', category: 'ระบบ', required: true, url: manifest.guard.url, fileName: manifest.guard.fileName, sha1: manifest.guard.sha1, size: manifest.guard.size });
@@ -557,7 +561,8 @@ async function launchGame() {
     };
     stage('กำลังเปิด Minecraft...', 94);
     const proc = await startGame({
-      root: gameRoot(), versionId, javaPath, auth: mcAuth, ramGb: s.ram,
+      root: gameRoot(), versionId, javaPath, auth: mcAuth, ramGb: perf.effectiveRam(s.ram, totalRamGb(), mods.filter(m => m.enabled && !m.error).length),
+      jvmArgs: perf.jvmArgs(),
       window: { fullscreen: s.fullscreen, width: s.width, height: s.height },
       server: s.autoJoin && srv && srv.host ? srv : null,
       env: gameEnv
