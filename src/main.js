@@ -506,6 +506,8 @@ async function launchGame() {
     if (broken.length) throw new Error(`หาไฟล์มอดไม่เจอ: ${broken.map(m => m.name).join(', ')}`);
     const mc = manifest.minecraft || '1.20.1';
 
+    try { if (skinsApi) await skinsApi.exportMenuSkin(); } catch (e) { log('menu skin', String(e)); }
+
     step = 'Java';
     const javaPath = await ensureJava(dataDir(), (t, f) => stage(t, 8 + (f || 0) * 12), (...a) => log('[java]', ...a));
     log('java path', javaPath);
@@ -656,7 +658,7 @@ ipcMain.handle('pack:refresh', async () => {
     refreshing = false;
   }
 });
-skins.register(ipcMain, { gameRoot, dataDir, authStatus, log, isBusy: () => gameRunning });
+const skinsApi = skins.register(ipcMain, { gameRoot, dataDir, authStatus, log, isBusy: () => gameRunning });
 ipcMain.handle('settings:get', () => ({ settings: getSettings(), maxRam: totalRamGb() }));
 ipcMain.handle('settings:save', (_e, patch) => saveSettings(patch || {}));
 ipcMain.handle('mods:setOptional', (_e, key, on) => {

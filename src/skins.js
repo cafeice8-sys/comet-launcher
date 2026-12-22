@@ -83,6 +83,32 @@ function register(ipcMain, { gameRoot, dataDir, authStatus, log, isBusy }) {
     }
   }
 
+  // ส่งสกินที่ใช้อยู่ให้ม็อดหน้าเมนู (Daohang Menu) แสดงตัวละครยืนหันหลังในหน้าเมนู
+  async function exportMenuSkin() {
+    try {
+      let buf = null, slim = false;
+      const file = currentFile();
+      if (file && fs.existsSync(path.join(wardrobe(), file))) {
+        buf = await fsp.readFile(path.join(wardrobe(), file));
+        slim = (readJsonSafe(prefFile(), {})[file] || {}).model === 'slim';
+      } else {
+        const acc = await accountSkin();
+        if (acc && acc.dataUrl) { buf = Buffer.from(acc.dataUrl.split(',')[1], 'base64'); slim = !!acc.slim; }
+      }
+      const cfg = path.join(gameRoot(), 'config');
+      await fsp.mkdir(cfg, { recursive: true });
+      const png = path.join(cfg, 'daohangmenu-skin.png'), txt = path.join(cfg, 'daohangmenu-skin.txt');
+      if (buf && isPng(buf)) {
+        await fsp.writeFile(png, buf);
+        await fsp.writeFile(txt, slim ? 'slim\n' : 'default\n');
+      } else {
+        await fsp.rm(png, { force: true });
+      }
+    } catch (e) {
+      log('exportMenuSkin failed', String((e && e.message) || e));
+    }
+  }
+
   ipcMain.handle('skin:get', async () => {
     try {
       const file = currentFile();
@@ -227,6 +253,8 @@ function register(ipcMain, { gameRoot, dataDir, authStatus, log, isBusy }) {
     await writeJsonAtomic(prefFile(), prefs);
     return { ok: true };
   });
+
+  return { exportMenuSkin };
 }
 
 module.exports = { register, dashed, offlineUuid };
