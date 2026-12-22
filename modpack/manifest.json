@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.123",
+  "version": "1.1.124",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -817,6 +817,14 @@
       "assetId": 917176746,
       "required": true,
       "category": "มอดบังคับ"
+    },
+    {
+      "name": "Figura ExtraBone (ส่วนเสริม Figura)",
+      "curseforge": {
+        "projectID": 1524253,
+        "fileID": 7981073
+      },
+      "required": true
     }
   ]
 }
