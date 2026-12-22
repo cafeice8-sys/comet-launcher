@@ -504,8 +504,10 @@
   function resetDraft() {
     const m = adminLive.manifest;
     adminDraft = {
-      mods: adminLive.mods.map(x => ({ ...x, origRequired: x.required, isNew: false, removed: false, data: null }))
+      mods: adminLive.mods.map(x => ({ ...x, origRequired: x.required, disabled: !!x.disabled, origDisabled: !!x.disabled, isNew: false, removed: false, data: null })),
+      whitelist: { enabled: !!(m.whitelist && m.whitelist.enabled), players: ((m.whitelist && m.whitelist.players) || []).map(p => ({ name: p.name, uuid: p.uuid })) }
     };
+    renderWhitelist();
     $('m-news').value = m.news || '';
     $('m-host').value = (m.server && m.server.host) || '';
     $('m-port').value = (m.server && m.server.port) || 25565;
@@ -544,8 +546,62 @@
   }
   function isDirty() {
     if (!adminDraft) return false;
-    return metaChanged() || adminDraft.mods.some(m => m.isNew || m.removed || m.data || m.required !== m.origRequired);
+    return metaChanged() || whitelistChanged() || adminDraft.mods.some(m => m.isNew || m.removed || m.data || m.required !== m.origRequired || m.disabled !== m.origDisabled);
   }
+
+  // ---------- ไวท์ลิสต์ ----------
+  function whitelistChanged() {
+    if (!adminDraft || !adminDraft.whitelist || !adminLive) return false;
+    const w = adminLive.manifest.whitelist || {};
+    const a = JSON.stringify({ e: !!w.enabled, p: (w.players || []).map(p => p.uuid) });
+    const b = JSON.stringify({ e: adminDraft.whitelist.enabled, p: adminDraft.whitelist.players.map(p => p.uuid) });
+    return a !== b;
+  }
+  function renderWhitelist() {
+    if (!adminDraft || !adminDraft.whitelist) return;
+    const wl = adminDraft.whitelist;
+    $('wl-enabled').checked = wl.enabled;
+    const list = $('wl-list');
+    list.replaceChildren();
+    const liveIds = new Set(((adminLive.manifest.whitelist || {}).players || []).map(p => p.uuid));
+    if (!wl.players.length) list.append(el('div', 'muted small', 'ยังไม่มีรายชื่อ — ถ้าเปิดไวท์ลิสต์ตอนนี้จะไม่มีใครเข้าเล่นได้'));
+    wl.players.forEach((p) => {
+      const row = el('div', `wl-item${liveIds.has(p.uuid) ? '' : ' new'}`);
+      const img = document.createElement('img');
+      img.alt = '';
+      img.src = `https://mc-heads.net/avatar/${p.uuid}/24`;
+      img.onerror = () => { img.style.visibility = 'hidden'; };
+      const name = el('b', '', p.name);
+      const id = el('span', 'uuid', p.uuid.slice(0, 8));
+      const rm = el('button', 'del-btn', 'เอาออก');
+      rm.addEventListener('click', () => { wl.players = wl.players.filter(x => x !== p); renderWhitelist(); renderAdminDock(); });
+      row.append(img, name, id, rm);
+      list.append(row);
+    });
+  }
+  $('wl-enabled').addEventListener('change', () => {
+    if (!adminDraft) return;
+    adminDraft.whitelist.enabled = $('wl-enabled').checked;
+    if (adminDraft.whitelist.enabled && !adminDraft.whitelist.players.length) toast('เพิ่มชื่อตัวเองก่อนนะ ไม่งั้นจะไม่มีใครเข้าเล่นได้');
+    renderAdminDock();
+  });
+  async function addWhitelist() {
+    if (!adminDraft) return;
+    const name = $('wl-name').value.trim();
+    if (!name) return;
+    $('wl-add-btn').disabled = true;
+    const r = await api.admin.lookupPlayer(name);
+    $('wl-add-btn').disabled = false;
+    if (!r.ok) { toast(r.message); return; }
+    if (adminDraft.whitelist.players.some(p => p.uuid === r.uuid)) { toast(`${r.name} อยู่ในไวท์ลิสต์แล้ว`); return; }
+    adminDraft.whitelist.players.push({ name: r.name, uuid: r.uuid });
+    $('wl-name').value = '';
+    renderWhitelist();
+    renderAdminDock();
+    toast(`เพิ่ม ${r.name} แล้ว (กดเผยแพร่อัปเดตเพื่อใช้งาน)`);
+  }
+  $('wl-add-btn').addEventListener('click', addWhitelist);
+  $('wl-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addWhitelist(); } });
 
   function renderAdminDock() {
     const dirty = isDirty();
@@ -562,7 +618,7 @@
   let pendingDelete = null, pendingDeleteTimer;
   function renderAdmin() {
     if (!adminDraft) return;
-    const live = adminDraft.mods.filter(m => !m.removed);
+    const live = adminDraft.mods.filter(m => !m.removed && !m.disabled);
     $('a-version').textContent = adminLive.manifest.version ? `v${adminLive.manifest.version}` : '-';
     $('a-count').textContent = `${live.filter(m => m.required).length} / ${live.filter(m => !m.required).length}`;
     $('a-login').textContent = adminAuth.login || '-';
@@ -577,7 +633,7 @@
       tbody.append(tr);
     }
     adminDraft.mods.forEach((m) => {
-      const tr = el('tr', m.removed ? 'removed' : '');
+      const tr = el('tr', m.removed ? 'removed' : m.disabled ? 'off' : '');
       const nameTd = el('td');
       const nameLine = el('div', 'file-cell', m.fileName);
       nameTd.append(nameLine);
@@ -592,6 +648,12 @@
       tbtn.disabled = m.removed;
       tbtn.addEventListener('click', () => { m.required = !m.required; renderAdmin(); });
       typeTd.append(tbtn);
+      // ปุ่มเปิด/ปิดมอด: ปิดไว้ = ผู้เล่นไม่โหลด แต่ไฟล์ยังเก็บอยู่ เปิดกลับมาใช้ได้ทุกเมื่อ (ต่างจาก "ลบ" ที่ไฟล์หายถาวร)
+      const obtn = el('button', `on-btn ${m.disabled ? 'off' : 'on'}`, m.disabled ? 'ปิดไว้ (เก็บไฟล์)' : 'ใช้อยู่');
+      obtn.title = m.disabled ? 'คลิกเพื่อเปิดใช้มอดนี้อีกครั้ง' : 'คลิกเพื่อปิดมอดนี้ชั่วคราว ไฟล์ยังเก็บไว้ (สลับไปใช้ตัวอื่นได้โดยไม่ต้องลบ)';
+      obtn.disabled = m.removed;
+      obtn.addEventListener('click', () => { m.disabled = !m.disabled; renderAdmin(); });
+      typeTd.append(obtn);
 
       const sizeTd = el('td', 'num', formatSize(m.size) || '-');
       const actTd = el('td', 'num');
@@ -601,7 +663,8 @@
         actTd.append(undo);
       } else {
         const confirming = pendingDelete === m;
-        const del = el('button', `del-btn${confirming ? ' confirm' : ''}`, confirming ? 'ยืนยันลบ?' : 'ลบ');
+        const del = el('button', `del-btn${confirming ? ' confirm' : ''}`, confirming ? 'ลบถาวร?' : 'ลบ');
+        del.title = 'ลบแล้วไฟล์หายถาวร ถ้าแค่อยากเลิกใช้ชั่วคราว ให้กด "ใช้อยู่" เพื่อปิดไว้แทน';
         del.addEventListener('click', () => {
           if (pendingDelete !== m) {
             pendingDelete = m;
@@ -619,7 +682,7 @@
       }
       tr.append(nameTd, typeTd, sizeTd, actTd);
       tr.dataset.search = normSearch([m.fileName, m.name, m.source].filter(Boolean).join(' '));
-      tr.dataset.kind = `${m.required ? 'req' : 'opt'}${m.isNew || m.removed || m.data || m.required !== m.origRequired ? ' changed' : ''}`;
+      tr.dataset.kind = `${m.required ? 'req' : 'opt'}${m.disabled ? ' off' : ''}${m.isNew || m.removed || m.data || m.required !== m.origRequired || m.disabled !== m.origDisabled ? ' changed' : ''}`;
       tr.dataset.name = m.fileName || '';
       tbody.append(tr);
     });
@@ -740,7 +803,7 @@
     const adds = [], deletes = [], moves = [], releaseDeletes = [], keepRelease = [], keepCurseforge = [], keepVault = [];
     for (const m of adminDraft.mods) {
       if (m.source === 'curseforge') {
-        if (!m.removed) keepCurseforge.push({ ...(m.name ? { name: m.name } : {}), curseforge: { projectID: m.projectID, fileID: m.fileID }, required: m.required });
+        if (!m.removed) keepCurseforge.push({ ...(m.name ? { name: m.name } : {}), curseforge: { projectID: m.projectID, fileID: m.fileID }, required: m.required, ...(m.disabled ? { disabled: true } : {}) });
         continue;
       }
       if (m.source === 'release' || m.source === 'vault') {
@@ -749,7 +812,7 @@
         if (m.data) adds.push({ fileName: m.fileName, required: m.required, data: m.data });
         else (m.source === 'vault' ? keepVault : keepRelease).push({
           name: m.name || m.fileName.replace(/\.jar$/i, ''), fileName: m.fileName, url: m.url, sha1: m.sha1, size: m.size,
-          assetId: m.assetId, required: m.required, category: m.required ? 'มอดบังคับ' : 'มอดเสริม'
+          assetId: m.assetId, required: m.required, category: m.required ? 'มอดบังคับ' : 'มอดเสริม', ...(m.disabled ? { disabled: true } : {})
         });
         continue;
       }
@@ -758,8 +821,8 @@
         // มอดใหม่หรือไฟล์ทับของเดิม เก็บใน Releases (รับไฟล์ใหญ่ได้)
         adds.push({ fileName: m.fileName, required: m.required, data: m.data });
         if (m.path) deletes.push(m.path);
-      } else if (m.path && m.required !== m.origRequired) {
-        moves.push({ from: m.path, sha: m.sha, required: m.required });
+      } else if (m.path && (m.required !== m.origRequired || m.disabled !== m.origDisabled)) {
+        moves.push({ from: m.path, sha: m.sha, required: m.required, disabled: m.disabled });
       }
     }
     const base = adminLive.manifest || {};
@@ -773,7 +836,10 @@
       memberPage: meta.memberPage,
       discordAuth: discordAuthOf(meta) || undefined,
       mods: [...otherMods, ...keepCurseforge, ...keepRelease],
-      vault: keepVault
+      vault: keepVault,
+      whitelist: adminDraft.whitelist.players.length || adminDraft.whitelist.enabled
+        ? { enabled: adminDraft.whitelist.enabled, players: adminDraft.whitelist.players.map(p => ({ name: p.name, uuid: p.uuid })) }
+        : undefined
     };
 
     publishing = true;

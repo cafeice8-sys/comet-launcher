@@ -191,11 +191,11 @@ async function resolveMods(manifest) {
     installed: fs.existsSync(path.join(modsDir(), m.fileName))
   }));
 
-  const vaultMods = (Array.isArray(manifest.vault) ? manifest.vault : []).filter(m => m && m.url && m.fileName).map(m => ({ ...m, protected: true }));
+  const vaultMods = (Array.isArray(manifest.vault) ? manifest.vault : []).filter(m => m && m.url && m.fileName && !m.disabled).map(m => ({ ...m, protected: true }));
   // ปรับลื่นอัตโนมัติ: เติมมอดพื้นฐานที่แพ็กยังไม่มี (แอดมินไม่ต้องจำ)
   const perfMods = perf.missingPerfMods(manifest, repoMods.map(m => m.fileName || ''));
   if (perfMods.length) log('auto performance mods', perfMods.map(m => m.name).join(', '));
-  const entries = [...(manifest.mods || []), ...perfMods, ...vaultMods];
+  const entries = [...(manifest.mods || []), ...perfMods, ...vaultMods].filter(m => m && !m.disabled); // ปิดไว้ = ไม่โหลด (ไฟล์ยังเก็บอยู่)
   // มอดระบบป้องกัน (ถอดรหัสมอดที่ล็อกตอนเปิดเกม) ต้องมีเมื่อแพ็กมีมอดที่ล็อก
   if (vaultMods.length && manifest.guard && manifest.guard.url) {
     entries.push({ name: 'Comet Guard (ระบบป้องกันมอด)', category: 'ระบบ', required: true, url: manifest.guard.url, fileName: manifest.guard.fileName, sha1: manifest.guard.sha1, size: manifest.guard.size });
@@ -498,6 +498,18 @@ async function launchGame() {
     stage('กำลังยืนยันบัญชี Microsoft...', 2);
     const authorization = await getLaunchAuth();
 
+    step = 'ไวท์ลิสต์';
+    {
+      const { manifest: mw } = await loadManifest();
+      const wl = mw && mw.whitelist;
+      if (wl && wl.enabled && Array.isArray(wl.players)) {
+        const id = String(authorization.uuid || '').replace(/-/g, '').toLowerCase();
+        const ok = wl.players.some(p => p && String(p.uuid || '').replace(/-/g, '').toLowerCase() === id);
+        if (!ok) throw new Error(`บัญชี Minecraft "${authorization.name}" ยังไม่อยู่ในไวท์ลิสต์ของเซิร์ฟ — ส่งชื่อนี้ให้แอดมินเพิ่มก่อน แล้วค่อยกดเข้าเล่นอีกครั้ง`);
+        log('whitelist ok', authorization.name);
+      }
+    }
+
     step = 'ตรวจแพ็กมอด';
     stage('กำลังตรวจสอบแพ็กมอดจากเซิร์ฟเวอร์...', 5);
     const { manifest } = await loadManifest();
@@ -735,10 +747,11 @@ async function gh(method, url, body, token = getAdminToken()) {
   return data;
 }
 
-const isModPath = (p) => typeof p === 'string' && /^modpack\/mods\/(optional\/)?[^/]+\.jar$/i.test(p);
-const modPathFor = (fileName, required) => {
+const isModPath = (p) => typeof p === 'string' && /^modpack\/mods\/(optional\/|disabled\/)?[^/]+\.jar$/i.test(p);
+const modPathFor = (fileName, required, disabled = false) => {
   const name = safeJarName(fileName);
   if (!name) throw new Error(`ชื่อไฟล์ไม่ถูกต้อง: ${fileName}`);
+  if (disabled) return `modpack/mods/disabled/${name}`; // ปิดไว้: เก็บไฟล์ไว้ แต่ผู้เล่นไม่โหลด
   return `modpack/mods/${required ? '' : 'optional/'}${name}`;
 };
 
@@ -752,6 +765,7 @@ async function adminLoad() {
   };
   const root = await listDir('modpack/mods');
   const opt = root.some(i => i.type === 'dir' && i.name === 'optional') ? await listDir('modpack/mods/optional') : [];
+  const off = root.some(i => i.type === 'dir' && i.name === 'disabled') ? await listDir('modpack/mods/disabled') : [];
   let manifest = readJson(BUNDLED_MANIFEST, {});
   try {
     const f = await gh('GET', `/repos/${REPO}/contents/modpack/manifest.json?ref=main`);
@@ -760,15 +774,16 @@ async function adminLoad() {
   const mods = [
     ...root.filter(i => i.type === 'file' && /\.jar$/i.test(i.name)).map(i => ({ source: 'repo', path: i.path, fileName: i.name, sha: i.sha, size: i.size, required: true })),
     ...opt.filter(i => i.type === 'file' && /\.jar$/i.test(i.name)).map(i => ({ source: 'repo', path: i.path, fileName: i.name, sha: i.sha, size: i.size, required: false })),
+    ...off.filter(i => i.type === 'file' && /\.jar$/i.test(i.name)).map(i => ({ source: 'repo', path: i.path, fileName: i.name, sha: i.sha, size: i.size, required: true, disabled: true })),
     // มอดที่เก็บไว้ในหน้า Releases (ไฟล์ใหญ่ได้)
     ...(Array.isArray(manifest.mods) ? manifest.mods : []).filter(m => m && m.url && m.fileName).map(m => ({
       source: 'release', fileName: m.fileName, url: m.url, sha1: m.sha1 || null, size: m.size || 0,
-      assetId: m.assetId || null, required: m.required !== false, name: m.name || ''
+      assetId: m.assetId || null, required: m.required !== false, name: m.name || '', disabled: !!m.disabled
     })),
     // มอดที่ล็อกไว้ (เข้ารหัส)
     ...(Array.isArray(manifest.vault) ? manifest.vault : []).filter(m => m && m.url && m.fileName).map(m => ({
       source: 'vault', fileName: m.fileName, url: m.url, sha1: m.sha1 || null, size: m.size || 0,
-      assetId: m.assetId || null, required: m.required !== false, name: m.name || ''
+      assetId: m.assetId || null, required: m.required !== false, name: m.name || '', disabled: !!m.disabled
     }))
   ];
   // มอด CurseForge: หาชื่อไฟล์ (ใช้ cache เดียวกับฝั่งผู้เล่น)
@@ -785,7 +800,7 @@ async function adminLoad() {
         fileName = r.fileName;
       } catch (e) { fileName = `CurseForge ${m.curseforge.projectID}`; }
     }
-    return { source: 'curseforge', projectID: m.curseforge.projectID, fileID: m.curseforge.fileID, fileName, size: 0, required: m.required !== false, name: m.name || '' };
+    return { source: 'curseforge', projectID: m.curseforge.projectID, fileID: m.curseforge.fileID, fileName, size: 0, required: m.required !== false, name: m.name || '', disabled: !!m.disabled };
   });
   writeJson(cacheFile, cache);
   // แอดมินเท่านั้น: ถอดรหัส IP เพื่อให้แก้ในฟอร์มได้ (ไม่ถูกส่งให้ผู้เล่นทั่วไป)
@@ -892,11 +907,11 @@ async function adminPublish({ adds = [], deletes = [], moves = [], releaseDelete
   const tree = [];
   for (const m of moves) {
     if (!isModPath(m.from) || !m.sha) continue;
-    const to = modPathFor(path.posix.basename(m.from), m.required);
+    const to = modPathFor(path.posix.basename(m.from), m.required, !!m.disabled);
     if (to === m.from) continue;
     tree.push({ path: to, mode: '100644', type: 'blob', sha: m.sha });
     tree.push({ path: m.from, mode: '100644', type: 'blob', sha: null });
-    changes.push(`~ ${path.posix.basename(m.from)} → ${m.required ? 'บังคับ' : 'เสริม'}`);
+    changes.push(`~ ${path.posix.basename(m.from)} → ${m.disabled ? 'ปิดไว้' : m.required ? 'บังคับ' : 'เสริม'}`);
   }
   for (const p of deletes) {
     if (!isModPath(p)) continue;
@@ -990,6 +1005,18 @@ ipcMain.handle('admin:unzip', async (_e, name, data) => {
   }
 });
 ipcMain.handle('admin:logout', () => { fs.rmSync(adminFile(), { force: true }); return { loggedIn: false }; });
+ipcMain.handle('admin:lookupPlayer', async (_e, name) => {
+  const n = String(name || '').trim();
+  if (!/^[A-Za-z0-9_]{3,16}$/.test(n)) return { ok: false, message: 'ชื่อ Minecraft ต้องเป็น a-z, 0-9, _ ยาว 3–16 ตัว' };
+  try {
+    const r = await fetch(`https://api.mojang.com/users/profiles/minecraft/${encodeURIComponent(n)}`, { signal: AbortSignal.timeout(10000) });
+    if (r.status === 404 || r.status === 204) return { ok: false, message: `ไม่พบบัญชี Minecraft แท้ชื่อ "${n}"` };
+    if (!r.ok) return { ok: false, message: `ตรวจชื่อไม่ได้ (HTTP ${r.status}) ลองใหม่อีกครั้ง` };
+    const j = await r.json();
+    if (!j || !/^[0-9a-f]{32}$/i.test(j.id || '')) return { ok: false, message: `ไม่พบบัญชี Minecraft แท้ชื่อ "${n}"` };
+    return { ok: true, name: j.name, uuid: j.id.toLowerCase() };
+  } catch (e) { return { ok: false, message: `ตรวจชื่อไม่ได้: ${String((e && e.message) || e)}` }; }
+});
 ipcMain.handle('admin:load', async () => {
   try { return { ok: true, ...(await adminLoad()) }; } catch (e) { return { ok: false, message: friendlyGhError(e) }; }
 });

@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.discordapp.com; connect-src 'none'; worker-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.discordapp.com https://mc-heads.net; connect-src 'none'; worker-src 'none'">
   <title>Comet Launcher</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Prompt:wght@300;400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
@@ -242,6 +242,7 @@
                   <option value="all">ทั้งหมด</option>
                   <option value="req">บังคับ</option>
                   <option value="opt">มอดเสริม</option>
+                  <option value="off">ปิดไว้ (เก็บไฟล์)</option>
                   <option value="changed">แก้ไขค้าง (ใหม่/ลบ)</option>
                 </select>
               </div>
@@ -270,6 +271,17 @@
               </div>
               <label class="field"><span>Role ID ที่เล่นได้ (คั่นด้วย , — เว้นว่าง = สมาชิกทุกคน)</span><input type="text" id="m-dc-roles" spellcheck="false"></label>
               <label class="check dc-req"><input type="checkbox" id="m-dc-required"> <span>บังคับเข้าสู่ระบบ Discord ก่อนเล่น</span></label>
+            </div>
+
+            <div class="glass card wl-card">
+              <h2>ไวท์ลิสต์ (Whitelist)</h2>
+              <p class="muted small">เปิดแล้ว เฉพาะบัญชี Minecraft แท้ที่อยู่ในรายชื่อนี้ถึงจะกดเข้าเล่นในรันเชอร์ได้ (เช็กด้วย UUID ของบัญชี เปลี่ยนชื่อก็ยังผ่าน)</p>
+              <label class="check dc-req"><input type="checkbox" id="wl-enabled"> <span>เปิดใช้ไวท์ลิสต์</span></label>
+              <div class="wl-add">
+                <input type="text" id="wl-name" placeholder="ชื่อ Minecraft (ID มายคราฟแท้)" spellcheck="false" autocomplete="off" maxlength="16">
+                <button class="ghost" id="wl-add-btn">+ เพิ่ม</button>
+              </div>
+              <div class="wl-list" id="wl-list"></div>
             </div>
           </div>
         </div>
