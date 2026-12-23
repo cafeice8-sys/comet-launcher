@@ -1,0 +1,17 @@
+name: Publish world (temporary)
+on:
+  push:
+    branches: ['publish/world']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: world, path: w, run-id: 51458616667, github-token: '${{ github.token }}' }
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          mv w/world daohang_online && test "$(ls daohang_online/region | wc -l)" = 64 && zip -q -r -1 daohang_online.zip daohang_online && ls -l daohang_online.zip && sha256sum daohang_online.zip
+          gh release create world-daohang-online daohang_online.zip --repo "$GITHUB_REPOSITORY" --prerelease --latest=false --title "DAOHANG Online world (ชั่วคราว)" --notes "ไฟล์โลกสำหรับนำเข้าเซิร์ฟ จะลบหลังนำเข้าเสร็จ"
