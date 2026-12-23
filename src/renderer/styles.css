@@ -34,8 +34,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .app { position: relative; z-index: 1; height: 100vh; display: flex; flex-direction: column; }
 
 .glass {
-  background: rgba(13, 21, 40, 0.72);
-  backdrop-filter: blur(16px);
+  background: rgba(13, 21, 40, 0.9);
   border: 1px solid var(--line);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
 }
@@ -44,7 +43,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .top {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 12px 24px; border-bottom: 1px solid var(--line);
-  background: rgba(5, 7, 14, 0.8); backdrop-filter: blur(12px);
+  background: rgba(5, 7, 14, 0.92);
 }
 .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
 .logo {
@@ -149,7 +148,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px;
 /* ---------- แถบล่าง ---------- */
 .dock {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px;
-  padding: 14px 24px; border-top: 1px solid rgba(0, 229, 255, .2); background: rgba(5, 7, 14, .9); backdrop-filter: blur(16px);
+  padding: 14px 24px; border-top: 1px solid rgba(0, 229, 255, .2); background: rgba(5, 7, 14, .95);
 }
 .pack-box { display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 12px; }
 .pack-icon { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; color: var(--cyan); background: rgba(30, 86, 160, .3); border: 1px solid rgba(0, 229, 255, .4); }

@@ -240,10 +240,29 @@ function gitShaOf(file) {
     fs.createReadStream(file).on('data', d => h.update(d)).on('end', () => resolve(h.digest('hex'))).on('error', reject);
   });
 }
+// จำ hash ของไฟล์ที่เคยตรวจแล้ว (ตามขนาด + เวลาแก้ไข) — กดเล่นครั้งต่อไปไม่ต้องอ่านมอดทุกตัวใหม่หมด
+const hashCacheFile = () => path.join(dataDir(), 'hash-cache.json');
+let hashCache = null, hashCacheDirty = false;
+async function cachedHash(file, kind, fn) {
+  if (!hashCache) hashCache = readJson(hashCacheFile(), {});
+  const st = await fsp.stat(file);
+  const key = `${kind}:${file}`, hit = hashCache[key];
+  if (hit && hit.size === st.size && hit.mtime === st.mtimeMs) return hit.hash;
+  const hash = await fn(file);
+  hashCache[key] = { size: st.size, mtime: st.mtimeMs, hash };
+  hashCacheDirty = true;
+  return hash;
+}
+function saveHashCache() {
+  if (!hashCache || !hashCacheDirty) return;
+  for (const k of Object.keys(hashCache)) { if (!fs.existsSync(k.slice(k.indexOf(':') + 1))) delete hashCache[k]; }
+  writeJson(hashCacheFile(), hashCache);
+  hashCacheDirty = false;
+}
 async function fileMatches(file, m) {
   if (!fs.existsSync(file)) return false;
-  if (m.sha1) return (await sha1Of(file)) === m.sha1;
-  if (m.gitSha) return (await gitShaOf(file)) === m.gitSha;
+  if (m.sha1) return (await cachedHash(file, 'sha1', sha1Of)) === m.sha1;
+  if (m.gitSha) return (await cachedHash(file, 'git', gitShaOf)) === m.gitSha;
   return isValidZip(file);
 }
 
@@ -278,13 +297,25 @@ async function syncMods(mods, progress) {
   const cacheFile = path.join(dataDir(), 'resolved-cache.json');
   const skipped = [];
   let downloaded = 0;
+  // 1) ตรวจไฟล์ที่มีอยู่ก่อน (เร็ว เพราะจำ hash ไว้แล้ว)
+  const todo = [];
   for (let i = 0; i < wanted.length; i++) {
     const m = wanted[i];
+    if (i % 10 === 0) progress(`กำลังตรวจมอด (${i + 1}/${wanted.length})...`, i / wanted.length * 0.1);
+    if (!(await fileMatches(localPathOf(m), m))) todo.push(m);
+  }
+  saveHashCache();
+  // 2) โหลดเฉพาะที่ขาด/เปลี่ยน ทีละ 4 ไฟล์พร้อมกัน
+  let done = 0;
+  const got = new Map();
+  const report = (name) => {
+    let part = 0; for (const v of got.values()) part += v;
+    progress(`กำลังดาวน์โหลดมอด (${Math.min(done + 1, todo.length)}/${todo.length}): ${name}`, 0.1 + 0.9 * (done + part) / Math.max(1, todo.length));
+  };
+  async function fetchOne(m) {
     const dest = localPathOf(m);
-    if (await fileMatches(dest, m)) continue;
-    const label = `กำลังดาวน์โหลดมอด (${i + 1}/${wanted.length}): ${m.name}`;
-    const onProgress = (got, total) => { if (total) progress(label, (i + got / total) / wanted.length); };
-    progress(label, i / wanted.length);
+    const onProgress = (g, total) => { if (total) { got.set(m, g / total); report(m.name); } };
+    got.set(m, 0); report(m.name);
     try {
       try {
         await verifiedDownload(m.url, dest, { onProgress });
@@ -312,8 +343,15 @@ async function syncMods(mods, progress) {
       await fsp.rm(dest, { force: true }).catch(() => {});
       log('skip mod (download failed)', m.fileName, String(e.message || e));
       skipped.push(m.name || m.fileName);
+    } finally {
+      got.delete(m); done++;
     }
   }
+  const queue = todo.slice();
+  await Promise.all(Array.from({ length: Math.min(4, queue.length) }, async () => {
+    while (queue.length) await fetchOne(queue.shift());
+  }));
+  saveHashCache();
   if (skipped.length) log('skipped mods that could not be downloaded', skipped.join(', '));
   return { skipped, downloaded };
 }
@@ -1064,10 +1102,11 @@ ipcMain.handle('app:info', () => ({
 function createWindow() {
   win = new BrowserWindow({
     width: 1180, height: 740, minWidth: 900, minHeight: 620,
-    backgroundColor: '#05070E', title: 'Comet Launcher', autoHideMenuBar: true,
+    backgroundColor: '#05070E', title: 'Comet Launcher', autoHideMenuBar: true, show: false,
     icon: path.join(__dirname, '..', 'build', 'icon.png'),
-    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true }
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false }
   });
+  win.once('ready-to-show', () => win.show()); // โชว์ตอนวาดเสร็จแล้ว ไม่กระพริบจอดำ/ขาว
   win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
   win.webContents.on('will-navigate', (e) => e.preventDefault());
   win.webContents.setWindowOpenHandler(({ url }) => {

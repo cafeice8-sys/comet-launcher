@@ -46,7 +46,7 @@
     const stageEl = $('stage');
     const canvas = $('gl');
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(33, 1, .1, 100);
     camera.position.set(.05, 1.05, 6.4);
@@ -627,8 +627,15 @@
     new ResizeObserver(resize).observe(stageEl);
     const cA = new THREE.Color(), cB = new THREE.Color();
     let last = performance.now(), T = 0, active = true, raf = 0, stillFrames = 0;
+    let focused = document.hasFocus(), lastDraw = 0;
+    window.addEventListener('focus', () => { focused = true; wake(); });
+    window.addEventListener('blur', () => { focused = false; });
     function frame(now) {
       raf = 0;
+      // จำกัดเฟรม: 60fps ตอนใช้งาน, 30fps ตอนหน้าต่างไม่ได้โฟกัส (จอ 120/144Hz ไม่ต้องวาดถี่เกินจำเป็น)
+      const minGap = focused ? 15.5 : 32;
+      if (now - lastDraw < minGap) { if (active && !document.hidden) raf = requestAnimationFrame(frame); return; }
+      lastDraw = now;
       const dt = Math.min(.05, (now - last) / 1000); last = now; T += dt;
       if (trans < 1) trans = Math.min(1, trans + dt * 1.1);
       const pt = POSES[WORLDS[cur].pose](lite ? .42 : T);

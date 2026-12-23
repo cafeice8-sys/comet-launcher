@@ -82,7 +82,7 @@ main { position: absolute; inset: 0; padding: 0; overflow: hidden; }
 
 /* แผงขวา */
 .h-cfg { position: absolute; right: 28px; top: 78px; width: 300px; z-index: 5; padding: 20px 20px 18px; border-radius: 18px;
-  background: linear-gradient(180deg, rgba(14, 18, 30, .7), rgba(8, 10, 18, .78)); border: 1px solid var(--h-line); backdrop-filter: blur(14px); }
+  background: linear-gradient(180deg, rgba(14, 18, 30, .88), rgba(8, 10, 18, .92)); border: 1px solid var(--h-line); backdrop-filter: none; }
 .h-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .h-hd b { font-family: 'Orbitron', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .h-hd span { font-size: 12px; color: var(--h-muted); flex: none; }
@@ -155,7 +155,7 @@ main { position: absolute; inset: 0; padding: 0; overflow: hidden; }
 body.no-gl .h-thumbs, body.no-gl .h-counter, body.no-gl .h-dte, body.no-gl .h-skin { display: none; }
 
 /* ---------- หน้าอื่น (ซ้อนบนฉาก) ---------- */
-.view.page { top: 68px; padding: 10px 28px 24px; overflow: auto; background: rgba(2, 4, 9, .84); backdrop-filter: blur(16px); animation: pageIn .25s ease-out; }
+.view.page { top: 68px; padding: 10px 28px 24px; overflow: auto; background: rgba(2, 4, 9, .94); backdrop-filter: none; animation: pageIn .25s ease-out; }
 @keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
 body[data-mode="admin"] #tab-admin { bottom: 72px; }
 .glass { background: rgba(255, 255, 255, .035); border-color: var(--h-line); box-shadow: none; backdrop-filter: none; }
@@ -164,7 +164,7 @@ body[data-mode="admin"] #tab-admin { bottom: 72px; }
 .admin-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
 .admin-tools .mod-search { flex: 1; min-width: 220px; }
 #admin-table mark { background: rgba(0, 229, 255, .28); color: #fff; border-radius: 3px; padding: 0 1px; }
-.admin-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 7; display: grid; padding: 14px 28px; background: rgba(5, 7, 14, .94); backdrop-filter: blur(16px); border-top: 1px solid rgba(129, 140, 248, .3); }
+.admin-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 7; display: grid; padding: 14px 28px; background: rgba(5, 7, 14, .96); backdrop-filter: none; border-top: 1px solid rgba(129, 140, 248, .3); }
 .toast { left: 50%; right: auto; top: 76px; bottom: auto; transform: translateX(-50%) translateY(-10px); max-width: 520px; border-radius: 999px; padding: 10px 18px; text-align: center;
   background: rgba(10, 14, 24, .96); border-color: var(--h-line); box-shadow: 0 10px 30px rgba(0, 0, 0, .5); z-index: 90; }
 .toast.show { transform: translateX(-50%); }
