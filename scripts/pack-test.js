@@ -18,7 +18,7 @@ const CLIENT_ONLY = /^(oculus|figura|figuraextrabone|figura_extra_fight|WI-Zoom|
   });
   console.log(side, 'mods', fs.readdirSync(mods).length);
   let proc, done;
-  const java = path.join(process.env.JAVA_HOME, 'bin', 'java');
+  const java = path.join(process.env.JAVA_HOME, 'bin', process.platform === 'win32' ? 'java.exe' : 'java');
   if (side === 'server') {
     const v = `${man.minecraft}-${man.loaderVersion}`, inst = path.join(root, 'installer.jar');
     await g.download(`https://maven.minecraftforge.net/net/minecraftforge/forge/${v}/forge-${v}-installer.jar`, inst);
@@ -36,7 +36,7 @@ const CLIENT_ONLY = /^(oculus|figura|figuraextrabone|figura_extra_fight|WI-Zoom|
   const t0 = Date.now();
   const code = await new Promise((r) => { proc.on('exit', r); setTimeout(() => { proc.kill('SIGKILL'); r('timeout'); }, 14 * 60000); });
   const log = path.join(root, 'logs', 'latest.log'), text = fs.existsSync(log) ? fs.readFileSync(log, 'utf8') : out;
-  const bad = text.split('\n').filter(l => /Missing or unsupported|Mod ID:|InjectionError|MixinApplyError|InvalidInjection|MixinTransformerError|Failure message|LoadingFailedException|Mod File:|has failed to load|invalid dist|NoClassDefFound|Failed to create mod instance|Encountered an error during|Found duplicate mod|\/FATAL/i.test(l));
+  const bad = text.split('\n').filter(l => /Missing or unsupported|Mod ID:|InjectionError|MixinApplyError|InvalidInjection|MixinTransformerError|Failure message|LoadingFailedException|Mod File:|has failed to load|judgement_cut_normal|invalid dist|NoClassDefFound|Failed to create mod instance|Encountered an error during|Found duplicate mod|\/FATAL/i.test(l));
   console.log('=== BAD'); console.log(bad.slice(0, 80).map(l => l.slice(0, 420)).join('\n'));
   const cr = path.join(root, 'crash-reports');
   if (fs.existsSync(cr)) for (const f of fs.readdirSync(cr)) { console.log('=== CRASH', f); console.log(fs.readFileSync(path.join(cr, f), 'utf8').slice(0, 5000)); }
