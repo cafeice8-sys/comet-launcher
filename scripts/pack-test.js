@@ -1,14 +1,14 @@
 // ประกอบมอดทั้งแพ็กแล้วลองเปิดจริงบนเครื่องทดสอบ (server = โหลดมอดฝั่งเซิร์ฟ, client = เปิดเกมถึงหน้าเมนู)
 const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process');
 const g = require('../src/game'), perf = require('../src/perf');
-const side = process.argv[2];
+const side = process.argv[2], PACK = process.env.PACK || 'modpack', SKIP = process.env.SKIP ? new RegExp(process.env.SKIP, 'i') : null;
 const CLIENT_ONLY = /^(oculus|figura|figuraextrabone|figura_extra_fight|WI-Zoom|freecam|BadOptimizations|daohangmenu|daohangskin|entityculling)/i;
 (async () => {
-  const man = JSON.parse(fs.readFileSync('modpack/manifest.json', 'utf8'));
+  const man = JSON.parse(fs.readFileSync(`${PACK}/manifest.json`, 'utf8'));
   const root = path.join(os.tmpdir(), `pack-${side}`), mods = path.join(root, 'mods');
   fs.mkdirSync(mods, { recursive: true });
-  const local = ['modpack/mods', 'modpack/mods/optional'].flatMap(d => fs.readdirSync(d).filter(f => /\.jar$/i.test(f)).map(f => path.join(d, f)));
-  const keep = (n) => side === 'client' || !CLIENT_ONLY.test(n);
+  const local = [`${PACK}/mods`, `${PACK}/mods/optional`].flatMap(d => fs.readdirSync(d).filter(f => /\.jar$/i.test(f)).map(f => path.join(d, f)));
+  const keep = (n) => (side === 'client' || !CLIENT_ONLY.test(n)) && !(SKIP && SKIP.test(n));
   for (const f of local) if (keep(path.basename(f))) fs.copyFileSync(f, path.join(mods, path.basename(f)));
   const all = [...man.mods.filter(m => !m.disabled), ...perf.missingPerfMods(man, local.map(f => path.basename(f)))];
   await g.mapLimit(all, 8, async (m) => {
