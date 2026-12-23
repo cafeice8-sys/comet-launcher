@@ -13,9 +13,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { id: old, pack: old/modpack }
-          - { id: new1, pack: modpack }
-          - { id: new2, pack: modpack }
+          - { id: new, pack: modpack }
+          - { id: no-extrafight, pack: modpack, skip: 'figura_extra_fight' }
+          - { id: no-extrafight2, pack: modpack, skip: 'figura_extra_fight' }
+          - { id: extrafight-only, pack: old/modpack, extra: '1524250:7986905' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -32,4 +33,4 @@ jobs:
       - shell: bash
         run: node scripts/pick-xmcl.js && npm install --no-audit --no-fund --omit=dev
       - run: node scripts/pack-test.js client
-        env: { GALLIUM_DRIVER: llvmpipe, PACK: '${{ matrix.pack }}', SKIP: '${{ matrix.skip }}' }
+        env: { GALLIUM_DRIVER: llvmpipe, PACK: '${{ matrix.pack }}', SKIP: '${{ matrix.skip }}', EXTRA: '${{ matrix.extra }}' }

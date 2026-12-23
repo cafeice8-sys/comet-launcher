@@ -11,7 +11,8 @@ const CLIENT_ONLY = /^(oculus|figura|figuraextrabone|figura_extra_fight|WI-Zoom|
   const local = [`${PACK}/mods`, `${PACK}/mods/optional`].flatMap(d => fs.readdirSync(d).filter(f => /\.jar$/i.test(f)).map(f => path.join(d, f)));
   const keep = (n) => (side === 'client' || !CLIENT_ONLY.test(n)) && !(SKIP && SKIP.test(n));
   for (const f of local) if (keep(path.basename(f))) fs.copyFileSync(f, path.join(mods, path.basename(f)));
-  const all = [...man.mods.filter(m => !m.disabled), ...perf.missingPerfMods(man, local.map(f => path.basename(f)))];
+  const EXTRA = (process.env.EXTRA || '').split(',').filter(Boolean).map(x => { const [projectID, fileID] = x.split(':'); return { name: x, curseforge: { projectID, fileID } }; });
+  const all = [...EXTRA, ...man.mods.filter(m => !m.disabled), ...perf.missingPerfMods(man, local.map(f => path.basename(f)))];
   await g.mapLimit(all, 8, async (m) => {
     const f = m.curseforge ? await g.resolveCurseForge(m.curseforge.projectID, m.curseforge.fileID) : { url: m.url, fileName: m.fileName };
     if (m.curseforge) console.log('cf', m.name, '->', f.fileName, f.url);
@@ -37,10 +38,10 @@ const CLIENT_ONLY = /^(oculus|figura|figuraextrabone|figura_extra_fight|WI-Zoom|
   const t0 = Date.now();
   const code = await new Promise((r) => { proc.on('exit', r); setTimeout(() => { proc.kill('SIGKILL'); r('timeout'); }, 14 * 60000); });
   const log = path.join(root, 'logs', 'latest.log'), text = fs.existsSync(log) ? fs.readFileSync(log, 'utf8') : out;
-  const bad = text.split('\n').filter(l => /Missing or unsupported|Mod ID:|InjectionError|MixinApplyError|InvalidInjection|MixinTransformerError|Failure message|LoadingFailedException|Mod File:|has failed to load|judgement_cut_normal|invalid dist|NoClassDefFound|Failed to create mod instance|Encountered an error during|Found duplicate mod|\/FATAL/i.test(l));
+  const bad = text.split('\n').filter(l => /Missing or unsupported|Mod ID:|InjectionError|MixinApplyError|InvalidInjection|MixinTransformerError|Failure message|LoadingFailedException|Mod File:|has failed to load|judgement_cut_normal|invalid dist|NoClassDefFound|Failed to create mod instance|Encountered an error during|Mixin apply for mod|Found duplicate mod|\/FATAL/i.test(l));
   console.log('=== BAD'); console.log(bad.slice(0, 80).map(l => l.slice(0, 420)).join('\n'));
   const cr = path.join(root, 'crash-reports');
-  if (fs.existsSync(cr)) for (const f of fs.readdirSync(cr)) { console.log('=== CRASH', f); console.log(fs.readFileSync(path.join(cr, f), 'utf8').slice(0, 5000)); }
+  if (fs.existsSync(cr)) for (const f of fs.readdirSync(cr)) { console.log('=== CRASH', f); console.log(fs.readFileSync(path.join(cr, f), 'utf8').slice(0, 5000)); console.log(fs.readFileSync(path.join(cr, f), 'utf8').split('\n').filter(l => /^Caused by/.test(l)).slice(0, 12).join('\n')); }
   console.log('=== TAIL'); console.log(text.split('\n').slice(-25).map(l => l.slice(0, 300)).join('\n'));
   if (!hit) throw new Error(`${side}: exit ${code} before finishing`);
   if (fs.existsSync(cr) && fs.readdirSync(cr).length) throw new Error(`${side}: crashed after start`);
