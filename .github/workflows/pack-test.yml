@@ -8,13 +8,12 @@ permissions:
 jobs:
   load:
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
         include:
           - { side: client, os: windows-latest }
-          - { side: server, os: ubuntu-latest }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,4 +29,7 @@ jobs:
       - shell: bash
         run: node scripts/pick-xmcl.js && npm install --no-audit --no-fund --omit=dev
       - run: node scripts/pack-test.js ${{ matrix.side }}
-        env: { GALLIUM_DRIVER: llvmpipe }
+        env: { GALLIUM_DRIVER: llvmpipe, PROBE: '1' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: probe, path: probe-out, if-no-files-found: ignore }

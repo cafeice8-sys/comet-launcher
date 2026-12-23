@@ -18,6 +18,8 @@ const CLIENT_ONLY = /^(oculus|figura|figuraextrabone|fightura|WI-Zoom|freecam|Ba
     if (m.curseforge) console.log('cf', m.name, '->', f.fileName, f.url);
     if (keep(f.fileName)) await g.download(f.url, path.join(mods, f.fileName), m.sha1 ? { sha1: m.sha1 } : {});
   });
+  const PROBE = process.env.PROBE && side === 'client';
+  if (PROBE) { fs.copyFileSync('scripts/probe/zzprobe-1.jar', path.join(mods, 'zzprobe-1.jar')); fs.cpSync('scripts/probe/avatar', path.join(root, 'figura/avatars/probe'), { recursive: true }); }
   console.log(side, 'mods', fs.readdirSync(mods).length);
   let proc, done;
   const java = path.join(process.env.JAVA_HOME, 'bin', process.platform === 'win32' ? 'java.exe' : 'java');
@@ -32,12 +34,14 @@ const CLIENT_ONLY = /^(oculus|figura|figuraextrabone|fightura|WI-Zoom|freecam|Ba
     proc = await g.startGame({ root, mc: man.minecraft, versionId, javaPath: java, auth: { accessToken: '0', uuid: '00000000000000000000000000000000', name: 'Tester' }, ramGb: 8, jvmArgs: perf.jvmArgs(), window: { width: 1280, height: 720 } });
     done = /Game took [\d.]+ seconds to start|Sound engine started/;
   }
+  if (PROBE) done = /PROBE DONE/;
   let out = '', hit = null;
-  const add = (d) => { out += d; if (!hit && done.test(out)) { hit = Date.now(); setTimeout(() => proc.kill('SIGKILL'), side === 'client' ? 45000 : 3000); } };
+  const add = (d) => { out += d; if (!hit && done.test(out)) { hit = Date.now(); setTimeout(() => proc.kill('SIGKILL'), side === 'client' && !PROBE ? 45000 : 3000); } };
   proc.stdout.on('data', add); proc.stderr.on('data', add);
   const t0 = Date.now();
-  const code = await new Promise((r) => { proc.on('exit', r); setTimeout(() => { proc.kill('SIGKILL'); r('timeout'); }, 14 * 60000); });
+  const code = await new Promise((r) => { proc.on('exit', r); setTimeout(() => { proc.kill('SIGKILL'); r('timeout'); }, (PROBE ? 24 : 14) * 60000); });
   const log = path.join(root, 'logs', 'latest.log'), text = fs.existsSync(log) ? fs.readFileSync(log, 'utf8') : out;
+  if (PROBE) { console.log('=== PROBE'); console.log(out.split('\n').filter(l => /PROBE /.test(l)).map(l => l.slice(0, 500)).join('\n')); if (fs.existsSync(path.join(root, 'probe'))) fs.cpSync(path.join(root, 'probe'), 'probe-out', { recursive: true }); if (fs.existsSync(log)) { fs.mkdirSync('probe-out', { recursive: true }); fs.copyFileSync(log, 'probe-out/latest.log'); } }
   const bad = text.split('\n').filter(l => /Missing or unsupported|Mod ID:|InjectionError|MixinApplyError|InvalidInjection|MixinTransformerError|Failure message|LoadingFailedException|Mod File:|has failed to load|judgement_cut_normal|invalid dist|NoClassDefFound|Failed to create mod instance|Encountered an error during|Mixin apply for mod|Found duplicate mod|\/FATAL/i.test(l));
   console.log('=== BAD'); console.log(bad.slice(0, 80).map(l => l.slice(0, 420)).join('\n'));
   const cr = path.join(root, 'crash-reports');
