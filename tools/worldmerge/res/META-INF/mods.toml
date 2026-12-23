@@ -1,0 +1,10 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All rights reserved"
+[[mods]]
+modId="daohangworldmerge"
+version="1.0.0"
+displayName="Daohang Sky Continent Installer"
+authors="DAOHANG STUDIO"
+displayTest="IGNORE_ALL_VERSION"
+description="One-time installer that adds the DAOHANG sky continent to the server world without removing existing blocks."

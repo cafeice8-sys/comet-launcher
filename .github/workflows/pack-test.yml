@@ -13,6 +13,7 @@ jobs:
       - shell: bash
         run: |
           cd tools/worldgen && g++ -O3 -std=c++17 -ffast-math -fopenmp -include array main.cpp terrain.cpp build.cpp -lz -o gen && mkdir w && ./gen world w/world 4 2>&1 | grep -v "^r " && cat w/states*.txt | sort -u > w/states.txt && rm w/top.bin w/states?.txt && du -sh w/world
+          mkdir -p r/skycontinent && cp w/world/region/*.mca r/skycontinent/ && ls w/world/region > r/skycontinent/list.txt && cp ../worldmerge/base.jar w/daohang-sky-continent-installer-1.0.0.jar && jar uf w/daohang-sky-continent-installer-1.0.0.jar -C r skycontinent && ls -l w/*.jar && wc -l r/skycontinent/list.txt
       - uses: actions/upload-artifact@v4
         with: { name: world, path: tools/worldgen/w, compression-level: 1 }
   game:

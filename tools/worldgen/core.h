@@ -16,6 +16,7 @@
 using namespace std;
 typedef uint16_t u16; typedef uint8_t u8; typedef uint32_t u32; typedef uint64_t u64;
 const int N=4096, OFF=2048, YMIN=-64, YH=384, SEA=62;
+const int OX=-832,OZ=-5344; // จุดกึ่งกลางในโลกเดิม (ตรงที่ผู้เล่นยืน)
 const float PI=3.14159265f;
 // ---------- blocks
 struct BState{ string name; vector<pair<string,string>> props; bool post=false; u32 col=0; bool solid=true; };
