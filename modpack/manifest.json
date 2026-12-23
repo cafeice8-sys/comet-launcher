@@ -37,14 +37,6 @@
       "required": true
     },
     {
-      "name": "Fightura 1.2.0 (ให้ Figura ขยับตาม Epic Fight)",
-      "curseforge": {
-        "projectID": 1523457,
-        "fileID": 9019633
-      },
-      "required": true
-    },
-    {
       "name": "SuperMartijn642's Core Lib 1.1.29",
       "curseforge": {
         "projectID": 454372,
