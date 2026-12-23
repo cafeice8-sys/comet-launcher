@@ -7,30 +7,27 @@ permissions:
   contents: read
 jobs:
   load:
-    runs-on: windows-latest
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { id: new, pack: modpack }
-          - { id: no-extrafight, pack: modpack, skip: 'figura_extra_fight' }
-          - { id: no-extrafight2, pack: modpack, skip: 'figura_extra_fight' }
-          - { id: extrafight-only, pack: old/modpack, extra: '1524250:7986905' }
+          - { side: client, os: windows-latest }
+          - { side: server, os: ubuntu-latest }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with: { ref: main, path: old }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - name: Software OpenGL (Mesa)
+        if: matrix.side == 'client'
         shell: bash
         run: |
           curl -sL https://github.com/pal1000/mesa-dist-win/releases/download/26.3.2/mesa3d-26.3.2-release-msvc.7z -o mesa.7z && 7z x -y mesa.7z -omesa > /dev/null
           cp mesa/x64/{opengl32,libgallium_wgl}.dll "$JAVA_HOME/bin/"
       - shell: bash
         run: node scripts/pick-xmcl.js && npm install --no-audit --no-fund --omit=dev
-      - run: node scripts/pack-test.js client
-        env: { GALLIUM_DRIVER: llvmpipe, PACK: '${{ matrix.pack }}', SKIP: '${{ matrix.skip }}', EXTRA: '${{ matrix.extra }}' }
+      - run: node scripts/pack-test.js ${{ matrix.side }}
+        env: { GALLIUM_DRIVER: llvmpipe }

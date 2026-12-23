@@ -37,10 +37,10 @@
       "required": true
     },
     {
-      "name": "Figura ExtraFight 0.0.41 (Figura + Epic Fight)",
+      "name": "Fightura 1.2.0 (ให้ Figura ขยับตาม Epic Fight)",
       "curseforge": {
-        "projectID": 1524250,
-        "fileID": 7986905
+        "projectID": 1523457,
+        "fileID": 9019633
       },
       "required": true
     },

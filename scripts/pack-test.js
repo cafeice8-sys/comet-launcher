@@ -2,7 +2,7 @@
 const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process');
 const g = require('../src/game'), perf = require('../src/perf');
 const side = process.argv[2], PACK = process.env.PACK || 'modpack', SKIP = process.env.SKIP ? new RegExp(process.env.SKIP, 'i') : null;
-const CLIENT_ONLY = /^(oculus|figura|figuraextrabone|figura_extra_fight|WI-Zoom|freecam|BadOptimizations|daohangmenu|daohangskin|entityculling)/i;
+const CLIENT_ONLY = /^(oculus|figura|figuraextrabone|fightura|WI-Zoom|freecam|BadOptimizations|daohangmenu|daohangskin|entityculling)/i;
 (async () => {
   const man = JSON.parse(fs.readFileSync(`${PACK}/manifest.json`, 'utf8'));
   const root = path.join(process.env.RUNNER_TEMP || os.tmpdir(), `pack ${side}`), mods = path.join(root, 'mods');
