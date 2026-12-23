@@ -2,7 +2,7 @@ name: Test mod sets
 on:
   workflow_dispatch:
   push:
-    branches: ['test/**']
+    branches: ['test/profiles']
 permissions:
   contents: read
 jobs:

@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.130",
+  "version": "1.1.131",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -33,6 +33,62 @@
       "curseforge": {
         "projectID": 1524253,
         "fileID": 7981073
+      },
+      "required": true
+    },
+    {
+      "name": "Figura ExtraFight 0.0.41 (Figura + Epic Fight)",
+      "curseforge": {
+        "projectID": 1524250,
+        "fileID": 7986905
+      },
+      "required": true
+    },
+    {
+      "name": "SuperMartijn642's Core Lib 1.1.29",
+      "curseforge": {
+        "projectID": 454372,
+        "fileID": 10414028
+      },
+      "required": true
+    },
+    {
+      "name": "SuperMartijn642's Config Lib 1.1.8",
+      "curseforge": {
+        "projectID": 438332,
+        "fileID": 4715408
+      },
+      "required": true
+    },
+    {
+      "name": "[Let's Do] Farm & Charm 1.0.14",
+      "curseforge": {
+        "projectID": 1038103,
+        "fileID": 7088013
+      },
+      "required": true
+    },
+    {
+      "name": "Diegesis 1.0.0-beta.28",
+      "curseforge": {
+        "projectID": 1790227,
+        "fileID": 10421989
+      },
+      "required": true
+    },
+    {
+      "name": "Clumps 12.0.0.4 (รวมลูกบอล XP ลดแลค)",
+      "curseforge": {
+        "projectID": 256717,
+        "fileID": 5278538
+      },
+      "required": true
+    },
+    {
+      "name": "BadOptimizations 2.2.3 (เพิ่ม FPS)",
+      "curseforge": {
+        "projectID": 949555,
+        "fileID": 6673591
       },
       "required": true
     },
