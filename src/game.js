@@ -346,7 +346,7 @@ async function syncOverrides(root, repo, onStage = () => {}, log = () => {}) {
   return { total: files.length, updated: todo.length };
 }
 
-// ตัวโหลดไฟล์ภาพ/เสียงของ Minecraft สำรอง (ทีละไม่กี่ไฟล์ ตรวจ sha1 ทุกไฟล์) ใช้เมื่อตัวโหลดหลักพัง
+// ตัวโหลดไฟล์ภาพ/เสียงของ Minecraft (ตัดไฟล์ซ้ำ ตรวจ sha1 ทุกไฟล์ พลาดไฟล์ไหนลองใหม่เฉพาะไฟล์นั้น)
 async function downloadAssetsDirect(root, mc, meta, onStage = () => {}) {
   const vjPath = path.join(root, 'versions', mc, `${mc}.json`);
   let vj = null;
@@ -360,6 +360,12 @@ async function downloadAssetsDirect(root, mc, meta, onStage = () => {}) {
     await download(idx.url, idxPath, { sha1: idx.sha1 });
     index = JSON.parse(fs.readFileSync(idxPath, 'utf8'));
   }
+  // ไฟล์ตั้งค่า log ของเกม
+  const logFile = vj.logging && vj.logging.client && vj.logging.client.file;
+  if (logFile && logFile.url && /^[\w.-]+$/.test(logFile.id || '')) {
+    const dest = path.join(root, 'assets', 'log_configs', logFile.id);
+    if (!fs.existsSync(dest)) await download(logFile.url, dest, { sha1: logFile.sha1 });
+  }
   const seen = new Set();
   const objects = Object.values(index.objects || {}).filter(o => o && o.hash && !seen.has(o.hash) && seen.add(o.hash));
   const missing = objects.filter(o => {
@@ -367,7 +373,7 @@ async function downloadAssetsDirect(root, mc, meta, onStage = () => {}) {
     try { return fs.statSync(p).size !== o.size; } catch { return true; }
   });
   let done = 0;
-  await mapLimit(missing, 8, async (o) => {
+  await mapLimit(missing, 16, async (o) => {
     const dest = path.join(root, 'assets', 'objects', o.hash.slice(0, 2), o.hash);
     const url = `https://resources.download.minecraft.net/${o.hash.slice(0, 2)}/${o.hash}`;
     for (let i = 1; ; i++) {
@@ -467,16 +473,11 @@ async function installGame({ root, mc, loader = 'forge', loaderVersion = 'recomm
     const list = await installer.listVersions();
     const meta = list.versions.find(v => v.id === mc);
     if (!meta) throw new Error(`ไม่พบ Minecraft ${mc}`);
-    const installVanilla = (tries) => withRetry(`โหลด Minecraft ${mc}`, () => runTask(installer, installer.installVanillaTask && (() => installer.installVanillaTask(meta, root)), () => installer.installVanilla(meta, root),
-      (f) => onStage(`กำลังโหลด Minecraft ${mc} (${Math.round(f * 100)}%)...`, f * 0.6)), onStage, tries);
-    try {
-      await installVanilla(3);
-    } catch (e) {
-      // ตัวโหลดหลักพัง (มักเป็นไฟล์ภาพ/เสียงหลายพันไฟล์) ใช้ตัวโหลดสำรองแล้วลองใหม่
-      onStage('ตัวโหลดหลักไม่สำเร็จ กำลังใช้ตัวโหลดสำรอง...', 0.3);
-      await downloadAssetsDirect(root, mc, meta, (t, f) => onStage(t, 0.3 + (f || 0) * 0.25));
-      await installVanilla(4);
-    }
+    // แยกโหลดเป็น 3 ส่วน: ตัวเกม + ไฟล์ภาพ/เสียง (ตัวโหลดของเราเอง ไม่ชนกันเวลาไฟล์ซ้ำ) + ไลบรารี
+    const watch = (task, from, span) => runWatched(task, 5 * 60 * 1000, (_step, f) => onStage(`กำลังโหลด Minecraft ${mc}...`, from + (f || 0) * span));
+    await withRetry(`โหลด Minecraft ${mc}`, () => watch(installer.installVersionTask(meta, root), 0, 0.1), onStage, 5);
+    await withRetry(`โหลดไฟล์ภาพและเสียง ${mc}`, () => downloadAssetsDirect(root, mc, meta, (t, f) => onStage(t, 0.1 + (f || 0) * 0.4)), onStage, 4);
+    await withRetry(`โหลดไลบรารี ${mc}`, async () => watch(installer.installLibrariesTask(await core.Version.parse(root, mc)), 0.5, 0.1), onStage, 5);
     fs.writeFileSync(markerFile(root, mc), new Date().toISOString());
   }
 
@@ -554,7 +555,7 @@ async function installGame({ root, mc, loader = 'forge', loaderVersion = 'recomm
   if (!fs.existsSync(markerFile(root, versionId))) {
     onStage('กำลังตรวจไฟล์เกมให้ครบ...', 0.85);
     const resolved = await core.Version.parse(root, versionId);
-    await withRetry('ตรวจไฟล์เกม', () => installer.installDependencies(resolved), onStage, 7);
+    await withRetry('ตรวจไฟล์เกม', () => runWatched(installer.installLibrariesTask(resolved), 5 * 60 * 1000), onStage, 7);
     fs.writeFileSync(markerFile(root, versionId), new Date().toISOString());
   }
   onStage('ไฟล์เกมพร้อมแล้ว', 1);

@@ -222,3 +222,4 @@ body[data-mode="admin"] #tab-admin { bottom: 72px; }
 .pf-act { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
 .pf-act span { flex: 1; }
 .prof-dlg .pf-err { color: var(--rose); font-size: 12.5px; margin: 0 0 12px; }
+.h-cfg .h-news { margin-top: 10px; }
