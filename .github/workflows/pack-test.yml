@@ -13,16 +13,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { id: old1, pack: old/modpack }
-          - { id: old2, pack: old/modpack }
+          - { id: old, pack: old/modpack }
           - { id: new1, pack: modpack }
           - { id: new2, pack: modpack }
-          - { id: no-perf, pack: modpack, skip: 'BadOptimizations|Clumps' }
-          - { id: no-extrafight, pack: modpack, skip: 'figura_extra_fight' }
-          - { id: no-diegesis, pack: modpack, skip: 'diegesis|handson' }
-          - { id: no-cam, pack: modpack, skip: 'freecam|Camerapture|playerinteraction|horror' }
-          - { id: no-sm, pack: modpack, skip: 'supermartijn|movingelev|malisis|dotbv|dawnoftime|bf_block|reddens|xerca' }
-          - { id: no-letsdo, pack: modpack, skip: 'letsdo' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4

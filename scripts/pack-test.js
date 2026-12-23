@@ -7,6 +7,7 @@ const CLIENT_ONLY = /^(oculus|figura|figuraextrabone|figura_extra_fight|WI-Zoom|
   const man = JSON.parse(fs.readFileSync(`${PACK}/manifest.json`, 'utf8'));
   const root = path.join(os.tmpdir(), `pack-${side}`), mods = path.join(root, 'mods');
   fs.mkdirSync(mods, { recursive: true });
+  if (fs.existsSync(`${PACK}/overrides`)) fs.cpSync(`${PACK}/overrides`, root, { recursive: true }); // ค่าตั้งของแพ็ก เหมือนที่รันเชอร์ลงให้
   const local = [`${PACK}/mods`, `${PACK}/mods/optional`].flatMap(d => fs.readdirSync(d).filter(f => /\.jar$/i.test(f)).map(f => path.join(d, f)));
   const keep = (n) => (side === 'client' || !CLIENT_ONLY.test(n)) && !(SKIP && SKIP.test(n));
   for (const f of local) if (keep(path.basename(f))) fs.copyFileSync(f, path.join(mods, path.basename(f)));
