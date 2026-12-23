@@ -74,7 +74,7 @@
   }
   function renderDiscordGate() {
     const gate = $('dcGate');
-    const block = dc.enabled && dc.required && !dc.ok;
+    const block = isComet() && dc.enabled && dc.required && !dc.ok;
     gate.hidden = !block;
     if (!block) return;
     $('dcGateText').textContent = dc.reason || 'เซิร์ฟนี้สำหรับสมาชิกดิสเซิร์ฟ — เข้าสู่ระบบด้วย Discord เพื่อเริ่มเล่น';
@@ -156,6 +156,9 @@
 
   // ---------- แพ็กมอด ----------
   async function loadPack() {
+    if (api.profiles) { const p = await api.profiles.state(); if (p.ok) prof = p; }
+    renderDiscordGate();
+    if (!isComet()) { $('source-label').textContent = 'เล่นด้วยชุดมอดของคุณ'; renderProfile(); return; }
     $('sync-text').textContent = 'กำลังตรวจสอบแพ็กมอด...';
     $('sync-dot').className = 'dot';
     const r = await api.loadPack();
@@ -171,8 +174,149 @@
     renderPack();
   }
 
+  // ---------- ชุดมอดของผู้เล่นเอง (เล่นเซิร์ฟอื่น) ----------
+  let prof = { active: 'comet', list: [], mods: [] };
+  const isComet = () => prof.active === 'comet';
+  const curProf = () => prof.list.find(p => p.id === prof.active);
+  const LOADER = { forge: 'Forge', neoforge: 'NeoForge', fabric: 'Fabric', vanilla: 'ไม่ใช้มอด' };
+  let profDel = null, profDelTimer;
+  async function profCall(promise, done) {
+    const r = await promise;
+    if (!r.ok) { toast(r.message || 'ทำไม่สำเร็จ'); return null; }
+    prof = r;
+    if (isComet()) await loadPack(); else { renderDiscordGate(); renderProfile(); }
+    if (done) done(r);
+    return r;
+  }
+  function modsHead() {
+    const own = !isComet(), p = curProf();
+    ['prof-add', 'prof-folder', 'prof-edit'].forEach(id => { $(id).hidden = !own; });
+    $('upload-btn').hidden = own; $('mod-filter').hidden = own;
+    $('mods-title').textContent = own ? `มอดในชุด “${p.name}”` : 'มอดทั้งหมดในแพ็ก';
+    $('mods-desc').textContent = own
+      ? 'ลากไฟล์ .jar หรือ .zip มาวางในหน้านี้ได้เลย กดเปิด/ปิดได้โดยไฟล์ไม่หาย และไม่กระทบชุด Comet MC'
+      : 'มอดที่ขึ้นว่า “เปลี่ยนเองได้” กดเปิด/ปิดได้เลย มีผลเฉพาะเครื่องนี้ ไฟล์ไม่หาย ส่วนมอดบังคับต้องมีครบถึงเข้าเซิร์ฟได้';
+  }
+  function renderProfile() {
+    const p = curProf(); if (!p) return;
+    modsHead();
+    const on = prof.mods.filter(m => m.on).length;
+    $('mod-count').textContent = prof.mods.length;
+    $('pack-version').textContent = '';
+    $('pack-name').textContent = p.name;
+    $('pack-mc').textContent = `Minecraft ${p.mc} • ${LOADER[p.loader]}`;
+    ['news', 'ip-btn', 'members-btn', 'discord-btn'].forEach(id => { $(id).hidden = true; });
+    const warns = prof.mods.filter(m => m.on && m.warn).length;
+    $('sync-text').textContent = p.loader === 'vanilla' ? 'เล่นแบบไม่ใช้มอด' : warns ? `มีมอด ${warns} ตัวที่ไม่ตรงตัวโหลด ดูในหน้ามอด` : `เปิดใช้มอด ${on} จาก ${prof.mods.length} ตัว`;
+    $('sync-dot').className = warns ? 'dot warn' : 'dot';
+    if (!busy && !gameOpen) {
+      setProgress('พร้อมเข้าเล่น', 100);
+      $('play-sub').textContent = !p.server ? 'เปิดเกมแล้วเลือกเซิร์ฟเอง' : settings && settings.autoJoin ? `เข้า ${p.server}` : `เซิร์ฟ ${p.server}`;
+    }
+    const grid = $('mod-grid');
+    grid.replaceChildren();
+    if (!prof.mods.length) grid.append(el('div', 'empty', p.loader === 'vanilla' ? 'ชุดนี้ไม่ใช้มอด กดเข้าเล่นได้เลย' : 'ยังไม่มีมอด ลากไฟล์ .jar มาวางที่นี่ หรือกด “+ เพิ่มมอด”'));
+    prof.mods.forEach(m => {
+      const card = el('div', `glass mod${m.on ? '' : ' off'}${m.warn && m.on ? ' pending' : ''}`);
+      const name = m.fileName.replace(/\.jar$/i, '').replace(/[-_+]+/g, ' ');
+      const top = el('div', 'mod-top'); top.append(el('div', 'mod-name', name));
+      const foot = el('div', 'mod-foot');
+      foot.append(el('span', '', formatSize(m.size)));
+      const sw = el('button', `on-btn big ${m.on ? 'on' : 'off'}`, m.on ? 'เปิดอยู่' : 'ปิดอยู่');
+      sw.type = 'button'; sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', String(m.on)); sw.setAttribute('aria-label', name);
+      sw.addEventListener('click', () => profCall(api.profiles.toggle(p.id, m.fileName, !m.on)));
+      const sure = profDel === m.fileName;
+      const del = el('button', `del-btn${sure ? ' confirm' : ''}`, sure ? 'ยืนยันลบ?' : 'ลบ');
+      del.addEventListener('click', () => {
+        clearTimeout(profDelTimer);
+        if (!sure) { profDel = m.fileName; profDelTimer = setTimeout(() => { profDel = null; if (!isComet()) renderProfile(); }, 3000); renderProfile(); return; }
+        profDel = null;
+        profCall(api.profiles.deleteMod(p.id, m.fileName), () => toast('ย้ายมอดไปถังขยะแล้ว'));
+      });
+      foot.append(sw, del);
+      card.append(top);
+      if (m.warn) card.append(el('div', 'mod-desc warn', m.warn));
+      card.append(el('div', 'mini-file', m.fileName), foot);
+      card.dataset.search = normSearch(m.fileName); card.dataset.kind = 'opt'; card.dataset.name = name;
+      grid.append(card);
+    });
+    applyModSearch();
+  }
+  const added = (r) => {
+    const n = (r.added || []).length, bad = r.bad || [], warn = (r.added || []).filter(x => x.warn).length;
+    if (n || bad.length) toast([n ? `เพิ่มมอดแล้ว ${n} ตัว` : '', warn ? `${warn} ตัวไม่ตรงตัวโหลด` : '', bad.length ? `ใช้ไม่ได้: ${bad.slice(0, 2).join(', ')}` : ''].filter(Boolean).join(' · '));
+  };
+  $('prof-add').addEventListener('click', () => profCall(api.profiles.pick(prof.active), added));
+  $('prof-folder').addEventListener('click', () => profCall(api.profiles.openFolder(prof.active)));
+  $('prof-edit').addEventListener('click', () => openProfDlg(curProf()));
+  $('tab-mods').addEventListener('dragover', (e) => { if (!isComet()) { e.preventDefault(); $('tab-mods').classList.add('drop-on'); } });
+  $('tab-mods').addEventListener('dragleave', (e) => { if (!$('tab-mods').contains(e.relatedTarget)) $('tab-mods').classList.remove('drop-on'); });
+  $('tab-mods').addEventListener('drop', (e) => {
+    $('tab-mods').classList.remove('drop-on');
+    if (isComet() || !e.dataTransfer.files.length) return;
+    e.preventDefault();
+    profCall(api.profiles.addFiles(prof.active, e.dataTransfer.files), added);
+  });
+
+  // เมนูเลือกชุดมอด
+  const closeProfMenu = () => { $('prof-menu').hidden = true; $('prof-btn').setAttribute('aria-expanded', 'false'); };
+  $('prof-btn').addEventListener('click', () => {
+    if (!$('prof-menu').hidden) { closeProfMenu(); return; }
+    if (busy || gameOpen) { toast('รอให้เกมหรือการโหลดเสร็จก่อนค่อยเปลี่ยนชุดมอด'); return; }
+    const item = (cls, text, sub, fn) => { const b = el('button', `fm-it ${cls}`, text); b.type = 'button'; if (sub) b.append(el('small', '', sub)); b.addEventListener('click', () => { closeProfMenu(); fn(); }); return b; };
+    const pick = (id, name) => () => { if (id !== prof.active) profCall(api.profiles.select(id), () => toast(`ใช้ชุดมอด ${name} แล้ว`)); };
+    $('prof-menu').replaceChildren(
+      item(isComet() ? 'on' : '', 'Comet MC', 'แพ็กของเซิร์ฟ อัปเดตให้อัตโนมัติ', pick('comet', 'Comet MC')),
+      ...prof.list.map(p => item(p.id === prof.active ? 'on' : '', p.name, `Minecraft ${p.mc} • ${LOADER[p.loader]}`, pick(p.id, p.name))),
+      item('add', '+ สร้างชุดมอดใหม่', '', () => openProfDlg(null)));
+    $('prof-menu').hidden = false; $('prof-btn').setAttribute('aria-expanded', 'true');
+  });
+  document.addEventListener('pointerdown', (e) => { if (!$('prof-menu').hidden && !e.target.closest('.prof-wrap')) closeProfMenu(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeProfMenu(); });
+
+  // หน้าต่างสร้าง/แก้ไข
+  let editing = null, delArmed = false;
+  const pfErr = (t) => { $('pf-err').textContent = t || ''; $('pf-err').hidden = !t; };
+  async function openProfDlg(p) {
+    editing = p; delArmed = false; pfErr('');
+    $('prof-dlg-title').textContent = p ? 'แก้ไขชุดมอด' : 'สร้างชุดมอดใหม่';
+    $('pf-ok').textContent = p ? 'บันทึก' : 'สร้างชุดมอด';
+    $('pf-del').hidden = !p; $('pf-del').textContent = 'ลบชุดนี้';
+    $('pf-name').value = p ? p.name : ''; $('pf-server').value = p ? p.server : ''; $('pf-loader').value = p ? p.loader : 'forge';
+    const fill = (list) => {
+      const want = $('pf-mc').value || (p ? p.mc : '1.20.1');
+      $('pf-mc').replaceChildren(...list.map(v => { const o = el('option', '', v); o.value = v; return o; }));
+      $('pf-mc').value = list.includes(want) ? want : list[0];
+    };
+    $('pf-mc').replaceChildren(); fill([...new Set([p ? p.mc : '1.20.1', '1.20.1'])]);
+    $('prof-dlg').showModal(); $('pf-name').focus();
+    const r = await api.profiles.versions();
+    if (r.ok && r.versions.length) fill([...new Set([...r.versions, ...(p ? [p.mc] : [])])]);
+    else pfErr('โหลดรายชื่อเวอร์ชันไม่ได้ ตรวจอินเทอร์เน็ตแล้วเปิดหน้าต่างนี้ใหม่');
+  }
+  $('pf-cancel').addEventListener('click', () => $('prof-dlg').close());
+  $('prof-form').addEventListener('submit', async (e) => {
+    e.preventDefault(); pfErr('');
+    const input = { name: $('pf-name').value, mc: $('pf-mc').value, loader: $('pf-loader').value, server: $('pf-server').value };
+    $('pf-ok').disabled = true;
+    const r = editing ? await api.profiles.edit(editing.id, input) : await api.profiles.create(input);
+    $('pf-ok').disabled = false;
+    if (!r.ok) { pfErr(r.message); return; }
+    const made = !editing;
+    $('prof-dlg').close();
+    prof = r; renderDiscordGate(); $('source-label').textContent = 'เล่นด้วยชุดมอดของคุณ'; renderProfile();
+    if (made) { if (input.loader !== 'vanilla') showTab('mods'); toast('สร้างชุดมอดแล้ว เพิ่มมอดได้เลย'); } else toast('บันทึกแล้ว');
+  });
+  $('pf-del').addEventListener('click', async () => {
+    if (!delArmed) { delArmed = true; $('pf-del').textContent = 'ลบทั้งมอดและโลกในชุดนี้?'; return; }
+    $('prof-dlg').close();
+    await profCall(api.profiles.remove(editing.id), () => toast('ย้ายชุดมอดไปถังขยะแล้ว'));
+  });
+
   function renderPack() {
+    if (!isComet()) { renderProfile(); return; }
     if (!pack) return;
+    modsHead();
     const active = mods.filter(m => m.enabled && !m.error);
     const pending = active.filter(m => !m.installed);
 
@@ -397,7 +541,7 @@
   });
 
   let resetArmed = false;
-  const resetLabel = 'รีเซ็ตมอด (โหลดมอดใหม่ · เร็ว)';
+  const resetLabel = 'รีเซ็ตมอด Comet MC (โหลดมอดใหม่ · เร็ว)';
   $('reset-btn').addEventListener('click', async () => {
     if (!resetArmed) {
       resetArmed = true;
@@ -933,6 +1077,7 @@
   async function refreshMods() {
     if (gameOpen) { toast('ปิดเกมก่อนค่อยรีเฟรช'); return; }
     if (busy) { toast('รอให้งานที่ทำอยู่เสร็จก่อน'); return; }
+    if (!isComet()) { await loadPack(); toast('เช็กโฟลเดอร์มอดแล้ว'); return; }
     const b = $('refresh-btn');
     busy = true;
     $('play').disabled = true;
@@ -988,7 +1133,7 @@
   // อัปเดตเองอัตโนมัติ: โหลดเสร็จแล้วนับถอยหลัง 5 วิแล้วติดตั้งเลย (ไม่ทำตอนเล่นเกม/กำลังโหลดมอด/แอดมินแก้แพ็กค้าง)
   const updLater = document.getElementById('updateLater');
   let autoTimer = null, autoCancelled = false;
-  const canAutoUpdate = () => !busy && !gameOpen && !publishing && !(adminMode && isDirty());
+  const canAutoUpdate = () => !$('prof-dlg').open && !busy && !gameOpen && !publishing && !(adminMode && isDirty());
   function scheduleAutoInstall() {
     if (autoTimer || autoCancelled) return;
     const waitIdle = () => {

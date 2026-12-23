@@ -72,7 +72,13 @@
 
         <div class="h-cfg" id="player-dock">
           <div class="h-hd"><b id="pack-name">COMET PACK</b><span id="pack-version"></span></div>
-          <div class="h-sub" id="pack-mc">Minecraft 1.20.1 • Forge</div>
+          <div class="h-subrow">
+            <div class="h-sub" id="pack-mc">Minecraft 1.20.1 • Forge</div>
+            <div class="prof-wrap">
+              <button type="button" class="prof-btn" id="prof-btn" aria-haspopup="true" aria-expanded="false">เปลี่ยนชุดมอด ▾</button>
+              <div class="fig-menu prof-menu" id="prof-menu" hidden></div>
+            </div>
+          </div>
           <p class="h-news" id="news" hidden></p>
           <div class="h-sec">
             <div class="h-lab"><span>หน่วยความจำ (RAM)</span><b id="cfg-ram-v">-</b></div>
@@ -113,8 +119,8 @@
       <section class="view page hidden" id="tab-mods">
         <div class="section-head">
           <div>
-            <h2>มอดทั้งหมดในแพ็ก</h2>
-            <p class="muted">มอดที่ขึ้นว่า “เปลี่ยนเองได้” กดเปิด/ปิดได้เลย มีผลเฉพาะเครื่องนี้ ไฟล์ไม่หาย ส่วนมอดบังคับต้องมีครบถึงเข้าเซิร์ฟได้</p>
+            <h2 id="mods-title">มอดทั้งหมดในแพ็ก</h2>
+            <p class="muted" id="mods-desc">มอดที่ขึ้นว่า “เปลี่ยนเองได้” กดเปิด/ปิดได้เลย มีผลเฉพาะเครื่องนี้ ไฟล์ไม่หาย ส่วนมอดบังคับต้องมีครบถึงเข้าเซิร์ฟได้</p>
           </div>
           <div class="row-actions">
             <div class="mod-search">
@@ -129,6 +135,9 @@
               <option value="issue">มีปัญหา/รอโหลด</option>
             </select>
             <button class="ghost" id="mods-refresh-btn">Refresh (F5)</button>
+            <button class="ghost" id="prof-add" hidden>+ เพิ่มมอด</button>
+            <button class="ghost" id="prof-folder" hidden>เปิดโฟลเดอร์มอด</button>
+            <button class="ghost" id="prof-edit" hidden>แก้ไขชุดนี้</button>
             <button class="ghost admin-only" id="upload-btn">+ เพิ่มมอด (แอดมิน)</button>
           </div>
         </div>
@@ -173,7 +182,7 @@
             <h2>ไฟล์และการแก้ปัญหา</h2>
             <div class="btn-col">
               <button class="ghost" id="logs-btn">เปิดไฟล์ log ล่าสุด</button>
-              <button class="ghost" id="reset-btn">รีเซ็ตมอด (โหลดมอดใหม่ · เร็ว)</button>
+              <button class="ghost" id="reset-btn">รีเซ็ตมอด Comet MC (โหลดมอดใหม่ · เร็ว)</button>
               <button class="ghost danger" id="repair-btn">ซ่อมทั้งหมด (รวม Java + Forge · ช้า)</button>
             </div>
             <p class="muted tiny">รีเซ็ตมอด = ล้างมอดกับแคชแล้วโหลดใหม่ ใช้เวลาไม่นาน เหมาะเวลาอัปเดตมอดแล้วค้าง · ซ่อมทั้งหมด = โหลด Java กับ Forge ใหม่ด้วย ใช้เมื่อเกมเปิดไม่ขึ้นจริง ๆ</p>
@@ -300,6 +309,28 @@
   </div>
 
   <!-- ประตูเข้าสู่ระบบ Discord -->
+  <!-- สร้าง/แก้ไขชุดมอด -->
+  <dialog class="prof-dlg" id="prof-dlg" aria-labelledby="prof-dlg-title">
+    <form id="prof-form" novalidate>
+      <h2 id="prof-dlg-title">สร้างชุดมอดใหม่</h2>
+      <p class="muted small">ดูเวอร์ชันและตัวโหลดมอดจากเซิร์ฟที่จะไปเล่น ต้องเลือกให้ตรงกัน</p>
+      <label class="field"><span>ชื่อชุดมอด</span><input type="text" id="pf-name" maxlength="40" placeholder="เช่น เซิร์ฟเพื่อน" autocomplete="off" spellcheck="false"></label>
+      <div class="pf-two">
+        <label class="field"><span>เวอร์ชัน Minecraft</span><select id="pf-mc"></select></label>
+        <label class="field"><span>ตัวโหลดมอด</span><select id="pf-loader">
+          <option value="forge">Forge</option><option value="neoforge">NeoForge</option><option value="fabric">Fabric</option><option value="vanilla">ไม่ใช้มอด</option>
+        </select></label>
+      </div>
+      <label class="field"><span>ที่อยู่เซิร์ฟ (ไม่ใส่ก็ได้)</span><input type="text" id="pf-server" placeholder="play.example.com" autocomplete="off" spellcheck="false"></label>
+      <p class="pf-err" id="pf-err" role="alert" hidden></p>
+      <div class="pf-act">
+        <button type="button" class="ghost danger" id="pf-del" hidden>ลบชุดนี้</button><span></span>
+        <button type="button" class="ghost" id="pf-cancel">ยกเลิก</button>
+        <button type="submit" class="btn-login" id="pf-ok">สร้างชุดมอด</button>
+      </div>
+    </form>
+  </dialog>
+
   <div class="dc-gate" id="dcGate" hidden>
     <div class="dc-card">
       <div class="dc-logo"><svg viewBox="0 0 24 24" fill="#fff"><path d="M20.32 4.37A19.8 19.8 0 0 0 15.4 2.85a.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-1.99a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.1c.36.7.77 1.36 1.23 1.99a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.09-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42Z"/></svg></div>

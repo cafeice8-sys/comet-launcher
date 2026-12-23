@@ -48,6 +48,24 @@ async function resolveForgeVersion(mc, wanted) {
   return v;
 }
 
+// NeoForge: Minecraft 1.21.1 = 21.1.x, 1.21 = 21.0.x, เลขแบบใหม่ 26.1 = 26.1.0.x
+const byVersion = (a, b) => {
+  const pa = a.replace(/^\D+/, '').split(/[.-]/).map(n => parseInt(n, 10) || 0), pb = b.replace(/^\D+/, '').split(/[.-]/).map(n => parseInt(n, 10) || 0);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0);
+  return 0;
+};
+function neoForgeMatches(ver, mc) {
+  const [a, b = 0, c = 0] = mc.split('.').map(Number);
+  return ver.startsWith(a === 1 ? `${b}.${c}.` : `${a}.${b}.${c}.`);
+}
+async function resolveNeoForgeVersion(mc, wanted) {
+  if (wanted && !['recommended', 'latest'].includes(wanted)) return wanted;
+  const all = ((await fetchJson('https://maven.neoforged.net/api/maven/versions/releases/net/neoforged/neoforge')).versions || []).filter(v => neoForgeMatches(v, mc)).sort(byVersion);
+  const pick = all.filter(v => !/beta|alpha/i.test(v)).pop() || all.pop();
+  if (!pick) throw new Error(`ยังไม่มี NeoForge สำหรับ Minecraft ${mc}`);
+  return pick;
+}
+
 async function resolveFabricVersion(mc, wanted) {
   if (wanted && wanted !== 'latest' && wanted !== 'recommended') return wanted;
   const list = await fetchJson(`https://meta.fabricmc.net/v2/versions/loader/${encodeURIComponent(mc)}`);
@@ -170,7 +188,7 @@ async function javaMajor(javawPath) {
 }
 
 // หา Java 17 ที่มีอยู่แล้วในเครื่อง (Minecraft Launcher, CurseForge, ที่ติดตั้งเอง)
-async function findLocalJava17() {
+async function findLocalJava17(major = 17) {
   const home = os.homedir();
   const appData = process.env.APPDATA || path.join(home, 'AppData', 'Roaming');
   const local = process.env.LOCALAPPDATA || path.join(home, 'AppData', 'Local');
@@ -187,7 +205,7 @@ async function findLocalJava17() {
   }
   for (const p of [...fixed, ...scanned]) {
     if (!fs.existsSync(p)) continue;
-    if ((await javaMajor(p)) === 17) return p;
+    if ((await javaMajor(p)) === major) return p;
   }
   return null;
 }
@@ -205,31 +223,53 @@ async function extractZip(zip, dir) {
   return 'extract-zip';
 }
 
-/** ติดตั้ง Java 17 ไว้ใน baseDir/runtime (Windows) คืน path ของ javaw.exe — ถ้าโหลดไม่ได้ ใช้ Java 17 ที่มีในเครื่อง */
-async function ensureJava(baseDir, onStage = () => {}, log = () => {}) {
+/** รายชื่อ Minecraft ตัวเต็มที่เลือกเล่นได้ (ใหม่ไปเก่า) */
+async function listReleases(min = '1.12.2') {
+  const { installer } = await loadXmcl();
+  const num = (v) => v.split('.').map(Number);
+  const ge = (a, b) => { const x = num(a), y = num(b); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return true; };
+  return (await installer.listVersions()).versions.filter(v => v.type === 'release' && /^\d+(\.\d+){1,2}$/.test(v.id) && ge(v.id, min)).map(v => v.id);
+}
+
+/** Java เวอร์ชันที่ Minecraft รุ่นนี้ต้องใช้ (8 / 17 / 21 / 25) */
+async function javaMajorFor(root, mc) {
+  let want = 0;
+  try { want = JSON.parse(fs.readFileSync(path.join(root, 'versions', mc, `${mc}.json`), 'utf8')).javaVersion.majorVersion; } catch {}
+  if (!want) {
+    const { installer } = await loadXmcl();
+    const meta = (await installer.listVersions()).versions.find(v => v.id === mc);
+    if (!meta) throw new Error(`ไม่พบ Minecraft ${mc}`);
+    const vj = await fetchJson(meta.url);
+    want = (vj.javaVersion && vj.javaVersion.majorVersion) || 8;
+  }
+  return want <= 8 ? 8 : want <= 17 ? 17 : want <= 21 ? 21 : want <= 25 ? 25 : want;
+}
+
+/** ติดตั้ง Java ไว้ใน baseDir/runtime (Windows) คืน path ของ javaw.exe — ถ้าโหลดไม่ได้ ใช้ Java รุ่นเดียวกันที่มีในเครื่อง */
+async function ensureJava(baseDir, onStage = () => {}, log = () => {}, major = 17) {
   if (process.platform !== 'win32') return 'java';
-  const dir = path.join(baseDir, 'runtime', 'java17');
+  const dir = path.join(baseDir, 'runtime', `java${major}`);
   const ready = path.join(dir, '.comet-ready');
   if (fs.existsSync(ready)) {
     const j = findJava(dir, 'javaw.exe');
     if (j) return j;
   }
-  const arch = process.arch === 'arm64' ? 'aarch64' : 'x64';
-  let link = `https://api.adoptium.net/v3/binary/latest/17/ga/windows/${arch}/jre/hotspot/normal/eclipse?project=jdk`;
+  const arch = process.arch === 'arm64' && major >= 17 ? 'aarch64' : 'x64';
+  let link = `https://api.adoptium.net/v3/binary/latest/${major}/ga/windows/${arch}/jre/hotspot/normal/eclipse?project=jdk`;
   let sha256 = null, size = 0;
   try {
-    const assets = await fetchJson(`https://api.adoptium.net/v3/assets/latest/17/hotspot?architecture=${arch}&image_type=jre&os=windows&vendor=eclipse`);
+    const assets = await fetchJson(`https://api.adoptium.net/v3/assets/latest/${major}/hotspot?architecture=${arch}&image_type=jre&os=windows&vendor=eclipse`);
     const pkg = assets && assets[0] && assets[0].binary && assets[0].binary.package;
     if (pkg && pkg.link) { link = pkg.link; sha256 = pkg.checksum || null; size = pkg.size || 0; }
   } catch (e) { log('adoptium assets api failed', String(e)); }
-  const zip = path.join(baseDir, 'runtime', 'jre17.zip');
+  const zip = path.join(baseDir, 'runtime', `jre${major}.zip`);
   const tmpDir = `${dir}.tmp`;
   try {
     await withRetry('ดาวน์โหลด Java', async () => {
-      onStage('กำลังดาวน์โหลด Java 17 (ครั้งแรกครั้งเดียว)...', 0);
+      onStage(`กำลังดาวน์โหลด Java ${major} (ครั้งแรกครั้งเดียว)...`, 0);
       await download(link, zip, {
         sha256, size,
-        onProgress: (g, t) => { if (t) onStage(`กำลังดาวน์โหลด Java 17 (${Math.round(g / 1048576)}/${Math.round(t / 1048576)} MB)...`, g / t); }
+        onProgress: (g, t) => { if (t) onStage(`กำลังดาวน์โหลด Java ${major} (${Math.round(g / 1048576)}/${Math.round(t / 1048576)} MB)...`, g / t); }
       });
       onStage('กำลังแตกไฟล์ Java...', 1);
       const how = await extractZip(zip, tmpDir);
@@ -246,8 +286,8 @@ async function ensureJava(baseDir, onStage = () => {}, log = () => {}) {
   } catch (e) {
     log('java download/extract failed', describeError(e));
     await fsp.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
-    onStage('กำลังหา Java 17 ที่มีในเครื่อง...', 1);
-    const localJava = await findLocalJava17();
+    onStage(`กำลังหา Java ${major} ที่มีในเครื่อง...`, 1);
+    const localJava = await findLocalJava17(major);
     if (localJava) { log('using local java', localJava); return localJava; }
     throw e;
   }
@@ -482,6 +522,21 @@ async function installGame({ root, mc, loader = 'forge', loaderVersion = 'recomm
         }, onStage);
       }
     }
+  } else if (loader === 'neoforge') {
+    const ver = await resolveNeoForgeVersion(mc, loaderVersion).catch((e) => {
+      // ออฟไลน์: ใช้ตัวที่เคยติดตั้งไว้
+      const have = fs.existsSync(path.join(root, 'versions')) ? fs.readdirSync(path.join(root, 'versions')).filter(d => d.startsWith('neoforge-') && neoForgeMatches(d.slice(9), mc) && fs.existsSync(markerFile(root, d))) : [];
+      if (!have.length) throw e;
+      return have.sort(byVersion).pop().slice(9);
+    });
+    versionId = `neoforge-${ver}`;
+    if (!fs.existsSync(markerFile(root, versionId))) {
+      onStage(`กำลังติดตั้ง NeoForge ${ver} (ครั้งแรกอาจใช้เวลาหลายนาที)...`, 0.62);
+      versionId = await withRetry('ติดตั้ง NeoForge', () => {
+        const task = installer.installNeoForgedTask('neoforge', ver, root, { java: installJava });
+        return runWatched(task, 6 * 60 * 1000, (step, f) => onStage(`กำลังติดตั้ง NeoForge: ${forgeStepName(step)}`, 0.62 + (f || 0) * 0.2));
+      }, onStage);
+    }
   } else if (loader === 'fabric') {
     const fabricVer = await resolveFabricVersion(mc, loaderVersion);
     versionId = `fabric-loader-${fabricVer}-${mc}`;
@@ -507,10 +562,14 @@ async function installGame({ root, mc, loader = 'forge', loaderVersion = 'recomm
 }
 
 /** เปิดเกม คืน ChildProcess */
-async function startGame({ root, versionId, javaPath, auth, ramGb = 4, window = {}, server = null, env = null, jvmArgs = [] }) {
+async function startGame({ root, gameDir = null, mc = '1.20.1', versionId, javaPath, auth, ramGb = 4, window = {}, server = null, env = null, jvmArgs = [] }) {
   const { core } = await loadXmcl();
+  if (gameDir) fs.mkdirSync(gameDir, { recursive: true });
+  const [major, minor = 0] = mc.split('.').map(Number);
+  const quickPlay = major > 1 || minor >= 20; // ก่อน 1.20 ใช้ --server/--port
   return core.launch({
-    gamePath: root,
+    gamePath: gameDir || root, // โฟลเดอร์มอด/ค่าตั้ง/โลก (แต่ละชุดมอดแยกกัน)
+    resourcePath: root,        // ไฟล์เกมหลัก ใช้ร่วมกันทุกชุด
     javaPath,
     version: versionId,
     gameProfile: { id: auth.uuid, name: auth.name },
@@ -523,9 +582,9 @@ async function startGame({ root, versionId, javaPath, auth, ramGb = 4, window = 
     resolution: window.fullscreen ? { fullscreen: true } : { width: window.width || 1280, height: window.height || 720 },
     launcherName: 'comet-launcher',
     launcherBrand: 'comet-launcher',
-    extraMCArgs: server && server.host ? ['--quickPlayMultiplayer', `${server.host}:${server.port || 25565}`] : [],
+    extraMCArgs: !server || !server.host ? [] : quickPlay ? ['--quickPlayMultiplayer', `${server.host}:${server.port || 25565}`] : ['--server', server.host, '--port', String(server.port || 25565)],
     extraExecOption: env && Object.keys(env).length ? { detached: false, env: { ...process.env, ...env } } : { detached: false }
   });
 }
 
-module.exports = { isValidZip, downloadAssetsDirect, installGame, startGame, ensureJava, resolveCurseForge, mapLimit, syncOverrides, findLocalJava17, javaMajor, download, resolveForgeVersion, loadXmcl, describeError };
+module.exports = { isValidZip, listReleases, javaMajorFor, resolveNeoForgeVersion, neoForgeMatches, downloadAssetsDirect, installGame, startGame, ensureJava, resolveCurseForge, mapLimit, syncOverrides, findLocalJava17, javaMajor, download, resolveForgeVersion, loadXmcl, describeError };

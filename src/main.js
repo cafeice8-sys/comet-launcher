@@ -1,5 +1,5 @@
 // Comet Launcher — โปรเซสหลัก (ดาวน์โหลด Java/Fabric/มอด, ล็อกอิน Microsoft, เปิดเกม)
-const { app, BrowserWindow, ipcMain, shell, safeStorage, Menu, session } = require('electron');
+const { app, BrowserWindow, ipcMain, shell, safeStorage, Menu, session, dialog } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const fsp = fs.promises;
@@ -8,7 +8,7 @@ const crypto = require('crypto');
 const { Readable } = require('stream');
 const { pipeline } = require('stream/promises');
 const net = require('net');
-const { installGame, startGame, ensureJava, describeError, resolveCurseForge, mapLimit, syncOverrides, download: verifiedDownload, isValidZip } = require('./game');
+const { installGame, startGame, ensureJava, describeError, resolveCurseForge, mapLimit, syncOverrides, download: verifiedDownload, isValidZip, listReleases, javaMajorFor } = require('./game');
 const vault = require('./vault');
 const discord = require('./discord');
 const obf = require('./obf');
@@ -16,6 +16,7 @@ const { checkModJar } = require('./modcheck');
 const skins = require('./skins');
 const perf = require('./perf');
 const playermods = require('./playermods');
+const profiles = require('./profiles');
 
 // ---------- ค่าตั้งต้น ----------
 const REPO = 'cafeice8-sys/comet-launcher';
@@ -34,6 +35,7 @@ const offDir = () => path.join(gameRoot(), '.comet', 'mods-off');
 const haveFile = (m) => fs.existsSync(localPathOf(m)) || (!m.protected && !!m.fileName && fs.existsSync(path.join(offDir(), m.fileName)));
 const logFile = () => path.join(dataDir(), 'logs', 'latest-launch.log');
 
+const profs = () => profiles.store(dataDir());
 let win = null;
 let gameRunning = false;
 let gameStarted = false;
@@ -524,6 +526,81 @@ function stage(text, percent) {
   send('launch:progress', { text, percent: Math.max(0, Math.min(100, Math.round(percent))) });
 }
 
+async function runGame(opts, keyServer = null, javaMajor = 17) {
+  const proc = await startGame(opts).catch((e) => { if (keyServer) keyServer.close(); throw e; });
+  if (!proc) { if (keyServer) keyServer.close(); throw new Error('เปิดเกมไม่สำเร็จ ดูรายละเอียดในไฟล์ log'); }
+
+  let started = false;
+  const onData = (d) => {
+    log('[game]', String(d).trimEnd());
+    if (!started) {
+      started = true;
+      gameStarted = true;
+      stage('เปิด Minecraft แล้ว! ขอให้สนุกกับการผจญภัย', 100);
+      send('game:state', { running: true });
+      // ซ่อนรันเชอร์ระหว่างเล่น (กลับมาเองตอนปิดเกม)
+      if (win && !win.isDestroyed()) {
+        if (getSettings().hideOnPlay !== false) { win.setSkipTaskbar(true); win.hide(); }
+        else win.minimize();
+      }
+    }
+  };
+  if (proc.stdout) proc.stdout.on('data', onData);
+  if (proc.stderr) proc.stderr.on('data', onData);
+  proc.on('error', (e) => {
+    if (keyServer) keyServer.close();
+    log('process error', String(e));
+    if (!gameStarted) {
+      gameRunning = false;
+      // Java หายหรือเสีย: ให้ติดตั้งใหม่รอบหน้า
+      if (String(e && e.code) === 'ENOENT') fs.rmSync(path.join(dataDir(), 'runtime', `java${javaMajor}`, '.comet-ready'), { force: true });
+      send('launch:failed', { message: `[เปิดเกม] ${String((e && e.message) || e)} (กดเข้าเล่นอีกครั้ง)` });
+    }
+  });
+  proc.on('exit', (code) => {
+    if (keyServer) keyServer.close();
+    log('game closed', code);
+    gameRunning = false;
+    send('game:state', { running: false, code, crashed: code !== 0 && code !== null });
+    if (updaterCheck) setTimeout(updaterCheck, 1500); // เช็กอัปเดตทันทีหลังปิดเกม
+    if (win && !win.isDestroyed()) { win.setSkipTaskbar(false); win.show(); if (win.isMinimized()) win.restore(); win.focus(); }
+  });
+}
+
+// เปิดเกมด้วยชุดมอดของผู้เล่นเอง
+async function launchProfile(p, setStep) {
+  setStep('บัญชี Microsoft');
+  stage('กำลังยืนยันบัญชี Microsoft...', 2);
+  const a = await getLaunchAuth();
+  log('profile', p.id, p.mc, p.loader);
+  setStep('Java');
+  stage(`กำลังเตรียม Minecraft ${p.mc}...`, 5);
+  const major = await javaMajorFor(gameRoot(), p.mc);
+  const javaPath = await ensureJava(dataDir(), (t, f) => stage(t, 8 + (f || 0) * 12), (...x) => log('[java]', ...x), major);
+  setStep('ติดตั้งเกม');
+  const cometPack = readJson(path.join(dataDir(), 'manifest-cache.json'), null) || {};
+  let pct = 22;
+  const versionId = await installGame({
+    root: gameRoot(), mc: p.mc, loader: p.loader, javaPath,
+    loaderVersion: p.loader === 'forge' && cometPack.minecraft === p.mc && cometPack.loaderVersion ? cometPack.loaderVersion : 'recommended', // ใช้ Forge ตัวเดียวกับแพ็กหลัก ไม่ต้องติดตั้งซ้ำ
+    onStage: (t, f) => { if (f !== null && f !== undefined) pct = 22 + f * 68; stage(t, pct); }
+  });
+  log('version', versionId);
+  setStep('เปิดเกม');
+  const dir = profs().dirOf(p.id);
+  const count = (await profs().mods(p.id)).filter(m => m.on).length;
+  const s = getSettings();
+  stage('กำลังเปิด Minecraft...', 94);
+  await runGame({
+    root: gameRoot(), gameDir: dir, mc: p.mc, versionId, javaPath,
+    auth: { accessToken: a.access_token, uuid: a.uuid, name: a.name },
+    ramGb: perf.effectiveRam(s.ram, totalRamGb(), count), jvmArgs: perf.jvmArgs(),
+    window: { fullscreen: s.fullscreen, width: s.width, height: s.height },
+    server: s.autoJoin ? profiles.parseServer(p.server) : null
+  }, null, major);
+  stage('กำลังเปิด Minecraft...', 96);
+}
+
 async function launchGame() {
   if (gameRunning) return { ok: false, message: 'เกมกำลังทำงานอยู่' };
   if (refreshing) return { ok: false, message: 'รอรีเฟรชมอดให้เสร็จก่อน แล้วค่อยกดเข้าเล่น' };
@@ -534,6 +611,10 @@ async function launchGame() {
     fs.mkdirSync(path.dirname(logFile()), { recursive: true });
     fs.writeFileSync(logFile(), '');
     log('launcher', app.getVersion(), os.platform(), os.release());
+
+    // ชุดมอดของผู้เล่นเอง (เล่นเซิร์ฟอื่น): ไม่แตะแพ็ก Comet MC เลย
+    const own = profs().active();
+    if (own) { await launchProfile(own, (t) => { step = t; }); return { ok: true }; }
 
     step = 'บัญชี Discord';
     {
@@ -625,50 +706,13 @@ async function launchGame() {
       name: authorization.name
     };
     stage('กำลังเปิด Minecraft...', 94);
-    const proc = await startGame({
+    await runGame({
       root: gameRoot(), versionId, javaPath, auth: mcAuth, ramGb: perf.effectiveRam(s.ram, totalRamGb(), mods.filter(m => m.enabled && !m.error).length),
       jvmArgs: perf.jvmArgs(),
       window: { fullscreen: s.fullscreen, width: s.width, height: s.height },
       server: s.autoJoin && srv && srv.host ? srv : null,
       env: gameEnv
-    }).catch((e) => { if (keyServer) keyServer.close(); throw e; });
-    if (!proc) { if (keyServer) keyServer.close(); throw new Error('เปิดเกมไม่สำเร็จ ดูรายละเอียดในไฟล์ log'); }
-
-    let started = false;
-    const onData = (d) => {
-      log('[game]', String(d).trimEnd());
-      if (!started) {
-        started = true;
-        gameStarted = true;
-        stage('เปิด Minecraft แล้ว! ขอให้สนุกกับการผจญภัย', 100);
-        send('game:state', { running: true });
-        // ซ่อนรันเชอร์ระหว่างเล่น (กลับมาเองตอนปิดเกม)
-        if (win && !win.isDestroyed()) {
-          if (getSettings().hideOnPlay !== false) { win.setSkipTaskbar(true); win.hide(); }
-          else win.minimize();
-        }
-      }
-    };
-    if (proc.stdout) proc.stdout.on('data', onData);
-    if (proc.stderr) proc.stderr.on('data', onData);
-    proc.on('error', (e) => {
-      if (keyServer) keyServer.close();
-      log('process error', String(e));
-      if (!gameStarted) {
-        gameRunning = false;
-        // Java หายหรือเสีย: ให้ติดตั้งใหม่รอบหน้า
-        if (String(e && e.code) === 'ENOENT') fs.rmSync(path.join(dataDir(), 'runtime', 'java17', '.comet-ready'), { force: true });
-        send('launch:failed', { message: `[เปิดเกม] ${String((e && e.message) || e)} (กดเข้าเล่นอีกครั้ง)` });
-      }
-    });
-    proc.on('exit', (code) => {
-      if (keyServer) keyServer.close();
-      log('game closed', code);
-      gameRunning = false;
-      send('game:state', { running: false, code, crashed: code !== 0 && code !== null });
-      if (updaterCheck) setTimeout(updaterCheck, 1500); // เช็กอัปเดตทันทีหลังปิดเกม
-      if (win && !win.isDestroyed()) { win.setSkipTaskbar(false); win.show(); if (win.isMinimized()) win.restore(); win.focus(); }
-    });
+    }, keyServer, 17);
 
     stage('กำลังเปิด Minecraft...', 96);
     return { ok: true };
@@ -681,6 +725,41 @@ async function launchGame() {
     return { ok: false, message: `[${step}] ${raw}${hint}` };
   }
 }
+
+// ---------- ชุดมอด ----------
+const profileState = async () => {
+  const st = profs(), { active, list } = st.read();
+  return { ok: true, active, list: list.map(({ warn, ...p }) => p), mods: active === profiles.COMET ? [] : await st.mods(active) };
+};
+const profileIpc = (name, fn) => ipcMain.handle(name, async (_e, ...args) => {
+  try { const extra = await fn(...args); return { ...(await profileState()), ...(extra || {}) }; }
+  catch (e) { log(name, 'failed', String((e && e.stack) || e)); return { ok: false, message: String((e && e.message) || e) }; }
+});
+const notPlaying = () => { if (gameRunning) throw new Error('ปิดเกมก่อนค่อยแก้ชุดมอด'); };
+let releases = null;
+profileIpc('prof:state', () => {});
+profileIpc('prof:versions', async () => ({ versions: releases || (releases = await listReleases()) }));
+profileIpc('prof:select', (id) => { notPlaying(); profs().setActive(id); });
+profileIpc('prof:create', (input) => { notPlaying(); profs().create(input); });
+profileIpc('prof:edit', (id, input) => { notPlaying(); profs().edit(id, input); });
+profileIpc('prof:remove', async (id) => {
+  notPlaying();
+  const dir = profs().dirOf(profs().get(id).id);
+  if (fs.existsSync(dir)) await shell.trashItem(dir); // ลงถังขยะ กู้คืนได้
+  profs().forget(id);
+});
+profileIpc('prof:add', async (id, paths) => {
+  notPlaying();
+  return profs().add(id, (Array.isArray(paths) ? paths : []).filter(p => typeof p === 'string' && path.isAbsolute(p)));
+});
+profileIpc('prof:pick', async (id) => {
+  notPlaying();
+  const r = await dialog.showOpenDialog(win, { title: 'เลือกไฟล์มอด', properties: ['openFile', 'multiSelections'], filters: [{ name: 'มอด (.jar, .zip)', extensions: ['jar', 'zip'] }] });
+  return r.canceled ? { added: [], bad: [] } : profs().add(id, r.filePaths);
+});
+profileIpc('prof:toggle', async (id, file, on) => { notPlaying(); await profs().toggle(id, file, !!on); });
+profileIpc('prof:deleteMod', async (id, file) => { notPlaying(); const f = profs().fileOf(id, file); if (f) await shell.trashItem(f); });
+profileIpc('prof:folder', async (id) => { const d = profs().modsOf(profs().get(id).id); await fsp.mkdir(d, { recursive: true }); await shell.openPath(d); });
 
 // ---------- IPC ----------
 ipcMain.handle('pack:load', async () => {
