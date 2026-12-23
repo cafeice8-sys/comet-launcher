@@ -6,13 +6,19 @@ on:
 permissions:
   contents: read
 jobs:
-  load:
+  world:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          cd tools/worldgen && g++ -O3 -std=c++17 -ffast-math -fopenmp -include array main.cpp terrain.cpp build.cpp -lz -o gen && mkdir w && ./gen world w/world 4 2>&1 | grep -v "^r " && cat w/states*.txt | sort -u > w/states.txt && rm w/top.bin w/states?.txt && du -sh w/world
+      - uses: actions/upload-artifact@v4
+        with: { name: world, path: tools/worldgen/w, compression-level: 1 }
+  game:
+    needs: world
     runs-on: windows-latest
     timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        order: ['base,efopt,server,opts,radium', 'radium,opts,server,efopt,base', 'server,base,efopt,radium,opts']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,5 +32,12 @@ jobs:
           cp mesa/x64/{opengl32,libgallium_wgl}.dll "$JAVA_HOME/bin/"
       - shell: bash
         run: node scripts/pick-xmcl.js && npm install --no-audit --no-fund --omit=dev
-      - run: node scripts/pack-bench.js
-        env: { GALLIUM_DRIVER: llvmpipe, BENCH: '1', ORDER: '${{ matrix.order }}' }
+      - uses: actions/download-artifact@v4
+        with: { name: world, path: w }
+      - shell: bash
+        run: mv w/world world-out && cp w/states.txt states.txt && ls world-out/region | wc -l
+      - run: node scripts/world-test.js
+        env: { GALLIUM_DRIVER: llvmpipe }
+      - if: always()
+        shell: bash
+        run: pip install -q pillow && python scripts/probe/sheet.py
