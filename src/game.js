@@ -436,24 +436,6 @@ async function runWatched(task, stallMs, onStep) {
   }
 }
 
-async function runTask(installer, makeTask, fallback, onFraction) {
-  try {
-    if (typeof makeTask === 'function') {
-      const task = makeTask();
-      if (task && typeof task.startAndWait === 'function') {
-        return await task.startAndWait({
-          onUpdate() {
-            if (onFraction && task.total > 0) onFraction(Math.min(1, task.progress / task.total));
-          }
-        });
-      }
-    }
-  } catch (e) {
-    if (!String(e && e.message).includes('is not a function')) throw e;
-  }
-  return fallback();
-}
-
 /**
  * ติดตั้ง Minecraft + ตัวโหลดมอด แล้วคืนชื่อเวอร์ชันที่ใช้เปิดเกม
  * onStage(text, fraction 0..1)
