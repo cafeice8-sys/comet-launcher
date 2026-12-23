@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.133",
+  "version": "1.1.134",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMX17LJCMK/7JwOXm+hi7g2+U5WectZk5l2Ot+hn+ZPfD0kI29lmkBbABLlksUDs="
+    "enc": "Q1NWMegxffW3d1CWAmTJEYcDw7px9CQ2CpTLkz8e2AibUEdxeNqTLl7SBhHGmRPS4Qk="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -919,6 +919,16 @@
       "sha1": "2f65edcf4faed33979d5dec81597b472abf17325",
       "size": 873714,
       "assetId": 927945859,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "xaeroworldmap forge 1.20.1 1.47.0",
+      "fileName": "xaeroworldmap-forge-1.20.1-1.47.0.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/my0pdpgr-xaeroworldmap-forge-1.20.1-1.47.0.jar",
+      "sha1": "6715c1d3758a3805589d82c41dc581537fe185cd",
+      "size": 1429424,
+      "assetId": 930821491,
       "required": true,
       "category": "มอดบังคับ"
     }
