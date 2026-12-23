@@ -20,6 +20,7 @@ const CLIENT_ONLY = /^(oculus|figura|figuraextrabone|fightura|WI-Zoom|freecam|Ba
   });
   const PROBE = process.env.PROBE && side === 'client';
   if (PROBE) { fs.copyFileSync('scripts/probe/zzprobe-1.jar', path.join(mods, 'zzprobe-1.jar')); fs.cpSync('scripts/probe/avatar', path.join(root, 'figura/avatars/probe'), { recursive: true }); }
+  for (const u of (process.env.EXTRA_URLS || '').split(/\s+/).filter(Boolean)) { const n = decodeURIComponent(u.split('/').pop()); await g.download(u, path.join(mods, n)); console.log('extra', n); }
   console.log(side, 'mods', fs.readdirSync(mods).length);
   let proc, done;
   const java = path.join(process.env.JAVA_HOME, 'bin', process.platform === 'win32' ? 'java.exe' : 'java');

@@ -7,13 +7,20 @@ permissions:
   contents: read
 jobs:
   load:
-    runs-on: ${{ matrix.os }}
+    runs-on: windows-latest
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { side: client, os: windows-latest }
+          - { set: before, extra: '', urls: '' }
+          - set: after
+            extra: '1619890:9188552'
+            urls: >-
+              https://cdn.modrinth.com/data/4WWQxlQP/versions/rx1c7m6q/servercore-forge-1.5.2%2B1.20.1.jar
+              https://cdn.modrinth.com/data/2gvRmQXx/versions/n947JjJH/radium-mc1.20.1-0.12.4%2Bgit.26c9d8e.jar
+              https://cdn.modrinth.com/data/DSVgwcji/versions/eJihmpNQ/AI-Improvements-1.20-0.5.2.jar
+              https://cdn.modrinth.com/data/l6YH9Als/versions/4FXHDE9F/spark-1.10.53-forge.jar
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,15 +28,14 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - name: Software OpenGL (Mesa)
-        if: matrix.side == 'client'
         shell: bash
         run: |
           curl -sL https://github.com/pal1000/mesa-dist-win/releases/download/26.3.2/mesa3d-26.3.2-release-msvc.7z -o mesa.7z && 7z x -y mesa.7z -omesa > /dev/null
           cp mesa/x64/{opengl32,libgallium_wgl}.dll "$JAVA_HOME/bin/"
       - shell: bash
         run: node scripts/pick-xmcl.js && npm install --no-audit --no-fund --omit=dev
-      - run: node scripts/pack-test.js ${{ matrix.side }}
-        env: { GALLIUM_DRIVER: llvmpipe, PROBE: '1' }
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: probe, path: probe-out, if-no-files-found: ignore }
+      - run: node scripts/pack-test.js client
+        env: { GALLIUM_DRIVER: llvmpipe, PROBE: '1', EXTRA: '${{ matrix.extra }}', EXTRA_URLS: '${{ matrix.urls }}' }
+      - if: always()
+        shell: bash
+        run: pip install -q pillow && python scripts/probe/sheet.py
