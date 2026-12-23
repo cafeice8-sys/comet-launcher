@@ -15,6 +15,7 @@ const obf = require('./obf');
 const { checkModJar } = require('./modcheck');
 const skins = require('./skins');
 const perf = require('./perf');
+const playermods = require('./playermods');
 
 // ---------- ค่าตั้งต้น ----------
 const REPO = 'cafeice8-sys/comet-launcher';
@@ -28,6 +29,9 @@ const modsDir = () => path.join(gameRoot(), 'mods');
 // มอดที่ล็อกไว้ เก็บแบบเข้ารหัส (.cmx) แยกจากโฟลเดอร์ mods — เปิดได้เฉพาะตอนเล่นผ่าน Comet Launcher
 const vaultDir = () => path.join(gameRoot(), '.comet', 'vault');
 const localPathOf = (m) => (m.protected ? path.join(vaultDir(), `${m.fileName}.cmx`) : path.join(modsDir(), m.fileName));
+// มอดที่ผู้เล่นปิดไว้ ย้ายมาเก็บที่นี่ (ไม่ลบ) เปิดกลับมาใช้ได้ทันทีไม่ต้องโหลดใหม่
+const offDir = () => path.join(gameRoot(), '.comet', 'mods-off');
+const haveFile = (m) => fs.existsSync(localPathOf(m)) || (!m.protected && !!m.fileName && fs.existsSync(path.join(offDir(), m.fileName)));
 const logFile = () => path.join(dataDir(), 'logs', 'latest-launch.log');
 
 let win = null;
@@ -187,8 +191,7 @@ async function resolveMods(manifest) {
 
   const repoMods = (await listRepoMods(cache)).map(m => ({
     ...m,
-    enabled: m.required || settings.optional[m.key] !== false,
-    installed: fs.existsSync(path.join(modsDir(), m.fileName))
+    installed: haveFile(m)
   }));
 
   const vaultMods = (Array.isArray(manifest.vault) ? manifest.vault : []).filter(m => m && m.url && m.fileName && !m.disabled).map(m => ({ ...m, protected: true }));
@@ -220,15 +223,13 @@ async function resolveMods(manifest) {
       if (!file) return { ...base, error: String(e.message || e) };
     }
     if (!base.name) base.name = prettyName(file.fileName || 'มอด');
-    const enabled = base.required || settings.optional[key] !== false;
     file = { ...file, protected: !!m.protected };
-    const installed = fs.existsSync(localPathOf(file));
-    return { ...base, ...file, enabled, installed };
+    return { ...base, ...file, installed: haveFile(file) };
   });
   writeJson(cacheFile, cache);
   // ถ้าชื่อไฟล์ซ้ำกัน ใช้ไฟล์จากโฟลเดอร์ GitHub ก่อน
   const seen = new Set(repoMods.map(m => m.fileName));
-  return [...repoMods, ...listed.filter(m => !m.fileName || !seen.has(m.fileName))];
+  return playermods.applyChoices([...repoMods, ...listed.filter(m => !m.fileName || !seen.has(m.fileName))], settings.optional || {});
 }
 
 // ค่า sha ของ git (sha1 ของ "blob <ขนาด>\0" + เนื้อไฟล์) ใช้ตรวจว่าไฟล์ตรงกับบน GitHub
@@ -281,8 +282,22 @@ async function syncMods(mods, progress) {
   const wantedVault = new Set(wanted.filter(m => m.protected).map(m => `${m.fileName}.cmx`));
 
   // ลบไฟล์ที่ไม่อยู่ในแพ็กแล้ว (โฟลเดอร์ mods นี้รันเชอร์ดูแลเอง)
+  // ยกเว้นมอดที่ผู้เล่นปิดเอง: ย้ายไปเก็บไว้ เปิดกลับมาใช้ได้เลย
+  await fsp.mkdir(offDir(), { recursive: true });
+  const offNames = new Set(mods.filter(m => !m.enabled && !m.error && !m.protected && m.fileName).map(m => m.fileName));
+  const move = async (from, to) => { await fsp.rm(to, { force: true }); await fsp.rename(from, to); };
+  for (const f of await fsp.readdir(offDir())) {
+    const from = path.join(offDir(), f);
+    if (wantedNames.has(f)) {
+      if (fs.existsSync(path.join(modsDir(), f))) await fsp.rm(from, { force: true });
+      else { await move(from, path.join(modsDir(), f)); log('mod switched on', f); }
+    } else if (!offNames.has(f)) await fsp.rm(from, { recursive: true, force: true });
+  }
   for (const f of await fsp.readdir(modsDir())) {
-    if (/\.jar$/i.test(f) && !wantedNames.has(f)) {
+    if (offNames.has(f)) {
+      await move(path.join(modsDir(), f), path.join(offDir(), f));
+      log('mod switched off', f);
+    } else if (/\.jar$/i.test(f) && !wantedNames.has(f)) {
       await fsp.rm(path.join(modsDir(), f), { force: true });
       log('removed mod', f);
     }

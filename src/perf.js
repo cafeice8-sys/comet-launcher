@@ -4,7 +4,7 @@
 
 const BASELINE = [
   { name: 'ModernFix (ปรับลื่นอัตโนมัติ)', curseforge: { projectID: 790626, fileID: 7515215 }, match: /modernfix/i },
-  { name: 'Entity Culling (ปรับลื่นอัตโนมัติ)', curseforge: { projectID: 448233, fileID: 9100267 }, match: /entity.?culling/i },
+  { name: 'Entity Culling (ปรับลื่นอัตโนมัติ)', curseforge: { projectID: 448233, fileID: 9100267 }, match: /entity.?culling/i, optional: true },
   { name: 'FerriteCore (ปรับลื่นอัตโนมัติ)', curseforge: { projectID: 429235, fileID: 4810975 }, match: /ferrite.?core/i },
   { name: 'Embeddium (ปรับลื่นอัตโนมัติ)', curseforge: { projectID: 908741, fileID: 5681725 }, match: /embeddium|rubidium|sodium/i }
 ];
@@ -19,7 +19,7 @@ function missingPerfMods(manifest, repoFileNames = []) {
     if (mods.some(m => m && b.match.test(text(m)))) return false;
     if (repoFileNames.some(f => b.match.test(f))) return false;
     return true;
-  }).map(b => ({ name: b.name, curseforge: { ...b.curseforge }, required: true, category: 'ปรับลื่นอัตโนมัติ', auto: true }));
+  }).map(b => ({ name: b.name, curseforge: { ...b.curseforge }, required: !b.optional, category: 'ปรับลื่นอัตโนมัติ', auto: true }));
 }
 
 /** ค่า Java (G1GC ปรับสำหรับ Minecraft มอดเยอะ: กระตุกน้อยลงตอนเก็บขยะหน่วยความจำ) */

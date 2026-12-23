@@ -330,3 +330,11 @@ tr.off .file-cell { opacity: .55; text-decoration: line-through; text-decoration
 .wl-item b { flex: 1; font-weight: 600; }
 .wl-item .uuid { font-size: 10px; opacity: .5; }
 .wl-item.new b::after { content: ' ใหม่'; color: var(--amber); font-size: 10px; }
+
+/* สวิตช์มอดของผู้เล่น */
+.on-btn.big { white-space: nowrap; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 9px; margin-left: 0; cursor: pointer; }
+.on-btn.big:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.on-btn.big:disabled { cursor: default; opacity: .8; }
+.mod.off { opacity: 1; }
+.mod.off .mod-name, .mod.off .mini-file, .mod.off .mod-desc { opacity: .55; }
+.mod-desc { font-size: 12px; line-height: 1.45; color: #CBD5E1; }

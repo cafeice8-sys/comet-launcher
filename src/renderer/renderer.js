@@ -224,24 +224,32 @@
     if (!mods.length) {
       grid.append(el('div', 'empty', 'ยังไม่มีมอด แอดมินลากไฟล์ .jar ไปวางในโฟลเดอร์ modpack/mods บน GitHub ได้เลย'));
     }
-    mods.forEach(m => {
+    // มอดที่ผู้เล่นเปลี่ยนเองได้ขึ้นก่อน
+    [...mods].sort((a, b) => (a.required ? 1 : 0) - (b.required ? 1 : 0)).forEach(m => {
       const card = el('div', `glass mod${m.enabled && !m.installed && !m.error ? ' pending' : ''}${m.enabled ? '' : ' off'}`);
       const top = el('div', 'mod-top');
       top.append(el('div', 'mod-name', m.name), label(m));
       const foot = el('div', 'mod-foot');
       foot.append(el('span', '', [m.category, formatSize(m.size)].filter(Boolean).join(' • ')));
       if (!m.required && !m.error) {
-        const sw = el('label', 'switch');
-        const cb = document.createElement('input');
-        cb.type = 'checkbox';
-        cb.checked = m.enabled;
-        cb.addEventListener('change', async () => {
-          settings = await api.setOptional(m.key, cb.checked);
-          m.enabled = cb.checked;
+        // สวิตช์ของผู้เล่น: มีผลเฉพาะเครื่องนี้ ไฟล์ไม่หาย
+        const parent = m.needs ? mods.find(x => x.optKey === m.needs) : null;
+        const locked = !!(m.needs && !(parent && parent.enabled));
+        const sw = el('button', `on-btn big ${m.enabled ? 'on' : 'off'}`, locked ? 'เปิดตัวหลักก่อน' : m.enabled ? 'เปิดอยู่' : 'ปิดอยู่');
+        sw.type = 'button';
+        sw.disabled = locked;
+        sw.setAttribute('role', 'switch');
+        sw.setAttribute('aria-checked', String(!!m.enabled));
+        sw.setAttribute('aria-label', m.name);
+        sw.addEventListener('click', async () => {
+          const on = !m.chosen;
+          m.chosen = on;
+          mods.forEach(x => { if (!x.needs) x.enabled = x.required || x.chosen; });
+          mods.forEach(x => { if (x.needs) x.enabled = (x.required || x.chosen) && mods.some(y => y.optKey === x.needs && y.enabled); });
           renderPack();
-          toast(cb.checked ? `เปิดใช้ ${m.name}` : `ปิด ${m.name} (จะลบออกตอนเข้าเกมครั้งถัดไป)`);
+          settings = await api.setOptional(m.optKey || m.key, on);
+          toast(`${on ? 'เปิด' : 'ปิด'} ${m.name} แล้ว ${gameOpen ? 'มีผลเมื่อเปิดเกมรอบหน้า' : 'มีผลตอนกดเข้าเล่น'}${on ? '' : ' (ไฟล์ยังเก็บไว้)'}`);
         });
-        sw.append(cb, el('span', '', 'ใช้มอดนี้'));
         foot.append(sw);
       }
       if (adminAuth.loggedIn && m.fileName) {
@@ -250,7 +258,9 @@
         del.addEventListener('click', () => deleteFromPack(m));
         foot.append(del);
       }
-      card.append(top, el('div', 'mini-file', m.error ? m.error : (m.fileName || '')), foot);
+      card.append(top);
+      if (m.desc && !m.required) card.append(el('div', 'mod-desc', m.desc));
+      card.append(el('div', 'mini-file', m.error ? m.error : (m.fileName || '')), foot);
       card.dataset.search = normSearch([m.name, m.fileName, m.category, m.version].filter(Boolean).join(' '));
       card.dataset.kind = m.error || (m.enabled && !m.installed) ? 'issue' : m.required ? 'req' : 'opt';
       card.dataset.name = m.name || '';
@@ -304,7 +314,7 @@
   function label(m) {
     if (m.error) return el('span', 'lbl err', 'หาไฟล์ไม่เจอ');
     if (m.enabled && !m.installed) return el('span', 'lbl new', 'รอดาวน์โหลด');
-    return m.required ? el('span', 'lbl req', 'บังคับ') : el('span', 'lbl opt', 'มอดเสริม');
+    return m.required ? el('span', 'lbl req', 'บังคับ') : el('span', 'lbl opt', 'เปลี่ยนเองได้');
   }
 
   // ---------- ตั้งค่า ----------
@@ -646,7 +656,10 @@
       const tbtn = el('button', `type-btn ${m.required ? 'req' : 'opt'}`, m.required ? 'มอดบังคับ' : 'มอดเสริม');
       tbtn.title = 'คลิกเพื่อสลับประเภท';
       tbtn.disabled = m.removed;
-      tbtn.addEventListener('click', () => { m.required = !m.required; renderAdmin(); });
+      tbtn.addEventListener('click', () => {
+        m.required = !m.required; renderAdmin();
+        if (!m.required) toast('ผู้เล่นจะปิดมอดนี้เองได้ ใช้กับมอดฝั่งผู้เล่นเท่านั้น ถ้าเซิร์ฟมีมอดนี้ด้วย คนที่ปิดจะเข้าเซิร์ฟไม่ได้');
+      });
       typeTd.append(tbtn);
       // ปุ่มเปิด/ปิดมอด: ปิดไว้ = ผู้เล่นไม่โหลด แต่ไฟล์ยังเก็บอยู่ เปิดกลับมาใช้ได้ทุกเมื่อ (ต่างจาก "ลบ" ที่ไฟล์หายถาวร)
       const obtn = el('button', `on-btn ${m.disabled ? 'off' : 'on'}`, m.disabled ? 'ปิดไว้ (เก็บไฟล์)' : 'ใช้อยู่');
