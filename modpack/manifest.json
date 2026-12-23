@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.132",
+  "version": "1.1.133",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -81,6 +81,14 @@
       "curseforge": {
         "projectID": 949555,
         "fileID": 6673591
+      },
+      "required": true
+    },
+    {
+      "name": "Epic Fight FPS Optimizer 1.0.5 (ลื่นขึ้นตอนคนเยอะ)",
+      "curseforge": {
+        "projectID": 1619890,
+        "fileID": 9188552
       },
       "required": true
     },
