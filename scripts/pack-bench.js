@@ -15,7 +15,7 @@ const SETS = JSON.parse(fs.readFileSync('scripts/probe/sets.json', 'utf8')), ORD
   const base = new Set(fs.readdirSync(mods)), rows = [];
   for (const name of ORDER) {
     const s = SETS[name];
-    for (const f of fs.readdirSync(mods)) if (!base.has(f)) fs.rmSync(path.join(mods, f));
+    for (const f of fs.readdirSync(mods)) if (!base.has(f) && f !== '.connector') fs.rmSync(path.join(mods, f), { recursive: true, force: true });
     for (const m of s.mods || []) fs.copyFileSync(path.join(extra, m.file), path.join(mods, m.file));
     for (const d of ['saves', 'config', 'crash-reports', 'options.txt']) fs.rmSync(path.join(root, d), { recursive: true, force: true });
     fs.cpSync('modpack/overrides', root, { recursive: true });
