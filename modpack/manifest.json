@@ -1,12 +1,12 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.129",
+  "version": "1.1.130",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
   "server": {
     "name": "Comet MC",
-    "enc": "Q1NWMZ3AVK4lVm1sZP+qM0VPMfd/DGZWVCDvzjXWDnYaCSpGpMAXf+3/cwe7f32eKes="
+    "enc": "Q1NWMX17LJCMK/7JwOXm+hi7g2+U5WectZk5l2Ot+hn+ZPfD0kI29lmkBbABLlksUDs="
   },
   "memberPage": "https://claude.ai/artifact/G5s6Di2YeQhCF5g1dCzmsq",
   "discord": "",
@@ -25,6 +25,14 @@
       "curseforge": {
         "projectID": 581495,
         "fileID": 6020952
+      },
+      "required": true
+    },
+    {
+      "name": "Figura ExtraBone (ส่วนเสริม Figura)",
+      "curseforge": {
+        "projectID": 1524253,
+        "fileID": 7981073
       },
       "required": true
     },
@@ -819,12 +827,44 @@
       "category": "มอดบังคับ"
     },
     {
-      "name": "Figura ExtraBone (ส่วนเสริม Figura)",
-      "curseforge": {
-        "projectID": 1524253,
-        "fileID": 7981073
-      },
-      "required": true
+      "name": "kaleidoscopetavern 1.2.0 forge mc1.20.1",
+      "fileName": "kaleidoscopetavern-1.2.0-forge-mc1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/my0498bk-kaleidoscopetavern-1.2.0-forge-mc1.20.1.jar",
+      "sha1": "6224dd73361efb2e31213e6451ea09fa1602bcbf",
+      "size": 8056695,
+      "assetId": 927945443,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "simplylight 1.20.1 1.4.6 build.50",
+      "fileName": "simplylight-1.20.1-1.4.6-build.50.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/my0499tc-simplylight-1.20.1-1.4.6-build.50.jar",
+      "sha1": "cfd851ffd2c3b451a96a19207dc6e084c1dfec73",
+      "size": 555625,
+      "assetId": 927945565,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "kaleidoscopetavern 1.2.0 forge mc1.20.1",
+      "fileName": "kaleidoscopetavern-1.2.0-forge+mc1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/my049aqj-kaleidoscopetavern-1.2.0-forge%2Bmc1.20.1.jar",
+      "sha1": "2e8f6370fb4acae9796705b6e84716c4a398b9c5",
+      "size": 1749797,
+      "assetId": 927945630,
+      "required": true,
+      "category": "มอดบังคับ"
+    },
+    {
+      "name": "connectedglass 1.1.14 forge mc1.20.1",
+      "fileName": "connectedglass-1.1.14-forge-mc1.20.1.jar",
+      "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/my049dez-connectedglass-1.1.14-forge-mc1.20.1.jar",
+      "sha1": "2f65edcf4faed33979d5dec81597b472abf17325",
+      "size": 873714,
+      "assetId": 927945859,
+      "required": true,
+      "category": "มอดบังคับ"
     }
   ]
 }
