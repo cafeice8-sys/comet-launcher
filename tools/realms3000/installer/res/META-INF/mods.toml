@@ -1,0 +1,10 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All rights reserved"
+[[mods]]
+modId="daohangrealms3000"
+version="2.0.0"
+displayName="Daohang Realms Installer"
+authors="DAOHANG STUDIO"
+displayTest="IGNORE_ALL_VERSION"
+description="One-time installer: replaces the 10240 map with the 3072x3072 DAOHANG Realms map."
