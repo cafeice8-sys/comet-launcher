@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        order: ['old4,base4,lite4', 'lite4,dynlite3,dynlite4']
+        order: ['models']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,7 +30,7 @@ jobs:
         run: |
           mkdir -p world-out && cp realms/level.dat world-out/ && mkdir ex && (cd ex && jar xf ../realms/daohang-realms-installer-1.0.0.jar)
           java -Xmx2G -cp ex th.daohang.realms.Realms world-out realms ex/old.bin && ls world-out/region | wc -l
-      - run: node scripts/lite-bench.js
+      - run: node scripts/model-test.js
         env: { GALLIUM_DRIVER: llvmpipe, ORDER: '${{ matrix.order }}' }
       - if: always()
         shell: bash

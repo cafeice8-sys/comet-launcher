@@ -22,7 +22,7 @@ const PRESET = {
     'entity_rendering.vanillaModelDistance': '14.0', 'animation_lod.fullAnimationDistance': '8.0', 'animation_lod.distantAnimationFps': 15,
     'effects.swingTrailDistance': '12.0', 'effects.projectileTrailDistance': '16.0', 'effects.afterimageDistance': '10.0'
   },
-  'config/daohangcrowd-client.toml': { targetFps: 55, minPlayers: 3, lightMode: true },
+  'config/daohangcrowd-client.toml': { targetFps: 55, minPlayers: 3 },
   'config/xaero/world-map/profiles/default.cfg': { biome_blending: false, map_writing_distance: 4 }
 };
 
@@ -78,6 +78,7 @@ function editFile(root, rel, values) {
 
 /** เปิด/ปิดโหมดลื่น คืน true ถ้ามีการแก้ไฟล์ */
 function apply(root, on, log = () => {}) {
+  try { if (on || read(path.join(root, 'config', 'daohangcrowd-client.toml'))) editFile(root, 'config/daohangcrowd-client.toml', { lightMode: on }); } catch (e) { log('lite: lightMode', String(e)); } // เช็กทุกครั้ง มอดรุ่นเก่าลบบรรทัดที่ไม่รู้จักทิ้ง
   const sf = path.join(root, STATE); let st = {}; try { st = JSON.parse(fs.readFileSync(sf, 'utf8')); } catch {}
   if (on ? st.version === VERSION : !st.version) return false;
   const prev = st.prev || {};
@@ -122,4 +123,22 @@ function judge({ gpus = [], ramGb = 16, threads = 8 }) {
   return { lite: why.length > 0, why, best: strong[0] || real[0] || '', dual: strong.length > 0 && real.length > strong.length };
 }
 
-module.exports = { VERSION, PRESET, apply, applyOnce, editFile, weakGpu, judge };
+const sys32 = (...x) => path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', ...x);
+const exec = (file, args, timeout) => new Promise((resolve) => require('child_process').execFile(file, args, { windowsHide: true, timeout }, (e, out) => resolve(e ? null : String(out))));
+
+/** ชื่อการ์ดจอทุกตัวในเครื่อง (อ่านไม่ได้ = ว่าง) */
+async function listGpus() {
+  if (process.platform !== 'win32') return [];
+  const out = await exec(sys32('WindowsPowerShell', 'v1.0', 'powershell.exe'), ['-NoProfile', '-NonInteractive', '-Command', '[Console]::OutputEncoding=[Text.Encoding]::UTF8;(Get-CimInstance Win32_VideoController).Name'], 15000);
+  return String(out || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+}
+
+/** โน้ตบุ๊กที่มีการ์ดจอ 2 ตัว: ให้ Windows ใช้ตัวแรงกับ Java ของเกมนี้ (ผู้เล่นเคยเลือกเองแล้ว ไม่ทับ) */
+async function preferFastGpu(javaPath) {
+  if (process.platform !== 'win32' || !path.isAbsolute(javaPath || '')) return 'skip';
+  const key = 'HKCU\\Software\\Microsoft\\DirectX\\UserGpuPreferences';
+  if (await exec(sys32('reg.exe'), ['query', key, '/v', javaPath], 8000) !== null) return 'already set';
+  return await exec(sys32('reg.exe'), ['add', key, '/v', javaPath, '/t', 'REG_SZ', '/d', 'GpuPreference=2;', '/f'], 8000) !== null ? 'set' : 'failed';
+}
+
+module.exports = { listGpus, preferFastGpu, VERSION, PRESET, apply, applyOnce, editFile, weakGpu, judge };

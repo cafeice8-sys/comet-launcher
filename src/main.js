@@ -54,7 +54,7 @@ function writeJson(file, data) {
 const totalRamGb = () => Math.max(2, Math.floor(os.totalmem() / 1024 ** 3));
 function defaultSettings() {
   const gb = totalRamGb();
-  return { ram: gb >= 16 ? 6 : gb >= 8 ? 4 : 3, fullscreen: false, width: 1280, height: 720, autoJoin: false, hideOnPlay: true, gfx: 'auto', optional: {} };
+  return { ram: gb >= 14 ? 6 : gb >= 5 ? 4 : 3, fullscreen: false, width: 1280, height: 720, autoJoin: false, hideOnPlay: true, gfx: 'auto', optional: {} };
 }
 const settingsFile = () => path.join(dataDir(), 'settings.json');
 function getSettings() {
@@ -78,12 +78,7 @@ function saveSettings(patch) {
 let specP = null;
 function readSpec() {
   return specP || (specP = (async () => {
-    const gpus = await new Promise((resolve) => {
-      if (process.platform !== 'win32') return resolve([]);
-      const ps = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
-      require('child_process').execFile(ps, ['-NoProfile', '-NonInteractive', '-Command', '[Console]::OutputEncoding=[Text.Encoding]::UTF8;(Get-CimInstance Win32_VideoController).Name'],
-        { windowsHide: true, timeout: 15000 }, (e, out) => resolve(e ? [] : String(out).split(/\r?\n/).map(x => x.trim()).filter(Boolean)));
-    });
+    const gpus = await lite.listGpus();
     const spec = { gpus, ramGb: Math.round(os.totalmem() / 1024 ** 3), threads: os.cpus().length };
     return { ...spec, ...lite.judge(spec) };
   })());
@@ -98,11 +93,7 @@ async function prepareGraphics(javaPath) {
   log('graphics', g);
   lite.applyOnce(gameRoot(), log);
   lite.apply(gameRoot(), g.lite, log);
-  if (g.dual && process.platform === 'win32' && path.isAbsolute(javaPath || '')) {
-    const reg = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'reg.exe'), key = 'HKCU\\Software\\Microsoft\\DirectX\\UserGpuPreferences';
-    const run = (args) => new Promise((r) => require('child_process').execFile(reg, args, { windowsHide: true, timeout: 8000 }, (e) => r(!e)));
-    if (!(await run(['query', key, '/v', javaPath]))) log('gpu preference', await run(['add', key, '/v', javaPath, '/t', 'REG_SZ', '/d', 'GpuPreference=2;', '/f'])); // ผู้เล่นเคยเลือกเองแล้ว ไม่ทับ
-  }
+  if (g.dual) log('gpu preference', await lite.preferFastGpu(javaPath));
   return g;
 }
 
