@@ -41,12 +41,17 @@ function jvmArgs() {
 /** แรมที่จองตอนเปิดเกม (GB) ที่เหลือค่อยขยายถึงเพดานเมื่อใช้จริง */
 const START_GB = 1.5;
 
-/** เพดาน RAM: ถ้าตั้งไว้น้อยเกินสำหรับแพ็กใหญ่ และเครื่องมี RAM พอ จะเพิ่มให้ถึงขั้นต่ำที่แนะนำ (แพ็กเต็มใช้จริงราว 3 GB) */
+/**
+ * เพดาน RAM ของเกม (GB)
+ * แพ็กเต็มต้องมีอย่างน้อย 4 GB: วัดแล้วให้ 3 GB เกมค้างแทบทั้งนาทีเพราะเก็บขยะวนไม่จบ ให้ 4 GB หายสนิท
+ * และไม่ให้เกินที่เครื่องมีเหลือ ไม่งั้น Windows จะสลับลงดิสก์แล้วกระตุกแทน
+ */
 function effectiveRam(settingGb, totalGb, modCount) {
-  const want = modCount >= 100 ? 6 : modCount >= 60 ? 5 : 4;
-  let ram = Number(settingGb) || 4;
+  const least = modCount >= 60 ? 4 : 2, want = modCount >= 100 ? 6 : modCount >= 60 ? 5 : 4;
+  let ram = Math.max(Number(settingGb) || 4, least);
   if (ram < want && totalGb >= want + 4) ram = want;
-  return Math.max(2, Math.min(ram, Math.max(2, totalGb - 2)));
+  const most = totalGb >= 12 ? totalGb - 4 : totalGb >= 5 ? Math.max(4, Math.floor(totalGb * 1.2) / 2) : totalGb - 1;
+  return Math.max(2, Math.min(ram, most));
 }
 
 module.exports = { BASELINE, START_GB, missingPerfMods, jvmArgs, effectiveRam };

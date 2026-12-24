@@ -13,6 +13,13 @@ process.on('unhandledRejection', (e) => { report('unhandledRejection', e); proce
 process.on('exit', (code) => { if (code) console.log(`::warning title=exit::code ${code} last stage: ${global.__lastStage || ''}`); });
 
 (async () => {
+  { // โหมดลื่น: อ่านสเปกและแก้ไฟล์ตั้งค่าได้จริงบน Windows
+    const lite = require('../src/lite'), r = fs.mkdtempSync(path.join(os.tmpdir(), 'comet-lite-')), gpus = await lite.listGpus();
+    const pref = [await lite.preferFastGpu(path.join(r, 'java test', 'javaw.exe')), await lite.preferFastGpu(path.join(r, 'java test', 'javaw.exe'))];
+    lite.applyOnce(r); lite.apply(r, true);
+    console.log(`::notice title=lite::gpus ${JSON.stringify(gpus)} pref ${pref} ${JSON.stringify(lite.judge({ gpus, ramGb: 16, threads: os.cpus().length }))}`);
+    if (!gpus.length || pref.join() !== 'set,already set' || !/renderDistance:6/.test(fs.readFileSync(path.join(r, 'options.txt'), 'utf8'))) throw new Error('lite mode check failed');
+  }
   const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'modpack', 'manifest.json'), 'utf8'));
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'comet-smoke-'));
   let last = '';
