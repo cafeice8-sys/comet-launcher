@@ -6,6 +6,7 @@ contextBridge.exposeInMainWorld('comet', {
   refreshPack: () => ipcRenderer.invoke('pack:refresh'),
   getSettings: () => ipcRenderer.invoke('settings:get'),
   saveSettings: (patch) => ipcRenderer.invoke('settings:save', patch),
+  gfxState: () => ipcRenderer.invoke('gfx:state'),
   setOptional: (key, on) => ipcRenderer.invoke('mods:setOptional', key, on),
   authStatus: () => ipcRenderer.invoke('auth:status'),
   login: () => ipcRenderer.invoke('auth:login'),

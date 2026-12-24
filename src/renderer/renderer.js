@@ -496,7 +496,23 @@
     $('cfg-autojoin').classList.toggle('on', !!settings.autoJoin);
     $('cfg-hide').classList.toggle('on', settings.hideOnPlay !== false);
     if ($('lite-mode') && stage()) $('lite-mode').checked = stage().isLite();
+    renderGfx();
   }
+  // ความลื่น: อัตโนมัติ / ลื่นสุด / ภาพเต็ม (มีผลตอนเปิดเกมรอบหน้า)
+  async function renderGfx() {
+    const mode = settings.gfx || 'auto';
+    for (const b of $('cfg-gfx').children) b.classList.toggle('on', b.dataset.v === mode);
+    const g = await api.gfxState().catch(() => null);
+    if (!g || g.mode !== (settings.gfx || 'auto')) return;
+    try { if (g.lite && stage() && localStorage.getItem('comet.lite') === null) { stage().setLite(true); if ($('lite-mode')) $('lite-mode').checked = true; } } catch { /* ใช้ค่าเดิม */ }
+    $('cfg-gfx-v').textContent = g.lite ? 'โหมดลื่น' : 'ภาพเต็ม';
+    $('cfg-gfx-v').title = g.lite && g.why.length ? `เครื่องนี้: ${g.why.join(' · ')}` : g.gpu;
+  }
+  for (const b of $('cfg-gfx').children) b.addEventListener('click', async () => {
+    settings = await api.saveSettings({ gfx: b.dataset.v });
+    await renderGfx();
+    toast(b.dataset.v === 'full' ? 'ใช้ภาพตามที่ตั้งเองในเกม (เริ่มตอนเปิดเกมรอบหน้า)' : b.dataset.v === 'lite' ? 'เปิดโหมดลื่นแล้ว (เริ่มตอนเปิดเกมรอบหน้า)' : `ให้รันเชอร์เลือกตามสเปก: ตอนนี้ใช้${$('cfg-gfx-v').textContent}`);
+  });
   const quickToggle = (id, keyName, invertDefault) => {
     const fire = async () => {
       const on = !$(id).classList.contains('on');

@@ -7,11 +7,11 @@ permissions:
 jobs:
   lite:
     runs-on: windows-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
-        order: ['base3,lite4', 'lite3,base4', 'jfrlite4']
+        order: ['old4,base4,lite4', 'lite4,dynlite3,dynlite4']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -15,6 +15,7 @@ const obf = require('./obf');
 const { checkModJar } = require('./modcheck');
 const skins = require('./skins');
 const perf = require('./perf');
+const lite = require('./lite');
 const playermods = require('./playermods');
 const profiles = require('./profiles');
 
@@ -53,7 +54,7 @@ function writeJson(file, data) {
 const totalRamGb = () => Math.max(2, Math.floor(os.totalmem() / 1024 ** 3));
 function defaultSettings() {
   const gb = totalRamGb();
-  return { ram: gb >= 16 ? 6 : gb >= 8 ? 4 : 3, fullscreen: false, width: 1280, height: 720, autoJoin: false, hideOnPlay: true, optional: {} };
+  return { ram: gb >= 16 ? 6 : gb >= 8 ? 4 : 3, fullscreen: false, width: 1280, height: 720, autoJoin: false, hideOnPlay: true, gfx: 'auto', optional: {} };
 }
 const settingsFile = () => path.join(dataDir(), 'settings.json');
 function getSettings() {
@@ -71,6 +72,38 @@ function saveSettings(patch) {
   next.ram = Math.min(Math.max(2, Number(next.ram) || 4), totalRamGb());
   writeJson(settingsFile(), next);
   return next;
+}
+
+// ---------- โหมดภาพ: ตรวจสเปกแล้วเลือกให้ (auto) / ลื่นสุด (lite) / ภาพเต็ม (full) ----------
+let specP = null;
+function readSpec() {
+  return specP || (specP = (async () => {
+    const gpus = await new Promise((resolve) => {
+      if (process.platform !== 'win32') return resolve([]);
+      const ps = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
+      require('child_process').execFile(ps, ['-NoProfile', '-NonInteractive', '-Command', '[Console]::OutputEncoding=[Text.Encoding]::UTF8;(Get-CimInstance Win32_VideoController).Name'],
+        { windowsHide: true, timeout: 15000 }, (e, out) => resolve(e ? [] : String(out).split(/\r?\n/).map(x => x.trim()).filter(Boolean)));
+    });
+    const spec = { gpus, ramGb: Math.round(os.totalmem() / 1024 ** 3), threads: os.cpus().length };
+    return { ...spec, ...lite.judge(spec) };
+  })());
+}
+async function gfxState() {
+  const spec = await readSpec(), mode = getSettings().gfx;
+  return { mode, lite: mode === 'lite' || (mode !== 'full' && spec.lite), why: spec.why, gpu: spec.best, dual: spec.dual };
+}
+/** ปรับไฟล์ตั้งค่าเกมก่อนเปิด + โน้ตบุ๊กที่มีการ์ดจอ 2 ตัว ให้ Windows ใช้ตัวแรงกับ Java ของเกมนี้ */
+async function prepareGraphics(javaPath) {
+  const g = await gfxState();
+  log('graphics', g);
+  lite.applyOnce(gameRoot(), log);
+  lite.apply(gameRoot(), g.lite, log);
+  if (g.dual && process.platform === 'win32' && path.isAbsolute(javaPath || '')) {
+    const reg = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'reg.exe'), key = 'HKCU\\Software\\Microsoft\\DirectX\\UserGpuPreferences';
+    const run = (args) => new Promise((r) => require('child_process').execFile(reg, args, { windowsHide: true, timeout: 8000 }, (e) => r(!e)));
+    if (!(await run(['query', key, '/v', javaPath]))) log('gpu preference', await run(['add', key, '/v', javaPath, '/t', 'REG_SZ', '/d', 'GpuPreference=2;', '/f'])); // ผู้เล่นเคยเลือกเองแล้ว ไม่ทับ
+  }
+  return g;
 }
 
 // ---------- บันทึก log ----------
@@ -686,6 +719,7 @@ async function launchGame() {
           `# สร้างโดย Comet Launcher ตอนเปิดเกม\n${resolvedSrv.host}:${resolvedSrv.port}\n`, 'utf8');
       } catch (e) { log('write server file failed', String(e)); }
     }
+    try { await prepareGraphics(javaPath); } catch (e) { log('graphics failed', String((e && e.stack) || e)); }
     step = 'เปิดเกม';
 
     // มอดที่ล็อกไว้: เตรียมส่งกุญแจให้ comet-guard ในเกม
@@ -810,6 +844,7 @@ ipcMain.handle('pack:refresh', async () => {
 });
 const skinsApi = skins.register(ipcMain, { gameRoot, dataDir, authStatus, log, isBusy: () => gameRunning });
 ipcMain.handle('settings:get', () => ({ settings: getSettings(), maxRam: totalRamGb() }));
+ipcMain.handle('gfx:state', gfxState);
 ipcMain.handle('settings:save', (_e, patch) => saveSettings(patch || {}));
 ipcMain.handle('mods:setOptional', (_e, key, on) => {
   const s = getSettings();

@@ -22,7 +22,8 @@ const PRESET = {
     'entity_rendering.vanillaModelDistance': '14.0', 'animation_lod.fullAnimationDistance': '8.0', 'animation_lod.distantAnimationFps': 15,
     'effects.swingTrailDistance': '12.0', 'effects.projectileTrailDistance': '16.0', 'effects.afterimageDistance': '10.0'
   },
-  'config/daohangcrowd-client.toml': { targetFps: 55, minPlayers: 3 }
+  'config/daohangcrowd-client.toml': { targetFps: 55, minPlayers: 3, lightMode: true },
+  'config/xaero/world-map/profiles/default.cfg': { biome_blending: false, map_writing_distance: 4 }
 };
 
 // ---------- อ่าน/แก้ค่าทีละบรรทัด (ไม่ยุ่งบรรทัดอื่น) ----------
@@ -68,8 +69,9 @@ function editJson(text, values) {
 }
 
 function editFile(root, rel, values) {
-  const f = path.join(root, ...rel.split('/')), text = read(f);
-  const r = rel.endsWith('.json') ? editJson(text, values) : rel.endsWith('.toml') ? editToml(text, values) : editFlat(text, values, rel === 'options.txt' ? ':' : '=');
+  const f = path.join(root, ...rel.split('/')); let text = read(f);
+  if (!text && rel === 'options.txt') text = 'version:3465\n';
+  const r = rel.endsWith('.json') ? editJson(text, values) : /\.(toml|cfg)$/.test(rel) ? editToml(text, values) : editFlat(text, values, rel === 'options.txt' ? ':' : '=');
   if (r.text !== text) write(f, r.text);
   return r.old;
 }
