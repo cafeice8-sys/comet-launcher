@@ -27,7 +27,7 @@ for a,v in P.items():open(f'{W}/playerdata/{a}.dat','wb').write(pl(*v,'minecraft
 b4={a:open(f'{W}/playerdata/{a}.dat','rb').read() for a in P}
 L="/mnt/user-data/uploads/Comet Launcher/minecraft/libraries";cp='/tmp/r3/cls:'+':'.join(glob.glob(L+'/**/slf4j*.jar',recursive=True))
 for run in range(2):
-    r=subprocess.run(['java','-Xmx1500m','-cp',cp,'th.daohang.realms.Realms',W,'/tmp/r3/daohang-realms-3000-2.0.0.jar'],capture_output=True,text=True);print(r.stdout[-700:],r.stderr[-1500:])
+    r=subprocess.run(['java','-Xmx1500m','-cp',cp,'th.daohang.realms.Realms',W,'/tmp/r3/daohang-realms-3000-2.0.1.jar'],capture_output=True,text=True);print(r.stdout[-700:],r.stderr[-1500:])
 S='/home/claude/wg3/out/region/'
 print('new equal',all(rd(S+f)==rd(W+'/region/'+f) for f in os.listdir(S)),'region files',len(os.listdir(W+'/region')),'expect',36+len(edge),'ent',len(os.listdir(W+'/entities')))
 print('edge same',all(open(f'{W}/{q}/r.{x}.{z}.mca','rb').read()==v for (q,x,z),v in keep.items()))

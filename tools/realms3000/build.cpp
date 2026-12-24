@@ -185,6 +185,7 @@ void gate(int cx,int cz,int y,int r,int tx,int ty,int tz,const char*en,const cha
   Fr F{cx,y,cz,r};u16 q=B(c.wall2),t=B(c.trim);for(int b=-3;b<=2;b++)for(int a=-4;a<=4;a++){for(int k=0;k<4;k++)F.s(a,-k,b,k==0&&(abs(a)==4||b==2||b==-3)?t:q);for(int k=1;k<11;k++)F.s(a,k,b,0);}
   for(int a=-4;a<=4;a++)for(int k=1;k<=10;k++){float d=hypotf(a,k-5.f);if(d>3.2f&&d<=4.6f){F.s(a,k,1,((a+k)&3)==0?BL("sea_lantern"):q);F.s(a,k,2,t);}else if(d<=3.2f)F.s(a,k,1,(a*a+k)%3==0?BL("light_blue_stained_glass_pane"):BL("cyan_stained_glass_pane"));}
   for(int a=-1;a<=1;a++)for(int b=-1;b<=0;b++){int x,z;F.t(a,b,x,z);char s[200];snprintf(s,200,"tp @p[distance=..2] %d %d %d",tx+OX,ty,tz+OZ);cmdblock(x,y,z,s);S(x,y-1,z,q);S(x,y+1,z,BL("heavy_weighted_pressure_plate"));}
+  {int ax,az,bx,bz,rx,rz;F.t(-1,-1,ax,az);F.t(1,0,bx,bz);F.t(0,0,rx,rz);if(ax>bx)swap(ax,bx);if(az>bz)swap(az,bz);char s[240];snprintf(s,240,"tp @a[x=%d,y=%d,z=%d,dx=%d,dy=1,dz=%d] %d %d %d",ax+OX,y+1,az+OZ,bx-ax,bz-az,tx+OX,ty,tz+OZ);repcmd(rx,y-1,rz,s);} // ตัวทำงานตลอดเวลา: วาร์ปได้แม้มีมอนยืนทับแผ่น
   for(int s=-1;s<=1;s+=2){F.s(s*4,1,-3,q);F.s(s*4,2,-3,q);F.s(s*4,3,-3,L("soul_lantern"));}
   int x,z;F.t(3,-3,x,z);S(x,y+1,z,0);sign(x,y+1,z,F.f(0)*4+8,th,en,"เหยียบแผ่นเพื่อวาร์ป");
 }

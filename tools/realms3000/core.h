@@ -65,7 +65,7 @@ void chest(int x,int y,int z,int face,const string&loot);
 void spawner(int x,int y,int z,const string&mob);
 void sign(int x,int y,int z,int rot16,const string&a,const string&b2,const string&c="",const string&d="");
 void wsign(int x,int y,int z,int face,const string&a,const string&b2,const string&c="",const string&d="");
-void cmdblock(int x,int y,int z,const string&cmd);
+void cmdblock(int x,int y,int z,const string&cmd);void repcmd(int x,int y,int z,const string&cmd);
 // ---------- global maps
 extern float *Hm; extern u8 *Zn,*Bi,*Pt; extern int16_t *Dk; extern u8 *Oc;
 inline int gi(int x,int z){return (z+OFF)*N+(x+OFF);}

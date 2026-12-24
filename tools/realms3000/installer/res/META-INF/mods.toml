@@ -3,7 +3,7 @@ loaderVersion="[47,)"
 license="All rights reserved"
 [[mods]]
 modId="daohangrealms3000"
-version="2.0.0"
+version="2.0.1"
 displayName="Daohang Realms Installer"
 authors="DAOHANG STUDIO"
 displayTest="IGNORE_ALL_VERSION"

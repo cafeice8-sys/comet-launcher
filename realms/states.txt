@@ -413,6 +413,7 @@ minecraft:red_terracotta
 minecraft:red_tulip
 minecraft:red_wool
 minecraft:redstone_ore
+minecraft:repeating_command_block facing=up
 minecraft:rooted_dirt
 minecraft:sand
 minecraft:sandstone
