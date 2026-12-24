@@ -1,0 +1,573 @@
+minecraft:acacia_door facing=east half=lower
+minecraft:acacia_door facing=east half=upper
+minecraft:acacia_door facing=north half=lower
+minecraft:acacia_door facing=north half=upper
+minecraft:acacia_door facing=south half=lower
+minecraft:acacia_door facing=south half=upper
+minecraft:acacia_door facing=west half=lower
+minecraft:acacia_door facing=west half=upper
+minecraft:acacia_fence
+minecraft:acacia_planks
+minecraft:air
+minecraft:allium
+minecraft:amethyst_block
+minecraft:amethyst_cluster facing=up
+minecraft:andesite
+minecraft:anvil facing=north
+minecraft:azalea
+minecraft:azalea_leaves persistent=true
+minecraft:azure_bluet
+minecraft:bamboo_mosaic
+minecraft:bamboo_planks
+minecraft:bamboo_slab type=bottom
+minecraft:bamboo_stairs facing=east half=bottom
+minecraft:bamboo_stairs facing=east half=top
+minecraft:bamboo_stairs facing=north half=bottom
+minecraft:bamboo_stairs facing=north half=top
+minecraft:bamboo_stairs facing=south half=bottom
+minecraft:bamboo_stairs facing=south half=top
+minecraft:bamboo_stairs facing=west half=bottom
+minecraft:bamboo_stairs facing=west half=top
+minecraft:barrel facing=up
+minecraft:basalt axis=y
+minecraft:beacon
+minecraft:bedrock
+minecraft:birch_door facing=east half=lower
+minecraft:birch_door facing=east half=upper
+minecraft:birch_door facing=north half=lower
+minecraft:birch_door facing=north half=upper
+minecraft:birch_door facing=south half=lower
+minecraft:birch_door facing=south half=upper
+minecraft:birch_door facing=west half=lower
+minecraft:birch_door facing=west half=upper
+minecraft:birch_fence
+minecraft:birch_leaves persistent=true
+minecraft:birch_log axis=y
+minecraft:birch_planks
+minecraft:black_concrete
+minecraft:blackstone
+minecraft:blast_furnace facing=north lit=true
+minecraft:blue_carpet
+minecraft:blue_concrete
+minecraft:blue_ice
+minecraft:blue_orchid
+minecraft:blue_wool
+minecraft:bone_block axis=y
+minecraft:bookshelf
+minecraft:brick_slab type=bottom
+minecraft:brick_stairs facing=east half=bottom
+minecraft:brick_stairs facing=east half=top
+minecraft:brick_stairs facing=north half=bottom
+minecraft:brick_stairs facing=north half=top
+minecraft:brick_stairs facing=south half=bottom
+minecraft:brick_stairs facing=south half=top
+minecraft:brick_stairs facing=west half=bottom
+minecraft:brick_stairs facing=west half=top
+minecraft:bricks
+minecraft:brown_mushroom
+minecraft:brown_mushroom_block
+minecraft:brown_terracotta
+minecraft:cactus
+minecraft:calcite
+minecraft:campfire lit=true
+minecraft:carrots age=7
+minecraft:cartography_table
+minecraft:cave_vines age=25 berries=true
+minecraft:cave_vines_plant berries=false
+minecraft:cave_vines_plant berries=true
+minecraft:chain axis=y
+minecraft:cherry_door facing=east half=lower
+minecraft:cherry_door facing=east half=upper
+minecraft:cherry_door facing=north half=lower
+minecraft:cherry_door facing=north half=upper
+minecraft:cherry_door facing=south half=lower
+minecraft:cherry_door facing=south half=upper
+minecraft:cherry_door facing=west half=lower
+minecraft:cherry_door facing=west half=upper
+minecraft:cherry_leaves persistent=true
+minecraft:cherry_log axis=y
+minecraft:cherry_planks
+minecraft:cherry_slab type=bottom
+minecraft:cherry_stairs facing=east half=bottom
+minecraft:cherry_stairs facing=east half=top
+minecraft:cherry_stairs facing=north half=bottom
+minecraft:cherry_stairs facing=north half=top
+minecraft:cherry_stairs facing=south half=bottom
+minecraft:cherry_stairs facing=south half=top
+minecraft:cherry_stairs facing=west half=bottom
+minecraft:cherry_stairs facing=west half=top
+minecraft:chest facing=east
+minecraft:chest facing=north
+minecraft:chest facing=south
+minecraft:chest facing=west
+minecraft:chiseled_sandstone
+minecraft:chiseled_stone_bricks
+minecraft:clay
+minecraft:coal_ore
+minecraft:coarse_dirt
+minecraft:cobbled_deepslate
+minecraft:cobbled_deepslate_stairs facing=east half=bottom
+minecraft:cobbled_deepslate_stairs facing=north half=bottom
+minecraft:cobbled_deepslate_stairs facing=south half=bottom
+minecraft:cobbled_deepslate_stairs facing=west half=bottom
+minecraft:cobblestone
+minecraft:cobblestone_wall
+minecraft:cobweb
+minecraft:command_block facing=up
+minecraft:composter
+minecraft:copper_ore
+minecraft:cornflower
+minecraft:cracked_deepslate_tiles
+minecraft:cracked_polished_blackstone_bricks
+minecraft:cracked_stone_bricks
+minecraft:crafting_table
+minecraft:crimson_door facing=east half=lower
+minecraft:crimson_door facing=east half=upper
+minecraft:crimson_door facing=north half=lower
+minecraft:crimson_door facing=north half=upper
+minecraft:crimson_door facing=south half=lower
+minecraft:crimson_door facing=south half=upper
+minecraft:crimson_door facing=west half=lower
+minecraft:crimson_door facing=west half=upper
+minecraft:crimson_planks
+minecraft:crying_obsidian
+minecraft:cut_red_sandstone
+minecraft:cut_sandstone
+minecraft:cyan_carpet
+minecraft:cyan_stained_glass
+minecraft:cyan_stained_glass_pane
+minecraft:dandelion
+minecraft:dark_oak_door facing=east half=lower
+minecraft:dark_oak_door facing=east half=upper
+minecraft:dark_oak_door facing=north half=lower
+minecraft:dark_oak_door facing=north half=upper
+minecraft:dark_oak_door facing=south half=lower
+minecraft:dark_oak_door facing=south half=upper
+minecraft:dark_oak_door facing=west half=lower
+minecraft:dark_oak_door facing=west half=upper
+minecraft:dark_oak_fence
+minecraft:dark_oak_leaves persistent=true
+minecraft:dark_oak_log axis=x
+minecraft:dark_oak_log axis=y
+minecraft:dark_oak_log axis=z
+minecraft:dark_oak_planks
+minecraft:dark_oak_sign rotation=0
+minecraft:dark_oak_sign rotation=12
+minecraft:dark_oak_sign rotation=4
+minecraft:dark_oak_sign rotation=8
+minecraft:dark_oak_slab type=bottom
+minecraft:dark_oak_stairs facing=east half=bottom
+minecraft:dark_oak_stairs facing=east half=top
+minecraft:dark_oak_stairs facing=north half=bottom
+minecraft:dark_oak_stairs facing=north half=top
+minecraft:dark_oak_stairs facing=south half=bottom
+minecraft:dark_oak_stairs facing=south half=top
+minecraft:dark_oak_stairs facing=west half=bottom
+minecraft:dark_oak_stairs facing=west half=top
+minecraft:dark_oak_wood axis=y
+minecraft:dark_prismarine
+minecraft:dark_prismarine_slab type=bottom
+minecraft:dark_prismarine_stairs facing=east half=bottom
+minecraft:dark_prismarine_stairs facing=east half=top
+minecraft:dark_prismarine_stairs facing=north half=bottom
+minecraft:dark_prismarine_stairs facing=north half=top
+minecraft:dark_prismarine_stairs facing=south half=bottom
+minecraft:dark_prismarine_stairs facing=south half=top
+minecraft:dark_prismarine_stairs facing=west half=bottom
+minecraft:dark_prismarine_stairs facing=west half=top
+minecraft:dead_bush
+minecraft:deepslate axis=y
+minecraft:deepslate_brick_stairs facing=east half=bottom
+minecraft:deepslate_brick_stairs facing=north half=bottom
+minecraft:deepslate_brick_stairs facing=south half=bottom
+minecraft:deepslate_brick_stairs facing=west half=bottom
+minecraft:deepslate_bricks
+minecraft:deepslate_coal_ore
+minecraft:deepslate_copper_ore
+minecraft:deepslate_diamond_ore
+minecraft:deepslate_emerald_ore
+minecraft:deepslate_gold_ore
+minecraft:deepslate_iron_ore
+minecraft:deepslate_lapis_ore
+minecraft:deepslate_redstone_ore
+minecraft:deepslate_tile_slab type=bottom
+minecraft:deepslate_tile_stairs facing=east half=bottom
+minecraft:deepslate_tile_stairs facing=east half=top
+minecraft:deepslate_tile_stairs facing=north half=bottom
+minecraft:deepslate_tile_stairs facing=north half=top
+minecraft:deepslate_tile_stairs facing=south half=bottom
+minecraft:deepslate_tile_stairs facing=south half=top
+minecraft:deepslate_tile_stairs facing=west half=bottom
+minecraft:deepslate_tile_stairs facing=west half=top
+minecraft:deepslate_tiles
+minecraft:diamond_block
+minecraft:diamond_ore
+minecraft:diorite
+minecraft:diorite_wall
+minecraft:dirt
+minecraft:dirt_path
+minecraft:emerald_block
+minecraft:emerald_ore
+minecraft:end_rod facing=up
+minecraft:farmland moisture=7
+minecraft:fern
+minecraft:fire
+minecraft:flowering_azalea_leaves persistent=true
+minecraft:furnace facing=east
+minecraft:furnace facing=north
+minecraft:furnace facing=south
+minecraft:furnace facing=west
+minecraft:gilded_blackstone
+minecraft:glass_pane
+minecraft:gold_block
+minecraft:gold_ore
+minecraft:grass
+minecraft:grass_block
+minecraft:grass_block snowy=true
+minecraft:gravel
+minecraft:green_carpet
+minecraft:green_stained_glass
+minecraft:green_stained_glass_pane
+minecraft:green_wool
+minecraft:hay_block
+minecraft:heavy_weighted_pressure_plate
+minecraft:ice
+minecraft:iron_bars
+minecraft:iron_block
+minecraft:iron_ore
+minecraft:jungle_door facing=east half=lower
+minecraft:jungle_door facing=east half=upper
+minecraft:jungle_door facing=north half=lower
+minecraft:jungle_door facing=north half=upper
+minecraft:jungle_door facing=south half=lower
+minecraft:jungle_door facing=south half=upper
+minecraft:jungle_door facing=west half=lower
+minecraft:jungle_door facing=west half=upper
+minecraft:jungle_leaves persistent=true
+minecraft:jungle_log axis=x
+minecraft:jungle_log axis=y
+minecraft:jungle_log axis=z
+minecraft:jungle_planks
+minecraft:ladder facing=east
+minecraft:ladder facing=north
+minecraft:ladder facing=south
+minecraft:ladder facing=west
+minecraft:lantern
+minecraft:lantern hanging=false
+minecraft:lantern hanging=true
+minecraft:lapis_block
+minecraft:lapis_ore
+minecraft:lava level=0
+minecraft:lava level=8
+minecraft:light_blue_carpet
+minecraft:light_blue_stained_glass
+minecraft:light_blue_stained_glass_pane
+minecraft:light_blue_terracotta
+minecraft:light_blue_wool
+minecraft:lightning_rod facing=up
+minecraft:lily_of_the_valley
+minecraft:lily_pad
+minecraft:lime_carpet
+minecraft:lime_stained_glass
+minecraft:lime_stained_glass_pane
+minecraft:magenta_stained_glass
+minecraft:magenta_stained_glass_pane
+minecraft:magma_block
+minecraft:mangrove_door facing=east half=lower
+minecraft:mangrove_door facing=east half=upper
+minecraft:mangrove_door facing=north half=lower
+minecraft:mangrove_door facing=north half=upper
+minecraft:mangrove_door facing=south half=lower
+minecraft:mangrove_door facing=south half=upper
+minecraft:mangrove_door facing=west half=lower
+minecraft:mangrove_door facing=west half=upper
+minecraft:mangrove_log axis=x
+minecraft:mangrove_log axis=y
+minecraft:mangrove_log axis=z
+minecraft:mangrove_planks
+minecraft:mangrove_slab type=bottom
+minecraft:mangrove_stairs facing=east half=bottom
+minecraft:mangrove_stairs facing=east half=top
+minecraft:mangrove_stairs facing=north half=bottom
+minecraft:mangrove_stairs facing=north half=top
+minecraft:mangrove_stairs facing=south half=bottom
+minecraft:mangrove_stairs facing=south half=top
+minecraft:mangrove_stairs facing=west half=bottom
+minecraft:mangrove_stairs facing=west half=top
+minecraft:melon
+minecraft:moss_block
+minecraft:mossy_cobblestone
+minecraft:mossy_cobblestone_stairs facing=east half=bottom
+minecraft:mossy_cobblestone_stairs facing=north half=bottom
+minecraft:mossy_cobblestone_stairs facing=south half=bottom
+minecraft:mossy_cobblestone_stairs facing=west half=bottom
+minecraft:mossy_stone_bricks
+minecraft:mud
+minecraft:mud_brick_slab type=bottom
+minecraft:mud_brick_stairs facing=east half=bottom
+minecraft:mud_brick_stairs facing=east half=top
+minecraft:mud_brick_stairs facing=north half=bottom
+minecraft:mud_brick_stairs facing=north half=top
+minecraft:mud_brick_stairs facing=south half=bottom
+minecraft:mud_brick_stairs facing=south half=top
+minecraft:mud_brick_stairs facing=west half=bottom
+minecraft:mud_brick_stairs facing=west half=top
+minecraft:mud_bricks
+minecraft:mushroom_stem
+minecraft:nether_bricks
+minecraft:oak_door facing=east half=lower
+minecraft:oak_door facing=east half=upper
+minecraft:oak_door facing=north half=lower
+minecraft:oak_door facing=north half=upper
+minecraft:oak_door facing=south half=lower
+minecraft:oak_door facing=south half=upper
+minecraft:oak_door facing=west half=lower
+minecraft:oak_door facing=west half=upper
+minecraft:oak_fence
+minecraft:oak_leaves persistent=true
+minecraft:oak_log axis=x
+minecraft:oak_log axis=y
+minecraft:oak_log axis=z
+minecraft:oak_planks
+minecraft:oak_slab type=bottom
+minecraft:oak_stairs facing=east half=bottom
+minecraft:oak_stairs facing=north half=bottom
+minecraft:oak_stairs facing=south half=bottom
+minecraft:oak_stairs facing=west half=bottom
+minecraft:oak_trapdoor facing=east half=top open=false
+minecraft:oak_trapdoor facing=north half=top open=false
+minecraft:oak_trapdoor facing=south half=top open=false
+minecraft:oak_trapdoor facing=west half=top open=false
+minecraft:oak_wood axis=y
+minecraft:ochre_froglight axis=y
+minecraft:orange_carpet
+minecraft:orange_stained_glass
+minecraft:orange_stained_glass_pane
+minecraft:orange_terracotta
+minecraft:orange_tulip
+minecraft:orange_wool
+minecraft:oxeye_daisy
+minecraft:packed_ice
+minecraft:packed_mud
+minecraft:pearlescent_froglight
+minecraft:pink_carpet
+minecraft:pink_concrete
+minecraft:pink_petals flower_amount=2
+minecraft:pink_petals flower_amount=4
+minecraft:pink_stained_glass
+minecraft:pink_stained_glass_pane
+minecraft:pink_terracotta
+minecraft:pink_tulip
+minecraft:podzol
+minecraft:polished_andesite
+minecraft:polished_andesite_stairs facing=east half=bottom
+minecraft:polished_andesite_stairs facing=north half=bottom
+minecraft:polished_andesite_stairs facing=south half=bottom
+minecraft:polished_andesite_stairs facing=west half=bottom
+minecraft:polished_basalt axis=x
+minecraft:polished_basalt axis=y
+minecraft:polished_basalt axis=z
+minecraft:polished_blackstone
+minecraft:polished_blackstone_brick_stairs facing=east half=bottom
+minecraft:polished_blackstone_brick_stairs facing=north half=bottom
+minecraft:polished_blackstone_brick_stairs facing=south half=bottom
+minecraft:polished_blackstone_brick_stairs facing=west half=bottom
+minecraft:polished_blackstone_bricks
+minecraft:polished_blackstone_slab type=bottom
+minecraft:polished_blackstone_wall
+minecraft:polished_deepslate
+minecraft:polished_diorite
+minecraft:polished_diorite_stairs facing=east half=bottom
+minecraft:polished_diorite_stairs facing=north half=bottom
+minecraft:polished_diorite_stairs facing=south half=bottom
+minecraft:polished_diorite_stairs facing=west half=bottom
+minecraft:poppy
+minecraft:potatoes age=7
+minecraft:prismarine
+minecraft:prismarine_brick_slab type=bottom
+minecraft:prismarine_brick_stairs facing=east half=bottom
+minecraft:prismarine_brick_stairs facing=east half=top
+minecraft:prismarine_brick_stairs facing=north half=bottom
+minecraft:prismarine_brick_stairs facing=north half=top
+minecraft:prismarine_brick_stairs facing=south half=bottom
+minecraft:prismarine_brick_stairs facing=south half=top
+minecraft:prismarine_brick_stairs facing=west half=bottom
+minecraft:prismarine_brick_stairs facing=west half=top
+minecraft:prismarine_bricks
+minecraft:pumpkin
+minecraft:purple_carpet
+minecraft:purple_concrete
+minecraft:purple_stained_glass
+minecraft:purple_stained_glass_pane
+minecraft:purple_terracotta
+minecraft:purple_wool
+minecraft:purpur_block
+minecraft:purpur_pillar axis=y
+minecraft:purpur_slab type=bottom
+minecraft:purpur_stairs facing=east half=bottom
+minecraft:purpur_stairs facing=east half=top
+minecraft:purpur_stairs facing=north half=bottom
+minecraft:purpur_stairs facing=north half=top
+minecraft:purpur_stairs facing=south half=bottom
+minecraft:purpur_stairs facing=south half=top
+minecraft:purpur_stairs facing=west half=bottom
+minecraft:purpur_stairs facing=west half=top
+minecraft:quartz_bricks
+minecraft:quartz_pillar axis=x
+minecraft:quartz_pillar axis=y
+minecraft:quartz_pillar axis=z
+minecraft:quartz_stairs facing=north half=bottom
+minecraft:quartz_stairs facing=south half=bottom
+minecraft:red_bed facing=east part=foot
+minecraft:red_bed facing=east part=head
+minecraft:red_bed facing=north part=foot
+minecraft:red_bed facing=north part=head
+minecraft:red_bed facing=south part=foot
+minecraft:red_bed facing=south part=head
+minecraft:red_bed facing=west part=foot
+minecraft:red_bed facing=west part=head
+minecraft:red_carpet
+minecraft:red_concrete
+minecraft:red_mushroom
+minecraft:red_mushroom_block
+minecraft:red_nether_brick_slab type=bottom
+minecraft:red_nether_brick_stairs facing=east half=bottom
+minecraft:red_nether_brick_stairs facing=east half=top
+minecraft:red_nether_brick_stairs facing=north half=bottom
+minecraft:red_nether_brick_stairs facing=north half=top
+minecraft:red_nether_brick_stairs facing=south half=bottom
+minecraft:red_nether_brick_stairs facing=south half=top
+minecraft:red_nether_brick_stairs facing=west half=bottom
+minecraft:red_nether_brick_stairs facing=west half=top
+minecraft:red_nether_bricks
+minecraft:red_sand
+minecraft:red_sandstone
+minecraft:red_stained_glass
+minecraft:red_stained_glass_pane
+minecraft:red_terracotta
+minecraft:red_tulip
+minecraft:red_wool
+minecraft:redstone_ore
+minecraft:rooted_dirt
+minecraft:sand
+minecraft:sandstone
+minecraft:sandstone_wall
+minecraft:sea_lantern
+minecraft:seagrass
+minecraft:shroomlight
+minecraft:smooth_basalt
+minecraft:smooth_quartz
+minecraft:smooth_quartz_slab type=bottom
+minecraft:smooth_quartz_stairs facing=east half=bottom
+minecraft:smooth_quartz_stairs facing=north half=bottom
+minecraft:smooth_quartz_stairs facing=south half=bottom
+minecraft:smooth_quartz_stairs facing=west half=bottom
+minecraft:smooth_red_sandstone_slab type=bottom
+minecraft:smooth_red_sandstone_stairs facing=east half=bottom
+minecraft:smooth_red_sandstone_stairs facing=west half=bottom
+minecraft:smooth_sandstone
+minecraft:smooth_sandstone_slab type=bottom
+minecraft:smooth_sandstone_stairs facing=east half=bottom
+minecraft:smooth_sandstone_stairs facing=north half=bottom
+minecraft:smooth_sandstone_stairs facing=south half=bottom
+minecraft:smooth_sandstone_stairs facing=west half=bottom
+minecraft:smooth_stone_slab type=bottom
+minecraft:snow layers=1
+minecraft:snow layers=2
+minecraft:snow layers=3
+minecraft:snow_block
+minecraft:soul_lantern hanging=false
+minecraft:soul_lantern hanging=true
+minecraft:spawner
+minecraft:spruce_door facing=east half=lower
+minecraft:spruce_door facing=east half=upper
+minecraft:spruce_door facing=north half=lower
+minecraft:spruce_door facing=north half=upper
+minecraft:spruce_door facing=south half=lower
+minecraft:spruce_door facing=south half=upper
+minecraft:spruce_door facing=west half=lower
+minecraft:spruce_door facing=west half=upper
+minecraft:spruce_fence
+minecraft:spruce_leaves persistent=true
+minecraft:spruce_log axis=x
+minecraft:spruce_log axis=y
+minecraft:spruce_log axis=z
+minecraft:spruce_planks
+minecraft:spruce_slab type=bottom
+minecraft:spruce_trapdoor facing=east open=true
+minecraft:spruce_trapdoor facing=north open=true
+minecraft:spruce_trapdoor facing=south open=true
+minecraft:spruce_trapdoor facing=west open=true
+minecraft:stone
+minecraft:stone_brick_stairs facing=east half=bottom
+minecraft:stone_brick_stairs facing=north half=bottom
+minecraft:stone_brick_stairs facing=south half=bottom
+minecraft:stone_brick_stairs facing=west half=bottom
+minecraft:stone_brick_wall
+minecraft:stone_bricks
+minecraft:stripped_birch_log axis=x
+minecraft:stripped_birch_log axis=y
+minecraft:stripped_birch_log axis=z
+minecraft:stripped_cherry_log axis=x
+minecraft:stripped_cherry_log axis=y
+minecraft:stripped_cherry_log axis=z
+minecraft:stripped_dark_oak_log axis=y
+minecraft:stripped_oak_log axis=x
+minecraft:stripped_oak_log axis=y
+minecraft:stripped_oak_log axis=z
+minecraft:stripped_oak_wood
+minecraft:stripped_oak_wood axis=y
+minecraft:stripped_spruce_log axis=x
+minecraft:stripped_spruce_log axis=y
+minecraft:stripped_spruce_log axis=z
+minecraft:stripped_warped_stem
+minecraft:terracotta
+minecraft:tuff
+minecraft:warped_door facing=east half=lower
+minecraft:warped_door facing=east half=upper
+minecraft:warped_door facing=north half=lower
+minecraft:warped_door facing=north half=upper
+minecraft:warped_door facing=south half=lower
+minecraft:warped_door facing=south half=upper
+minecraft:warped_door facing=west half=lower
+minecraft:warped_door facing=west half=upper
+minecraft:warped_planks
+minecraft:water level=0
+minecraft:water level=8
+minecraft:waxed_cut_copper
+minecraft:waxed_cut_copper_slab type=bottom
+minecraft:waxed_cut_copper_stairs facing=east half=bottom
+minecraft:waxed_cut_copper_stairs facing=east half=top
+minecraft:waxed_cut_copper_stairs facing=north half=bottom
+minecraft:waxed_cut_copper_stairs facing=north half=top
+minecraft:waxed_cut_copper_stairs facing=south half=bottom
+minecraft:waxed_cut_copper_stairs facing=south half=top
+minecraft:waxed_cut_copper_stairs facing=west half=bottom
+minecraft:waxed_cut_copper_stairs facing=west half=top
+minecraft:waxed_exposed_cut_copper
+minecraft:waxed_oxidized_cut_copper
+minecraft:waxed_oxidized_cut_copper_slab type=bottom
+minecraft:waxed_oxidized_cut_copper_stairs facing=east half=bottom
+minecraft:waxed_oxidized_cut_copper_stairs facing=east half=top
+minecraft:waxed_oxidized_cut_copper_stairs facing=north half=bottom
+minecraft:waxed_oxidized_cut_copper_stairs facing=north half=top
+minecraft:waxed_oxidized_cut_copper_stairs facing=south half=bottom
+minecraft:waxed_oxidized_cut_copper_stairs facing=south half=top
+minecraft:waxed_oxidized_cut_copper_stairs facing=west half=bottom
+minecraft:waxed_oxidized_cut_copper_stairs facing=west half=top
+minecraft:waxed_weathered_cut_copper
+minecraft:wheat age=5
+minecraft:wheat age=7
+minecraft:white_carpet
+minecraft:white_concrete
+minecraft:white_stained_glass
+minecraft:white_stained_glass_pane
+minecraft:white_terracotta
+minecraft:white_tulip
+minecraft:white_wool
+minecraft:wither_rose
+minecraft:yellow_carpet
+minecraft:yellow_stained_glass
+minecraft:yellow_stained_glass_pane
+minecraft:yellow_terracotta
+minecraft:yellow_wool

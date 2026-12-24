@@ -1,0 +1,25 @@
+// วัดความลื่นของแพ็ก: เปิดเกมหลายรอบบนเครื่องเดียวกัน สลับชุดมอด แล้วเทียบ fps (ผู้เล่น 100 คน) กับเวลาต่อ tick (มอน 200 ตัว)
+const fs = require('fs'), path = require('path');
+const g = require('../src/game'), perf = require('../src/perf');
+
+(async () => {
+  const man = JSON.parse(fs.readFileSync('modpack/manifest.json', 'utf8')), root = path.join(process.env.RUNNER_TEMP, 'bench'), mods = path.join(root, 'mods'), extra = path.join(root, 'extra');
+  fs.mkdirSync(mods, { recursive: true }); fs.mkdirSync(extra, { recursive: true });
+  const local = ['modpack/mods', 'modpack/mods/optional'].flatMap(d => fs.readdirSync(d).filter(f => /\.jar$/i.test(f)).map(f => path.join(d, f)));
+  for (const f of [...local, 'scripts/probe/zzworld-1.jar']) fs.copyFileSync(f, path.join(mods, path.basename(f)));
+  const get = async (m, dir) => { const f = m.curseforge ? await g.resolveCurseForge(m.curseforge.projectID, m.curseforge.fileID) : { url: m.url, fileName: m.fileName }; await g.download(f.url, path.join(dir, f.fileName), m.sha1 ? { sha1: m.sha1 } : {}); return f.fileName; };
+  await g.mapLimit([...man.mods.filter(m => !m.disabled), ...perf.missingPerfMods(man, local.map(f => path.basename(f)))], 8, (m) => get(m, mods));
+  const java = path.join(process.env.JAVA_HOME, 'bin', 'java.exe');
+  const versionId = await g.installGame({ root, mc: man.minecraft, loader: 'forge', loaderVersion: man.loaderVersion, javaPath: java, onStage: () => {} });
+  fs.cpSync('modpack/overrides', root, { recursive: true });
+  fs.cpSync('world-out', path.join(root, 'saves', 'daohang'), { recursive: true });
+  for (const f of ['shots.txt']) fs.copyFileSync('scripts/probe/' + f, path.join(root, f)); fs.copyFileSync('states.txt', path.join(root, 'states.txt'));
+  fs.writeFileSync(path.join(root, 'options.txt'), ['onboardAccessibility:false', 'enableVsync:false', 'maxFps:60', 'renderDistance:16', 'simulationDistance:5'].join('\n') + '\n');
+  const p = await g.startGame({ root, mc: man.minecraft, versionId, javaPath: java, auth: { accessToken: '0', uuid: '00000000000000000000000000000000', name: 'Tester' }, ramGb: 9, jvmArgs: perf.jvmArgs(), window: { width: 1280, height: 720 } });
+  let out = ''; await new Promise((r) => { const t = setTimeout(() => { p.kill('SIGKILL'); r(); }, 32 * 60000); const add = (d) => { out += d; if (/PROBE DONE/.test(out)) p.kill('SIGKILL'); }; p.stdout.on('data', add); p.stderr.on('data', add); p.on('exit', () => { clearTimeout(t); r(); }); });
+  console.log('=== PROBE\n' + out.split('\n').filter(l => /PROBE /.test(l)).map(l => l.slice(0, 300)).join('\n'));
+  const err = out.split('\n').filter(l => /ERROR|Exception/.test(l) && /chunk|region|world|block entit|Invalid|datafix/i.test(l)); console.log('=== WORLD ERRORS ' + err.length + '\n' + err.slice(0, 25).map(l => l.slice(0, 260)).join('\n'));
+  if (fs.existsSync(path.join(root, 'probe'))) fs.cpSync(path.join(root, 'probe'), 'probe-out', { recursive: true });
+  const cr = path.join(root, 'crash-reports'); if (fs.existsSync(cr)) for (const f of fs.readdirSync(cr)) console.log('=== CRASH', fs.readFileSync(path.join(cr, f), 'utf8').slice(0, 5000));
+  if (!/PROBE DONE/.test(out)) { console.log(out.slice(-3000)); process.exit(1); } process.exit(0);
+})().catch((e) => { console.log('::error::' + (e.stack || e)); process.exit(1); });
