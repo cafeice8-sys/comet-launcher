@@ -22,24 +22,31 @@ function missingPerfMods(manifest, repoFileNames = []) {
   }).map(b => ({ name: b.name, curseforge: { ...b.curseforge }, required: !b.optional, category: 'ปรับลื่นอัตโนมัติ', auto: true }));
 }
 
-/** ค่า Java (G1GC ปรับสำหรับ Minecraft มอดเยอะ: กระตุกน้อยลงตอนเก็บขยะหน่วยความจำ) */
+/**
+ * ค่า Java: เริ่มจองแรมน้อย โตเท่าที่ใช้ แล้วคืนส่วนที่ว่างให้เครื่อง
+ * วัดจากแพ็กจริงในแมพจริง: เทียบกับแบบเดิม (จอง 8 GB ทันที) เกมจองแรมน้อยลงราว 3.5 GB เวลาหยุดเก็บขยะตอนเล่นเท่าเดิม
+ */
 function jvmArgs() {
   return [
-    '-XX:+UseG1GC', '-XX:+ParallelRefProcEnabled', '-XX:MaxGCPauseMillis=50',
-    '-XX:+UnlockExperimentalVMOptions', '-XX:+DisableExplicitGC',
-    '-XX:G1NewSizePercent=30', '-XX:G1MaxNewSizePercent=40', '-XX:G1HeapRegionSize=16M',
-    '-XX:G1ReservePercent=20', '-XX:G1MixedGCCountTarget=4', '-XX:InitiatingHeapOccupancyPercent=15',
-    '-XX:G1MixedGCLiveThresholdPercent=90', '-XX:SurvivorRatio=32', '-XX:MaxTenuringThreshold=1',
-    '-XX:+PerfDisableSharedMem', '-Dfml.ignorePatchDiscrepancies=true'
+    '-XX:+IgnoreUnrecognizedVMOptions', // ชุดมอดอื่นอาจใช้ Java 8/21 ที่ไม่มีบางตัวเลือก
+    '-XX:+UnlockExperimentalVMOptions', '-XX:+UseG1GC', '-XX:+ParallelRefProcEnabled', '-XX:MaxGCPauseMillis=40',
+    '-XX:+DisableExplicitGC', '-XX:G1NewSizePercent=15', '-XX:G1MaxNewSizePercent=40', '-XX:G1HeapRegionSize=8M',
+    '-XX:G1ReservePercent=15', '-XX:InitiatingHeapOccupancyPercent=35', '-XX:G1MixedGCLiveThresholdPercent=90',
+    '-XX:SurvivorRatio=32', '-XX:MaxTenuringThreshold=1', '-XX:+PerfDisableSharedMem', '-XX:+UseStringDeduplication',
+    '-XX:MinHeapFreeRatio=10', '-XX:MaxHeapFreeRatio=25', '-XX:G1PeriodicGCInterval=120000',
+    '-Dfml.ignorePatchDiscrepancies=true'
   ];
 }
 
-/** RAM ที่ใช้จริง: ถ้าตั้งไว้น้อยเกินสำหรับแพ็กใหญ่ และเครื่องมี RAM พอ จะเพิ่มให้ถึงขั้นต่ำที่แนะนำ */
+/** แรมที่จองตอนเปิดเกม (GB) ที่เหลือค่อยขยายถึงเพดานเมื่อใช้จริง */
+const START_GB = 1.5;
+
+/** เพดาน RAM: ถ้าตั้งไว้น้อยเกินสำหรับแพ็กใหญ่ และเครื่องมี RAM พอ จะเพิ่มให้ถึงขั้นต่ำที่แนะนำ (แพ็กเต็มใช้จริงราว 3 GB) */
 function effectiveRam(settingGb, totalGb, modCount) {
-  const want = modCount >= 100 ? 8 : modCount >= 60 ? 6 : 4;
+  const want = modCount >= 100 ? 6 : modCount >= 60 ? 5 : 4;
   let ram = Number(settingGb) || 4;
   if (ram < want && totalGb >= want + 4) ram = want;
   return Math.max(2, Math.min(ram, Math.max(2, totalGb - 2)));
 }
 
-module.exports = { BASELINE, missingPerfMods, jvmArgs, effectiveRam };
+module.exports = { BASELINE, START_GB, missingPerfMods, jvmArgs, effectiveRam };

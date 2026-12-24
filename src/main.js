@@ -594,7 +594,7 @@ async function launchProfile(p, setStep) {
   await runGame({
     root: gameRoot(), gameDir: dir, mc: p.mc, versionId, javaPath,
     auth: { accessToken: a.access_token, uuid: a.uuid, name: a.name },
-    ramGb: perf.effectiveRam(s.ram, totalRamGb(), count), jvmArgs: perf.jvmArgs(),
+    ramGb: perf.effectiveRam(s.ram, totalRamGb(), count), minGb: perf.START_GB, jvmArgs: perf.jvmArgs(),
     window: { fullscreen: s.fullscreen, width: s.width, height: s.height },
     server: s.autoJoin ? profiles.parseServer(p.server) : null
   }, null, major);
@@ -708,7 +708,7 @@ async function launchGame() {
     stage('กำลังเปิด Minecraft...', 94);
     await runGame({
       root: gameRoot(), versionId, javaPath, auth: mcAuth, ramGb: perf.effectiveRam(s.ram, totalRamGb(), mods.filter(m => m.enabled && !m.error).length),
-      jvmArgs: perf.jvmArgs(),
+      minGb: perf.START_GB, jvmArgs: perf.jvmArgs(),
       window: { fullscreen: s.fullscreen, width: s.width, height: s.height },
       server: s.autoJoin && srv && srv.host ? srv : null,
       env: gameEnv
