@@ -12,7 +12,7 @@ for run in 'abx':
     for k,i in enumerate(pick):
         a=Image.open(fs[i]).convert('RGB');a.thumbnail((W,H));x,y=(k%4)*W,(k//4)*H;im.paste(a,(x,y));d.text((x+4,y+4),os.path.basename(fs[i]),fill=(255,255,0))
     out=[('S'+run,im)]
-    if run=='a':out+=[('F%d'%q,Image.open(fs[pick[len(pick)*q//5]]).convert('RGB')) for q in (1,)]
+    if run=='b':out+=[('F%d'%q,Image.open(fs[pick[len(pick)*q//5]]).convert('RGB')) for q in (2,)]
     for nm,im in out:
         b=io.BytesIO();im.save(b,'JPEG',quality=80);s=base64.b64encode(b.getvalue()).decode();print('SHEET-BEGIN',nm,len(s))
         for k in range(0,len(s),3000):print('SHT:'+s[k:k+3000])

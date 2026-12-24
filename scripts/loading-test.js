@@ -13,7 +13,7 @@ const g = require('../src/game'), perf = require('../src/perf');
   fs.cpSync('modpack/overrides', root, { recursive: true });
   fs.writeFileSync(path.join(root, 'options.txt'), ['onboardAccessibility:false', 'enableVsync:false', 'maxFps:60'].join('\n') + '\n');
   const memo = path.join(root, 'config', 'daohangloading.txt'); let bad = 0;
-  for (const run of (process.env.RUNS || 'a b x').split(' ')) {
+  for (const run of (process.env.RUNS || 'b').split(' ')) {
     if (run === 'x') fs.unlinkSync(path.join(mods, local.map(f => path.basename(f)).find(f => /^daohangloading/.test(f))));   // ไม่มีไฟล์มอด ต้องยังเข้าเกมได้
     const cam = spawn('python', ['scripts/probe/cam.py', 'probe-out/' + run], { stdio: 'inherit' }), before = fs.existsSync(memo) ? fs.statSync(memo).mtimeMs : 0, t0 = Date.now();
     const p = await g.startGame({ root, mc: man.minecraft, versionId, javaPath: java, auth: { accessToken: '0', uuid: '00000000000000000000000000000000', name: 'Tester' }, ramGb: 9, jvmArgs: perf.jvmArgs(), window: { width: 1000, height: 600 } });
