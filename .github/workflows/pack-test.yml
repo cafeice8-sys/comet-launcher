@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        order: ['base,crowd,base', 'crowd,base,crowd', 'spawn']
+        order: ['jfrcrowd', 'base,crowd', 'spawn']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,4 +29,4 @@ jobs:
         env: { GALLIUM_DRIVER: llvmpipe, ORDER: '${{ matrix.order }}' }
       - if: always()
         shell: bash
-        run: python scripts/probe/pics.py
+        run: python scripts/probe/jfr.py; python scripts/probe/pics.py

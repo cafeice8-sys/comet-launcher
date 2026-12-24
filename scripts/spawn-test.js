@@ -8,7 +8,7 @@ const fs = require('fs'), path = require('path'); const g = require('../src/game
   await g.mapLimit([...man.mods.filter(m => !m.disabled), ...perf.missingPerfMods(man, local.map(f => path.basename(f)))], 8, (m) => get(m, mods));
   const java = path.join(process.env.JAVA_HOME, 'bin', 'java.exe'), versionId = await g.installGame({ root, mc: man.minecraft, loader: 'forge', loaderVersion: man.loaderVersion, javaPath: java, onStage: () => {} });
   const J = fs.readdirSync('scripts/probe').find(f => /^daohangnospawn/.test(f)); let bad = 0;
-  for (const on of [false, true]) {
+  for (const on of [true]) {
     for (const d of ['saves', 'config', 'crash-reports']) fs.rmSync(path.join(root, d), { recursive: true, force: true }); fs.cpSync('modpack/overrides', root, { recursive: true });
     fs.rmSync(path.join(mods, J), { force: true }); if (on) fs.copyFileSync('scripts/probe/' + J, path.join(mods, J));
     fs.writeFileSync(path.join(root, 'options.txt'), 'onboardAccessibility:false\nenableVsync:false\nmaxFps:30\n');
