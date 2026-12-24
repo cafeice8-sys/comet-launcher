@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        order: ['jfr']
+        order: ['base,crowd,base', 'crowd,base,crowd', 'spawn']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,8 +25,8 @@ jobs:
           cp mesa/x64/{opengl32,libgallium_wgl}.dll "$JAVA_HOME/bin/"
       - shell: bash
         run: node scripts/pick-xmcl.js && npm install --no-audit --no-fund --omit=dev && pip install -q pillow
-      - run: node scripts/crowd-bench.js
+      - run: ${{ matrix.order == 'spawn' && 'node scripts/spawn-test.js' || 'node scripts/crowd-bench.js' }}
         env: { GALLIUM_DRIVER: llvmpipe, ORDER: '${{ matrix.order }}' }
       - if: always()
         shell: bash
-        run: python scripts/probe/jfr.py; python scripts/probe/pics.py
+        run: python scripts/probe/pics.py
