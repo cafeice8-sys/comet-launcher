@@ -1,0 +1,384 @@
+C kill @e[type=minecraft:pig]
+C time set 4000
+C weather clear
+C gamemode survival @a
+C tp @p -8703.5 67 -1903.5 180 0
+W 14000
+L npc count
+C execute if entity @e[tag=dh_npc_guild]
+C execute if entity @e[tag=dh_npc_trainer]
+C execute if entity @e[tag=dh_npc_smith]
+C execute if entity @e[tag=dh_npc_armor]
+C execute if entity @e[tag=dh_npc_potion]
+C execute if entity @e[tag=dh_npc_food]
+C execute if entity @e[tag=dh_npc_legend]
+L zone 14 lv 1
+C scoreboard players get @p dh_z
+C scoreboard players get @p dh_lv
+C scoreboard players get @p dh_main
+C execute if entity @p[tag=dh_safe]
+S npc
+L trades
+C execute store result score #tr dh_t run data get entity @e[tag=dh_npc_smith,limit=1] Offers.Recipes
+C scoreboard players get #tr dh_t
+C execute as @e[tag=dh_npc] if data entity @s Offers.Recipes[{sell:{id:"minecraft:air"}}] run say AIR-TRADE
+C data get entity @e[tag=dh_npc_legend,limit=1] Offers.Recipes[0]
+L class
+P trigger dh_act set 15
+W 2500
+C scoreboard players get @p dh_class
+C scoreboard players get @p dh_kit
+C attribute @p minecraft:generic.max_health get
+P trigger dh_act set 12
+W 1500
+C attribute @p minecraft:generic.attack_damage get
+C data get entity @p Inventory[0]
+P trigger dh_act set 9
+W 1500
+S menu
+P trigger dh_act set 11
+W 1000
+L talk npc: advancement
+C advancement grant @p only daohang:talk_guild
+W 700
+P trigger dh_act set 21
+W 1500
+C scoreboard players get @p dh_q
+C scoreboard players get @p dh_qn
+L field mobs
+C effect give @p minecraft:resistance infinite 4 true
+C tp @p -7990 120 -1560
+W 1200
+C spreadplayers -7990 -1600 0 20 false @p
+W 26000
+C scoreboard players get @p dh_z
+C execute if entity @e[tag=dh_mob]
+C execute if entity @e[tag=dh_mob,distance=..60]
+C execute as @e[tag=dh_mob] run data get entity @s CustomName
+C execute as @p at @s run tp @s ~ ~ ~ facing entity @e[tag=dh_mob,limit=1,sort=nearest]
+S field
+L kill 3
+C execute as @p at @s run damage @e[tag=dh_k1,limit=1,sort=nearest] 500 minecraft:player_attack by @s
+W 900
+C execute as @p at @s run damage @e[tag=dh_k1,limit=1,sort=nearest] 500 minecraft:player_attack by @s
+W 900
+C execute as @p at @s run damage @e[tag=dh_k1,limit=1,sort=nearest] 500 minecraft:player_attack by @s
+W 900
+C scoreboard players get @p dh_kill
+C scoreboard players get @p dh_exp
+C scoreboard players get @p dh_lv
+C scoreboard players get @p dh_qn
+C execute if entity @e[type=item,nbt={Item:{tag:{dhcoin:1b}}}]
+L finish quest
+C scoreboard players set @p dh_qn 1
+C execute as @p at @s run summon minecraft:zombie ~2 ~ ~2 {Tags:["dh_mob","dh_k1"]}
+W 300
+C execute as @p at @s run damage @e[tag=dh_k1,limit=1,sort=nearest] 500 minecraft:player_attack by @s
+W 1500
+C scoreboard players get @p dh_qn
+C scoreboard players get @p dh_exp
+C scoreboard players get @p dh_lv
+S quest
+L level
+C scoreboard players set @p dh_exp 40000
+C execute as @p run function daohang:player/check
+W 1500
+C scoreboard players get @p dh_lv
+C scoreboard players get @p dh_exp
+C attribute @p minecraft:generic.max_health get
+S level
+L every zone mobs
+C kill @e[tag=dh_mob]
+W 1500
+C scoreboard players set #r dh_t 10
+C execute as @p at @s run function daohang:mob/z1
+C scoreboard players set #r dh_t 50
+C execute as @p at @s run function daohang:mob/z1
+C scoreboard players set #r dh_t 80
+C execute as @p at @s run function daohang:mob/z1
+C scoreboard players set #r dh_t 97
+C execute as @p at @s run function daohang:mob/z1
+C scoreboard players set #r dh_t 10
+C execute as @p at @s run function daohang:mob/z2
+C scoreboard players set #r dh_t 50
+C execute as @p at @s run function daohang:mob/z2
+C scoreboard players set #r dh_t 80
+C execute as @p at @s run function daohang:mob/z2
+C scoreboard players set #r dh_t 97
+C execute as @p at @s run function daohang:mob/z2
+C scoreboard players set #r dh_t 10
+C execute as @p at @s run function daohang:mob/z3
+C scoreboard players set #r dh_t 50
+C execute as @p at @s run function daohang:mob/z3
+C scoreboard players set #r dh_t 80
+C execute as @p at @s run function daohang:mob/z3
+C scoreboard players set #r dh_t 97
+C execute as @p at @s run function daohang:mob/z3
+C scoreboard players set #r dh_t 10
+C execute as @p at @s run function daohang:mob/z4
+C scoreboard players set #r dh_t 50
+C execute as @p at @s run function daohang:mob/z4
+C scoreboard players set #r dh_t 80
+C execute as @p at @s run function daohang:mob/z4
+C scoreboard players set #r dh_t 97
+C execute as @p at @s run function daohang:mob/z4
+C scoreboard players set #r dh_t 10
+C execute as @p at @s run function daohang:mob/z5
+C scoreboard players set #r dh_t 50
+C execute as @p at @s run function daohang:mob/z5
+C scoreboard players set #r dh_t 80
+C execute as @p at @s run function daohang:mob/z5
+C scoreboard players set #r dh_t 97
+C execute as @p at @s run function daohang:mob/z5
+C scoreboard players set #r dh_t 10
+C execute as @p at @s run function daohang:mob/z6
+C scoreboard players set #r dh_t 50
+C execute as @p at @s run function daohang:mob/z6
+C scoreboard players set #r dh_t 80
+C execute as @p at @s run function daohang:mob/z6
+C scoreboard players set #r dh_t 97
+C execute as @p at @s run function daohang:mob/z6
+C scoreboard players set #r dh_t 10
+C execute as @p at @s run function daohang:mob/z7
+C scoreboard players set #r dh_t 50
+C execute as @p at @s run function daohang:mob/z7
+C scoreboard players set #r dh_t 80
+C execute as @p at @s run function daohang:mob/z7
+C scoreboard players set #r dh_t 97
+C execute as @p at @s run function daohang:mob/z7
+C scoreboard players set #r dh_t 10
+C execute as @p at @s run function daohang:mob/z8
+C scoreboard players set #r dh_t 50
+C execute as @p at @s run function daohang:mob/z8
+C scoreboard players set #r dh_t 80
+C execute as @p at @s run function daohang:mob/z8
+C scoreboard players set #r dh_t 97
+C execute as @p at @s run function daohang:mob/z8
+C scoreboard players set #r dh_t 10
+C execute as @p at @s run function daohang:mob/z9
+C scoreboard players set #r dh_t 50
+C execute as @p at @s run function daohang:mob/z9
+C scoreboard players set #r dh_t 80
+C execute as @p at @s run function daohang:mob/z9
+C scoreboard players set #r dh_t 97
+C execute as @p at @s run function daohang:mob/z9
+C scoreboard players set #r dh_t 10
+C execute as @p at @s run function daohang:mob/z10
+C scoreboard players set #r dh_t 50
+C execute as @p at @s run function daohang:mob/z10
+C scoreboard players set #r dh_t 80
+C execute as @p at @s run function daohang:mob/z10
+C scoreboard players set #r dh_t 97
+C execute as @p at @s run function daohang:mob/z10
+C scoreboard players set #r dh_t 10
+C execute as @p at @s run function daohang:mob/z11
+C scoreboard players set #r dh_t 50
+C execute as @p at @s run function daohang:mob/z11
+C scoreboard players set #r dh_t 80
+C execute as @p at @s run function daohang:mob/z11
+C scoreboard players set #r dh_t 97
+C execute as @p at @s run function daohang:mob/z11
+C scoreboard players set #r dh_t 10
+C execute as @p at @s run function daohang:mob/z12
+C scoreboard players set #r dh_t 50
+C execute as @p at @s run function daohang:mob/z12
+C scoreboard players set #r dh_t 80
+C execute as @p at @s run function daohang:mob/z12
+C scoreboard players set #r dh_t 97
+C execute as @p at @s run function daohang:mob/z12
+C scoreboard players set #r dh_t 10
+C execute as @p at @s run function daohang:mob/z13
+C scoreboard players set #r dh_t 50
+C execute as @p at @s run function daohang:mob/z13
+C scoreboard players set #r dh_t 80
+C execute as @p at @s run function daohang:mob/z13
+C scoreboard players set #r dh_t 97
+C execute as @p at @s run function daohang:mob/z13
+C execute if entity @e[tag=dh_new]
+C execute as @e[tag=dh_new] at @s run function daohang:vanish
+W 1500
+L boss 1
+C tp @p -7933.5 200 -1838.5 -90 0
+W 9000
+C execute if entity @e[tag=dh_boss1]
+C bossbar get daohang:b1 value
+C data get entity @e[tag=dh_boss1,limit=1] Pos
+W 7000
+S boss1
+W 6000
+S boss1b
+C execute if entity @e[tag=dh_minion]
+C execute as @p run damage @e[tag=dh_boss1,limit=1] 130 minecraft:player_attack by @s
+W 2500
+C scoreboard players get #p1 dh_b
+S rage
+C execute as @p run damage @e[tag=dh_boss1,limit=1] 9000 minecraft:player_attack by @s
+W 1500
+C scoreboard players get @p dh_c1
+C scoreboard players get #c1 dh_b
+C execute if entity @e[tag=dh_boss1]
+L boss 2
+C tp @p -9481.5 187 -2258.5 -90 0
+W 5000
+C execute if entity @e[tag=dh_boss2]
+C bossbar get daohang:b2 value
+C data get entity @e[tag=dh_boss2,limit=1] Pos
+W 7000
+S boss2
+W 6000
+S boss2b
+C execute if entity @e[tag=dh_minion]
+C execute as @p run damage @e[tag=dh_boss2,limit=1] 9000 minecraft:player_attack by @s
+W 1500
+C scoreboard players get @p dh_c2
+C scoreboard players get #c2 dh_b
+C execute if entity @e[tag=dh_boss2]
+L boss 3
+C tp @p -8138.5 188 -2613.5 -90 0
+W 5000
+C execute if entity @e[tag=dh_boss3]
+C bossbar get daohang:b3 value
+C data get entity @e[tag=dh_boss3,limit=1] Pos
+C execute as @p run damage @e[tag=dh_boss3,limit=1] 9000 minecraft:player_attack by @s
+W 1500
+C scoreboard players get @p dh_c3
+C scoreboard players get #c3 dh_b
+C execute if entity @e[tag=dh_boss3]
+L boss 4
+C tp @p -8502.5 194 -1273.5 -90 0
+W 5000
+C execute if entity @e[tag=dh_boss4]
+C bossbar get daohang:b4 value
+C data get entity @e[tag=dh_boss4,limit=1] Pos
+C execute as @p run damage @e[tag=dh_boss4,limit=1] 9000 minecraft:player_attack by @s
+W 1500
+C scoreboard players get @p dh_c4
+C scoreboard players get #c4 dh_b
+C execute if entity @e[tag=dh_boss4]
+L boss 5
+C tp @p -7445.5 200 -1830.5 -90 0
+W 5000
+C execute if entity @e[tag=dh_boss5]
+C bossbar get daohang:b5 value
+C data get entity @e[tag=dh_boss5,limit=1] Pos
+C execute as @p run damage @e[tag=dh_boss5,limit=1] 9000 minecraft:player_attack by @s
+W 1500
+C scoreboard players get @p dh_c5
+C scoreboard players get #c5 dh_b
+C execute if entity @e[tag=dh_boss5]
+L boss 6
+C tp @p -8912.5 206 -2823.5 -90 0
+W 5000
+C execute if entity @e[tag=dh_boss6]
+C bossbar get daohang:b6 value
+C data get entity @e[tag=dh_boss6,limit=1] Pos
+W 7000
+S boss6
+W 6000
+S boss6b
+C execute if entity @e[tag=dh_minion]
+C execute as @p run damage @e[tag=dh_boss6,limit=1] 9000 minecraft:player_attack by @s
+W 1500
+C scoreboard players get @p dh_c6
+C scoreboard players get #c6 dh_b
+C execute if entity @e[tag=dh_boss6]
+L boss 7
+C tp @p -7714.5 180 -3129.5 -90 0
+W 5000
+C execute if entity @e[tag=dh_boss7]
+C bossbar get daohang:b7 value
+C data get entity @e[tag=dh_boss7,limit=1] Pos
+C execute as @p run damage @e[tag=dh_boss7,limit=1] 9000 minecraft:player_attack by @s
+W 1500
+C scoreboard players get @p dh_c7
+C scoreboard players get #c7 dh_b
+C execute if entity @e[tag=dh_boss7]
+L boss 8
+C tp @p -9925.5 195 -2860.5 -90 0
+W 5000
+C execute if entity @e[tag=dh_boss8]
+C bossbar get daohang:b8 value
+C data get entity @e[tag=dh_boss8,limit=1] Pos
+C execute as @p run damage @e[tag=dh_boss8,limit=1] 9000 minecraft:player_attack by @s
+W 1500
+C scoreboard players get @p dh_c8
+C scoreboard players get #c8 dh_b
+C execute if entity @e[tag=dh_boss8]
+L boss 9
+C tp @p -9276.5 213 -1483.5 -90 0
+W 5000
+C execute if entity @e[tag=dh_boss9]
+C bossbar get daohang:b9 value
+C data get entity @e[tag=dh_boss9,limit=1] Pos
+C execute as @p run damage @e[tag=dh_boss9,limit=1] 9000 minecraft:player_attack by @s
+W 1500
+C scoreboard players get @p dh_c9
+C scoreboard players get #c9 dh_b
+C execute if entity @e[tag=dh_boss9]
+L boss 10
+C tp @p -8867.5 211 -3283.5 -90 0
+W 5000
+C execute if entity @e[tag=dh_boss10]
+C bossbar get daohang:b10 value
+C data get entity @e[tag=dh_boss10,limit=1] Pos
+C execute as @p run damage @e[tag=dh_boss10,limit=1] 9000 minecraft:player_attack by @s
+W 1500
+C scoreboard players get @p dh_c10
+C scoreboard players get #c10 dh_b
+C execute if entity @e[tag=dh_boss10]
+L boss 11
+C tp @p -8547.5 183 -813.5 -90 0
+W 5000
+C execute if entity @e[tag=dh_boss11]
+C bossbar get daohang:b11 value
+C data get entity @e[tag=dh_boss11,limit=1] Pos
+C execute as @p run damage @e[tag=dh_boss11,limit=1] 9000 minecraft:player_attack by @s
+W 1500
+C scoreboard players get @p dh_c11
+C scoreboard players get #c11 dh_b
+C execute if entity @e[tag=dh_boss11]
+L boss 12
+C tp @p -9908.5 185 -1718.5 -90 0
+W 5000
+C execute if entity @e[tag=dh_boss12]
+C bossbar get daohang:b12 value
+C data get entity @e[tag=dh_boss12,limit=1] Pos
+W 7000
+S boss12
+W 6000
+S boss12b
+C execute if entity @e[tag=dh_minion]
+C execute as @p run damage @e[tag=dh_boss12,limit=1] 9000 minecraft:player_attack by @s
+W 1500
+C scoreboard players get @p dh_c12
+C scoreboard players get #c12 dh_b
+C execute if entity @e[tag=dh_boss12]
+L main progress
+C scoreboard players get @p dh_main
+C scoreboard players get @p dh_lv
+S clear
+L skyhold
+C tp @p -7492.5 271 -2255.5 180 0
+W 9000
+C execute if entity @e[tag=dh_boss13]
+C scoreboard players get @p dh_z
+S sky
+C execute as @p run damage @e[tag=dh_boss13,limit=1] 9000 minecraft:player_attack by @s
+W 2000
+C scoreboard players get @p dh_main
+S end
+L coins
+C clear @p minecraft:gold_nugget{dhcoin:1b} 0
+C clear @p minecraft:amethyst_shard{dhcrystal:1b} 0
+L safe zone
+C tp @p -8106 86 -1690
+W 3000
+C execute as @p at @s run summon minecraft:zombie ~3 ~ ~
+C execute as @p at @s run summon minecraft:zombie ~3 ~ ~2 {CustomName:'"pet"',NoAI:1b}
+W 5000
+C execute if entity @e[type=zombie,distance=..9999]
+C execute if entity @e[tag=dh_npc_z1]
+S town
+C tp @p 100 200 100
+W 2500
+C execute if entity @p[tag=dh_in]

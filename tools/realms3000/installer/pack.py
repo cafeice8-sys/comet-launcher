@@ -1,6 +1,6 @@
 import struct,zlib,glob,os,zipfile
 from multiprocessing import Pool
-S='/home/claude/wg3/out/region/'
+S='/home/claude/wg4/out/region/'
 def one(f):
     d=open(S+f,'rb').read();L=[];raw=[]
     for i in range(1024):
@@ -8,7 +8,7 @@ def one(f):
         if o>>8:
             p=(o>>8)*4096;n=struct.unpack('>I',d[p:p+4])[0];r=zlib.decompress(d[p+5:p+4+n]);raw.append(r);L.append(len(r))
         else:L.append(0)
-    z=struct.pack('>1024I',*L)+zlib.compress(b''.join(raw),9);open('/tmp/r3/parts/'+f.replace('.mca','.bin'),'wb').write(z);return f,len(z)
+    z=struct.pack('>1024I',*L)+zlib.compress(b''.join(raw),9);open('/tmp/r4/parts/'+f.replace('.mca','.bin'),'wb').write(z);return f,len(z)
 def cur(s):
     r={}
     for f in glob.glob(s+'/*.mca'):

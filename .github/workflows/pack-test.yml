@@ -25,7 +25,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p world-out/region && cp realms/level.dat world-out/ && cp realms/states.txt .
-          java -Xmx2G -cp realms/daohang-realms-3000-2.0.1.jar th.daohang.realms.Realms world-out realms/daohang-realms-3000-2.0.1.jar && ls world-out/region | wc -l
+          java -Xmx2G -cp realms/daohang-realms-3000-3.0.0.jar th.daohang.realms.Realms world-out realms/daohang-realms-3000-3.0.0.jar && ls world-out/region | wc -l
       - run: node scripts/world-test.js
         env: { GALLIUM_DRIVER: llvmpipe }
       - if: always()

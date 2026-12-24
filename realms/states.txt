@@ -1,3 +1,382 @@
+bf_blockpack:amethyst_bricks
+bf_blockpack:andesite_small_bricks
+bf_blockpack:andesite_tiles
+bf_blockpack:apple_crate
+bf_blockpack:blackstone_large_layered_bricks
+bf_blockpack:blackstone_small_bricks
+bf_blockpack:blackstone_small_layered_bricks
+bf_blockpack:blackstone_tiles
+bf_blockpack:blue_concrete_shingles
+bf_blockpack:blue_ice_chiseled
+bf_blockpack:carrot_crate
+bf_blockpack:cherry_flower_pot_box facing=east flower_group=vanilla flower_variant=0
+bf_blockpack:cherry_flower_pot_box facing=east flower_group=vanilla flower_variant=1
+bf_blockpack:cherry_flower_pot_box facing=east flower_group=vanilla flower_variant=2
+bf_blockpack:cherry_flower_pot_box facing=east flower_group=vanilla flower_variant=4
+bf_blockpack:cherry_flower_pot_box facing=north flower_group=vanilla flower_variant=0
+bf_blockpack:cherry_flower_pot_box facing=north flower_group=vanilla flower_variant=1
+bf_blockpack:cherry_flower_pot_box facing=north flower_group=vanilla flower_variant=2
+bf_blockpack:cherry_flower_pot_box facing=north flower_group=vanilla flower_variant=4
+bf_blockpack:cherry_flower_pot_box facing=north flower_group=vanilla flower_variant=6
+bf_blockpack:cherry_flower_pot_box facing=north flower_group=vanilla flower_variant=7
+bf_blockpack:cherry_flower_pot_box facing=south flower_group=vanilla flower_variant=0
+bf_blockpack:cherry_flower_pot_box facing=south flower_group=vanilla flower_variant=2
+bf_blockpack:cherry_flower_pot_box facing=south flower_group=vanilla flower_variant=3
+bf_blockpack:cherry_flower_pot_box facing=south flower_group=vanilla flower_variant=4
+bf_blockpack:cherry_flower_pot_box facing=south flower_group=vanilla flower_variant=6
+bf_blockpack:dark_prismarine_tiles
+bf_blockpack:deepslate_large_layered_bricks
+bf_blockpack:deepslate_small_bricks
+bf_blockpack:deepslate_small_layered_bricks
+bf_blockpack:diorite_tiles
+bf_blockpack:heated_blackstone_small_bricks
+bf_blockpack:heated_nether_brick_tiles
+bf_blockpack:japanese_wall
+bf_blockpack:japanese_wall_cross
+bf_blockpack:japanese_wall_plus
+bf_blockpack:lapis_lazuli_bricks
+bf_blockpack:normal_copper_compressed
+bf_blockpack:oak_flower_pot_box facing=east flower_group=vanilla flower_variant=0
+bf_blockpack:oak_flower_pot_box facing=east flower_group=vanilla flower_variant=1
+bf_blockpack:oak_flower_pot_box facing=east flower_group=vanilla flower_variant=2
+bf_blockpack:oak_flower_pot_box facing=east flower_group=vanilla flower_variant=3
+bf_blockpack:oak_flower_pot_box facing=east flower_group=vanilla flower_variant=4
+bf_blockpack:oak_flower_pot_box facing=east flower_group=vanilla flower_variant=5
+bf_blockpack:oak_flower_pot_box facing=east flower_group=vanilla flower_variant=6
+bf_blockpack:oak_flower_pot_box facing=east flower_group=vanilla flower_variant=7
+bf_blockpack:oak_flower_pot_box facing=north flower_group=vanilla flower_variant=0
+bf_blockpack:oak_flower_pot_box facing=north flower_group=vanilla flower_variant=2
+bf_blockpack:oak_flower_pot_box facing=north flower_group=vanilla flower_variant=3
+bf_blockpack:oak_flower_pot_box facing=north flower_group=vanilla flower_variant=4
+bf_blockpack:oak_flower_pot_box facing=north flower_group=vanilla flower_variant=5
+bf_blockpack:oak_flower_pot_box facing=north flower_group=vanilla flower_variant=7
+bf_blockpack:oak_flower_pot_box facing=south flower_group=vanilla flower_variant=0
+bf_blockpack:oak_flower_pot_box facing=south flower_group=vanilla flower_variant=1
+bf_blockpack:oak_flower_pot_box facing=south flower_group=vanilla flower_variant=2
+bf_blockpack:oak_flower_pot_box facing=south flower_group=vanilla flower_variant=4
+bf_blockpack:oak_flower_pot_box facing=south flower_group=vanilla flower_variant=5
+bf_blockpack:oak_flower_pot_box facing=south flower_group=vanilla flower_variant=6
+bf_blockpack:oak_flower_pot_box facing=west flower_group=vanilla flower_variant=0
+bf_blockpack:oak_flower_pot_box facing=west flower_group=vanilla flower_variant=1
+bf_blockpack:oak_flower_pot_box facing=west flower_group=vanilla flower_variant=2
+bf_blockpack:oak_flower_pot_box facing=west flower_group=vanilla flower_variant=3
+bf_blockpack:oak_flower_pot_box facing=west flower_group=vanilla flower_variant=4
+bf_blockpack:oak_flower_pot_box facing=west flower_group=vanilla flower_variant=5
+bf_blockpack:oak_flower_pot_box facing=west flower_group=vanilla flower_variant=6
+bf_blockpack:oak_flower_pot_box facing=west flower_group=vanilla flower_variant=7
+bf_blockpack:packed_ice_bricks
+bf_blockpack:prismarine_sandstone_tiles
+bf_blockpack:prismarine_small_bricks
+bf_blockpack:purple_concrete_shingles
+bf_blockpack:purpur_small_bricks
+bf_blockpack:quartz_column
+bf_blockpack:quartz_column axis=y
+bf_blockpack:quartz_large_bricks
+bf_blockpack:quartz_small_bricks
+bf_blockpack:red_nether_brick_tiles
+bf_blockpack:sandstone_layered_bricks
+bf_blockpack:snow_bricks
+bf_blockpack:spruce_flower_pot_box facing=east flower_group=vanilla flower_variant=0
+bf_blockpack:spruce_flower_pot_box facing=east flower_group=vanilla flower_variant=1
+bf_blockpack:spruce_flower_pot_box facing=east flower_group=vanilla flower_variant=2
+bf_blockpack:spruce_flower_pot_box facing=east flower_group=vanilla flower_variant=3
+bf_blockpack:spruce_flower_pot_box facing=east flower_group=vanilla flower_variant=4
+bf_blockpack:spruce_flower_pot_box facing=east flower_group=vanilla flower_variant=5
+bf_blockpack:spruce_flower_pot_box facing=east flower_group=vanilla flower_variant=6
+bf_blockpack:spruce_flower_pot_box facing=east flower_group=vanilla flower_variant=7
+bf_blockpack:spruce_flower_pot_box facing=north flower_group=vanilla flower_variant=0
+bf_blockpack:spruce_flower_pot_box facing=north flower_group=vanilla flower_variant=1
+bf_blockpack:spruce_flower_pot_box facing=north flower_group=vanilla flower_variant=2
+bf_blockpack:spruce_flower_pot_box facing=north flower_group=vanilla flower_variant=3
+bf_blockpack:spruce_flower_pot_box facing=north flower_group=vanilla flower_variant=4
+bf_blockpack:spruce_flower_pot_box facing=north flower_group=vanilla flower_variant=5
+bf_blockpack:spruce_flower_pot_box facing=north flower_group=vanilla flower_variant=6
+bf_blockpack:spruce_flower_pot_box facing=north flower_group=vanilla flower_variant=7
+bf_blockpack:spruce_flower_pot_box facing=south flower_group=vanilla flower_variant=0
+bf_blockpack:spruce_flower_pot_box facing=south flower_group=vanilla flower_variant=1
+bf_blockpack:spruce_flower_pot_box facing=south flower_group=vanilla flower_variant=2
+bf_blockpack:spruce_flower_pot_box facing=south flower_group=vanilla flower_variant=3
+bf_blockpack:spruce_flower_pot_box facing=south flower_group=vanilla flower_variant=4
+bf_blockpack:spruce_flower_pot_box facing=south flower_group=vanilla flower_variant=5
+bf_blockpack:spruce_flower_pot_box facing=south flower_group=vanilla flower_variant=6
+bf_blockpack:spruce_flower_pot_box facing=south flower_group=vanilla flower_variant=7
+bf_blockpack:spruce_flower_pot_box facing=west flower_group=vanilla flower_variant=0
+bf_blockpack:spruce_flower_pot_box facing=west flower_group=vanilla flower_variant=1
+bf_blockpack:spruce_flower_pot_box facing=west flower_group=vanilla flower_variant=2
+bf_blockpack:spruce_flower_pot_box facing=west flower_group=vanilla flower_variant=3
+bf_blockpack:spruce_flower_pot_box facing=west flower_group=vanilla flower_variant=4
+bf_blockpack:spruce_flower_pot_box facing=west flower_group=vanilla flower_variant=5
+bf_blockpack:spruce_flower_pot_box facing=west flower_group=vanilla flower_variant=6
+bf_blockpack:spruce_flower_pot_box facing=west flower_group=vanilla flower_variant=7
+biomesoplenty:flowering_oak_leaves persistent=true
+biomesoplenty:glowflower
+biomesoplenty:jacaranda_leaves persistent=true
+biomesoplenty:lavender
+biomesoplenty:magic_leaves persistent=true
+biomesoplenty:maple_leaves persistent=true
+biomesoplenty:orange_autumn_leaves persistent=true
+biomesoplenty:orange_cosmos
+biomesoplenty:palm_leaves persistent=true
+biomesoplenty:palm_log axis=y
+biomesoplenty:pink_daffodil
+biomesoplenty:pink_hibiscus
+biomesoplenty:rainbow_birch_leaves persistent=true
+biomesoplenty:rose
+biomesoplenty:snowblossom_leaves persistent=true
+biomesoplenty:umbran_leaves persistent=true
+biomesoplenty:violet
+biomesoplenty:wildflower
+biomesoplenty:yellow_autumn_leaves persistent=true
+candlelight:cherry_chair facing=east half=lower
+candlelight:cherry_chair facing=east half=upper
+candlelight:cherry_chair facing=north half=lower
+candlelight:cherry_chair facing=north half=upper
+candlelight:cherry_chair facing=south half=lower
+candlelight:cherry_chair facing=south half=upper
+candlelight:cherry_chair facing=west half=lower
+candlelight:cherry_chair facing=west half=upper
+candlelight:cherry_table facing=east type=none
+candlelight:cherry_table facing=north type=none
+candlelight:cherry_table facing=south type=none
+candlelight:cherry_table facing=west type=none
+candlelight:dark_oak_chair facing=east half=lower
+candlelight:dark_oak_chair facing=east half=upper
+candlelight:dark_oak_chair facing=north half=lower
+candlelight:dark_oak_chair facing=north half=upper
+candlelight:dark_oak_chair facing=south half=lower
+candlelight:dark_oak_chair facing=south half=upper
+candlelight:dark_oak_chair facing=west half=lower
+candlelight:dark_oak_chair facing=west half=upper
+candlelight:dark_oak_table facing=east type=none
+candlelight:dark_oak_table facing=north type=none
+candlelight:dark_oak_table facing=south type=none
+candlelight:dark_oak_table facing=west type=none
+candlelight:jungle_chair facing=east half=lower
+candlelight:jungle_chair facing=east half=upper
+candlelight:jungle_chair facing=north half=lower
+candlelight:jungle_chair facing=north half=upper
+candlelight:jungle_chair facing=south half=lower
+candlelight:jungle_chair facing=south half=upper
+candlelight:jungle_chair facing=west half=lower
+candlelight:jungle_chair facing=west half=upper
+candlelight:jungle_table facing=east type=none
+candlelight:jungle_table facing=north type=none
+candlelight:jungle_table facing=south type=none
+candlelight:jungle_table facing=west type=none
+candlelight:oak_chair facing=east half=lower
+candlelight:oak_chair facing=east half=upper
+candlelight:oak_chair facing=north half=lower
+candlelight:oak_chair facing=north half=upper
+candlelight:oak_chair facing=south half=lower
+candlelight:oak_chair facing=south half=upper
+candlelight:oak_chair facing=west half=lower
+candlelight:oak_chair facing=west half=upper
+candlelight:oak_table facing=east type=none
+candlelight:oak_table facing=north type=none
+candlelight:oak_table facing=south type=none
+candlelight:oak_table facing=west type=none
+candlelight:spruce_chair facing=east half=lower
+candlelight:spruce_chair facing=east half=upper
+candlelight:spruce_chair facing=north half=lower
+candlelight:spruce_chair facing=north half=upper
+candlelight:spruce_chair facing=south half=lower
+candlelight:spruce_chair facing=south half=upper
+candlelight:spruce_chair facing=west half=lower
+candlelight:spruce_chair facing=west half=upper
+candlelight:spruce_table facing=east type=none
+candlelight:spruce_table facing=north type=none
+candlelight:spruce_table facing=south type=none
+candlelight:spruce_table facing=west type=none
+dawnoftimebuilder:big_flower_pot
+dawnoftimebuilder:blue_painted_stone
+dawnoftimebuilder:blue_painted_stone_slab type=bottom
+dawnoftimebuilder:blue_painted_stone_stairs facing=east half=bottom
+dawnoftimebuilder:blue_painted_stone_stairs facing=east half=top
+dawnoftimebuilder:blue_painted_stone_stairs facing=north half=bottom
+dawnoftimebuilder:blue_painted_stone_stairs facing=north half=top
+dawnoftimebuilder:blue_painted_stone_stairs facing=south half=bottom
+dawnoftimebuilder:blue_painted_stone_stairs facing=south half=top
+dawnoftimebuilder:blue_painted_stone_stairs facing=west half=bottom
+dawnoftimebuilder:blue_painted_stone_stairs facing=west half=top
+dawnoftimebuilder:charred_spruce_boards
+dawnoftimebuilder:charred_spruce_log_stripped axis=x
+dawnoftimebuilder:charred_spruce_log_stripped axis=y
+dawnoftimebuilder:charred_spruce_log_stripped axis=z
+dawnoftimebuilder:charred_spruce_planks
+dawnoftimebuilder:charred_spruce_timber_frame
+dawnoftimebuilder:copper_roof_tiles
+dawnoftimebuilder:copper_roof_tiles_slab type=bottom
+dawnoftimebuilder:copper_roof_tiles_stairs facing=east half=bottom
+dawnoftimebuilder:copper_roof_tiles_stairs facing=east half=top
+dawnoftimebuilder:copper_roof_tiles_stairs facing=north half=bottom
+dawnoftimebuilder:copper_roof_tiles_stairs facing=north half=top
+dawnoftimebuilder:copper_roof_tiles_stairs facing=south half=bottom
+dawnoftimebuilder:copper_roof_tiles_stairs facing=south half=top
+dawnoftimebuilder:copper_roof_tiles_stairs facing=west half=bottom
+dawnoftimebuilder:copper_roof_tiles_stairs facing=west half=top
+dawnoftimebuilder:flat_roof_tiles
+dawnoftimebuilder:flat_roof_tiles_slab type=bottom
+dawnoftimebuilder:flat_roof_tiles_stairs facing=east half=bottom
+dawnoftimebuilder:flat_roof_tiles_stairs facing=east half=top
+dawnoftimebuilder:flat_roof_tiles_stairs facing=north half=bottom
+dawnoftimebuilder:flat_roof_tiles_stairs facing=north half=top
+dawnoftimebuilder:flat_roof_tiles_stairs facing=south half=bottom
+dawnoftimebuilder:flat_roof_tiles_stairs facing=south half=top
+dawnoftimebuilder:flat_roof_tiles_stairs facing=west half=bottom
+dawnoftimebuilder:flat_roof_tiles_stairs facing=west half=top
+dawnoftimebuilder:gold_plated_smooth_block
+dawnoftimebuilder:gray_roof_tiles
+dawnoftimebuilder:gray_roof_tiles_slab type=bottom
+dawnoftimebuilder:gray_roof_tiles_stairs facing=east half=bottom
+dawnoftimebuilder:gray_roof_tiles_stairs facing=east half=top
+dawnoftimebuilder:gray_roof_tiles_stairs facing=north half=bottom
+dawnoftimebuilder:gray_roof_tiles_stairs facing=north half=top
+dawnoftimebuilder:gray_roof_tiles_stairs facing=south half=bottom
+dawnoftimebuilder:gray_roof_tiles_stairs facing=south half=top
+dawnoftimebuilder:gray_roof_tiles_stairs facing=west half=bottom
+dawnoftimebuilder:gray_roof_tiles_stairs facing=west half=top
+dawnoftimebuilder:green_roof_tiles
+dawnoftimebuilder:green_roof_tiles_slab type=bottom
+dawnoftimebuilder:green_roof_tiles_stairs facing=east half=bottom
+dawnoftimebuilder:green_roof_tiles_stairs facing=east half=top
+dawnoftimebuilder:green_roof_tiles_stairs facing=north half=bottom
+dawnoftimebuilder:green_roof_tiles_stairs facing=north half=top
+dawnoftimebuilder:green_roof_tiles_stairs facing=south half=bottom
+dawnoftimebuilder:green_roof_tiles_stairs facing=south half=top
+dawnoftimebuilder:green_roof_tiles_stairs facing=west half=bottom
+dawnoftimebuilder:green_roof_tiles_stairs facing=west half=top
+dawnoftimebuilder:limestone_bricks
+dawnoftimebuilder:marble
+dawnoftimebuilder:marble_big_flower_pot
+dawnoftimebuilder:moraq_mosaic_border
+dawnoftimebuilder:moraq_mosaic_geometric
+dawnoftimebuilder:ochre_roof_tiles
+dawnoftimebuilder:ochre_roof_tiles_slab type=bottom
+dawnoftimebuilder:ochre_roof_tiles_stairs facing=east half=bottom
+dawnoftimebuilder:ochre_roof_tiles_stairs facing=east half=top
+dawnoftimebuilder:ochre_roof_tiles_stairs facing=north half=bottom
+dawnoftimebuilder:ochre_roof_tiles_stairs facing=north half=top
+dawnoftimebuilder:ochre_roof_tiles_stairs facing=south half=bottom
+dawnoftimebuilder:ochre_roof_tiles_stairs facing=south half=top
+dawnoftimebuilder:ochre_roof_tiles_stairs facing=west half=bottom
+dawnoftimebuilder:ochre_roof_tiles_stairs facing=west half=top
+dawnoftimebuilder:plastered_stone
+dawnoftimebuilder:puuc_cobbled_limestone
+dawnoftimebuilder:puuc_cobbled_limestone_stairs facing=east half=bottom
+dawnoftimebuilder:puuc_cobbled_limestone_stairs facing=north half=bottom
+dawnoftimebuilder:puuc_cobbled_limestone_stairs facing=south half=bottom
+dawnoftimebuilder:puuc_cobbled_limestone_stairs facing=west half=bottom
+dawnoftimebuilder:puuc_limestone
+dawnoftimebuilder:puuc_limestone_crossed
+dawnoftimebuilder:puuc_limestone_decorated
+dawnoftimebuilder:puuc_limestone_wave
+dawnoftimebuilder:rammed_dirt
+dawnoftimebuilder:red_painted_oak_log_stripped axis=y
+dawnoftimebuilder:red_painted_puuc_limestone
+dawnoftimebuilder:red_painted_stone
+dawnoftimebuilder:red_paper_lantern
+dawnoftimebuilder:roofing_slates
+dawnoftimebuilder:roofing_slates_slab type=bottom
+dawnoftimebuilder:roofing_slates_stairs facing=east half=bottom
+dawnoftimebuilder:roofing_slates_stairs facing=east half=top
+dawnoftimebuilder:roofing_slates_stairs facing=north half=bottom
+dawnoftimebuilder:roofing_slates_stairs facing=north half=top
+dawnoftimebuilder:roofing_slates_stairs facing=south half=bottom
+dawnoftimebuilder:roofing_slates_stairs facing=south half=top
+dawnoftimebuilder:roofing_slates_stairs facing=west half=bottom
+dawnoftimebuilder:roofing_slates_stairs facing=west half=top
+dawnoftimebuilder:sandstone_bricks
+dawnoftimebuilder:sandstone_bricks_turquoise_pattern
+dawnoftimebuilder:slate_bricks
+dawnoftimebuilder:smooth_black_terracotta
+dawnoftimebuilder:smooth_black_terracotta_slab type=bottom
+dawnoftimebuilder:smooth_black_terracotta_stairs facing=east half=bottom
+dawnoftimebuilder:smooth_black_terracotta_stairs facing=east half=top
+dawnoftimebuilder:smooth_black_terracotta_stairs facing=north half=bottom
+dawnoftimebuilder:smooth_black_terracotta_stairs facing=north half=top
+dawnoftimebuilder:smooth_black_terracotta_stairs facing=south half=bottom
+dawnoftimebuilder:smooth_black_terracotta_stairs facing=south half=top
+dawnoftimebuilder:smooth_black_terracotta_stairs facing=west half=bottom
+dawnoftimebuilder:smooth_black_terracotta_stairs facing=west half=top
+dawnoftimebuilder:spruce_boards
+dawnoftimebuilder:stone_bricks_masonry
+dawnoftimebuilder:thatch_bamboo
+dawnoftimebuilder:thatch_bamboo_slab type=bottom
+dawnoftimebuilder:thatch_bamboo_stairs facing=east half=bottom
+dawnoftimebuilder:thatch_bamboo_stairs facing=east half=top
+dawnoftimebuilder:thatch_bamboo_stairs facing=north half=bottom
+dawnoftimebuilder:thatch_bamboo_stairs facing=north half=top
+dawnoftimebuilder:thatch_bamboo_stairs facing=south half=bottom
+dawnoftimebuilder:thatch_bamboo_stairs facing=south half=top
+dawnoftimebuilder:thatch_bamboo_stairs facing=west half=bottom
+dawnoftimebuilder:thatch_bamboo_stairs facing=west half=top
+dawnoftimebuilder:thatch_wheat
+dawnoftimebuilder:thatch_wheat_slab type=bottom
+dawnoftimebuilder:thatch_wheat_stairs facing=east half=bottom
+dawnoftimebuilder:thatch_wheat_stairs facing=east half=top
+dawnoftimebuilder:thatch_wheat_stairs facing=north half=bottom
+dawnoftimebuilder:thatch_wheat_stairs facing=north half=top
+dawnoftimebuilder:thatch_wheat_stairs facing=south half=bottom
+dawnoftimebuilder:thatch_wheat_stairs facing=south half=top
+dawnoftimebuilder:thatch_wheat_stairs facing=west half=bottom
+dawnoftimebuilder:thatch_wheat_stairs facing=west half=top
+dawnoftimebuilder:wattle_and_daub
+dawnoftimebuilder:waxed_oak_log_stripped axis=x
+dawnoftimebuilder:waxed_oak_log_stripped axis=y
+dawnoftimebuilder:waxed_oak_log_stripped axis=z
+dawnoftimebuilder:waxed_oak_planks
+dawnoftimebuilder:waxed_oak_timber_frame
+dawnoftimebuilder:waxed_oak_timber_frame_crossed
+dawnoftimebuilder:waxed_oak_timber_frame_squared
+dawnoftimebuilder:weathered_oak_log_stripped axis=x
+dawnoftimebuilder:weathered_oak_log_stripped axis=y
+dawnoftimebuilder:weathered_oak_log_stripped axis=z
+dawnoftimebuilder:weathered_oak_planks
+dawnoftimebuilder:weathered_oak_timber_frame
+dawnoftimebuilder:weathered_oak_timber_frame_crossed
+dawnoftimebuilder:weathered_oak_timber_frame_squared
+dawnoftimebuilder:white_painted_stone
+dawnoftimebuilder:white_wattle_and_daub
+furniture:acacia_bench facing=east rest=true type=none
+furniture:acacia_bench facing=north rest=true type=none
+furniture:acacia_bench facing=south rest=true type=none
+furniture:acacia_bench facing=west rest=true type=none
+furniture:birch_bench facing=east rest=true type=none
+furniture:birch_bench facing=north rest=true type=none
+furniture:birch_bench facing=south rest=true type=none
+furniture:birch_bench facing=west rest=true type=none
+furniture:cherry_bench facing=east rest=true type=none
+furniture:cherry_bench facing=north rest=true type=none
+furniture:cherry_bench facing=south rest=true type=none
+furniture:cherry_bench facing=west rest=true type=none
+furniture:dark_oak_bench facing=east rest=true type=none
+furniture:dark_oak_bench facing=north rest=true type=none
+furniture:dark_oak_bench facing=south rest=true type=none
+furniture:dark_oak_bench facing=west rest=true type=none
+furniture:jungle_bench facing=east rest=true type=none
+furniture:jungle_bench facing=north rest=true type=none
+furniture:jungle_bench facing=south rest=true type=none
+furniture:jungle_bench facing=west rest=true type=none
+furniture:oak_bench facing=east rest=true type=none
+furniture:oak_bench facing=north rest=true type=none
+furniture:oak_bench facing=south rest=true type=none
+furniture:oak_bench facing=west rest=true type=none
+furniture:plated_street_lantern bulbs=1 facing=east lit=true type=bottom
+furniture:plated_street_lantern bulbs=1 facing=east lit=true type=middle
+furniture:plated_street_lantern bulbs=1 facing=east lit=true type=top
+furniture:plated_street_lantern bulbs=1 facing=north lit=true type=bottom
+furniture:plated_street_lantern bulbs=1 facing=north lit=true type=middle
+furniture:plated_street_lantern bulbs=1 facing=north lit=true type=top
+furniture:spruce_bench facing=east rest=true type=none
+furniture:spruce_bench facing=north rest=true type=none
+furniture:spruce_bench facing=south rest=true type=none
+furniture:spruce_bench facing=west rest=true type=none
+furniture:street_lantern bulbs=1 facing=east lit=true type=bottom
+furniture:street_lantern bulbs=1 facing=east lit=true type=middle
+furniture:street_lantern bulbs=1 facing=east lit=true type=top
+furniture:street_lantern bulbs=1 facing=north lit=true type=bottom
+furniture:street_lantern bulbs=1 facing=north lit=true type=middle
+furniture:street_lantern bulbs=1 facing=north lit=true type=top
 minecraft:acacia_door facing=east half=lower
 minecraft:acacia_door facing=east half=upper
 minecraft:acacia_door facing=north half=lower
@@ -17,17 +396,6 @@ minecraft:anvil facing=north
 minecraft:azalea
 minecraft:azalea_leaves persistent=true
 minecraft:azure_bluet
-minecraft:bamboo_mosaic
-minecraft:bamboo_planks
-minecraft:bamboo_slab type=bottom
-minecraft:bamboo_stairs facing=east half=bottom
-minecraft:bamboo_stairs facing=east half=top
-minecraft:bamboo_stairs facing=north half=bottom
-minecraft:bamboo_stairs facing=north half=top
-minecraft:bamboo_stairs facing=south half=bottom
-minecraft:bamboo_stairs facing=south half=top
-minecraft:bamboo_stairs facing=west half=bottom
-minecraft:bamboo_stairs facing=west half=top
 minecraft:barrel facing=up
 minecraft:basalt axis=y
 minecraft:beacon
@@ -48,21 +416,10 @@ minecraft:black_concrete
 minecraft:blackstone
 minecraft:blast_furnace facing=north lit=true
 minecraft:blue_carpet
-minecraft:blue_concrete
 minecraft:blue_ice
 minecraft:blue_orchid
 minecraft:blue_wool
 minecraft:bookshelf
-minecraft:brick_slab type=bottom
-minecraft:brick_stairs facing=east half=bottom
-minecraft:brick_stairs facing=east half=top
-minecraft:brick_stairs facing=north half=bottom
-minecraft:brick_stairs facing=north half=top
-minecraft:brick_stairs facing=south half=bottom
-minecraft:brick_stairs facing=south half=top
-minecraft:brick_stairs facing=west half=bottom
-minecraft:brick_stairs facing=west half=top
-minecraft:bricks
 minecraft:brown_mushroom
 minecraft:brown_mushroom_block
 minecraft:brown_terracotta
@@ -122,8 +479,6 @@ minecraft:crimson_door facing=west half=upper
 minecraft:crimson_planks
 minecraft:crying_obsidian
 minecraft:cut_red_sandstone
-minecraft:cut_sandstone
-minecraft:cyan_carpet
 minecraft:cyan_stained_glass
 minecraft:cyan_stained_glass_pane
 minecraft:dandelion
@@ -145,33 +500,14 @@ minecraft:dark_oak_sign rotation=0
 minecraft:dark_oak_sign rotation=12
 minecraft:dark_oak_sign rotation=4
 minecraft:dark_oak_sign rotation=8
-minecraft:dark_oak_slab type=bottom
-minecraft:dark_oak_stairs facing=east half=bottom
-minecraft:dark_oak_stairs facing=east half=top
-minecraft:dark_oak_stairs facing=north half=bottom
-minecraft:dark_oak_stairs facing=north half=top
-minecraft:dark_oak_stairs facing=south half=bottom
-minecraft:dark_oak_stairs facing=south half=top
-minecraft:dark_oak_stairs facing=west half=bottom
-minecraft:dark_oak_stairs facing=west half=top
 minecraft:dark_oak_wood axis=y
-minecraft:dark_prismarine
 minecraft:dark_prismarine_slab type=bottom
-minecraft:dark_prismarine_stairs facing=east half=bottom
-minecraft:dark_prismarine_stairs facing=east half=top
-minecraft:dark_prismarine_stairs facing=north half=bottom
-minecraft:dark_prismarine_stairs facing=north half=top
-minecraft:dark_prismarine_stairs facing=south half=bottom
-minecraft:dark_prismarine_stairs facing=south half=top
-minecraft:dark_prismarine_stairs facing=west half=bottom
-minecraft:dark_prismarine_stairs facing=west half=top
 minecraft:dead_bush
 minecraft:deepslate axis=y
 minecraft:deepslate_brick_stairs facing=east half=bottom
 minecraft:deepslate_brick_stairs facing=north half=bottom
 minecraft:deepslate_brick_stairs facing=south half=bottom
 minecraft:deepslate_brick_stairs facing=west half=bottom
-minecraft:deepslate_bricks
 minecraft:deepslate_coal_ore
 minecraft:deepslate_copper_ore
 minecraft:deepslate_diamond_ore
@@ -180,15 +516,6 @@ minecraft:deepslate_gold_ore
 minecraft:deepslate_iron_ore
 minecraft:deepslate_lapis_ore
 minecraft:deepslate_redstone_ore
-minecraft:deepslate_tile_slab type=bottom
-minecraft:deepslate_tile_stairs facing=east half=bottom
-minecraft:deepslate_tile_stairs facing=east half=top
-minecraft:deepslate_tile_stairs facing=north half=bottom
-minecraft:deepslate_tile_stairs facing=north half=top
-minecraft:deepslate_tile_stairs facing=south half=bottom
-minecraft:deepslate_tile_stairs facing=south half=top
-minecraft:deepslate_tile_stairs facing=west half=bottom
-minecraft:deepslate_tile_stairs facing=west half=top
 minecraft:deepslate_tiles
 minecraft:diamond_block
 minecraft:diamond_ore
@@ -207,7 +534,6 @@ minecraft:furnace facing=east
 minecraft:furnace facing=north
 minecraft:furnace facing=south
 minecraft:furnace facing=west
-minecraft:gilded_blackstone
 minecraft:glass_pane
 minecraft:gold_block
 minecraft:gold_ore
@@ -215,7 +541,6 @@ minecraft:grass
 minecraft:grass_block
 minecraft:grass_block snowy=true
 minecraft:gravel
-minecraft:green_carpet
 minecraft:green_stained_glass
 minecraft:green_stained_glass_pane
 minecraft:green_wool
@@ -245,34 +570,21 @@ minecraft:ladder facing=west
 minecraft:lantern
 minecraft:lantern hanging=false
 minecraft:lantern hanging=true
-minecraft:lapis_block
 minecraft:lapis_ore
 minecraft:lava level=0
 minecraft:lava level=8
 minecraft:light_blue_carpet
 minecraft:light_blue_stained_glass
 minecraft:light_blue_stained_glass_pane
-minecraft:light_blue_terracotta
 minecraft:light_blue_wool
 minecraft:lightning_rod facing=up
 minecraft:lily_of_the_valley
 minecraft:lily_pad
-minecraft:lime_carpet
 minecraft:lime_stained_glass
 minecraft:lime_stained_glass_pane
 minecraft:magenta_stained_glass
 minecraft:magenta_stained_glass_pane
 minecraft:magma_block
-minecraft:mangrove_planks
-minecraft:mangrove_slab type=bottom
-minecraft:mangrove_stairs facing=east half=bottom
-minecraft:mangrove_stairs facing=east half=top
-minecraft:mangrove_stairs facing=north half=bottom
-minecraft:mangrove_stairs facing=north half=top
-minecraft:mangrove_stairs facing=south half=bottom
-minecraft:mangrove_stairs facing=south half=top
-minecraft:mangrove_stairs facing=west half=bottom
-minecraft:mangrove_stairs facing=west half=top
 minecraft:melon
 minecraft:moss_block
 minecraft:mossy_cobblestone
@@ -294,15 +606,9 @@ minecraft:oak_door facing=west half=lower
 minecraft:oak_door facing=west half=upper
 minecraft:oak_fence
 minecraft:oak_leaves persistent=true
-minecraft:oak_log axis=x
 minecraft:oak_log axis=y
-minecraft:oak_log axis=z
 minecraft:oak_planks
 minecraft:oak_slab type=bottom
-minecraft:oak_stairs facing=east half=bottom
-minecraft:oak_stairs facing=north half=bottom
-minecraft:oak_stairs facing=south half=bottom
-minecraft:oak_stairs facing=west half=bottom
 minecraft:oak_trapdoor facing=east half=top open=false
 minecraft:oak_trapdoor facing=north half=top open=false
 minecraft:oak_trapdoor facing=south half=top open=false
@@ -323,7 +629,6 @@ minecraft:pink_petals flower_amount=4
 minecraft:pink_stained_glass
 minecraft:pink_tulip
 minecraft:podzol
-minecraft:polished_andesite
 minecraft:polished_andesite_stairs facing=east half=bottom
 minecraft:polished_andesite_stairs facing=north half=bottom
 minecraft:polished_andesite_stairs facing=south half=bottom
@@ -336,36 +641,25 @@ minecraft:polished_blackstone_brick_stairs facing=east half=bottom
 minecraft:polished_blackstone_brick_stairs facing=north half=bottom
 minecraft:polished_blackstone_brick_stairs facing=south half=bottom
 minecraft:polished_blackstone_brick_stairs facing=west half=bottom
-minecraft:polished_blackstone_bricks
 minecraft:polished_blackstone_slab type=bottom
 minecraft:polished_blackstone_wall
-minecraft:polished_deepslate
-minecraft:polished_diorite
 minecraft:polished_diorite_stairs facing=east half=bottom
 minecraft:polished_diorite_stairs facing=north half=bottom
 minecraft:polished_diorite_stairs facing=south half=bottom
 minecraft:polished_diorite_stairs facing=west half=bottom
 minecraft:poppy
 minecraft:potatoes age=7
+minecraft:potted_azalea_bush
 minecraft:prismarine
-minecraft:prismarine_brick_slab type=bottom
 minecraft:prismarine_brick_stairs facing=east half=bottom
-minecraft:prismarine_brick_stairs facing=east half=top
 minecraft:prismarine_brick_stairs facing=north half=bottom
-minecraft:prismarine_brick_stairs facing=north half=top
 minecraft:prismarine_brick_stairs facing=south half=bottom
-minecraft:prismarine_brick_stairs facing=south half=top
 minecraft:prismarine_brick_stairs facing=west half=bottom
-minecraft:prismarine_brick_stairs facing=west half=top
-minecraft:prismarine_bricks
 minecraft:pumpkin
 minecraft:purple_carpet
-minecraft:purple_concrete
 minecraft:purple_stained_glass
 minecraft:purple_stained_glass_pane
-minecraft:purple_terracotta
 minecraft:purple_wool
-minecraft:purpur_block
 minecraft:purpur_pillar axis=y
 minecraft:purpur_slab type=bottom
 minecraft:purpur_stairs facing=east half=bottom
@@ -376,7 +670,6 @@ minecraft:purpur_stairs facing=south half=bottom
 minecraft:purpur_stairs facing=south half=top
 minecraft:purpur_stairs facing=west half=bottom
 minecraft:purpur_stairs facing=west half=top
-minecraft:quartz_bricks
 minecraft:quartz_pillar axis=x
 minecraft:quartz_pillar axis=y
 minecraft:quartz_pillar axis=z
@@ -391,20 +684,9 @@ minecraft:red_bed facing=south part=foot
 minecraft:red_bed facing=south part=head
 minecraft:red_bed facing=west part=foot
 minecraft:red_bed facing=west part=head
-minecraft:red_carpet
-minecraft:red_concrete
 minecraft:red_mushroom
 minecraft:red_mushroom_block
 minecraft:red_nether_brick_slab type=bottom
-minecraft:red_nether_brick_stairs facing=east half=bottom
-minecraft:red_nether_brick_stairs facing=east half=top
-minecraft:red_nether_brick_stairs facing=north half=bottom
-minecraft:red_nether_brick_stairs facing=north half=top
-minecraft:red_nether_brick_stairs facing=south half=bottom
-minecraft:red_nether_brick_stairs facing=south half=top
-minecraft:red_nether_brick_stairs facing=west half=bottom
-minecraft:red_nether_brick_stairs facing=west half=top
-minecraft:red_nether_bricks
 minecraft:red_sand
 minecraft:red_sandstone
 minecraft:red_stained_glass
@@ -422,16 +704,11 @@ minecraft:sea_lantern
 minecraft:seagrass
 minecraft:shroomlight
 minecraft:smooth_basalt
-minecraft:smooth_quartz
 minecraft:smooth_quartz_slab type=bottom
 minecraft:smooth_quartz_stairs facing=east half=bottom
 minecraft:smooth_quartz_stairs facing=north half=bottom
 minecraft:smooth_quartz_stairs facing=south half=bottom
 minecraft:smooth_quartz_stairs facing=west half=bottom
-minecraft:smooth_red_sandstone_slab type=bottom
-minecraft:smooth_red_sandstone_stairs facing=east half=bottom
-minecraft:smooth_red_sandstone_stairs facing=west half=bottom
-minecraft:smooth_sandstone
 minecraft:smooth_sandstone_slab type=bottom
 minecraft:smooth_sandstone_stairs facing=east half=bottom
 minecraft:smooth_sandstone_stairs facing=north half=bottom
@@ -455,9 +732,7 @@ minecraft:spruce_door facing=west half=lower
 minecraft:spruce_door facing=west half=upper
 minecraft:spruce_fence
 minecraft:spruce_leaves persistent=true
-minecraft:spruce_log axis=x
 minecraft:spruce_log axis=y
-minecraft:spruce_log axis=z
 minecraft:spruce_planks
 minecraft:spruce_slab type=bottom
 minecraft:spruce_trapdoor facing=east open=true
@@ -470,18 +745,11 @@ minecraft:stone_brick_stairs facing=north half=bottom
 minecraft:stone_brick_stairs facing=south half=bottom
 minecraft:stone_brick_stairs facing=west half=bottom
 minecraft:stone_brick_wall
-minecraft:stone_bricks
-minecraft:stripped_birch_log axis=x
-minecraft:stripped_birch_log axis=y
-minecraft:stripped_birch_log axis=z
-minecraft:stripped_cherry_log axis=y
 minecraft:stripped_dark_oak_log axis=y
-minecraft:stripped_oak_wood
 minecraft:stripped_oak_wood axis=y
 minecraft:stripped_spruce_log axis=x
 minecraft:stripped_spruce_log axis=y
 minecraft:stripped_spruce_log axis=z
-minecraft:stripped_warped_stem
 minecraft:terracotta
 minecraft:tuff
 minecraft:warped_door facing=east half=lower
@@ -495,31 +763,11 @@ minecraft:warped_door facing=west half=upper
 minecraft:warped_planks
 minecraft:water level=0
 minecraft:water level=8
-minecraft:waxed_cut_copper
-minecraft:waxed_cut_copper_slab type=bottom
-minecraft:waxed_cut_copper_stairs facing=east half=bottom
-minecraft:waxed_cut_copper_stairs facing=east half=top
-minecraft:waxed_cut_copper_stairs facing=north half=bottom
-minecraft:waxed_cut_copper_stairs facing=north half=top
-minecraft:waxed_cut_copper_stairs facing=south half=bottom
-minecraft:waxed_cut_copper_stairs facing=south half=top
-minecraft:waxed_cut_copper_stairs facing=west half=bottom
-minecraft:waxed_cut_copper_stairs facing=west half=top
 minecraft:waxed_oxidized_cut_copper
-minecraft:waxed_oxidized_cut_copper_slab type=bottom
-minecraft:waxed_oxidized_cut_copper_stairs facing=east half=bottom
-minecraft:waxed_oxidized_cut_copper_stairs facing=east half=top
-minecraft:waxed_oxidized_cut_copper_stairs facing=north half=bottom
-minecraft:waxed_oxidized_cut_copper_stairs facing=north half=top
-minecraft:waxed_oxidized_cut_copper_stairs facing=south half=bottom
-minecraft:waxed_oxidized_cut_copper_stairs facing=south half=top
-minecraft:waxed_oxidized_cut_copper_stairs facing=west half=bottom
-minecraft:waxed_oxidized_cut_copper_stairs facing=west half=top
 minecraft:waxed_weathered_cut_copper
 minecraft:wheat age=5
 minecraft:wheat age=7
 minecraft:white_carpet
-minecraft:white_concrete
 minecraft:white_stained_glass
 minecraft:white_stained_glass_pane
 minecraft:white_terracotta
@@ -531,3 +779,4 @@ minecraft:yellow_stained_glass
 minecraft:yellow_stained_glass_pane
 minecraft:yellow_terracotta
 minecraft:yellow_wool
+reddensstonelantern:small_stone_lantern_light

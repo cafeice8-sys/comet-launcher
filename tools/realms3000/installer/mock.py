@@ -25,10 +25,10 @@ def pl(x,y,z,dim='minecraft:overworld'):
 P={'plaza':(-8700,67,-1970),'oldfar':(-13000,90,2000),'far':(100,64,100),'neth':(-8743,60,-2098)}
 for a,v in P.items():open(f'{W}/playerdata/{a}.dat','wb').write(pl(*v,'minecraft:the_nether' if a=='neth' else 'minecraft:overworld'))
 b4={a:open(f'{W}/playerdata/{a}.dat','rb').read() for a in P}
-L="/mnt/user-data/uploads/Comet Launcher/minecraft/libraries";cp='/tmp/r3/cls:'+':'.join(glob.glob(L+'/**/slf4j*.jar',recursive=True))
+L="/mnt/user-data/uploads/Comet Launcher/minecraft/libraries";cp='/tmp/r4/cls:'+':'.join(glob.glob(L+'/**/slf4j*.jar',recursive=True))
 for run in range(2):
-    r=subprocess.run(['java','-Xmx1500m','-cp',cp,'th.daohang.realms.Realms',W,'/tmp/r3/daohang-realms-3000-2.0.1.jar'],capture_output=True,text=True);print(r.stdout[-700:],r.stderr[-1500:])
-S='/home/claude/wg3/out/region/'
+    r=subprocess.run(['java','-Xmx1500m','-cp',cp,'th.daohang.realms.Realms',W,'/tmp/r4/daohang-realms-3000-3.0.0.jar'],capture_output=True,text=True);print(r.stdout[-700:],r.stderr[-1500:])
+S='/home/claude/wg4/out/region/'
 print('new equal',all(rd(S+f)==rd(W+'/region/'+f) for f in os.listdir(S)),'region files',len(os.listdir(W+'/region')),'expect',36+len(edge),'ent',len(os.listdir(W+'/entities')))
 print('edge same',all(open(f'{W}/{q}/r.{x}.{z}.mca','rb').read()==v for (q,x,z),v in keep.items()))
 bk=B+'/world_backup_before_3000';print('backup',len(os.listdir(bk+'/region')),len(os.listdir(bk+'/entities')),os.listdir(bk+'/playerdata'),'staging gone',not os.path.exists(B+'/realms3000_staging'))
