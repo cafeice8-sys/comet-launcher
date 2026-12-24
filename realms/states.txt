@@ -573,6 +573,7 @@ minecraft:lantern hanging=true
 minecraft:lapis_ore
 minecraft:lava level=0
 minecraft:lava level=8
+minecraft:light level=15
 minecraft:light_blue_carpet
 minecraft:light_blue_stained_glass
 minecraft:light_blue_stained_glass_pane

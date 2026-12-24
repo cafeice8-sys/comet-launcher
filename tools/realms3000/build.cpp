@@ -181,6 +181,7 @@ void bosstower(int cx,int cz,int y,const CStyle&c,int zi){
   for(int z=R-8;z<=R+5;z++)for(int x=-3;x<=3;x++){for(int k=1;k<=(z<R-2?5:7);k++)if(k<=8-abs(x))S(cx+x,y+k,cz+z,0);S(cx+x,y,cz+z,B(c.floor));}
   for(int f=0;f<NF;f++){int yy=y+f*FH;for(int i=0;i<3;i++){float a=i*2*PI/3+f;int X=cx+(int)roundf(sinf(a)*7),ZZ=cz+(int)roundf(cosf(a)*7);if(f>0||i>0){spawner(X,yy+1,ZZ,i==0?c.mob:i==1?"zombie":"skeleton");S(X,yy+2,ZZ,BL("cobweb"));}}
     chest(cx+4,yy+1,cz,3,f<2?"minecraft:chests/simple_dungeon":f<5?"minecraft:chests/stronghold_crossing":"minecraft:chests/ancient_city");S(cx,yy+FH-1,cz,L(c.light,true));for(int i=0;i<4;i++)S(cx+DX[i]*5,yy+FH-1,cz+DZ[i]*5,L(c.light,true));S(cx-3,yy+1,cz-3,L(c.light,false));S(cx+3,yy+1,cz+3,L(c.light,false));}
+  for(int i=0;i<8;i++){float a=i*PI/4+.39f;int X=cx+(int)roundf(sinf(a)*11.5f),ZZ=cz+(int)roundf(cosf(a)*11.5f);for(int k=4;k<=12;k+=8)if(!G(X,y+H+k,ZZ))S(X,y+H+k,ZZ,BL("light[level=15]"));}S(cx,y+H+7,cz,BL("light[level=15]"));
   chest(cx-1,y+H+2,cz+2,2,"minecraft:chests/end_city_treasure");chest(cx+1,y+H+2,cz+2,2,"minecraft:chests/ancient_city");
   S(cx+5,y+1,cz+R+3,0);sign(cx+5,y+1,cz+R+4,0,string("หอบอส ")+Z[zi].th,string(Z[zi].en)+" Tower","7 ชั้น + ห้องบอส");
 }

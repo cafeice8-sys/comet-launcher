@@ -1,3 +1,4 @@
+C gamerule commandBlockOutput false
 C kill @e[type=minecraft:pig]
 C time set 4000
 C weather clear
@@ -213,6 +214,21 @@ W 2500
 C scoreboard players get #p1 dh_b
 S rage
 C execute as @p run damage @e[tag=dh_boss1,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss1,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss1,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss1,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss1,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss1,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss1,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss1,limit=1] 9000 minecraft:player_attack by @s
+W 600
 W 1500
 C scoreboard players get @p dh_c1
 C scoreboard players get #c1 dh_b
@@ -229,6 +245,21 @@ W 6000
 S boss2b
 C execute if entity @e[tag=dh_minion]
 C execute as @p run damage @e[tag=dh_boss2,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss2,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss2,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss2,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss2,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss2,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss2,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss2,limit=1] 9000 minecraft:player_attack by @s
+W 600
 W 1500
 C scoreboard players get @p dh_c2
 C scoreboard players get #c2 dh_b
@@ -240,6 +271,21 @@ C execute if entity @e[tag=dh_boss3]
 C bossbar get daohang:b3 value
 C data get entity @e[tag=dh_boss3,limit=1] Pos
 C execute as @p run damage @e[tag=dh_boss3,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss3,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss3,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss3,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss3,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss3,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss3,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss3,limit=1] 9000 minecraft:player_attack by @s
+W 600
 W 1500
 C scoreboard players get @p dh_c3
 C scoreboard players get #c3 dh_b
@@ -251,6 +297,21 @@ C execute if entity @e[tag=dh_boss4]
 C bossbar get daohang:b4 value
 C data get entity @e[tag=dh_boss4,limit=1] Pos
 C execute as @p run damage @e[tag=dh_boss4,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss4,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss4,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss4,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss4,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss4,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss4,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss4,limit=1] 9000 minecraft:player_attack by @s
+W 600
 W 1500
 C scoreboard players get @p dh_c4
 C scoreboard players get #c4 dh_b
@@ -262,6 +323,21 @@ C execute if entity @e[tag=dh_boss5]
 C bossbar get daohang:b5 value
 C data get entity @e[tag=dh_boss5,limit=1] Pos
 C execute as @p run damage @e[tag=dh_boss5,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss5,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss5,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss5,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss5,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss5,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss5,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss5,limit=1] 9000 minecraft:player_attack by @s
+W 600
 W 1500
 C scoreboard players get @p dh_c5
 C scoreboard players get #c5 dh_b
@@ -278,6 +354,21 @@ W 6000
 S boss6b
 C execute if entity @e[tag=dh_minion]
 C execute as @p run damage @e[tag=dh_boss6,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss6,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss6,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss6,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss6,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss6,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss6,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss6,limit=1] 9000 minecraft:player_attack by @s
+W 600
 W 1500
 C scoreboard players get @p dh_c6
 C scoreboard players get #c6 dh_b
@@ -289,6 +380,21 @@ C execute if entity @e[tag=dh_boss7]
 C bossbar get daohang:b7 value
 C data get entity @e[tag=dh_boss7,limit=1] Pos
 C execute as @p run damage @e[tag=dh_boss7,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss7,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss7,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss7,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss7,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss7,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss7,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss7,limit=1] 9000 minecraft:player_attack by @s
+W 600
 W 1500
 C scoreboard players get @p dh_c7
 C scoreboard players get #c7 dh_b
@@ -300,6 +406,21 @@ C execute if entity @e[tag=dh_boss8]
 C bossbar get daohang:b8 value
 C data get entity @e[tag=dh_boss8,limit=1] Pos
 C execute as @p run damage @e[tag=dh_boss8,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss8,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss8,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss8,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss8,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss8,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss8,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss8,limit=1] 9000 minecraft:player_attack by @s
+W 600
 W 1500
 C scoreboard players get @p dh_c8
 C scoreboard players get #c8 dh_b
@@ -311,6 +432,21 @@ C execute if entity @e[tag=dh_boss9]
 C bossbar get daohang:b9 value
 C data get entity @e[tag=dh_boss9,limit=1] Pos
 C execute as @p run damage @e[tag=dh_boss9,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss9,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss9,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss9,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss9,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss9,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss9,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss9,limit=1] 9000 minecraft:player_attack by @s
+W 600
 W 1500
 C scoreboard players get @p dh_c9
 C scoreboard players get #c9 dh_b
@@ -322,6 +458,21 @@ C execute if entity @e[tag=dh_boss10]
 C bossbar get daohang:b10 value
 C data get entity @e[tag=dh_boss10,limit=1] Pos
 C execute as @p run damage @e[tag=dh_boss10,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss10,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss10,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss10,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss10,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss10,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss10,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss10,limit=1] 9000 minecraft:player_attack by @s
+W 600
 W 1500
 C scoreboard players get @p dh_c10
 C scoreboard players get #c10 dh_b
@@ -333,6 +484,21 @@ C execute if entity @e[tag=dh_boss11]
 C bossbar get daohang:b11 value
 C data get entity @e[tag=dh_boss11,limit=1] Pos
 C execute as @p run damage @e[tag=dh_boss11,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss11,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss11,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss11,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss11,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss11,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss11,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss11,limit=1] 9000 minecraft:player_attack by @s
+W 600
 W 1500
 C scoreboard players get @p dh_c11
 C scoreboard players get #c11 dh_b
@@ -349,6 +515,21 @@ W 6000
 S boss12b
 C execute if entity @e[tag=dh_minion]
 C execute as @p run damage @e[tag=dh_boss12,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss12,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss12,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss12,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss12,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss12,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss12,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss12,limit=1] 9000 minecraft:player_attack by @s
+W 600
 W 1500
 C scoreboard players get @p dh_c12
 C scoreboard players get #c12 dh_b
@@ -364,6 +545,21 @@ C execute if entity @e[tag=dh_boss13]
 C scoreboard players get @p dh_z
 S sky
 C execute as @p run damage @e[tag=dh_boss13,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss13,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss13,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss13,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss13,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss13,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss13,limit=1] 9000 minecraft:player_attack by @s
+W 600
+C execute as @p run damage @e[tag=dh_boss13,limit=1] 9000 minecraft:player_attack by @s
+W 600
 W 2000
 C scoreboard players get @p dh_main
 S end

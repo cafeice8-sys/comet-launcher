@@ -65,7 +65,7 @@ for n in (4,5,2,12,40,16):fn('load',f'scoreboard players set #{n} dh_t {n}') if 
 fn('load','scoreboard players set #hundred dh_t 100','scoreboard players set #mul dh_t 1103515245','execute unless score #seed dh_t matches ..2147483647 run scoreboard players set #seed dh_t 271828','execute unless score #tk dh_t matches 0.. run scoreboard players set #tk dh_t 0','execute unless score #sec dh_t matches 0.. run scoreboard players set #sec dh_t 0')
 fn('tick','scoreboard players add #tk dh_t 1','execute if score #tk dh_t matches 20.. run function daohang:second','execute as @a[scores={dh_act=1..}] at @s run function daohang:act','execute as @e[type=minecraft:marker,tag=dh_aoe] at @s run function daohang:boss/aoe')
 fn('rand','# #r = 0..99','scoreboard players operation #seed dh_t *= #mul dh_t','scoreboard players add #seed dh_t 12345','scoreboard players operation #r dh_t = #seed dh_t','scoreboard players operation #r dh_t /= #div dh_t','scoreboard players operation #r dh_t %= #hundred dh_t')
-fn('load','scoreboard players set #div dh_t 65536')
+fn('load','scoreboard players set #div dh_t 65536','scoreboard objectives modify dh_act displayname "DAOHANG"')
 fn('second','scoreboard players set #tk dh_t 0','scoreboard players add #sec dh_t 1','execute if score #sec dh_t matches 60.. run scoreboard players set #sec dh_t 0',
  'tag @a remove dh_in',OW+f'run tag @a[{BOX}] add dh_in','execute as @e[type=minecraft:player,scores={dh_death=1..}] run function daohang:player/respawn',
  'execute as @a[tag=dh_in] at @s run function daohang:player/second',
@@ -156,7 +156,7 @@ fn('mob/verify','tag @s remove dh_new','execute if entity @a[distance=..8] run t
 for g in G:
     if g['safe']:fn('mob/verify',f"execute positioned {g['tx']} ~ {g['tz']} if entity @s[distance=..{g['safe']+4}] run tag @s add dh_bad")
 fn('mob/verify','execute if entity @s[tag=dh_bad] run function daohang:vanish')
-fn('vanish','data merge entity @s {DeathLootTable:"minecraft:empty"}','tp @s ~ -400 ~','kill @s')
+fn('vanish','data remove entity @s CustomName','data merge entity @s {DeathLootTable:"minecraft:empty"}','tp @s ~ -400 ~','kill @s')
 js('data/daohang/tags/entity_types/hostile.json',{'values':['minecraft:'+x for x in 'zombie zombie_villager husk drowned skeleton stray wither_skeleton spider cave_spider creeper witch enderman slime phantom vindicator pillager evoker vex ravager blaze'.split()]})
 fn('safe/clean','execute as @e[type=#daohang:hostile,tag=!dh_boss,distance=..48] at @s run function daohang:safe/one')
 fn('safe/one','tag @s remove dh_bad',f'execute positioned {CX} ~ {CZ} if entity @s[distance=..300] run tag @s add dh_bad')
