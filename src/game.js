@@ -545,7 +545,7 @@ async function installGame({ root, mc, loader = 'forge', loaderVersion = 'recomm
 }
 
 /** เปิดเกม คืน ChildProcess */
-async function startGame({ root, gameDir = null, mc = '1.20.1', versionId, javaPath, auth, ramGb = 4, window = {}, server = null, env = null, jvmArgs = [] }) {
+async function startGame({ root, gameDir = null, mc = '1.20.1', versionId, javaPath, auth, ramGb = 4, minGb = null, window = {}, server = null, world = null, env = null, jvmArgs = [] }) {
   const { core } = await loadXmcl();
   if (gameDir) fs.mkdirSync(gameDir, { recursive: true });
   const [major, minor = 0] = mc.split('.').map(Number);
@@ -559,13 +559,13 @@ async function startGame({ root, gameDir = null, mc = '1.20.1', versionId, javaP
     accessToken: auth.accessToken,
     userType: 'msa',
     properties: {},
-    minMemory: Math.round(ramGb * 1024), // Xms = Xmx: ไม่ต้องขยายหน่วยความจำระหว่างเล่น (ลดกระตุก)
+    minMemory: Math.round(Math.min(minGb || ramGb, ramGb) * 1024),
     maxMemory: Math.round(ramGb * 1024),
     extraJVMArgs: jvmArgs,
     resolution: window.fullscreen ? { fullscreen: true } : { width: window.width || 1280, height: window.height || 720 },
     launcherName: 'comet-launcher',
     launcherBrand: 'comet-launcher',
-    extraMCArgs: !server || !server.host ? [] : quickPlay ? ['--quickPlayMultiplayer', `${server.host}:${server.port || 25565}`] : ['--server', server.host, '--port', String(server.port || 25565)],
+    extraMCArgs: world ? ['--quickPlaySingleplayer', world] : !server || !server.host ? [] : quickPlay ? ['--quickPlayMultiplayer', `${server.host}:${server.port || 25565}`] : ['--server', server.host, '--port', String(server.port || 25565)],
     extraExecOption: env && Object.keys(env).length ? { detached: false, env: { ...process.env, ...env } } : { detached: false }
   });
 }
