@@ -20,8 +20,8 @@ const g = require('../src/game'), perf = require('../src/perf'), lite = require(
     const t0 = Date.now(); while (!dead && !/PROBE \d+ DONE/.test(out) && Date.now() - t0 < 12 * 60000) await new Promise(r => setTimeout(r, 500));
     p.kill('SIGKILL'); await new Promise(r => setTimeout(r, 3000));
     console.log('ROW', name, (out.match(/PROBE \d+ (RESULT|ERROR)[^\r\n]*/g) || []).join(' | '), Math.round((Date.now() - t0) / 1000) + 's');
-    const f = path.join(root, 'models.txt'); res[name] = new Map(fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l => { const [k, id, ...r] = l.split(' '); return [k + ' ' + id, r.join(' ')]; }) : []);
+    const f = path.join(root, 'models.txt'); res[name] = new Map(fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split(/\r?\n/).filter(Boolean).map(l => { const [k, id, ...r] = l.split(' '); return [k + ' ' + id, r.join(' ')]; }) : []);
   }
-  for (const other of ['dyn']) { const d = []; for (const [k, v] of res.base) if (res[other].get(k) !== v && !(v.includes('missingno') && res[other].get(k) === 'MISSING')) d.push(`${k}\n   A ${v}\n   B ${res[other].get(k)}`); console.log('ROW diff', other, d.length, 'of', res.base.size); const by = {}; for (const l of d) { const m = l.split(/[ :]/)[1]; by[m] = (by[m] || 0) + 1; } console.log('ROW mods', JSON.stringify(by)); console.log(d.slice(0, 60).map(x => 'DIFF ' + x.slice(0, 500)).join('\n')); }
+  for (const other of ['dyn']) { const d = []; for (const [k, v] of res.base) if (res[other].get(k) !== v && !(v.includes('missingno') && res[other].get(k) === 'MISSING')) d.push(`${k}\n   A ${v}\n   B ${res[other].get(k)}`); console.log('ROW diff', other, d.length, 'of', res.base.size); const by = {}; for (const l of d) { const m = l.split(/[ :]/)[1]; by[m] = (by[m] || 0) + 1; } console.log('ROW mods', JSON.stringify(by)); console.log(d.slice(0, 400).map(x => 'DIFF ' + x.slice(0, 500)).join('\n')); }
   process.exit(0);
 })().catch((e) => { console.log('::error::' + (e.stack || e)); process.exit(1); });
