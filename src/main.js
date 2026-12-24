@@ -93,6 +93,7 @@ async function prepareGraphics(javaPath) {
   log('graphics', g);
   lite.applyOnce(gameRoot(), log);
   lite.apply(gameRoot(), g.lite, log);
+  lite.lowMemory(gameRoot(), (await readSpec()).ramGb <= 8, log);
   if (g.dual) log('gpu preference', await lite.preferFastGpu(javaPath));
   return g;
 }
