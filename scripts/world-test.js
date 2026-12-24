@@ -17,7 +17,7 @@ const g = require('../src/game'), perf = require('../src/perf');
   fs.writeFileSync(path.join(root, 'options.txt'), ['onboardAccessibility:false', 'enableVsync:false', 'maxFps:60', 'renderDistance:16', 'simulationDistance:5'].join('\n') + '\n');
   const p = await g.startGame({ root, mc: man.minecraft, versionId, javaPath: java, auth: { accessToken: '0', uuid: '00000000000000000000000000000000', name: 'Tester' }, ramGb: 9, jvmArgs: perf.jvmArgs(), window: { width: 1280, height: 720 } });
   let out = ''; await new Promise((r) => { const t = setTimeout(() => { p.kill('SIGKILL'); r(); }, 32 * 60000); const add = (d) => { out += d; if (/PROBE DONE/.test(out)) p.kill('SIGKILL'); }; p.stdout.on('data', add); p.stderr.on('data', add); p.on('exit', () => { clearTimeout(t); r(); }); });
-  console.log('=== PROBE\n' + out.split('\n').filter(l => /PROBE /.test(l)).map(l => l.slice(0, 300)).join('\n'));
+  console.log('=== PROBE\n' + out.split('\n').filter(l => /PROBE /.test(l)).map(l => l.slice(0, 9000)).join('\n'));
   const err = out.split('\n').filter(l => /ERROR|Exception/.test(l) && /chunk|region|world|block entit|Invalid|datafix/i.test(l)); console.log('=== WORLD ERRORS ' + err.length + '\n' + err.slice(0, 25).map(l => l.slice(0, 260)).join('\n'));
   if (fs.existsSync(path.join(root, 'probe'))) fs.cpSync(path.join(root, 'probe'), 'probe-out', { recursive: true });
   const cr = path.join(root, 'crash-reports'); if (fs.existsSync(cr)) for (const f of fs.readdirSync(cr)) console.log('=== CRASH', fs.readFileSync(path.join(cr, f), 'utf8').slice(0, 5000));
