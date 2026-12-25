@@ -93,6 +93,46 @@
       "required": true
     },
     {
+      "name": "Simply Swords 1.70.2 (Forge)",
+      "curseforge": {
+        "projectID": 659887,
+        "fileID": 8746028
+      },
+      "required": true
+    },
+    {
+      "name": "Simply More 1.1.4 (Forge)",
+      "curseforge": {
+        "projectID": 1095252,
+        "fileID": 8736447
+      },
+      "required": true
+    },
+    {
+      "name": "Simply Tooltips 0.1.5 (ไลบรารี)",
+      "curseforge": {
+        "projectID": 1475755,
+        "fileID": 8715158
+      },
+      "required": true
+    },
+    {
+      "name": "Fzzy Config 0.7.6 (ไลบรารี)",
+      "curseforge": {
+        "projectID": 1005914,
+        "fileID": 7568893
+      },
+      "required": true
+    },
+    {
+      "name": "Kotlin for Forge 4.11.0 (ไลบรารี)",
+      "curseforge": {
+        "projectID": 351264,
+        "fileID": 5402061
+      },
+      "required": true
+    },
+    {
       "name": "Axiom 5.4.2 for MC1.20.1",
       "fileName": "Axiom-5.4.2-for-MC1.20.1.jar",
       "url": "https://github.com/cafeice8-sys/comet-launcher/releases/download/modpack-files/mx7t87zn-Axiom-5.4.2-for-MC1.20.1.jar",

@@ -1,0 +1,227 @@
+C gamemode spectator @a
+C tp @p -8704 76 -1896
+W 6000
+C fill -8734 71 -1936 -8674 72 -1876 minecraft:grass_block
+W 3000
+C setblock -8726 73 -1902 rojiuramod:shutter_case
+C setblock -8722 73 -1902 rojiuramod:wood_wall
+C setblock -8718 73 -1902 rojiuramod:syouji_tall_light_brown_block
+C setblock -8714 73 -1902 rojiuramod:wood_floor_light_brown
+C setblock -8710 73 -1902 rojiuramod:sitami_itabari_light_brown_slab
+C setblock -8706 73 -1902 rojiuramod:fluorescent_light
+C setblock -8702 73 -1902 rojiuramod:utility_pole_middle
+C setblock -8698 73 -1902 rojiuramod:emergency_light
+C setblock -8694 73 -1902 rojiuramod:wood_window_light_brown
+C setblock -8690 73 -1902 rojiuramod:utility_pole_part
+C setblock -8686 73 -1902 rojiuramod:metal_fence_yellow
+C setblock -8682 73 -1902 rojiuramod:mortar_light_blue_slab
+C setblock -8726 73 -1906 rojiuramod:ranma_light_brown
+C setblock -8722 73 -1906 rojiuramod:syoujiyukimi_light_brown_block
+C setblock -8718 73 -1906 rojiuramod:stucco_wood_light_brown
+C setblock -8714 73 -1906 rojiuramod:sliding_door_light_brown_block
+C setblock -8710 73 -1906 rojiuramod:shutter_gray
+C setblock -8706 73 -1906 rojiuramod:sign_board_wall_s
+C setblock -8702 73 -1906 rojiuramod:outdoor_spotlight
+C setblock -8698 73 -1906 rojiuramod:stuuco_wood_light_brown_slab
+C setblock -8694 73 -1906 rojiuramod:metal_fence_black
+C setblock -8690 73 -1906 rojiuramod:wood_pillar_light_brown
+C setblock -8686 73 -1906 rojiuramod:mortar_light_blue
+C setblock -8682 73 -1906 rojiuramod:building_mailbox
+C setblock -8726 73 -1910 rojiuramod:bench_red_block
+C setblock -8722 73 -1910 rojiuramod:roof_signboard_base
+C setblock -8718 73 -1910 rojiuramod:concrete_light_blue
+C setblock -8714 73 -1910 rojiuramod:item_trash_bags
+C setblock -8710 73 -1910 rojiuramod:standing_sign_board
+C setblock -8706 73 -1910 rojiuramod:rojiura_neon
+C setblock -8702 73 -1910 rojiuramod:wood_floor_light_brown_slab
+C setblock -8698 73 -1910 rojiuramod:invisible_light_block
+C setblock -8694 73 -1910 rojiuramod:beach_parasol_blue
+C setblock -8690 73 -1910 rojiuramod:mortar_green_slab
+C setblock -8686 73 -1910 rojiuramod:asphalt_crack
+C setblock -8682 73 -1910 rojiuramod:card_board_bed_block
+C setblock -8726 73 -1914 rojiuramod:asphalt_layer_crack_block
+C setblock -8722 73 -1914 rojiuramod:asphalt_hole
+C setblock -8718 73 -1914 rojiuramod:watering_pot
+C setblock -8714 73 -1914 rojiuramod:beer_block
+C setblock -8710 73 -1914 rojiuramod:metal_door_tall_window_yellow_block
+C setblock -8706 73 -1914 rojiuramod:totan_s_yellow
+C setblock -8702 73 -1914 rojiuramod:totan_l_yellow
+C setblock -8698 73 -1914 rojiuramod:husuma_tall_ink_block
+C setblock -8694 73 -1914 rojiuramod:mortar_orange_slab
+C setblock -8690 73 -1914 rojiuramod:concrete_purple
+C setblock -8686 73 -1914 rojiuramod:concrete_magenta
+C setblock -8682 73 -1914 rojiuramod:electricity_meter
+C setblock -8726 73 -1920 ultramarine:black_roof_ridge_lower
+C setblock -8722 73 -1920 ultramarine:large_greeting_pine_bonsai
+C setblock -8718 73 -1920 ultramarine:green_carved_wooden_bracket
+C setblock -8714 73 -1920 ultramarine:small_red_lantern
+C setblock -8710 73 -1920 ultramarine:black_roof_tiles
+C setblock -8706 73 -1920 ultramarine:yellow_roof_ridge_upper_slab
+C setblock -8702 73 -1920 ultramarine:small_greeting_pine_bonsai
+C setblock -8698 73 -1920 ultramarine:chair_with_yellow_cushion
+C setblock -8694 73 -1920 ultramarine:varnished_rosewood_bracket
+C setblock -8690 73 -1920 ultramarine:cyan_roof_tile_stairs
+C setblock -8686 73 -1920 ultramarine:oak_cabinet
+C setblock -8682 73 -1920 ultramarine:large_bonsai
+C setblock -8726 73 -1924 ultramarine:tall_blue_and_white_porcelain_bonsai
+C setblock -8722 73 -1924 ultramarine:blue_roof_tile_stairs
+C setblock -8718 73 -1924 ultramarine:golden_glazed_roof_charm_accessory
+C setblock -8714 73 -1924 ultramarine:blue_carved_wooden_bracket_stairs
+C setblock -8710 73 -1924 ultramarine:blue_roof_tile_edge
+C setblock -8706 73 -1924 ultramarine:dark_oak_bracket
+C setblock -8702 73 -1924 ultramarine:yellow_main_roof_ridge_panel
+C setblock -8698 73 -1924 ultramarine:black_roof_ridge_upper_slab
+C setblock -8694 73 -1924 ultramarine:golden_glazed_roof_charm
+C setblock -8690 73 -1924 ultramarine:porcelain_teapot
+C setblock -8686 73 -1924 ultramarine:high_table_with_white_top
+C setblock -8682 73 -1924 ultramarine:black_main_roof_ridge_plate
+C setblock -8726 73 -1928 ultramarine:crimson_bracket
+C setblock -8722 73 -1928 ultramarine:bamboo_curtain
+C setblock -8718 73 -1928 ultramarine:chisel_table
+C setblock -8714 73 -1928 ultramarine:green_porcelain_vase_bonsai
+C setblock -8710 73 -1928 ultramarine:yellow_roof_tile_edge
+C setblock -8706 73 -1928 ultramarine:red_curtain
+C setblock -8702 73 -1928 ultramarine:blue_carved_wooden_bracket
+C setblock -8698 73 -1928 ultramarine:black_roof_ridge_upper
+C setblock -8694 73 -1928 ultramarine:bamboo_mat_slab
+C setblock -8690 73 -1928 ultramarine:rosewood_door_panel
+C setblock -8686 73 -1928 ultramarine:blue_tiger_eye_rafter_end
+C setblock -8682 73 -1928 ultramarine:yuan_green_nianyuzhuang_fangxin
+C setblock -8726 73 -1932 ultramarine:large_green_ivy
+C setblock -8722 73 -1932 ultramarine:small_red_ivy
+C setblock -8718 73 -1932 ultramarine:layered_cyan_floor_tiles
+C setblock -8714 73 -1932 ultramarine:blue_green_red_zhaotou
+C setblock -8710 73 -1932 ultramarine:xumi_stone_monolith
+C setblock -8706 73 -1932 ultramarine:cyan_and_white_pillar_head
+C setblock -8702 73 -1932 ultramarine:weathered_red_stone_tile_wall
+C setblock -8698 73 -1932 ultramarine:green_tiger_eye_rafter
+C setblock -8694 73 -1932 ultramarine:cyan_floor_tile_stairs
+C setblock -8690 73 -1932 ultramarine:mixed_cyan_floor_tiles
+C setblock -8686 73 -1932 ultramarine:glazed_tile_grid_window
+C setblock -8682 73 -1932 ultramarine:light_cyan_floor_tile
+G 0
+W 6000
+C tp @p -8715 78 -1894 facing -8715 73 -1907
+W 9000
+S rojiura0
+C tp @p -8693 78 -1894 facing -8693 73 -1907
+W 9000
+S rojiura1
+C tp @p -8715 78 -1912 facing -8715 73 -1925
+W 9000
+S ultramarine0
+C tp @p -8693 78 -1912 facing -8693 73 -1925
+W 9000
+S ultramarine1
+H world
+C gamemode creative @a
+C tp @p -8704 73 -1892 0 0
+W 2000
+V 2
+W 1500
+C item replace entity @p weapon.mainhand with simplyswords:diamond_katana
+W 2500
+I katana
+S katana
+A 1
+W 250
+S katana_atk
+W 1200
+C item replace entity @p weapon.mainhand with simplyswords:diamond_claymore
+W 2500
+I diamond_claymore
+S diamond_claymore
+C item replace entity @p weapon.mainhand with simplyswords:diamond_spear
+W 2500
+I diamond_spear
+S diamond_spear
+C item replace entity @p weapon.mainhand with simplyswords:diamond_chakram
+W 2500
+I diamond_chakram
+S diamond_chakram
+C item replace entity @p weapon.mainhand with simplyswords:diamond_scythe
+W 2500
+I diamond_scythe
+S diamond_scythe
+C item replace entity @p weapon.mainhand with simplyswords:arcanethyst
+W 2500
+I arcanethyst
+S arcanethyst
+C item replace entity @p weapon.mainhand with simplyswords:brimstone_claymore
+W 2500
+I brimstone_claymore
+S brimstone_claymore
+U 1
+W 1600
+S brimstone_claymore_use
+U 0
+W 1500
+C item replace entity @p weapon.mainhand with simplyswords:awakened_lichblade
+W 2500
+I awakened_lichblade
+S awakened_lichblade
+C item replace entity @p weapon.mainhand with simplymore:diamond_great_katana
+W 2500
+I diamond_great_katana
+S diamond_great_katana
+C item replace entity @p weapon.mainhand with simplymore:diamond_deer_horns
+W 2500
+I diamond_deer_horns
+S diamond_deer_horns
+C item replace entity @p weapon.mainhand with simplymore:diamond_grandsword
+W 2500
+I diamond_grandsword
+S diamond_grandsword
+C give @p arrow 64
+C item replace entity @p weapon.mainhand with simplybows:bee_bow/bee_bow
+W 2500
+I bee_bow
+S bee_bow
+U 1
+W 1600
+S bee_bow_use
+U 0
+W 1500
+C item replace entity @p weapon.mainhand with simplybows:blossom_bow/blossom_bow
+W 2500
+I blossom_bow
+S blossom_bow
+U 1
+W 1600
+S blossom_bow_use
+U 0
+W 1500
+C item replace entity @p weapon.mainhand with simplybows:cosmic_bow/cosmic_bow
+W 2500
+I cosmic_bow
+S cosmic_bow
+U 1
+W 1600
+S cosmic_bow_use
+U 0
+W 1500
+C summon minecraft:husk -8704 73 -1889 {NoAI:1b}
+C item replace entity @p weapon.mainhand with simplyswords:diamond_katana
+C tp @p -8704 73 -1891 0 0
+V 1
+W 2000
+A 1
+W 200
+S hit
+W 1500
+V 0
+S first
+E 1
+W 1500
+M 520 560
+W 1500
+S inv
+C item replace entity @p hotbar.0 with simplyswords:arcanethyst
+M 490 562
+W 1500
+S inv2
+X 1
+W 1000
+F 10000
+H end
+W 500
