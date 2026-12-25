@@ -1,0 +1,10 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All rights reserved"
+[[mods]]
+modId="daohangrealms4000"
+version="4.0.0"
+displayName="Daohang Realms Installer"
+authors="DAOHANG STUDIO"
+displayTest="IGNORE_ALL_VERSION"
+description="One-time installer: replaces the 3000 map with the 4096x4096 DAOHANG Realms map."
