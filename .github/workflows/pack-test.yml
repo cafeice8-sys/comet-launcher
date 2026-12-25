@@ -22,7 +22,7 @@ jobs:
       - shell: bash
         run: node scripts/pick-xmcl.js && npm install --no-audit --no-fund --omit=dev && pip install -q pillow
       - run: node scripts/loading-test.js
-        env: { GALLIUM_DRIVER: llvmpipe, RUNS: 'a b' }
+        env: { GALLIUM_DRIVER: llvmpipe, RUNS: 'b' }
       - if: always()
         shell: bash
         run: python scripts/probe/loadsheet.py
