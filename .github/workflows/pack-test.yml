@@ -1,0 +1,28 @@
+name: Test mod pack
+on:
+  push:
+    branches: ['test/pack-**']
+permissions:
+  contents: read
+jobs:
+  game:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Software OpenGL (Mesa)
+        shell: bash
+        run: |
+          curl -sL https://github.com/pal1000/mesa-dist-win/releases/download/26.3.2/mesa3d-26.3.2-release-msvc.7z -o mesa.7z && 7z x -y mesa.7z -omesa > /dev/null
+          cp mesa/x64/{opengl32,libgallium_wgl}.dll "$JAVA_HOME/bin/"
+      - shell: bash
+        run: node scripts/pick-xmcl.js && npm install --no-audit --no-fund --omit=dev && pip install -q pillow
+      - run: node scripts/loading-test.js
+        env: { GALLIUM_DRIVER: llvmpipe, RUNS: 'a b' }
+      - if: always()
+        shell: bash
+        run: python scripts/probe/loadsheet.py
