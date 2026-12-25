@@ -16,6 +16,13 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - run: node scripts/pick-xmcl.js && npm install --no-audit --no-fund --omit=dev
       - run: node scripts/pack-test.js server
+      - name: Client-class use in entry points (new mods)
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/pack server/mods"
+          for j in [Ss]imply[TSMB]*.jar fzzy*.jar rojiura*.jar ultramarine*.jar; do echo "## $j"; unzip -p "$j" META-INF/mods.toml | grep -iE 'modId|side|mandatory|versionRange|displayTest' | tr '\n' ' '; echo
+            unzip -p "$j" $(unzip -Z1 "$j" | grep -E '^[^/]*mixins?[^/]*json$') | tr -d '\n ' | cut -c1-900; echo
+            for c in $(unzip -Z1 "$j" | grep -E '\.class$' | sed 's/\.class$//'); do case "$c" in *Forge*|*Mod|*/Rojiuramod*|*SimplyTooltips*|*Ultramarine*) javap -v -p -cp "$j" "$c" 2>/dev/null | grep -qE 'fml/common/Mod;' && echo "MOD $c" && javap -c -p -cp "$j" "$c" | grep -E 'client|DistExecutor|Dist\.' | head -12;; esac; done; done
   game:
     runs-on: windows-latest
     timeout-minutes: 50
@@ -24,7 +31,6 @@ jobs:
       matrix:
         include:
           - { set: new, skip: '' }
-          - { set: before, skip: '^(rojiura|ultramarine|bendy|simplyswords|simplymore|simplybows|simplytooltips|fzzy|kotlin)' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

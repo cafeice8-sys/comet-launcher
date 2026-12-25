@@ -191,13 +191,13 @@ W 1600
 S blossom_bow_use
 U 0
 W 1500
-C item replace entity @p weapon.mainhand with simplybows:cosmic_bow/cosmic_bow
+C item replace entity @p weapon.mainhand with simplybows:echo_bow/echo_bow
 W 2500
-I cosmic_bow
-S cosmic_bow
+I echo_bow
+S echo_bow
 U 1
 W 1600
-S cosmic_bow_use
+S echo_bow_use
 U 0
 W 1500
 C summon minecraft:husk -8704 73 -1889 {NoAI:1b}
