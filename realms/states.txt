@@ -626,7 +626,7 @@ minecraft:purple_carpet
 minecraft:purple_stained_glass
 minecraft:purple_wool
 minecraft:purpur_block
-minecraft:purpur_pillar[axis=y]
+minecraft:purpur_pillar axis=y
 minecraft:quartz_block
 minecraft:quartz_pillar axis=y
 minecraft:quartz_stairs facing=north half=bottom
