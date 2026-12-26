@@ -47,7 +47,7 @@ async function fullCheck(st) {
   const idx = JSON.parse(cp.execFileSync('python3', ['-I', 'scripts/rescue/check-pack.py', dir, readMan().minecraft], { encoding: 'utf8', maxBuffer: 1 << 28 }));
   const old = (st.pack && st.pack.mods) || [];
   st.pack = { version: readMan().version, commit: git('rev-parse', 'HEAD'), at: now(), bad: [...bad, ...idx.bad], warn: idx.warn, have: idx.have,
-    mods: mods.map(m => { const i = idx.mods[m.file] || old.find(o => o.name === m.name) || {}; return { name: m.name, file: m.file || i.file || '', src: m.src, size: m.size, required: m.required, disabled: m.disabled, ids: i.ids || [], needs: i.needs || [] }; }).sort((a, b) => a.name.localeCompare(b.name)) };
+    mods: mods.map(m => { const i = idx.mods[m.file] || old.find(o => o.name === m.name) || {}; return { name: m.name, file: m.file || i.file || '', src: m.src, size: m.size, required: m.required, disabled: m.disabled, ids: i.ids || [], only: i.only || i.ids || [], needs: i.needs || [] }; }).sort((a, b) => a.name.localeCompare(b.name)) };
   fs.rmSync(dir, { recursive: true, force: true });
 }
 // ---------- เซิร์ฟ (ไม่เขียนที่อยู่เซิร์ฟลง log หรือหน้าเว็บ) ----------
@@ -126,7 +126,7 @@ function toggle(arg, off, st) {
   const m = findMod(arg), index = (st.pack || {}).mods || [], done = [m];
   if (m.disabled === off) throw new Error(`${m.name} ${off ? 'ปิด' : 'เปิด'}อยู่แล้ว`);
   if (off) { // มอดที่ต้องใช้มอดนี้ ปิดพ่วงไปด้วย ไม่งั้นเกมเปิดไม่ขึ้น
-    for (let i = 0; i < done.length; i++) { const e = index.find(x => x.file === done[i].file || x.name === done[i].name); if (!e) continue; for (const d of index) if (!d.disabled && d.needs.some(n => e.ids.includes(n)) && !done.some(y => y.name === d.name)) { const y = packMods().find(p => p.name === d.name); if (y && !y.disabled) done.push(y); } }
+    for (let i = 0; i < done.length; i++) { const e = index.find(x => x.file === done[i].file || x.name === done[i].name); if (!e) continue; for (const d of index) if (!d.disabled && d.needs.some(n => (e.only || e.ids).includes(n)) && !done.some(y => y.name === d.name)) { const y = packMods().find(p => p.name === d.name); if (y && !y.disabled) done.push(y); } }
   }
   for (const x of done) setMod(x, off);
   const man = readMan(); man.version = bump(man.version); man.updated = now(); writeMan(man);

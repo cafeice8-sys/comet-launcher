@@ -52,7 +52,7 @@ def flat(r):
     for n in r['nested']:
         for k, v in flat(n).items(): d.setdefault(k, v)
     return d
-mods, bad, warn, have, owner = {}, [], [], {}, {}
+mods, bad, warn, have, owner, alt = {}, [], [], {}, {}, set()
 for f in sorted(os.listdir(D)):
     if not f.lower().endswith('.jar'): continue
     try:
@@ -64,7 +64,9 @@ for f in sorted(os.listdir(D)):
     for k in r['ids']:
         if k in owner: warn.append({'kind': 'duplicate', 'file': owner[k], 'other': f, 'text': f'มอด {k} มีสองไฟล์: {owner[k]} กับ {f} (เกมเลือกตัวใหม่กว่าเอง ปิดตัวเก่าได้)'})
         owner.setdefault(k, f)
-    for k, v in flat(r).items(): have.setdefault(k, v)
+    for k, v in flat(r).items():
+        if k not in have or cmp(v, have[k]) > 0: have[k] = v  # เกมเลือกตัวที่ใหม่สุด
+        if k not in r['ids']: alt.add(k)
 connector = 'connectormod' in have or 'connector' in have or any('onnector' in f for f in mods)
 for f, r in mods.items():
     if r['fabric'] and not connector: bad.append({'kind': 'fabric', 'file': f, 'text': f'{f} เป็นมอด Fabric ต้องใช้ไฟล์รุ่น Forge'})
@@ -78,4 +80,4 @@ for f, r in mods.items():
         elif i not in have:
             if side != 'SERVER': bad.append({'kind': 'missing', 'file': f, 'need': i, 'text': f'{f} ต้องใช้มอด {i} {rng} แต่ในแพ็กไม่มี'})
         elif have[i] and not inside(rng, have[i]): warn.append({'kind': 'version', 'file': f, 'need': i, 'text': f'{f} อยากได้ {i} {rng} แต่ในแพ็กเป็น {have[i]}'})
-print(json.dumps({'have': have, 'mods': {f: {'ids': list(r['ids']), 'needs': [d['modId'] for d in r['deps'] if d.get('mandatory') and d['modId'] not in CORE]} for f, r in mods.items()}, 'bad': bad, 'warn': warn}, ensure_ascii=False))
+print(json.dumps({'have': have, 'mods': {f: {'ids': list(r['ids']), 'only': [k for k in r['ids'] if k not in alt], 'needs': [d['modId'] for d in r['deps'] if d.get('mandatory') and d['modId'] not in CORE]} for f, r in mods.items()}, 'bad': bad, 'warn': warn}, ensure_ascii=False))

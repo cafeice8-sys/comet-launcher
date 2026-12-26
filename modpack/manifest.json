@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.143",
+  "version": "1.1.144",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -750,7 +750,8 @@
       "size": 3185275,
       "assetId": 917157119,
       "required": true,
-      "category": "มอดบังคับ"
+      "category": "มอดบังคับ",
+      "disabled": true
     },
     {
       "name": "chipped forge 1.20.1 3.0.7",
