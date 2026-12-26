@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.141",
+  "version": "1.1.142",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -98,7 +98,8 @@
         "projectID": 659887,
         "fileID": 8746028
       },
-      "required": true
+      "required": true,
+      "disabled": true
     },
     {
       "name": "Simply More 1.1.4 (Forge)",
@@ -106,7 +107,8 @@
         "projectID": 1095252,
         "fileID": 8736447
       },
-      "required": true
+      "required": true,
+      "disabled": true
     },
     {
       "name": "Simply Tooltips 0.1.5 (ไลบรารี)",
@@ -972,5 +974,6 @@
       "required": true,
       "category": "มอดบังคับ"
     }
-  ]
+  ],
+  "updated": "2026-12-26T03:39:17.536Z"
 }
