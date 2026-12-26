@@ -232,3 +232,9 @@ body[data-mode="admin"] #tab-admin { bottom: 72px; }
 .pf-act span { flex: 1; }
 .prof-dlg .pf-err { color: var(--rose); font-size: 12.5px; margin: 0 0 12px; }
 .h-cfg .h-news { margin-top: 10px; }
+
+/* หน้าต่างบอกสาเหตุตอนเกมล้ม */
+#why-dlg { width: min(520px, calc(100vw - 40px)); max-height: calc(100vh - 60px); overflow: auto; user-select: text; }
+#why-dlg h2 { font-size: 20px; } #why-dlg #why-who { margin: 0 0 6px; } #why-dlg #why-text { margin-bottom: 12px; }
+#why-dlg ul, #why-dlg ol { margin: 0 0 14px; padding-left: 20px; display: grid; gap: 5px; font-size: 13.5px; } #why-dlg ul { color: #b9c4d8; font-size: 12.5px; }
+#why-dlg ul.hidden, #why-dlg ol.hidden { display: none; }

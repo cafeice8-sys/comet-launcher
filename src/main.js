@@ -13,6 +13,7 @@ const vault = require('./vault');
 const discord = require('./discord');
 const obf = require('./obf');
 const { checkModJar } = require('./modcheck');
+const { diagnose } = require('../docs/diagnose');
 const skins = require('./skins');
 const perf = require('./perf');
 const lite = require('./lite');
@@ -22,6 +23,7 @@ const profiles = require('./profiles');
 // ---------- ค่าตั้งต้น ----------
 const REPO = 'cafeice8-sys/comet-launcher';
 const MANIFEST_URL = `https://raw.githubusercontent.com/${REPO}/main/modpack/manifest.json`;
+const RESCUE = 'https://cafeice8-sys.github.io/comet-launcher/';
 const BUNDLED_MANIFEST = path.join(__dirname, '..', 'modpack', 'manifest.json');
 const UA = `comet-launcher/${app.getVersion()} (github.com/${REPO})`;
 
@@ -551,11 +553,25 @@ function stage(text, percent) {
   send('launch:progress', { text, percent: Math.max(0, Math.min(100, Math.round(percent))) });
 }
 
+// อ่าน log ของเกมรอบล่าสุดแล้วบอกสาเหตุเป็นภาษาไทย (กฎชุดเดียวกับหน้าเว็บศูนย์ซ่อม)
+function whyCrashed(dir, since) {
+  try {
+    const tail = (f) => { const b = fs.readFileSync(f); return b.subarray(Math.max(0, b.length - 5e6)).toString('utf8'); };
+    let text = ''; const cr = path.join(dir, 'crash-reports'), fresh = (f) => { try { return fs.statSync(f).mtimeMs >= since; } catch { return false; } };
+    for (const f of [path.join(dir, 'logs', 'latest.log'), logFile()]) if (fresh(f)) { text += tail(f); break; }
+    if (fs.existsSync(cr)) { const n = fs.readdirSync(cr).map(f => path.join(cr, f)).filter(fresh).sort().pop(); if (n) text += `\n${tail(n)}`; }
+    const f = diagnose(text).findings[0];
+    if (f) log('diagnosis', f.id, f.title);
+    return f ? { title: f.title, why: f.why, who: f.who, steps: f.steps, list: (f.list || []).slice(0, 5) } : null;
+  } catch (e) { log('diagnose failed', String(e)); return null; }
+}
+
 async function runGame(opts, keyServer = null, javaMajor = 17) {
   const proc = await startGame(opts).catch((e) => { if (keyServer) keyServer.close(); throw e; });
   if (!proc) { if (keyServer) keyServer.close(); throw new Error('เปิดเกมไม่สำเร็จ ดูรายละเอียดในไฟล์ log'); }
 
   let started = false;
+  const t0 = Date.now() - 2000;
   const onData = (d) => {
     log('[game]', String(d).trimEnd());
     if (!started) {
@@ -586,7 +602,8 @@ async function runGame(opts, keyServer = null, javaMajor = 17) {
     if (keyServer) keyServer.close();
     log('game closed', code);
     gameRunning = false;
-    send('game:state', { running: false, code, crashed: code !== 0 && code !== null });
+    const crashed = code !== 0 && code !== null;
+    send('game:state', { running: false, code, crashed, why: crashed ? whyCrashed(opts.gameDir || opts.root, t0) : null });
     if (updaterCheck) setTimeout(updaterCheck, 1500); // เช็กอัปเดตทันทีหลังปิดเกม
     if (win && !win.isDestroyed()) { win.setSkipTaskbar(false); win.show(); if (win.isMinimized()) win.restore(); win.focus(); }
   });
@@ -875,6 +892,9 @@ ipcMain.handle('game:repair', async () => {
 ipcMain.handle('open:gameFolder', async () => { await fsp.mkdir(gameRoot(), { recursive: true }); return shell.openPath(gameRoot()); });
 ipcMain.handle('open:logs', async () => { if (!fs.existsSync(logFile())) log('no launches yet'); return shell.openPath(logFile()); });
 ipcMain.handle('open:external', (_e, url) => {
+  if (typeof url === 'string' && url.startsWith(RESCUE)) { // หน้าเว็บศูนย์ซ่อมยังไม่เปิดหรือล่ม: พาไปหน้า GitHub แทน
+    return fetch(RESCUE, { method: 'HEAD', signal: AbortSignal.timeout(8000) }).then(r => r.ok, () => false).then(ok => shell.openExternal(ok ? url : `https://github.com/${REPO}#readme`));
+  }
   if (typeof url === 'string' && /^https:\/\//.test(url)) return shell.openExternal(url);
   return null;
 });

@@ -24,6 +24,7 @@ const save = (o) => { fs.writeFileSync('boot.json', JSON.stringify(o)); console.
   const log = path.join(root, 'logs', 'latest.log'), cr = path.join(root, 'crash-reports'); let text = fs.existsSync(log) ? fs.readFileSync(log, 'utf8') : out; const crashes = fs.existsSync(cr) ? fs.readdirSync(cr) : [];
   for (const f of crashes) text += '\n' + fs.readFileSync(path.join(cr, f), 'utf8');
   const d = diagnose(text), stuck = /Missing or unsupported mandatory dependencies|LoadingFailedException|has failed to load/.test(text);
+  console.log('diagnose', JSON.stringify(d.findings.map(f => [f.id, f.line || f.list]))); // เกมปกติไม่ควรเจออะไร
   if (hit && !crashes.length && !stuck) return save({ ok: true, version: man.version, secs: Math.round((hit - t0) / 1000) });
   console.log(text.split('\n').slice(-60).join('\n').slice(0, 9000));
   save({ ok: false, version: man.version, findings: d.findings.length ? d.findings : [{ title: 'เกมเปิดไม่ขึ้น', why: `ปิดตัวด้วยรหัส ${code}`, steps: ['ย้อนแพ็กไปรุ่นก่อน'] }] });

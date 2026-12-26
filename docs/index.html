@@ -28,9 +28,9 @@ code{font:13px/1.5 Consolas,ui-monospace,monospace;overflow-wrap:anywhere;color:
 <style>
 .hero{background:radial-gradient(120% 90% at 82% 0,#12315f 0,#0a1730 42%,var(--bg) 100%);padding-block:20px 26px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600}.brand img{width:30px;height:30px;border-radius:8px}.brand button{margin-inline-start:auto}
-h1{font-size:clamp(32px,8vw,52px);line-height:1.15;font-weight:700;margin-top:26px;max-width:16ch}
+h1{font-size:clamp(32px,8vw,52px);line-height:1.15;font-weight:700;margin-top:26px;text-wrap:balance}
 #sub{margin-top:8px;max-width:60ch}
-.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:30px;position:relative}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:30px;position:relative;align-items:start}
 .path::before{content:"";position:absolute;left:12.5%;right:12.5%;top:19px;height:2px;background:linear-gradient(90deg,#1b3b6b,var(--cyan))}
 .st{display:grid;justify-items:center;text-align:center;gap:2px;background:none;border:0;padding:0 4px;cursor:pointer;position:relative}
 .st i{width:40px;height:40px;border-radius:50%;background:var(--bg);border:3px solid var(--off);display:grid;place-items:center;margin-bottom:6px}
@@ -113,7 +113,7 @@ dialog ul{margin:0;padding-inline-start:20px;max-height:34vh;overflow:auto}
 const REPO='cafeice8-sys/comet-launcher',RAW=`https://raw.githubusercontent.com/${REPO}`,API=`https://api.github.com/repos/${REPO}`;
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const get=async(u,ms=12000)=>{const r=await fetch(u,{cache:'no-store',signal:AbortSignal.timeout(ms)});if(!r.ok)throw new Error(r.status);return r.json()};
-const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);return m<2?'เมื่อกี้':m<60?`${m} นาทีที่แล้ว`:m<2880?`${Math.round(m/60)} ชม.ที่แล้ว`:`${Math.round(m/1440)} วันที่แล้ว`};
+const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);return m<2?'เมื่อกี้':m<60?` ${m} นาทีที่แล้ว`:m<2880?` ${Math.round(m/60)} ชม.ที่แล้ว`:` ${Math.round(m/1440)} วันที่แล้ว`};
 const day=t=>new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const newer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++)if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0);return false};
 const ul=(a,n=12)=>`<ul class="sm">${a.slice(0,n).map(x=>`<li>${esc(x)}</li>`).join('')}${a.length>n?`<li class="soft">และอีก ${a.length-n} รายการ</li>`:''}</ul>`;
@@ -169,14 +169,14 @@ function judge(){
   else if(!s.online){st.se=['bad','ต่อไม่ได้'];todo.push(['bad','เซิร์ฟต่อไม่ได้',`เช็ก${ago(s.at)} เปิด MCSV ดูที่หน้าคอนโซล ถ้าขึ้นว่าหยุดให้กดเริ่ม ถ้าค้างให้กดบังคับหยุดก่อนแล้วเริ่มใหม่ รอราว 1 นาที`,'<a class="btn go" href="https://mcsv.me">เปิด MCSV</a><button class="btn" data-cmd="เช็กทั้งหมด">เช็กอีกครั้ง</button>'])}
   else st.se=[old?'warn':'ok',old?`เช็ก${ago(s.at)}`:`เปิดอยู่ ${s.players}/${s.max}`];
   if(s.online&&s.missingInPack&&s.missingInPack.length)todo.push(['warn','เซิร์ฟมีมอดที่แพ็กไม่มี','ถ้าคนเข้าไม่ได้และขึ้น mismatched ให้ใส่มอดนี้ในแพ็กด้วย หรือเอาออกจากเซิร์ฟ','',s.missingInPack]);
-  return{st,todo};
+  const O={bad:0,warn:1,off:2};todo.sort((a,b)=>O[a[0]]-O[b[0]]);return{st,todo};
 }
 function draw(){
   const{st,todo}=judge(),names={gh:'GitHub',la:'รันเชอร์',pa:'แพ็กมอด',se:'เซิร์ฟ'},to={gh:'now',la:'launcher',pa:'pack',se:'now'},k=Object.keys(names),bad=k.filter(x=>st[x][0]==='bad'),warn=todo.filter(t=>t[0]==='warn');
   $('path').innerHTML=k.map(x=>`<button class="st ${st[x][0]}" data-to="${to[x]}"><i><svg viewBox="0 0 24 24">${IC[st[x][0]]}</svg></i><b>${names[x]}</b><span>${esc(st[x][1])}</span></button>`).join('');
-  $('verdict').textContent=bad.length?(bad.length>1?`มีปัญหา ${bad.length} จุด`:`ปัญหาอยู่ที่${names[bad[0]]}`):warn.length?'ใช้ได้ แต่มีเรื่องต้องดู':k.some(x=>st[x][0]==='off')?'ยังเช็กไม่ครบ':'ทุกอย่างปกติ';
+  $('verdict').textContent=bad.length?(bad.length>1?`มีปัญหา ${bad.length} จุด`:`ปัญหาอยู่ที่${names[bad[0]]}`):warn.length?'เล่นได้ มีเรื่องให้ดู':k.some(x=>st[x][0]==='off')?'ยังเช็กไม่ครบ':'ทุกอย่างปกติ';
   $('sub').textContent=bad.length?'ทำตามกล่องสีแดงด้านล่าง ปุ่มแรกคือวิธีที่เร็วที่สุด':warn.length?'ยังเล่นได้ตามปกติ':'ถ้ามีคนเดียวเข้าไม่ได้ ปัญหาอยู่ที่เครื่องเขา ดูแท็บ "อ่าน log" หรือ "ส่งให้เพื่อน"';
-  $('todo').innerHTML=todo.map(([t,h,w,b,l])=>`<div class="item t-${t}"><h3>${esc(h)}</h3><p class="soft">${esc(w)}</p>${l&&l.length?ul(l):''}${b?`<div class="row">${b}</div>`:''}</div>`).join('')||'<div class="item t-ok"><h3>ไม่มีอะไรต้องแก้</h3></div>';
+  $('todo').innerHTML=todo.map(([t,h,w,b,l])=>`<div class="item t-${t}"><h3>${esc(h)}</h3><p class="soft">${esc(w)}</p>${l&&l.length?(t==='off'?`<details><summary>ดูรายชื่อ ${l.length} รายการ</summary>${ul(l)}</details>`:ul(l)):''}${b?`<div class="row">${b}</div>`:''}</div>`).join('')||'<div class="item t-ok"><h3>ไม่มีอะไรต้องแก้</h3></div>';
   const s=S.server||{};
   $('server').innerHTML=s.at&&!s.unknown?`<div class="item"><p>${s.online?`เปิดอยู่ มีคนเล่น ${s.players} จาก ${s.max}`:'ต่อไม่ได้'} <span class="soft">· เช็ก${ago(s.at)}</span></p>${s.versionDiff&&s.versionDiff.length?`<details><summary>มอดคนละรุ่นกับแพ็ก ${s.versionDiff.length} ตัว (เข้าเล่นได้ปกติไม่ต้องทำอะไร)</summary>${ul(s.versionDiff.map(d=>`${d.id}: เซิร์ฟ ${d.server} / แพ็ก ${d.pack}`),30)}</details>`:''}${s.notOnServer&&s.notOnServer.length?`<details><summary>มอดที่มีเฉพาะฝั่งคนเล่น ${s.notOnServer.length} ตัว</summary>${ul(s.notOnServer,60)}</details>`:''}<div class="row"><a class="btn" href="https://mcsv.me">เปิด MCSV</a></div></div>`:'<p class="soft">ยังไม่มีผลเช็ก</p>';
   const h=S.history||[],cur=man&&man.version,B=S.boots||{};
@@ -223,7 +223,7 @@ async function load(){
 $('reload').onclick=async()=>{$('reload').disabled=true;$('reload').textContent='กำลังดู';await load();$('reload').disabled=false;$('reload').textContent='ดูใหม่'};
 setInterval(()=>{if(!document.hidden&&Date.now()<watch)load()},45000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()<watch)load()});
-function tab(){const n=(location.hash.slice(1)||'now'),k=$('v-'+n)?n:'now';for(const s of document.querySelectorAll('section.v'))s.hidden=s.id!=='v-'+k;for(const a of $('nav').children)a.classList.toggle('on',a.hash==='#'+k)}
+function tab(){const n=(location.hash.slice(1)||'now'),k=$('v-'+n)?n:'now';for(const s of document.querySelectorAll('section.v'))s.hidden=s.id!=='v-'+k;for(const a of $('nav').children){const on=a.hash==='#'+k;a.classList.toggle('on',on);if(on)$('nav').scrollLeft=a.offsetLeft-60}}
 addEventListener('hashchange',tab);tab();load();
 }
 </script>

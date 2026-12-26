@@ -1,0 +1,61 @@
+name: Build test
+on:
+  push:
+    branches: ['rescue-test/**']
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Pick working @xmcl versions
+        run: node scripts/pick-xmcl.js
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          if ! npm install --no-audit --no-fund > npm.log 2>&1; then
+            echo "::error title=npm install failed::$(grep -E 'ERR|error|notarget|ETARGET|ERESOLVE|peer' npm.log | head -25 | tr '\r\n' '  ')"
+            exit 1
+          fi
+
+      - name: Embed mod lock key
+        shell: bash
+        env:
+          COMET_MOD_SECRET: ${{ secrets.COMET_MOD_SECRET }}
+        run: node scripts/gen-vault-key.js
+
+      - name: Build installer
+        run: npx electron-builder --win nsis --publish never
+
+      - name: Open the built launcher once
+        shell: bash
+        timeout-minutes: 4
+        run: |
+          export COMET_SELFTEST="$(cygpath -w "$RUNNER_TEMP/selftest.txt")"
+          code=0; "dist/win-unpacked/Comet Launcher.exe" --disable-gpu > /dev/null 2>&1 || code=$?
+          cat "$RUNNER_TEMP/selftest.txt" || true
+          if ! grep -q '^0 ' "$RUNNER_TEMP/selftest.txt"; then echo "::error title=รันเชอร์เปิดไม่ขึ้น::exit $code ไม่ปล่อยเวอร์ชันนี้"; exit 1; fi
+
+      - name: Check auto-update files
+        shell: bash
+        run: |
+          ls -la dist
+          test -f dist/latest.yml || { echo "::error::dist/latest.yml missing (auto-update)"; exit 1; }
+          cat dist/latest.yml
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: selftest, path: '${{ runner.temp }}/selftest.txt*' }

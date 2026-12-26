@@ -23,10 +23,10 @@
       title: 'มีโปรแกรมอื่นจับไฟล์เกมอยู่', why: 'เกมค้างอยู่เบื้องหลัง หรือแอนติไวรัสกำลังสแกน', steps: ['เปิด Task Manager ปิด "OpenJDK Platform binary" หรือ "javaw" ทุกตัว', 'รีสตาร์ตคอมแล้วเปิดรันเชอร์ใหม่'] },
     { id: 'payload', w: 88, who: 'admin', re: /Payload may not be larger than|larger than I expected|The received (string|encoded string buffer) length|VarInt too big/i,
       title: 'ข้อมูลตอนเข้าเซิร์ฟใหญ่เกิน', why: 'มอดเยอะจนแพ็กเก็ตตอนเข้าเซิร์ฟใหญ่เกินที่เกมรับได้ ปกติ Packet Fixer จะกันไว้ให้', steps: ['เช็กว่ามี packetfixer ทั้งในแพ็กและในโฟลเดอร์ mods ของเซิร์ฟ', 'ถ้าเพิ่งเพิ่มมอดแล้วเป็น ให้ปิดมอดตัวนั้นหรือย้อนแพ็ก'], fix: 'pack' },
-    { id: 'mismatch', w: 89, who: 'admin', re: /mismatched mod channel list|Incompatible (mod set|FML modded server)|Failed to synchronize registry|registry (remap|sync)|missing (mods|registr)|Channels? \[.*rejected|mods (are )?missing (on|from) (the )?(server|client)|unknown registry/i,
-      title: 'มอดในเครื่องไม่ตรงกับเซิร์ฟ', why: 'แพ็กในรันเชอร์กับโฟลเดอร์ mods บนเซิร์ฟเป็นคนละชุด', steps: ['คนเล่น: ปิดเกม กด Refresh ในรันเชอร์ แล้วกดเข้าเล่นใหม่', 'แอดมิน: ถ้าเป็นทุกคน เทียบไฟล์ในแท็บ "เซิร์ฟ" แล้วรีสตาร์ตเซิร์ฟ'], fix: 'server' },
+    { id: 'mismatch', w: 89, who: 'admin', re: /mismatched mod channel list|Incompatible (mod set|FML modded server)|Failed to synchronize registry|registry (remap|sync)|missing (mods|registries)(?!\.toml)\b|Channels? \[[^\n]*rejected|mods (are )?missing (on|from) (the )?(server|client)/i,
+      title: 'มอดในเครื่องไม่ตรงกับเซิร์ฟ', why: 'แพ็กในรันเชอร์กับโฟลเดอร์ mods บนเซิร์ฟเป็นคนละชุด', steps: ['คนเล่น: ปิดเกม กด Refresh ในรันเชอร์ แล้วกดเข้าเล่นใหม่', 'แอดมิน: ถ้าเป็นทุกคน ดูรายชื่อที่ไม่ตรงในแท็บ "ตอนนี้" ของศูนย์ซ่อม แก้ให้ตรงแล้วรีสตาร์ตเซิร์ฟ'], fix: 'server' },
     { id: 'offline', w: 70, who: 'admin', re: /Connection refused|Connection timed out|connect timed out|getsockopt|No route to host/i,
-      title: 'ต่อเซิร์ฟไม่ได้', why: 'เซิร์ฟปิดอยู่ กำลังเปิด หรือเน็ตมีปัญหา', steps: ['ดูสถานะเซิร์ฟในแท็บ "เซิร์ฟ"', 'แอดมิน: เข้า MCSV ดูว่าขึ้น "ออนไลน์" ไหม ถ้าไม่ให้กดเริ่ม', 'ถ้าเซิร์ฟเปิดอยู่แต่เข้าไม่ได้คนเดียว ให้รีสตาร์ตเราเตอร์'], fix: 'server' },
+      title: 'ต่อเซิร์ฟไม่ได้', why: 'เซิร์ฟปิดอยู่ กำลังเปิด หรือเน็ตมีปัญหา', steps: ['ดูสถานะเซิร์ฟในแท็บ "ตอนนี้" ของศูนย์ซ่อม', 'แอดมิน: เข้า MCSV ดูว่าขึ้น "ออนไลน์" ไหม ถ้าไม่ให้กดเริ่ม', 'ถ้าเซิร์ฟเปิดอยู่แต่เข้าไม่ได้คนเดียว ให้รีสตาร์ตเราเตอร์'], fix: 'server' },
     { id: 'login', w: 87, who: 'player', re: /Invalid session|Failed to verify username|Not authenticated with Minecraft|Failed to log ?in: Invalid/i,
       title: 'การล็อกอินหมดอายุ', why: 'เซิร์ฟยืนยันบัญชีไม่ผ่าน', steps: ['ปิดเกม ออกจากระบบในรันเชอร์ แล้วล็อกอินใหม่', 'ห้ามเปิดบัญชีเดียวกันสองเครื่องพร้อมกัน'] },
     { id: 'whitelist', w: 87, who: 'admin', re: /not white-?listed|ยังไม่อยู่ในไวท์ลิสต์/i,
@@ -38,7 +38,7 @@
     { id: 'net', w: 72, who: 'player', re: /ENOTFOUND|ECONNRESET|ETIMEDOUT|EAI_AGAIN|UND_ERR|fetch failed|net::ERR_|โหลดรายการมอดไม่ได้/i,
       title: 'รันเชอร์โหลดไฟล์ไม่ได้', why: 'เน็ตหลุด หรือเว็บที่เก็บมอดล่มชั่วคราว', steps: ['เช็กเน็ต ปิด VPN แล้วกดเข้าเล่นใหม่ (โหลดต่อจากเดิมได้)', 'ถ้าเป็นหลายคนพร้อมกัน ดูสถานะที่ githubstatus.com'] },
     { id: 'filegone', w: 85, who: 'admin', re: /ดาวน์โหลดไม่สำเร็จ \(HTTP 404\)|HTTP 404 |หาไฟล์มอดไม่เจอ/i,
-      title: 'ไฟล์มอดในแพ็กหายไป', why: 'แพ็กยังชี้ไปที่ไฟล์ที่ถูกลบแล้ว', steps: ['แท็บ "ซ่อมแพ็ก" > กด "เช็กแพ็ก" เพื่อดูว่าไฟล์ไหนหาย', 'ปิดมอดตัวนั้น หรือย้อนแพ็ก'], fix: 'pack' },
+      title: 'ไฟล์มอดในแพ็กหายไป', why: 'แพ็กยังชี้ไปที่ไฟล์ที่ถูกลบแล้ว', steps: ['ศูนย์ซ่อม > กด "ให้หุ่นเช็กทั้งหมด" เพื่อดูว่าไฟล์ไหนหาย', 'ปิดมอดตัวนั้น หรือย้อนแพ็ก'], fix: 'pack' },
     { id: 'sessionlock', w: 84, who: 'admin', re: /session\.lock|already locked \(possibly by other Minecraft instance/i,
       title: 'เซิร์ฟตัวเก่ายังไม่ปิดสนิท', why: 'โลกถูกล็อกโดยเซิร์ฟที่ค้างอยู่', steps: ['ใน MCSV กด "บังคับหยุด" รอ 10 วินาที แล้วกดเริ่ม'], fix: 'server' },
     { id: 'dist', w: 86, who: 'admin', re: /Attempted to load class net\/minecraft\/client[^\n]*invalid dist DEDICATED_SERVER[\s\S]{0,4000}?(Failed to create mod instance|has failed to load|LoadingFailedException)/i,
@@ -73,7 +73,7 @@
         steps: ['คนเล่น: ' + RESET, `แอดมิน: เพิ่มมอดที่ขาด หรือปิด ${uniq(rows.map(r => r.by)).slice(0, 3).join(', ')} ไว้ก่อน`], mods: uniq(rows.map(r => r.by)) });
     }
     const dup = all(t, /(?:Found duplicate mods?|Duplicate mod(?:s| ID)?)[^\n]*/gi).map(m => m[0]);
-    if (dup.length) out.push({ id: 'duplicate', w: 99, who: 'admin', fix: 'pack', title: 'มีมอดตัวเดียวกันสองไฟล์', why: 'มักเกิดตอนอัปเดตมอดแล้วไม่ได้เอาไฟล์เก่าออก', list: uniq(dup).slice(0, 4).map(x => x.slice(0, 220)), steps: ['คนเล่น: ' + RESET, 'แอดมิน: กด "เช็กแพ็ก" เพื่อดูว่าไฟล์ไหนซ้ำ แล้วปิดไฟล์รุ่นเก่า'] });
+    if (dup.length) out.push({ id: 'duplicate', w: 99, who: 'admin', fix: 'pack', title: 'มีมอดตัวเดียวกันสองไฟล์', why: 'มักเกิดตอนอัปเดตมอดแล้วไม่ได้เอาไฟล์เก่าออก', list: uniq(dup).slice(0, 4).map(x => x.slice(0, 220)), steps: ['คนเล่น: ' + RESET, 'แอดมิน: ในศูนย์ซ่อมกด "ให้หุ่นเช็กทั้งหมด" เพื่อดูว่าไฟล์ไหนซ้ำ แล้วปิดไฟล์รุ่นเก่า'] });
     for (const r of RULES) { const m = r.re.exec(t); if (m) out.push({ id: r.id, w: r.w, who: r.who, title: r.title, why: r.why, steps: r.steps, fix: r.fix, line: lineAt(t, m.index) }); }
     const sus = suspects(t).map(s => ({ ...s, mod: modOf(index, s.key) }));
     const crashed = /---- Minecraft Crash Report ----|LoadingFailedException|has failed to load|Exception in thread "(main|Render thread)"|Mixin apply for mod [\w-]+ failed|Failed to create mod instance|Failed to start the minecraft server/.test(t);

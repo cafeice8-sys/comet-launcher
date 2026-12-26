@@ -189,6 +189,7 @@
           <div class="glass card">
             <h2>ไฟล์และการแก้ปัญหา</h2>
             <div class="btn-col">
+              <button class="ghost" id="rescue-btn">ศูนย์ซ่อม (เช็กว่าปัญหาอยู่ตรงไหน)</button>
               <button class="ghost" id="logs-btn">เปิดไฟล์ log ล่าสุด</button>
               <button class="ghost" id="reset-btn">รีเซ็ตมอด Comet MC (โหลดมอดใหม่ · เร็ว)</button>
               <button class="ghost danger" id="repair-btn">ซ่อมทั้งหมด (รวม Java + Forge · ช้า)</button>
@@ -318,6 +319,14 @@
 
   <!-- ประตูเข้าสู่ระบบ Discord -->
   <!-- สร้าง/แก้ไขชุดมอด -->
+  <dialog class="prof-dlg" id="why-dlg" aria-labelledby="why-title">
+    <p class="muted small" id="why-who"></p>
+    <h2 id="why-title"></h2>
+    <p class="muted" id="why-text"></p>
+    <ul id="why-list"></ul>
+    <ol id="why-steps"></ol>
+    <div class="row-actions"><button class="ghost" id="why-reset">รีเซ็ตมอดตอนนี้</button><button class="ghost" id="why-log">เปิดไฟล์ log</button><button class="ghost" id="why-web">ศูนย์ซ่อม</button><button class="ghost" id="why-close">ปิด</button></div>
+  </dialog>
   <dialog class="prof-dlg" id="prof-dlg" aria-labelledby="prof-dlg-title">
     <form id="prof-form" novalidate>
       <h2 id="prof-dlg-title">สร้างชุดมอดใหม่</h2>
