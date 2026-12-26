@@ -13,6 +13,19 @@
 
 **ถอนการติดตั้ง:** Settings > Apps > Installed apps > Comet Launcher > Uninstall (ไฟล์เกมและมอดถูกลบไปด้วย)
 
+## มีปัญหา? เปิดศูนย์ซ่อม
+
+**[cafeice8-sys.github.io/comet-launcher](https://cafeice8-sys.github.io/comet-launcher/)** บอกว่าติดที่ GitHub, รันเชอร์, แพ็ก หรือเซิร์ฟ อ่านไฟล์ log เป็นภาษาไทย และย้อนแพ็ก/ปิดมอด/ย้อนรันเชอร์ได้จากมือถือ
+
+ถ้าหน้านั้นเปิดไม่ได้ เจ้าของ repo สั่งหุ่นได้โดยตรง: กดลิงก์ แล้วกด **Create** (ผลตอบกลับในหน้าเดียวกัน)
+
+- [เช็กทั้งหมด](https://github.com/cafeice8-sys/comet-launcher/issues/new?title=%5B%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%5D%20%E0%B9%80%E0%B8%8A%E0%B9%87%E0%B8%81%E0%B8%97%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B8%AB%E0%B8%A1%E0%B8%94)
+- [ย้อนแพ็กไปรุ่นก่อนหน้า](https://github.com/cafeice8-sys/comet-launcher/issues/new?title=%5B%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%5D%20%E0%B8%A2%E0%B9%89%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%9E%E0%B9%87%E0%B8%81)
+- [ลองเปิดเกมจริง](https://github.com/cafeice8-sys/comet-launcher/issues/new?title=%5B%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%5D%20%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B9%80%E0%B8%81%E0%B8%A1)
+- [สร้างตัวติดตั้งรันเชอร์ใหม่](https://github.com/cafeice8-sys/comet-launcher/issues/new?title=%5B%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%5D%20%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%99%E0%B9%80%E0%B8%8A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88)
+
+พิมพ์หัวข้อเองได้ด้วย: `[ซ่อม] ปิดมอด ชื่อมอด`, `[ซ่อม] เปิดมอด ชื่อมอด`, `[ซ่อม] ย้อนแพ็ก 1.1.140`, `[ซ่อม] ย้อนรันเชอร์ 1.4.11`
+
 ## ใส่มอด (สำหรับแอดมิน)
 
 ### วิธีที่ 1: ในรันเชอร์ (แนะนำ)

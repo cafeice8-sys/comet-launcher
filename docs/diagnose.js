@@ -45,17 +45,20 @@
       title: 'มีมอดฝั่งคนเล่นไปอยู่บนเซิร์ฟ', why: 'มอดภาพ/หน้าจอเปิดบนเซิร์ฟไม่ได้', steps: ['ลบมอดที่ชื่อขึ้นด้านล่างออกจากโฟลเดอร์ mods ของเซิร์ฟ แล้วเริ่มใหม่', 'ในรันเชอร์เก็บไว้ได้ตามเดิม'], fix: 'server' }
   ];
   const CORE = /^(forge|fmlcore|fmlloader|fmlearlydisplay|javafmllanguage|lowcodelanguage|mclanguage|minecraft|client-1|server-1|modlauncher|bootstraplauncher|securejarhandler|eventbus|spongemixin|mixin|mixinextras|asm|guava|gson|netty|log4j|slf4j|datafixerupper|brigadier|authlib|lwjgl|joml|fastutil|commons|jopt|coremods|accesstransformers|oshi|text2speech|blocklist|patchy|logging|unsafe|night-config|core-|toml-)/i;
+  const FATAL = /---- Minecraft Crash Report ----|Exception in thread "(?:main|Render thread)"|Reported exception thrown|Unreported exception thrown|LoadingFailedException|Failed to start the minecraft server/g;
   function suspects(t) {
     const s = new Map(); const hit = (k, n, how) => { if (!k) return; const key = k.toLowerCase(); if (CORE.test(key)) return; const o = s.get(key) || { key: k, score: 0, how }; o.score += n; s.set(key, o); };
-    all(t, /Mixin apply for mod ([\w-]+) failed/g).forEach(m => hit(m[1], 30, 'แก้โค้ดเกมไม่สำเร็จ'));
-    all(t, /(?:InjectionError|InvalidInjectionException|MixinApplyError)[^\n]*?from mod ([\w-]+)/g).forEach(m => hit(m[1], 30, 'แก้โค้ดเกมไม่สำเร็จ'));
+    // แพ็กใหญ่มีคำเตือน mixin เป็นปกติแม้เกมเปิดได้ จึงให้น้ำหนักเฉพาะที่อยู่ใกล้จุดที่เกมล้ม
+    const f = all(t, FATAL).map(m => m.index), near = (k) => f.some(x => k > x - 6000 && k < x + 20000);
+    all(t, /Mixin apply for mod ([\w-]+) failed/g).forEach(m => hit(m[1], near(m.index) ? 30 : 1, 'แก้โค้ดเกมไม่สำเร็จ'));
+    all(t, /(?:InjectionError|InvalidInjectionException|MixinApplyError)[^\n]*?from mod ([\w-]+)/g).forEach(m => hit(m[1], near(m.index) ? 30 : 1, 'แก้โค้ดเกมไม่สำเร็จ'));
     all(t, /Failure message:[^\n]*?\((\w[\w-]*)\)/g).forEach(m => hit(m[1], 40, 'โหลดไม่ขึ้น'));
-    all(t, /Mod File:\s*(?:[^\n]*[\\/])?([^\\/\n]+\.jar)/g).forEach(m => hit(m[1], 25, 'โหลดไม่ขึ้น'));
+    all(t, /Failure message:[\s\S]{0,400}?Mod File:\s*(?:[^\n]*[\\/])?([^\\/\n]+\.jar)/g).forEach(m => hit(m[1], 25, 'โหลดไม่ขึ้น'));
     all(t, /Failed to create mod instance\. ModID: ([\w-]+)/g).forEach(m => hit(m[1], 40, 'โหลดไม่ขึ้น'));
     all(t, /(?:Suspected Mods?|Suspected Mod\(s\)):\s*\n?([^\n]+)/g).forEach(m => all(m[1], /\((\w[\w-]*)\)/g).forEach(x => hit(x[1], 25, 'รายงานเกมสงสัยตัวนี้')));
-    // ไฟล์มอดตัวแรก ๆ ใน stack ของ crash
-    const i = t.search(/---- Minecraft Crash Report ----|Exception in thread "(main|Render thread)"|Reported exception thrown|Unreported exception thrown/);
-    if (i >= 0) { let n = 0; for (const m of all(t.slice(i, i + 14000), /([\w.+\-[\]() ]+?\.jar)(?:%23\d+)?!?[/:]/g)) { const f = m[1].replace(/^[~[(\s]+/, '').trim(); if (CORE.test(f)) continue; hit(f, Math.max(2, 14 - n * 3), 'อยู่ในจุดที่เกมล้ม'); if (++n > 5) break; } }
+    // ไฟล์มอดตัวแรก ๆ ใน stack ของรายงานล่าสุด
+    const c = Math.max(t.lastIndexOf('---- Minecraft Crash Report ----'), f.length ? f[f.length - 1] : -1);
+    if (c >= 0) { let n = 0; for (const m of all(t.slice(c, c + 14000), /([\w.+\-[\]() ]+?\.jar)(?:%23\d+)?!?[/:]/g)) { const k = m[1].replace(/^[~[(\s]+/, '').trim(); if (CORE.test(k)) continue; hit(k, Math.max(2, 14 - n * 3), 'อยู่ในจุดที่เกมล้ม'); if (++n > 5) break; } }
     return [...s.values()].sort((a, b) => b.score - a.score).slice(0, 5);
   }
   function modOf(index, key) {
@@ -76,7 +79,8 @@
     if (dup.length) out.push({ id: 'duplicate', w: 99, who: 'admin', fix: 'pack', title: 'มีมอดตัวเดียวกันสองไฟล์', why: 'มักเกิดตอนอัปเดตมอดแล้วไม่ได้เอาไฟล์เก่าออก', list: uniq(dup).slice(0, 4).map(x => x.slice(0, 220)), steps: ['คนเล่น: ' + RESET, 'แอดมิน: ในศูนย์ซ่อมกด "ให้หุ่นเช็กทั้งหมด" เพื่อดูว่าไฟล์ไหนซ้ำ แล้วปิดไฟล์รุ่นเก่า'] });
     for (const r of RULES) { const m = r.re.exec(t); if (m) out.push({ id: r.id, w: r.w, who: r.who, title: r.title, why: r.why, steps: r.steps, fix: r.fix, line: lineAt(t, m.index) }); }
     const sus = suspects(t).map(s => ({ ...s, mod: modOf(index, s.key) }));
-    const crashed = /---- Minecraft Crash Report ----|LoadingFailedException|has failed to load|Exception in thread "(main|Render thread)"|Mixin apply for mod [\w-]+ failed|Failed to create mod instance|Failed to start the minecraft server/.test(t);
+    const menu = /Sound engine started|Game took [\d.]+ seconds/.test(t);
+    const crashed = /---- Minecraft Crash Report ----|LoadingFailedException|Exception in thread "(main|Render thread)"|Failed to start the minecraft server/.test(t) || (!menu && /has failed to load|Mixin apply for mod [\w-]+ failed|Failed to create mod instance/.test(t));
     if (crashed && sus.length && !miss.length) {
       const name = (s) => (s.mod ? s.mod.name : s.key);
       out.push({ id: 'modcrash', w: 83, who: 'admin', fix: 'pack', title: `น่าจะล้มเพราะ ${name(sus[0])}`, why: 'ชื่อมอดนี้อยู่ในจุดที่เกมล้ม อาจเป็นตัวมันเองหรือชนกับมอดอื่น',
@@ -85,7 +89,7 @@
     out.sort((a, b) => b.w - a.w);
     // "เซิร์ฟปิด" กับ "เน็ตหลุด" มักเป็นผลข้างเคียงในไฟล์ log ถ้าเจอสาเหตุหนักกว่าแล้วให้ซ่อน
     const strong = out.some(o => o.w >= 83); const list = out.filter(o => !(strong && o.w <= 80));
-    return { ok: !list.length, findings: list.slice(0, 4), crashed, reachedMenu: /Sound engine started|Game took [\d.]+ seconds/.test(t), suspects: sus };
+    return { ok: !list.length, findings: list.slice(0, 4), crashed, reachedMenu: menu, suspects: sus };
   }
   function lineAt(t, i) { const a = t.lastIndexOf('\n', i) + 1, b = t.indexOf('\n', i); return t.slice(a, b < 0 ? undefined : b).trim().slice(0, 260); }
   return { diagnose, modOf, RESET, REPAIR };
