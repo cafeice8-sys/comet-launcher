@@ -870,7 +870,8 @@
       "size": 580602,
       "assetId": 917159410,
       "required": true,
-      "category": "มอดบังคับ"
+      "category": "มอดบังคับ",
+      "disabled": true
     },
     {
       "name": "threateningly mobs 1.1.1 forge 1.20.1",
