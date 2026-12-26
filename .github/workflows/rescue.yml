@@ -1,0 +1,83 @@
+name: ศูนย์ซ่อม (rescue)
+# หุ่นซ่อม: เจ้าของ repo เปิด issue จากหน้าเว็บ "ศูนย์ซ่อม" แล้วหุ่นทำให้ + ตรวจแพ็กเองทุกครั้งที่แพ็กเปลี่ยน
+on:
+  issues:
+    types: [opened]
+  push:
+    branches: [main]
+    paths: ['modpack/**']
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+    inputs:
+      cmd: { description: 'คำสั่ง เช่น เช็กทั้งหมด / ย้อนแพ็ก 1.1.140 / ลองเปิดเกม', default: 'เช็กทั้งหมด' }
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency:
+  group: rescue-${{ github.event_name == 'schedule' && 'tick' || github.run_id }}
+  cancel-in-progress: false
+jobs:
+  act:
+    # คนอื่นเปิด issue ได้ แต่หุ่นฟังเฉพาะเจ้าของ repo
+    if: github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[ซ่อม]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      boot: ${{ steps.go.outputs.boot }}
+      version: ${{ steps.go.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0, filter: 'blob:none' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: go
+        run: node scripts/rescue/run.js act
+        env:
+          CMD: ${{ github.event.issue.title || inputs.cmd || (github.event_name == 'schedule' && 'เช็กเร็ว') || 'เช็กทั้งหมด' }}
+          ISSUE: ${{ github.event.issue.number }}
+          AUTOBOOT: ${{ github.event_name == 'push' && '1' || '' }}
+          GH_TOKEN: ${{ github.token }}
+          COMET_MOD_SECRET: ${{ secrets.COMET_MOD_SECRET }}
+  boot:
+    needs: act
+    if: needs.act.outputs.boot == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Software OpenGL (Mesa)
+        shell: bash
+        run: |
+          curl -sL https://github.com/pal1000/mesa-dist-win/releases/download/26.3.2/mesa3d-26.3.2-release-msvc.7z -o mesa.7z && 7z x -y mesa.7z -omesa > /dev/null
+          cp mesa/x64/{opengl32,libgallium_wgl}.dll "$JAVA_HOME/bin/"
+      - shell: bash
+        run: node scripts/pick-xmcl.js && npm install --no-audit --no-fund --omit=dev
+      - run: node scripts/rescue/boot.js
+        env: { GALLIUM_DRIVER: llvmpipe }
+      - uses: actions/upload-artifact@v4
+        with: { name: boot, path: boot.json }
+  report:
+    needs: [act, boot]
+    if: always() && needs.act.outputs.boot == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: boot, path: out }
+      - run: node scripts/rescue/run.js report
+        env:
+          BOOT_FILE: out/boot.json
+          VERSION: ${{ needs.act.outputs.version }}
+          ISSUE: ${{ github.event.issue.number }}
+          GH_TOKEN: ${{ github.token }}

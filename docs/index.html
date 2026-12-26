@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ศูนย์ซ่อม DAOHANG</title>
+<meta name="description" content="เช็กรันเชอร์ แพ็กมอด และเซิร์ฟ Comet MC แล้วแก้เองได้จากหน้านี้">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05070e;--band:#0b1426;--line:#1c2c4a;--ink:#f0f6fc;--soft:#a9b8cd;--cyan:#00e5ff;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185;--off:#5b6b84}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Prompt,"Leelawadee UI","Noto Sans Thai",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:22px;line-height:1.3}h3{font-size:17px;line-height:1.4}
+a{color:var(--cyan)}button,input,textarea,select{font:inherit;color:inherit}
+.in{max-width:1080px;margin:auto;padding-inline:16px}.soft{color:var(--soft)}.sm{font-size:14px}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:10px;background:#101d36;color:var(--ink);text-decoration:none;font-weight:500;cursor:pointer;text-align:center}
+.btn:hover{border-color:var(--cyan)}.btn.go{background:var(--cyan);border-color:var(--cyan);color:#03131a;font-weight:600}.btn.red{border-color:var(--bad);color:#ffc2cc}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+code{font:13px/1.5 Consolas,ui-monospace,monospace;overflow-wrap:anywhere;color:#c9f7ff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:radial-gradient(120% 90% at 82% 0,#12315f 0,#0a1730 42%,var(--bg) 100%);padding-block:20px 26px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600}.brand img{width:30px;height:30px;border-radius:8px}.brand button{margin-inline-start:auto}
+h1{font-size:clamp(32px,8vw,52px);line-height:1.15;font-weight:700;margin-top:26px;text-wrap:balance}
+#sub{margin-top:8px;max-width:60ch}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:30px;position:relative;align-items:start}
+.path::before{content:"";position:absolute;left:12.5%;right:12.5%;top:19px;height:2px;background:linear-gradient(90deg,#1b3b6b,var(--cyan))}
+.st{display:grid;justify-items:center;text-align:center;gap:2px;background:none;border:0;padding:0 4px;cursor:pointer;position:relative}
+.st i{width:40px;height:40px;border-radius:50%;background:var(--bg);border:3px solid var(--off);display:grid;place-items:center;margin-bottom:6px}
+.st svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.st b{font-size:15px;font-weight:600}.st span{font-size:13px;color:var(--soft);line-height:1.35}
+.ok i{border-color:var(--ok);color:var(--ok)}.warn i{border-color:var(--warn);color:var(--warn)}.bad i{border-color:var(--bad);color:var(--bad);box-shadow:0 0 22px #fb718566}
+nav{position:sticky;top:0;z-index:5;background:#070c18f2;border-block:1px solid var(--line)}
+nav .in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:12px 14px;color:var(--soft);text-decoration:none;border-bottom:3px solid transparent;font-weight:500}nav a.on{color:var(--ink);border-color:var(--cyan)}
+section.v{padding-block:26px 60px}.stack{display:grid;gap:14px}
+.item{background:var(--band);border-radius:14px;padding:16px;display:grid;gap:10px}
+.item ul,.item ol{margin:0;padding-inline-start:20px;display:grid;gap:4px}
+.item.t-bad{background:#2a0f1b}.item.t-warn{background:#241c0a}.item.t-ok{background:#08231d}
+.gap{margin-top:34px}
+</style>
+<header class="hero"><div class="in">
+  <div class="brand"><img src="icon.png" alt="">ศูนย์ซ่อม DAOHANG<button class="btn" id="reload">ดูใหม่</button></div>
+  <h1 id="verdict">กำลังเช็ก</h1>
+  <p class="soft" id="sub">ดึงสถานะรันเชอร์ แพ็กมอด และเซิร์ฟ</p>
+  <div class="path" id="path"></div>
+</div></header>
+<nav><div class="in" id="nav"><a href="#now">ตอนนี้</a><a href="#pack">ซ่อมแพ็ก</a><a href="#log">อ่าน log</a><a href="#launcher">รันเชอร์</a><a href="#friends">ส่งให้เพื่อน</a></div></nav>
+
+<section class="v in" id="v-now">
+  <div class="stack" id="todo"></div>
+  <div class="row" style="margin-top:14px"><button class="btn" data-cmd="เช็กทั้งหมด">ให้หุ่นเช็กทั้งหมด</button><button class="btn" data-cmd="ลองเปิดเกม">ลองเปิดเกมจริง</button></div>
+  <h2 class="gap">เซิร์ฟ</h2><div id="server" class="stack" style="margin-top:12px"></div>
+  <h2 class="gap">ซ่อมล่าสุด</h2><div id="jobs" class="stack" style="margin-top:12px"></div>
+</section>
+
+<style>
+.ver{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.ver .d{grid-column:1/-1}.tag{font-size:13px;padding:1px 8px;border-radius:6px;background:#14233f;color:var(--soft);white-space:nowrap}.tag.y{background:#0a3a2d;color:#8df0c8}.tag.n{background:#451525;color:#ffc2cc}
+.find{width:100%;min-height:46px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#081020;font-size:16px}
+.mod{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.mod b{font-weight:500;overflow-wrap:anywhere;display:block;line-height:1.35}.mod.x b{color:var(--off);text-decoration:line-through}
+</style>
+<section class="v in" id="v-pack" hidden>
+  <h2>ย้อนแพ็ก</h2><p class="soft">ใช้เมื่อเพิ่งแก้หรือเพิ่มมอดแล้วทุกคนเปิดเกมไม่ได้ ไฟล์ทั้งชุดจะกลับไปเหมือนวันนั้น</p>
+  <div id="vers" style="margin-top:12px"></div>
+  <h2 class="gap">ปิดมอดทีละตัว</h2><p class="soft">ปิดแล้วไฟล์ยังอยู่ เปิดกลับได้ทุกเมื่อ</p>
+  <input class="find" id="find" type="search" placeholder="พิมพ์ชื่อมอด" aria-label="ค้นหามอด" style="margin-block:12px">
+  <div id="mods"></div>
+</section>
+
+<style>
+.drop{border:2px dashed #2b4a7a;border-radius:16px;background:var(--band);padding:26px 16px;display:grid;gap:12px;justify-items:center;text-align:center}.drop.over{border-color:var(--cyan);background:#0c2340}
+textarea{width:100%;min-height:130px;border-radius:12px;border:1px solid var(--line);background:#081020;padding:12px;font:14px/1.5 Consolas,monospace;resize:vertical}
+</style>
+<section class="v in" id="v-log" hidden>
+  <h2>เกมหลุดหรือเปิดไม่ขึ้น</h2><p class="soft">ใส่ไฟล์ log หรือวางข้อความที่ขึ้นบนจอ ไฟล์อ่านในเครื่องคุณเท่านั้น ไม่ถูกส่งไปไหน</p>
+  <div class="drop" id="drop" style="margin-block:14px"><button class="btn go" id="pick">เลือกไฟล์ log</button><input type="file" id="file" accept=".log,.txt,text/plain" hidden multiple><span class="soft sm">เอาจากรันเชอร์: ตั้งค่า &gt; เปิดไฟล์ log ล่าสุด หรือโฟลเดอร์<br><code>%APPDATA%\Comet Launcher\minecraft\crash-reports</code></span></div>
+  <textarea id="paste" placeholder="หรือวางข้อความ error ตรงนี้" aria-label="ข้อความ error"></textarea>
+  <div class="stack" id="result" style="margin-top:16px" aria-live="polite"></div>
+</section>
+
+<section class="v in" id="v-launcher" hidden>
+  <h2>ตัวติดตั้งรันเชอร์</h2><p class="soft">ลงทับตัวเดิมได้ ชื่อบัญชีและมอดที่โหลดไว้ยังอยู่</p>
+  <div id="rel" style="margin-top:12px"></div>
+  <h2 class="gap">ถ้าไม่มีตัวติดตั้งให้โหลด</h2><p class="soft">สั่งสร้างใหม่จากโค้ดล่าสุด ใช้เวลาราว 5–10 นาที</p>
+  <div class="row" style="margin-top:12px"><button class="btn" data-cmd="สร้างรันเชอร์ใหม่">สร้างตัวติดตั้งใหม่</button></div>
+</section>
+
+<section class="v in" id="v-friends" hidden>
+  <h2>เพื่อนเปิดรันเชอร์หรือเข้าเกมไม่ได้</h2><p class="soft">ให้ทำทีละข้อ ข้อไหนหายแล้วหยุดได้เลย</p>
+  <ol class="item" id="steps" style="margin-top:14px;padding-inline-start:36px;gap:14px"></ol>
+  <div class="row" style="margin-top:14px"><button class="btn go" id="copy">คัดลอกส่งในแชต</button><a class="btn" href="https://github.com/cafeice8-sys/comet-launcher/releases/latest">หน้าโหลดรันเชอร์</a></div>
+</section>
+
+<style>
+dialog{border:1px solid var(--line);border-radius:18px;background:#0b1426;color:var(--ink);width:min(560px,calc(100% - 24px));max-height:88vh;overflow:auto;padding:20px}dialog::backdrop{background:#02040acc}
+dialog ul{margin:0;padding-inline-start:20px;max-height:34vh;overflow:auto}
+</style>
+<dialog id="dlg"><div class="stack"><h2 id="d-t"></h2><div id="d-b" class="stack"></div>
+  <p class="soft sm">ปุ่มนี้พาไปหน้า GitHub ของคุณ ข้อความใส่ไว้ให้แล้ว กดปุ่มเขียว Create ครั้งเดียว แล้วกลับมาดูผลที่ "ซ่อมล่าสุด" (ต้องล็อกอิน GitHub บัญชี cafeice8-sys)</p>
+  <div class="row"><a class="btn go" id="d-go" target="_blank" rel="noopener">ไปกดยืนยัน</a><button class="btn" id="d-x">ยกเลิก</button></div></div></dialog>
+
+<script src="diagnose.js"></script>
+<script>
+{
+const REPO='cafeice8-sys/comet-launcher',RAW=`https://raw.githubusercontent.com/${REPO}`,API=`https://api.github.com/repos/${REPO}`;
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=async(u,ms=12000)=>{const r=await fetch(u,{cache:'no-store',signal:AbortSignal.timeout(ms)});if(!r.ok)throw new Error(r.status);return r.json()};
+const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);return m<2?'เมื่อกี้':m<60?` ${m} นาทีที่แล้ว`:m<2880?` ${Math.round(m/60)} ชม.ที่แล้ว`:` ${Math.round(m/1440)} วันที่แล้ว`};
+const day=t=>new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const newer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++)if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0);return false};
+const ul=(a,n=12)=>`<ul class="sm">${a.slice(0,n).map(x=>`<li>${esc(x)}</li>`).join('')}${a.length>n?`<li class="soft">และอีก ${a.length-n} รายการ</li>`:''}</ul>`;
+const IC={ok:'<path d="M5 12.5 10 17.5 19 7"/>',bad:'<path d="M6 6 18 18M18 6 6 18"/>',warn:'<path d="M12 5v9M12 18.5v.5"/>',off:'<path d="M7 12h10"/>'};
+let S={},man=null,gh=null,rel=null,build=null,jobs=null,watch=0;
+
+// ---------- สั่งซ่อม ----------
+function ask(cmd,title,body){
+  $('d-t').textContent=title;$('d-b').innerHTML=body||'';
+  $('d-go').href=`https://github.com/${REPO}/issues/new?title=${encodeURIComponent('[ซ่อม] '+cmd)}&body=${encodeURIComponent('ส่งมาจากศูนย์ซ่อม กด Create ได้เลย หุ่นจะทำให้แล้วตอบกลับในหน้านี้')}`;
+  $('dlg').showModal();
+}
+const WHAT={'เช็กทั้งหมด':['ให้หุ่นเช็กทั้งหมด','<p>โหลดมอดทุกไฟล์มาตรวจว่าเสีย ขาด หรือซ้ำไหม แล้วต่อเซิร์ฟดูว่ามอดตรงกันไหม ใช้เวลา 1–2 นาที</p>'],'ลองเปิดเกม':['ลองเปิดเกมจริง','<p>หุ่นเปิด Minecraft ด้วยแพ็กทั้งชุดบนเครื่อง Windows ของ GitHub แล้วบอกว่าเข้าถึงหน้าเมนูไหม ใช้เวลาราว 10 นาที</p>'],'สร้างรันเชอร์ใหม่':['สร้างตัวติดตั้งใหม่','<p>สร้างจากโค้ดล่าสุดบน GitHub</p>']};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-cmd],[data-back],[data-mod],[data-lau]');if(!b)return;
+  if(b.dataset.cmd)return ask(b.dataset.cmd,...WHAT[b.dataset.cmd]);
+  if(b.dataset.back){const v=b.dataset.back,h=S.history||[],i=h.findIndex(x=>x.version===v),out=new Set,inn=new Set;for(const x of h.slice(0,Math.max(i,0))){x.added.forEach(f=>inn.delete(f)||out.add(f));x.removed.forEach(f=>out.delete(f)||inn.add(f))}
+    return ask('ย้อนแพ็ก '+v,`ย้อนแพ็กไปเป็น v${v}`,(out.size?`<p>มอดที่จะหายไปจากแพ็ก</p>${ul([...out],30)}`:'')+(inn.size?`<p>มอดที่จะกลับมา</p>${ul([...inn],30)}`:'')+'<p class="soft sm">ถ้ามอดพวกนี้อยู่บนเซิร์ฟด้วย ต้องแก้ที่หน้า Mods ใน MCSV ให้ตรงกันแล้วรีสตาร์ต</p>')}
+  if(b.dataset.mod){const M=S.pack.mods,m=M.find(x=>x.name===b.dataset.mod);if(m.disabled)return ask('เปิดมอด '+m.name,'เปิดมอดกลับมา',`<p>${esc(m.name)}</p>`);
+    const d=[m];for(let i=0;i<d.length;i++)for(const x of M)if(!x.disabled&&!d.includes(x)&&x.needs.some(n=>(d[i].only||d[i].ids).includes(n)))d.push(x);
+    return ask('ปิดมอด '+m.name,'ปิดมอดนี้',`<p>${esc(m.name)}</p>`+(d.length>1?`<p>มอดที่ต้องใช้มอดนี้จะถูกปิดไปด้วย ${d.length-1} ตัว</p>${ul(d.slice(1).map(x=>x.name),30)}`:'')+'<p class="soft sm">ถ้ามอดนี้อยู่บนเซิร์ฟด้วย ต้องเอาออกที่หน้า Mods ใน MCSV แล้วรีสตาร์ต ไม่งั้นคนอาจเข้าเซิร์ฟไม่ได้</p>')}
+  if(b.dataset.lau)return ask('ย้อนรันเชอร์ '+b.dataset.lau,`ย้อนรันเชอร์ไปเป็น v${b.dataset.lau}`,'<p>หุ่นจะปล่อยโค้ดเก่าเป็นเลขเวอร์ชันใหม่ คนที่เปิดรันเชอร์ได้จะอัปเดตเอง คนที่เปิดไม่ได้ให้โหลดตัวติดตั้งใหม่ ใช้เวลาราว 5–10 นาที</p>');
+});
+$('d-x').onclick=()=>$('dlg').close();
+$('d-go').onclick=()=>{watch=Date.now()+20*6e4;setTimeout(()=>{$('dlg').close();location.hash='now'},300)};
+
+// ---------- ผลเช็ก ----------
+function judge(){
+  const p=S.pack||{},s=S.server||{},v=man&&man.version,boot=(S.boots||{})[v],todo=[],st={};
+  // GitHub
+  if(!man){st.gh=['bad','เข้าไม่ได้'];todo.push(['bad','โหลดรายการมอดจาก GitHub ไม่ได้','ถ้าเน็ตคุณปกติ แปลว่า GitHub ล่ม รันเชอร์ของทุกคนจะโหลดของใหม่ไม่ได้จนกว่าจะกลับมา คนที่มีมอดครบแล้วยังเข้าเล่นได้','<a class="btn" href="https://www.githubstatus.com">ดูสถานะ GitHub</a>'])}
+  else if(gh&&gh.status&&/major|critical/.test(gh.status.indicator)){st.gh=['warn','มีปัญหา'];todo.push(['warn','GitHub แจ้งว่ากำลังมีปัญหา','อาจโหลดมอดช้าหรือไม่ได้ชั่วคราว รอ GitHub แก้ ไม่ต้องแก้แพ็ก','<a class="btn" href="https://www.githubstatus.com">ดูสถานะ GitHub</a>'])}
+  else st.gh=['ok','ปกติ'];
+  // รันเชอร์
+  const L=rel||(S.launcher&&S.launcher.releases)||[],top=L[0];
+  if(!top)st.la=['off','ไม่ทราบ'];
+  else if(build&&build.status!=='completed')st.la=['warn','กำลังสร้างใหม่'];
+  else if(build&&/failure|timed_out/.test(build.conclusion)){st.la=['warn',`v${top.version}`];todo.push(['warn','สร้างรันเชอร์รอบล่าสุดไม่สำเร็จ',`ทุกคนยังใช้ v${top.version} ได้ตามเดิม กดสร้างใหม่ได้ ถ้ายังไม่ผ่านให้ย้อนโค้ดรันเชอร์`,'<button class="btn" data-cmd="สร้างรันเชอร์ใหม่">สร้างใหม่</button><a class="btn" href="#launcher">ย้อนรันเชอร์</a>'])}
+  else if(!top.auto){st.la=['bad','ไฟล์ไม่ครบ'];todo.push(['bad','รันเชอร์ตัวล่าสุดไม่มีไฟล์อัปเดต','รันเชอร์ของทุกคนจะอัปเดตเองไม่ได้','<button class="btn go" data-cmd="สร้างรันเชอร์ใหม่">สร้างตัวติดตั้งใหม่</button>'])}
+  else st.la=['ok',`v${top.version}`];
+  // แพ็ก
+  const same=p.version===v,good=(S.history||[]).find(h=>h.version!==v&&(S.boots||{})[h.version]&&S.boots[h.version].ok)||(S.history||[]).find(h=>h.version!==v),back=good?`<button class="btn go" data-back="${esc(good.version)}">ย้อนไป v${esc(good.version)}</button>`:'';
+  const booting=S.booting&&Date.now()-new Date(S.booting.at)<40*6e4&&S.booting.version===v;
+  if(!v)st.pa=['off','ไม่ทราบ'];
+  else if(boot&&!boot.ok){st.pa=['bad','เปิดเกมไม่ขึ้น'];const f=(boot.findings||[])[0]||{};todo.push(['bad',`แพ็ก v${v} เปิดเกมไม่ขึ้น`,[f.title,f.why].filter(Boolean).join(' — '),back+'<a class="btn" href="#pack">ปิดมอดทีละตัว</a>',f.list])}
+  else if(same&&p.bad&&p.bad.length){st.pa=['bad',`${p.bad.length} ปัญหา`];todo.push(['bad',`แพ็ก v${v} มีปัญหา ${p.bad.length} จุด`,'รันเชอร์อาจติดหรือเกมเปิดไม่ขึ้น',back+'<a class="btn" href="#pack">ปิดมอดทีละตัว</a>',p.bad.map(b=>b.text)])}
+  else if(!same)st.pa=['warn',`v${v} รอตรวจ`];
+  else st.pa=['ok',booting?`v${v} กำลังลองเปิด`:boot?`v${v} เปิดได้จริง`:`v${v}`];
+  if(same&&p.warn&&p.warn.length)todo.push(['off','มีไฟล์ซ้ำในแพ็ก ไม่ด่วน','เกมเลือกตัวที่ใหม่กว่าเอง ปิดตัวเก่าได้ตอนว่าง','<a class="btn" href="#pack">ไปที่รายชื่อมอด</a>',p.warn.map(b=>b.text)]);
+  // เซิร์ฟ
+  const old=s.at&&Date.now()-new Date(s.at)>3*36e5;
+  if(!s.at||s.unknown)st.se=['off','ยังไม่ได้เช็ก'];
+  else if(!s.online){st.se=['bad','ต่อไม่ได้'];todo.push(['bad','เซิร์ฟต่อไม่ได้',`เช็ก${ago(s.at)} เปิด MCSV ดูที่หน้าคอนโซล ถ้าขึ้นว่าหยุดให้กดเริ่ม ถ้าค้างให้กดบังคับหยุดก่อนแล้วเริ่มใหม่ รอราว 1 นาที`,'<a class="btn go" href="https://mcsv.me">เปิด MCSV</a><button class="btn" data-cmd="เช็กทั้งหมด">เช็กอีกครั้ง</button>'])}
+  else st.se=[old?'warn':'ok',old?`เช็ก${ago(s.at)}`:`เปิดอยู่ ${s.players}/${s.max}`];
+  if(s.online&&s.missingInPack&&s.missingInPack.length)todo.push(['warn','เซิร์ฟมีมอดที่แพ็กไม่มี','ถ้าคนเข้าไม่ได้และขึ้น mismatched ให้ใส่มอดนี้ในแพ็กด้วย หรือเอาออกจากเซิร์ฟ','',s.missingInPack]);
+  const O={bad:0,warn:1,off:2};todo.sort((a,b)=>O[a[0]]-O[b[0]]);return{st,todo};
+}
+function draw(){
+  const{st,todo}=judge(),names={gh:'GitHub',la:'รันเชอร์',pa:'แพ็กมอด',se:'เซิร์ฟ'},to={gh:'now',la:'launcher',pa:'pack',se:'now'},k=Object.keys(names),bad=k.filter(x=>st[x][0]==='bad'),warn=todo.filter(t=>t[0]==='warn');
+  $('path').innerHTML=k.map(x=>`<button class="st ${st[x][0]}" data-to="${to[x]}"><i><svg viewBox="0 0 24 24">${IC[st[x][0]]}</svg></i><b>${names[x]}</b><span>${esc(st[x][1])}</span></button>`).join('');
+  $('verdict').textContent=bad.length?(bad.length>1?`มีปัญหา ${bad.length} จุด`:`ปัญหาอยู่ที่${names[bad[0]]}`):warn.length?'เล่นได้ มีเรื่องให้ดู':k.some(x=>st[x][0]==='off')?'ยังเช็กไม่ครบ':'ทุกอย่างปกติ';
+  $('sub').textContent=bad.length?'ทำตามกล่องสีแดงด้านล่าง ปุ่มแรกคือวิธีที่เร็วที่สุด':warn.length?'ยังเล่นได้ตามปกติ':'ถ้ามีคนเดียวเข้าไม่ได้ ปัญหาอยู่ที่เครื่องเขา ดูแท็บ "อ่าน log" หรือ "ส่งให้เพื่อน"';
+  $('todo').innerHTML=todo.map(([t,h,w,b,l])=>`<div class="item t-${t}"><h3>${esc(h)}</h3><p class="soft">${esc(w)}</p>${l&&l.length?(t==='off'?`<details><summary>ดูรายชื่อ ${l.length} รายการ</summary>${ul(l)}</details>`:ul(l)):''}${b?`<div class="row">${b}</div>`:''}</div>`).join('')||'<div class="item t-ok"><h3>ไม่มีอะไรต้องแก้</h3></div>';
+  const s=S.server||{};
+  $('server').innerHTML=s.at&&!s.unknown?`<div class="item"><p>${s.online?`เปิดอยู่ มีคนเล่น ${s.players} จาก ${s.max}`:'ต่อไม่ได้'} <span class="soft">· เช็ก${ago(s.at)}</span></p>${s.versionDiff&&s.versionDiff.length?`<details><summary>มอดคนละรุ่นกับแพ็ก ${s.versionDiff.length} ตัว (เข้าเล่นได้ปกติไม่ต้องทำอะไร)</summary>${ul(s.versionDiff.map(d=>`${d.id}: เซิร์ฟ ${d.server} / แพ็ก ${d.pack}`),30)}</details>`:''}${s.notOnServer&&s.notOnServer.length?`<details><summary>มอดที่มีเฉพาะฝั่งคนเล่น ${s.notOnServer.length} ตัว</summary>${ul(s.notOnServer,60)}</details>`:''}<div class="row"><a class="btn" href="https://mcsv.me">เปิด MCSV</a></div></div>`:'<p class="soft">ยังไม่มีผลเช็ก</p>';
+  const h=S.history||[],cur=man&&man.version,B=S.boots||{};
+  $('vers').innerHTML=h.map(x=>`<div class="ver"><div><b>v${esc(x.version)}</b> <span class="soft sm">${day(x.at)}</span> ${B[x.version]?`<span class="tag ${B[x.version].ok?'y':'n'}">${B[x.version].ok?'เปิดเกมได้จริง':'เปิดไม่ขึ้น'}</span>`:''}</div>${x.version===cur?'<span class="tag">ใช้อยู่ตอนนี้</span>':`<button class="btn" data-back="${esc(x.version)}">ย้อนไปรุ่นนี้</button>`}<p class="d soft sm">${esc(x.msg)}</p></div>`).join('')||'<p class="soft">ยังไม่มีข้อมูล กด "ให้หุ่นเช็กทั้งหมด" ในแท็บตอนนี้</p>';
+  drawMods();
+  const L=rel||(S.launcher&&S.launcher.releases)||[];
+  $('rel').innerHTML=L.slice(0,8).map((r,i)=>`<div class="ver"><div><b>v${esc(r.version)}</b> <span class="soft sm">${day(r.at)}</span></div><div class="row"><a class="btn${i?'':' go'}" href="${esc(r.setup)}">โหลด</a>${i?`<button class="btn" data-lau="${esc(r.version)}">ให้ทุกคนใช้รุ่นนี้</button>`:''}</div></div>`).join('')||'<p class="soft">โหลดรายการไม่ได้</p>';
+  const J=jobs||(S.last?[{title:'[ซ่อม] '+S.last.cmd,number:S.last.issue,state:'closed',created_at:S.last.at,html_url:`https://github.com/${REPO}/issues/${S.last.issue}`}]:[]);
+  $('jobs').innerHTML=J.map(j=>{const t=S.last&&S.last.issue===j.number?S.last:null;return`<div class="item${t?(t.ok?' t-ok':' t-bad'):''}"><h3>${esc(j.title.replace('[ซ่อม] ',''))}</h3>${t?`<p class="soft">${esc(t.text)}</p>`:''}<div class="row sm"><span class="soft">${j.state==='open'?'กำลังทำ':'เสร็จแล้ว'} · ${ago(j.created_at)}</span><a href="${esc(j.html_url)}">อ่านผลเต็ม</a></div></div>`}).join('')||'<p class="soft">ยังไม่เคยสั่งซ่อม</p>';
+}
+function drawMods(){
+  const q=$('find').value.trim().toLowerCase(),M=(S.pack&&S.pack.mods||[]).filter(m=>!q||(m.name+m.file+m.ids).toLowerCase().includes(q)).sort((a,b)=>b.disabled-a.disabled||a.name.localeCompare(b.name));
+  $('mods').innerHTML=M.map(m=>`<div class="mod${m.disabled?' x':''}"><b>${esc(m.name)}</b><button class="btn${m.disabled?' go':''}" data-mod="${esc(m.name)}">${m.disabled?'เปิด':'ปิด'}</button></div>`).join('')||'<p class="soft">ไม่พบมอดชื่อนี้</p>';
+}
+$('find').oninput=drawMods;
+$('path').onclick=e=>{const b=e.target.closest('[data-to]');if(b)location.hash=b.dataset.to};
+
+// ---------- อ่าน log ----------
+function read(t){
+  if(!t.trim()){$('result').innerHTML='';return}
+  const d=Diagnose.diagnose(t,S.pack),M=(S.pack&&S.pack.mods)||[];
+  $('result').innerHTML=d.findings.length?d.findings.map((f,i)=>{const mods=[...new Set((f.mods||[]).map(k=>Diagnose.modOf(S.pack,k)).filter(m=>m&&!m.disabled))].slice(0,3);
+    return`<div class="item ${i?'':'t-bad'}"><span class="tag" style="justify-self:start">${f.who==='player'?'แก้ที่เครื่องคนเล่น':'แอดมินต้องแก้'}</span><h3>${esc(f.title)}</h3><p class="soft">${esc(f.why)}</p>${f.list?ul(f.list):''}<ol>${f.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${f.line?`<code>${esc(f.line)}</code>`:''}${mods.length||f.fix==='pack'?`<div class="row">${mods.map(m=>`<button class="btn" data-mod="${esc(m.name)}">ปิด ${esc(m.name)}</button>`).join('')}<a class="btn" href="#pack">ย้อนแพ็ก</a></div>`:''}</div>`}).join('')
+    :`<div class="item"><h3>${d.reachedMenu?'ไม่เจอข้อผิดพลาดในไฟล์นี้':'ไม่รู้จักข้อความนี้'}</h3><p class="soft">${d.reachedMenu?'เกมเปิดถึงหน้าเมนูได้ปกติ ถ้าเกมล้ม ให้เอาไฟล์ล่าสุดในโฟลเดอร์ crash-reports มาใส่แทน':'ลองใส่ไฟล์ทั้งไฟล์แทนข้อความบางส่วน หรือให้กดรีเซ็ตมอดในรันเชอร์ก่อน'}</p></div>`;
+}
+const files=async f=>{const t=(await Promise.all([...f].map(x=>x.slice(-6e6).text()))).join('\n');$('paste').value='';read(t);$('result').scrollIntoView({block:'nearest'})};
+$('pick').onclick=()=>$('file').click();$('file').onchange=e=>{files(e.target.files);};
+let pt=0;$('paste').oninput=e=>{clearTimeout(pt);pt=setTimeout(()=>read(e.target.value),250)};
+for(const n of['dragover','dragleave','drop'])$('drop').addEventListener(n,e=>{e.preventDefault();$('drop').classList.toggle('over',n==='dragover');if(n==='drop')files(e.dataTransfer.files)});
+
+// ---------- ส่งให้เพื่อน ----------
+const STEPS=['ปิดเกมและรันเชอร์ รีสตาร์ตคอมหนึ่งครั้ง แล้วเปิดใหม่','ถ้ารันเชอร์เปิดได้: ตั้งค่า > กด "รีเซ็ตมอด Comet MC" สองครั้ง แล้วกดเข้าเล่น','ถ้ารันเชอร์เปิดไม่ขึ้น: โหลด Comet-Launcher-Setup.exe ตัวล่าสุด แล้วลงทับ (ถ้า Windows ขึ้นจอฟ้าให้กด More info > Run anyway)','ยังไม่ได้: กดปุ่ม Windows + R วาง %APPDATA%\\Comet Launcher\\minecraft แล้วกด Enter ลบโฟลเดอร์ mods ทิ้ง เปิดรันเชอร์แล้วกดเข้าเล่นใหม่','ยังไม่ได้อีก: ในโฟลเดอร์เดียวกันเข้า crash-reports หรือ logs ส่งไฟล์ล่าสุดมาให้แอดมิน'];
+$('steps').innerHTML=STEPS.map(s=>`<li>${esc(s)}</li>`).join('');
+$('copy').onclick=async()=>{const t=`เข้า Comet MC ไม่ได้ ทำทีละข้อ\n${STEPS.map((s,i)=>`${i+1}. ${s}`).join('\n')}\nโหลดรันเชอร์: https://github.com/${REPO}/releases/latest`;try{await navigator.clipboard.writeText(t);$('copy').textContent='คัดลอกแล้ว'}catch{$('copy').textContent='คัดลอกไม่ได้ กดค้างที่ข้อความแทน'}setTimeout(()=>$('copy').textContent='คัดลอกส่งในแชต',2500)};
+
+// ---------- โหลดข้อมูล ----------
+async function load(){
+  const t='?t='+Date.now();
+  const[a,b,c,d,e,f]=await Promise.allSettled([get(`${RAW}/main/modpack/manifest.json${t}`),get(`${RAW}/rescue-status/status.json${t}`),get('https://www.githubstatus.com/api/v2/status.json'),get(`${API}/releases?per_page=30`),get(`${API}/actions/workflows/release.yml/runs?per_page=1&branch=main`),get(`${API}/issues?state=all&per_page=20&creator=${REPO.split('/')[0]}`)]);
+  const v=x=>x.status==='fulfilled'?x.value:null;man=v(a);S=v(b)||S;gh=v(c);build=v(e)&&v(e).workflow_runs[0]||null;
+  const R=v(d);rel=R?R.filter(r=>/^v\d+\.\d+\.\d+$/.test(r.tag_name)&&!r.draft).map(r=>{const s=r.assets.find(x=>/Setup\.exe$/.test(x.name));return s&&{version:r.tag_name.slice(1),at:r.published_at,setup:s.browser_download_url,auto:r.assets.some(x=>x.name==='latest.yml')}}).filter(Boolean).sort((x,y)=>newer(x.version,y.version)?-1:1):null;
+  const I=v(f);jobs=I?I.filter(i=>/^\[ซ่อม\]/.test(i.title)).slice(0,4):jobs;draw();
+}
+$('reload').onclick=async()=>{$('reload').disabled=true;$('reload').textContent='กำลังดู';await load();$('reload').disabled=false;$('reload').textContent='ดูใหม่'};
+setInterval(()=>{if(!document.hidden&&Date.now()<watch)load()},45000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()<watch)load()});
+function tab(){const n=(location.hash.slice(1)||'now'),k=$('v-'+n)?n:'now';for(const s of document.querySelectorAll('section.v'))s.hidden=s.id!=='v-'+k;for(const a of $('nav').children){const on=a.hash==='#'+k;a.classList.toggle('on',on);if(on)$('nav').scrollLeft=a.offsetLeft-60}}
+addEventListener('hashchange',tab);tab();load();
+}
+</script>
+</body>
+</html>
