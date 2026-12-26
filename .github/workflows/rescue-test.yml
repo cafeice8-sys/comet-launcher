@@ -1,0 +1,78 @@
+name: Rescue test
+# หุ่นซ่อม: เจ้าของ repo เปิด issue จากหน้าเว็บ "ศูนย์ซ่อม" แล้วหุ่นทำให้ + ตรวจแพ็กเองทุกครั้งที่แพ็กเปลี่ยน
+on:
+  push:
+    branches: ['rescue-test/**']
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency:
+  group: rescue-${{ github.event_name == 'schedule' && 'tick' || github.run_id }}
+  cancel-in-progress: false
+jobs:
+  act:
+    # คนอื่นเปิด issue ได้ แต่หุ่นฟังเฉพาะเจ้าของ repo
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      boot: ${{ steps.go.outputs.boot }}
+      version: ${{ steps.go.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: ${{ github.ref_name }}, fetch-depth: 0, filter: 'blob:none' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: go
+        run: node scripts/rescue/run.js act
+        env:
+          CMD: ${{ github.event.head_commit.message }}
+          ISSUE: ${{ github.event.issue.number }}
+          AUTOBOOT: ''
+          GH_TOKEN: ${{ github.token }}
+          RESCUE_BRANCH: ${{ github.ref_name }}
+          STATUS_BRANCH: rescue-test-status
+          COMET_MOD_SECRET: ${{ secrets.COMET_MOD_SECRET }}
+  boot:
+    needs: act
+    if: needs.act.outputs.boot == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: ${{ github.ref_name }} }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Software OpenGL (Mesa)
+        shell: bash
+        run: |
+          curl -sL https://github.com/pal1000/mesa-dist-win/releases/download/26.3.2/mesa3d-26.3.2-release-msvc.7z -o mesa.7z && 7z x -y mesa.7z -omesa > /dev/null
+          cp mesa/x64/{opengl32,libgallium_wgl}.dll "$JAVA_HOME/bin/"
+      - shell: bash
+        run: node scripts/pick-xmcl.js && npm install --no-audit --no-fund --omit=dev
+      - run: node scripts/rescue/boot.js
+        env: { GALLIUM_DRIVER: llvmpipe }
+      - uses: actions/upload-artifact@v4
+        with: { name: boot, path: boot.json }
+  report:
+    needs: [act, boot]
+    if: always() && needs.act.outputs.boot == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: ${{ github.ref_name }} }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: boot, path: out }
+      - run: node scripts/rescue/run.js report
+        env:
+          BOOT_FILE: out/boot.json
+          VERSION: ${{ needs.act.outputs.version }}
+          ISSUE: ${{ github.event.issue.number }}
+          GH_TOKEN: ${{ github.token }}
+          RESCUE_BRANCH: ${{ github.ref_name }}
+          STATUS_BRANCH: rescue-test-status
