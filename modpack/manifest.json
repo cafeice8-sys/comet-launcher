@@ -1,6 +1,6 @@
 {
   "pack": "Comet Official Pack",
-  "version": "1.1.142",
+  "version": "1.1.143",
   "minecraft": "1.20.1",
   "loader": "forge",
   "loaderVersion": "47.4.29",
@@ -89,48 +89,6 @@
       "curseforge": {
         "projectID": 1619890,
         "fileID": 9188552
-      },
-      "required": true
-    },
-    {
-      "name": "Simply Swords 1.70.2 (Forge)",
-      "curseforge": {
-        "projectID": 659887,
-        "fileID": 8746028
-      },
-      "required": true,
-      "disabled": true
-    },
-    {
-      "name": "Simply More 1.1.4 (Forge)",
-      "curseforge": {
-        "projectID": 1095252,
-        "fileID": 8736447
-      },
-      "required": true,
-      "disabled": true
-    },
-    {
-      "name": "Simply Tooltips 0.1.5 (ไลบรารี)",
-      "curseforge": {
-        "projectID": 1475755,
-        "fileID": 8715158
-      },
-      "required": true
-    },
-    {
-      "name": "Fzzy Config 0.7.6 (ไลบรารี)",
-      "curseforge": {
-        "projectID": 1005914,
-        "fileID": 7568893
-      },
-      "required": true
-    },
-    {
-      "name": "Kotlin for Forge 4.11.0 (ไลบรารี)",
-      "curseforge": {
-        "projectID": 351264,
-        "fileID": 5402061
       },
       "required": true
     },
@@ -975,5 +933,5 @@
       "category": "มอดบังคับ"
     }
   ],
-  "updated": "2026-12-26T03:39:17.536Z"
+  "updated": "2026-12-26T03:42:09.329Z"
 }
