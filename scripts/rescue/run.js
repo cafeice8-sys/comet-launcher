@@ -10,6 +10,7 @@ const writeMan = (m) => fs.writeFileSync(MAN, JSON.stringify(m, null, 2) + '\n')
 const api = async (p, o = {}) => { const r = await fetch(p.startsWith('http') ? p : `https://api.github.com/repos/${REPO}${p}`, { ...o, headers: { 'User-Agent': UA, Accept: 'application/vnd.github+json', Authorization: `Bearer ${process.env.GH_TOKEN}` } }); if (!r.ok) throw new Error(`GitHub ${r.status} ${p}`); return r.status === 204 ? null : r.json(); };
 const bump = (v) => { const a = String(v).split('.').map(n => parseInt(n, 10) || 0); while (a.length < 3) a.push(0); a[2]++; return a.join('.'); };
 const newer = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
+const SERVER_ONLY = /^(daohangrealms\d*|daohangnospawn|servercore|aiimprovements|radium|chunky|spark|packetfixer)$/; // มอดที่ตั้งใจลงเฉพาะเซิร์ฟ
 const now = () => new Date().toISOString();
 const jarsIn = (d) => { try { return fs.readdirSync(d).filter(f => /\.jar$/i.test(f)); } catch { return []; } };
 const pool = async (list, n, fn) => { let i = 0; const out = []; await Promise.all(Array.from({ length: n }, async () => { while (i < list.length) { const k = i++; out[k] = await fn(list[k], k); } })); return out; };
@@ -59,8 +60,8 @@ async function checkServer(st) {
   if (r.mods && st.pack && st.pack.have) {
     const have = st.pack.have, skip = /^(minecraft|forge)$/, own = new Set((st.pack.mods || []).filter(m => !m.disabled).flatMap(m => m.ids));
     out.modCount = Object.keys(r.mods).length;
-    out.missingInPack = Object.keys(r.mods).filter(k => !skip.test(k) && r.mods[k] !== null && !(k in have));
-    out.versionDiff = Object.keys(r.mods).filter(k => r.mods[k] && have[k] && !/\$/.test(have[k]) && own.has(k) && r.mods[k] !== have[k]).map(k => ({ id: k, server: r.mods[k], pack: have[k] }));
+    out.missingInPack = Object.keys(r.mods).filter(k => !skip.test(k) && r.mods[k] !== null && !(k in have) && !SERVER_ONLY.test(k));
+    out.versionDiff = Object.keys(r.mods).filter(k => r.mods[k] && r.mods[k] !== 'ANY' && have[k] && !/\$/.test(have[k]) && own.has(k) && r.mods[k] !== have[k]).map(k => ({ id: k, server: r.mods[k], pack: have[k] }));
     out.notOnServer = r.truncated ? [] : [...own].filter(k => !(k in r.mods));
     out.truncated = r.truncated;
   } else if (r.online) out.noList = true;
@@ -158,8 +159,9 @@ function summary(st) {
   const L = [], p = st.pack || {}, s = st.server || {};
   L.push(p.bad && p.bad.length ? `**แพ็ก v${p.version}: เจอ ${p.bad.length} ปัญหา**\n${p.bad.slice(0, 15).map(b => `- ${b.text}`).join('\n')}` : `**แพ็ก v${p.version}: ไฟล์ครบ ไม่มีมอดขาดหรือซ้ำ** (${(p.mods || []).filter(m => !m.disabled).length} มอด)`);
   L.push(s.unknown ? '**เซิร์ฟ:** เช็กไม่ได้' : s.online ? `**เซิร์ฟ: ออนไลน์** (${s.players}/${s.max} คน)` : '**เซิร์ฟ: ต่อไม่ได้** เปิด MCSV แล้วกดเริ่ม');
-  if (s.missingInPack && s.missingInPack.length) L.push(`มอดที่เซิร์ฟมีแต่แพ็กไม่มี: ${s.missingInPack.slice(0, 20).join(', ')}`);
-  if (s.versionDiff && s.versionDiff.length) L.push(`มอดคนละรุ่นกับเซิร์ฟ:\n${s.versionDiff.slice(0, 15).map(d => `- ${d.id}: เซิร์ฟ ${d.server} / แพ็ก ${d.pack}`).join('\n')}`);
+  if (p.warn && p.warn.length) L.push(`ควรดูแต่ไม่ด่วน:\n${p.warn.slice(0, 10).map(b => `- ${b.text}`).join('\n')}`);
+  if (s.missingInPack && s.missingInPack.length) L.push(`มอดที่เซิร์ฟมีแต่แพ็กไม่มี (ถ้าเข้าเซิร์ฟไม่ได้ ให้ใส่ในแพ็กด้วย): ${s.missingInPack.slice(0, 20).join(', ')}`);
+  if (s.versionDiff && s.versionDiff.length) L.push(`มอดคนละรุ่นกับเซิร์ฟ (ถ้าเข้าเล่นได้ปกติไม่ต้องทำอะไร):\n${s.versionDiff.slice(0, 15).map(d => `- ${d.id}: เซิร์ฟ ${d.server} / แพ็ก ${d.pack}`).join('\n')}`);
   return L;
 }
 async function comment(text, close) {

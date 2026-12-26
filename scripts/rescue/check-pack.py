@@ -62,7 +62,7 @@ for f in sorted(os.listdir(D)):
     except Exception: bad.append({'kind': 'corrupt', 'file': f, 'text': f'{f} เสีย เปิดไม่ได้'}); continue
     mods[f] = r
     for k in r['ids']:
-        if k in owner: bad.append({'kind': 'duplicate', 'file': owner[k], 'other': f, 'text': f'มอด {k} มีสองไฟล์: {owner[k]} กับ {f}'})
+        if k in owner: warn.append({'kind': 'duplicate', 'file': owner[k], 'other': f, 'text': f'มอด {k} มีสองไฟล์: {owner[k]} กับ {f} (เกมเลือกตัวใหม่กว่าเอง ปิดตัวเก่าได้)'})
         owner.setdefault(k, f)
     for k, v in flat(r).items(): have.setdefault(k, v)
 connector = 'connectormod' in have or 'connector' in have or any('onnector' in f for f in mods)
