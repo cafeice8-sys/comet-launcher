@@ -55,7 +55,7 @@
     all(t, /(?:Suspected Mods?|Suspected Mod\(s\)):\s*\n?([^\n]+)/g).forEach(m => all(m[1], /\((\w[\w-]*)\)/g).forEach(x => hit(x[1], 25, 'รายงานเกมสงสัยตัวนี้')));
     // ไฟล์มอดตัวแรก ๆ ใน stack ของ crash
     const i = t.search(/---- Minecraft Crash Report ----|Exception in thread "(main|Render thread)"|Reported exception thrown|Unreported exception thrown/);
-    if (i >= 0) { let n = 0; for (const m of all(t.slice(i, i + 14000), /([\w.+\-[\]() ]+?\.jar)(?:%23\d+)?!?[/:]/g)) { const f = m[1].trim(); if (CORE.test(f)) continue; hit(f, Math.max(2, 14 - n * 3), 'อยู่ในจุดที่เกมล้ม'); if (++n > 5) break; } }
+    if (i >= 0) { let n = 0; for (const m of all(t.slice(i, i + 14000), /([\w.+\-[\]() ]+?\.jar)(?:%23\d+)?!?[/:]/g)) { const f = m[1].replace(/^[~[(\s]+/, '').trim(); if (CORE.test(f)) continue; hit(f, Math.max(2, 14 - n * 3), 'อยู่ในจุดที่เกมล้ม'); if (++n > 5) break; } }
     return [...s.values()].sort((a, b) => b.score - a.score).slice(0, 5);
   }
   function modOf(index, key) {
