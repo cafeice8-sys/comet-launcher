@@ -11,7 +11,6 @@
   let info = {};
   let busy = false;
   let gameOpen = false;
-  let showWhy = () => {};
 
   // ---------- ตัวช่วย ----------
   function el(tag, cls, text) {
@@ -540,19 +539,6 @@
   $('auto-join').addEventListener('change', async (e) => { settings = await api.saveSettings({ autoJoin: e.target.checked }); renderQuickSettings(); });
   $('hide-on-play').addEventListener('change', async (e) => { settings = await api.saveSettings({ hideOnPlay: e.target.checked }); renderQuickSettings(); });
   $('folder-btn').addEventListener('click', () => api.openGameFolder());
-  // เกมล้ม: บอกสาเหตุกับวิธีแก้เป็นภาษาไทย
-  const RESCUE = 'https://cafeice8-sys.github.io/comet-launcher/';
-  const items = (id, list) => { $(id).replaceChildren(...(list || []).map((t) => { const li = document.createElement('li'); li.textContent = t; return li; })); $(id).classList.toggle('hidden', !(list || []).length); };
-  showWhy = (w) => {
-    $('why-who').textContent = w.who === 'player' ? 'แก้ที่เครื่องนี้ได้เลย' : 'ถ้าเป็นหลายคน ส่งข้อความนี้ให้แอดมิน';
-    $('why-title').textContent = w.title; $('why-text').textContent = w.why; items('why-list', w.list); items('why-steps', w.steps);
-    if (!$('why-dlg').open) $('why-dlg').showModal();
-  };
-  $('why-close').addEventListener('click', () => $('why-dlg').close());
-  $('why-log').addEventListener('click', () => api.openLogs());
-  $('why-web').addEventListener('click', () => api.openExternal(`${RESCUE}#log`));
-  $('rescue-btn').addEventListener('click', () => api.openExternal(RESCUE));
-  $('why-reset').addEventListener('click', () => { $('why-dlg').close(); document.querySelector('[data-tab="settings"]')?.click(); $('reset-btn').click(); });
   $('logs-btn').addEventListener('click', () => api.openLogs());
 
   let repairArmed = false;
@@ -1225,7 +1211,6 @@
     $('play').disabled = false;
     playTitle('เข้าเล่นเกม');
     if (s.crashed) {
-      if (s.why) { setProgress(`เกมปิดตัว: ${s.why.title}`, 0); showWhy(s.why); loadPack(); return; }
       setProgress('เกมปิดตัวผิดปกติ เปิดไฟล์ log ในหน้าตั้งค่าเพื่อดูสาเหตุ', 0);
       toast('เกมปิดตัวผิดปกติ ลองลด Shaders หรือเพิ่ม RAM');
     }

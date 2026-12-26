@@ -1,9 +1,9 @@
 {
   "name": "comet-launcher",
   "productName": "Comet Launcher",
-  "version": "1.4.13",
+  "version": "1.4.14",
   "description": "Comet MC launcher: auto-sync modpack and play Minecraft 1.20.1 (Forge)",
-  "main": "src/boot.js",
+  "main": "src/main.js",
   "author": "Comet MC",
   "license": "MIT",
   "private": true,
@@ -33,7 +33,6 @@
     },
     "files": [
       "src/**/*",
-      "docs/diagnose.js",
       "modpack/manifest.json",
       "package.json"
     ],

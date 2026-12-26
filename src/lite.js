@@ -92,18 +92,6 @@ function apply(root, on, log = () => {}) {
   log('lite', on ? 'on' : 'off'); return true;
 }
 
-/**
- * เครื่องแรมน้อย: ให้ ModernFix โหลดโมเดลเฉพาะตอนใช้ เกมใช้แรมน้อยลงราว 1.2 GB ภาพเหมือนเดิม
- * (เทียบโมเดลบล็อก/ไอเท็ม 250,754 แบบในแพ็กแล้ว) เช็กทุกครั้งเพราะไฟล์นี้มากับแพ็กและถูกเขียนใหม่ได้
- */
-function lowMemory(root, on, log = () => {}) {
-  const mark = path.join(root, '.comet-lowmem'), rel = 'config/modernfix-mixins.properties', key = 'mixin.perf.dynamic_resources';
-  try {
-    if (on) { editFile(root, rel, { [key]: true }); write(mark, '1'); }
-    else if (fs.existsSync(mark)) { editFile(root, rel, { [key]: null }); fs.rmSync(mark, { force: true }); }
-  } catch (e) { log('low memory', String((e && e.message) || e)); }
-}
-
 /** ค่าตั้งต้นของแพ็กที่ใส่ให้ทุกคนครั้งเดียว (เปิดคืนเองในเกมได้) */
 const ONCE = [
   { id: 'no-target-outline', file: 'config/epicfight-client.toml', values: { 'ingame.enable_target_entity_guide': false } } // เส้นขอบแดงรอบตัวเป้าหมาย
@@ -153,4 +141,4 @@ async function preferFastGpu(javaPath) {
   return await exec(sys32('reg.exe'), ['add', key, '/v', javaPath, '/t', 'REG_SZ', '/d', 'GpuPreference=2;', '/f'], 8000) !== null ? 'set' : 'failed';
 }
 
-module.exports = { lowMemory, listGpus, preferFastGpu, VERSION, PRESET, apply, applyOnce, editFile, weakGpu, judge };
+module.exports = { listGpus, preferFastGpu, VERSION, PRESET, apply, applyOnce, editFile, weakGpu, judge };
