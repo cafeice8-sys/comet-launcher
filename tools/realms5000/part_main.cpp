@@ -1,0 +1,16 @@
+#include "preview.h"
+static void mapPng(const char*fn,int x0,int z0,int w,int d,int st){int W=w/st,H=d/st;vector<u8> im((size_t)W*H*3);static const u32 SC[NZ]={0x7fae4a,0xeef4f8,0xd8743a,0xe8a8c8,0x4f9a44,0xc8703a,0xe2cf90,0xb0a850,0x9fbe4a,0x2f7a2a,0x86a86a,0x3a3034,0x3c5a34,0xd6d8a0,0x78c878,0xb884d0,0xb8c050};
+  #pragma omp parallel for
+  for(int j=0;j<H;j++)for(int i=0;i<W;i++){int x=x0+i*st,z=z0+j*st;u8*p=&im[((size_t)j*W+i)*3];if(!inW(x,z))continue;size_t k=gi(x,z);float h=Hm[k];u32 c=SC[Zn[k]];if(h<SEA&&hypotf(x-Z[9].lx,z-Z[9].lz)>153){float t=cl((SEA-h)/30);p[0]=lerp(70,18,t);p[1]=lerp(160,58,t);p[2]=lerp(200,120,t);}else{float sl=(HM(x-2,z)-HM(x+2,z)+HM(x,z-2)-HM(x,z+2))*.10f;float sh=cl(1-sl,.55f,1.35f)*(.85f+cl((h-62)/200)*.35f);p[0]=min(255.f,((c>>16)&255)*sh);p[1]=min(255.f,((c>>8)&255)*sh);p[2]=min(255.f,(c&255)*sh);}u8 q=Pt[k];u32 o=0;if(q==P_ROAD)o=0xf0dca8;else if(q==P_STREET)o=0xf4f0e8;else if(q==P_PLAZA)o=0xffffff;else if(q==P_KEEP)o=0xd8b050;else if(q==P_FIELD)o=0xe0c050;if(Dk[k]&&Oc[k]&&Oc[k]<5)o=0xfff6d8;if(o){p[0]=o>>16;p[1]=o>>8;p[2]=o;}if(RR(x,z)>EDGE){p[0]=p[1]=8;p[2]=18;}}
+  FILE*f=fopen(fn,"wb");fprintf(f,"P6 %d %d 255\n",W,H);fwrite(im.data(),1,im.size(),f);fclose(f);}
+static void cache(bool save){FILE*f=fopen("cache.bin",save?"wb":"rb");size_t NN=(size_t)N*N;auto io=[&](void*p,size_t n){if(save)fwrite(p,1,n,f);else if(fread(p,1,n,f)!=n)exit(9);};io(Hm,NN*4);io(Zn,NN);io(Pt,NN);int l[3]={Z[9].lx,Z[9].lz,Z[9].ly};io(l,12);Z[9].lx=l[0];Z[9].lz=l[1];Z[9].ly=l[2];fclose(f);}
+int main(int c,char**v){for(int i=0;i<1024;i++){GCS[i]=cosf(i*2*PI/1024);GSN[i]=sinf(i*2*PI/1024);}B("air");size_t NN=(size_t)N*N;auto sh=[&](size_t b){return mmap(0,b,PROT_READ|PROT_WRITE,MAP_SHARED|MAP_ANONYMOUS|MAP_NORESERVE,-1,0);};Hm=(float*)sh(NN*4);Zn=(u8*)sh(NN);Bi=(u8*)sh(NN);Pt=(u8*)sh(NN);Oc=(u8*)sh(NN);Dk=(int16_t*)sh(NN*2);
+  string mode=c>1?v[1]:"map";if(mode=="terrain"){buildTerrain();cache(true);mapPng("map0.ppm",-OFF,-OFF,N,N,2);return 0;}
+  cache(false);plan();roads();plan2();biomes();
+  if(mode=="gates"){for(int j=0;j<NX;j++)printf("%d %s %d %d %d\n",NZ+j,SAT[j].en,GX[NZ+j]+OX,GH[NZ+j],GZ[NZ+j]+OZ);for(int i=1;i<NZ;i++)printf("%d %s %d %d %d\n",i,Z[i].en,GX[i]+OX,GH[i],GZ[i]+OZ);return 0;}
+  if(mode=="map"){mapPng("map0.ppm",-OFF,-OFF,N,N,2);return 0;}
+  if(mode=="cam"){cams(v[2]);return 0;}
+  Top=(u32*)sh(NN*4);string dir=v[2];int NP=c>3?atoi(v[3]):2;mkdir(dir.c_str(),0755);mkdir((dir+"/region").c_str(),0755);levelDat(dir,"DAOHANG Realms 5000");
+  vector<pair<int,int>> js;for(int rz=0;rz<10;rz++)for(int rx=0;rx<10;rx++)js.push_back({rx,rz});int*ctr=(int*)sh(4096);for(int p=0;p<NP;p++)if(!fork()){RB=(u16*)malloc((size_t)512*512*YH*2);for(;;){int i=__sync_fetch_and_add(ctr,1);if(i>=(int)js.size())break;int x0=js[i].first*512-OFF,z0=js[i].second*512-OFF;genRegion(x0,z0,512,512);size_t b=writeRegion(dir,(x0+OX)>>9,(z0+OZ)>>9);fprintf(stderr,"r %d/%zu %zu BE %zu\n",i+1,js.size(),b,RBE.size());}
+      FILE*f=fopen((dir+"/states"+to_string(p)+".txt").c_str(),"w");for(auto&b:BT){fprintf(f,"%s",b.name.c_str());for(auto&q:b.props)fprintf(f," %s=%s",q.first.c_str(),q.second.c_str());fprintf(f,"\n");}fclose(f);_exit(0);}
+  while(wait(0)>0);FILE*f=fopen((dir+"/top.bin").c_str(),"wb");for(int z=-OFF;z<OFF;z+=2)for(int x=-OFF;x<OFF;x+=2)fwrite(&Top[gi(x,z)],4,1,f);fclose(f);return 0;}
