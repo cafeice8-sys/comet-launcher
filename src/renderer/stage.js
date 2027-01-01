@@ -5,15 +5,15 @@
   const $ = (id) => document.getElementById(id);
   const api = window.comet || {};
   const toast = (t) => { try { (window.cometToast || console.log)(t); } catch (e) { /* ignore */ } };
-  const Stage = { ok: false, setActive() {}, reloadSkin() {}, setLite() {} };
+  const Stage = { ok: false, setActive() {}, show() {}, drawFaces() {}, reloadSkin() {}, setLite() {} };
   window.CometStage = Stage;
 
   const WORLDS = [
-    { no: '01', lab: 'IN THE CROWD', giant: 'ALONE', name: 'CROWD', pose: 'crowd', look: false, amb: .26, keyI: .5, title: 'Lost In\nThe Crowd', desc: 'ยืนนิ่งกลางฝูงคน ก้มหน้ามองกล้อง — ลากสกิน .png หรืออวาตาร์ Figura มาวางได้เลย เข้าเกมแล้วเป็นตัวคุณทันที', acc: '#aab8d6', acc2: '#e2e8f4', bg: ['#232938', '#0a0c11'], cam: { p: [.05, 1.05, 6.4], l: [0, .72, 0] } },
-    { no: '02', lab: 'CAMERA SHY', giant: 'SHY', name: 'SHY', pose: 'shy', look: false, title: 'Camera\nShy', desc: 'แขนพาดหัว อีกมือปิดปาก — โคลสอัปครึ่งตัว', acc: '#c9d3e6', acc2: '#8fb8ff', bg: ['#2a3040', '#0c0f17'], cam: { p: [1.0, 1.05, 6.6], l: [-.1, .7, 0] } },
-    { no: '03', lab: 'THE THRONE', giant: 'THRONE', name: 'THRONE', pose: 'throne', look: true, title: 'The\nThrone', desc: 'นั่งไขว่ห้าง เท้าคางกับที่วางแขน อีกมือผายออก — ขยับเมาส์ หัวหันตามได้', acc: '#ffcf6b', acc2: '#ff6b6b', bg: ['#3d2a08', '#140c02'], cam: { p: [1.2, .5, 7.2], l: [0, .15, 0] } },
-    { no: '04', lab: 'COFFEE BREAK', giant: 'COFFEE', name: 'COFFEE', pose: 'coffee', look: false, title: 'Coffee\nBreak', desc: 'มือเท้าคาง อีกมือถือแก้วกาแฟ … ไม่ต้องพูดอะไร', acc: '#d9a27a', acc2: '#ffe1a8', bg: ['#3a2418', '#120a06'], cam: { p: [-1.0, .95, 7.0], l: [.25, .7, 0] } },
-    { no: '05', lab: 'SPOTLIGHT', giant: 'FOCUS', name: 'SPOTLIGHT', pose: 'focus', look: true, title: 'In The\nSpotlight', desc: 'โคลสอัประยะประชิด มีแสงพาดเฉียงผ่านหน้า — ขยับเมาส์ ตัวละครมองตาม', acc: '#e8edf5', acc2: '#9fb4d6', bg: ['#2b2f36', '#0b0c0f'], dark: true, cam: { p: [.35, 1.15, 4.7], l: [0, .85, 0] } }
+    { no: '01', lab: 'IN THE CROWD', giant: 'ALONE', name: 'CROWD', pose: 'crowd', look: false, amb: .26, keyI: .5, title: 'Lost In\nThe Crowd', desc: 'คนทั้งสถานีเดินผ่านไป มีแค่คุณที่ยังยืนอยู่ตรงนั้น', acc: '#aab8d6', acc2: '#e2e8f4', bg: ['#232938', '#0a0c11'], cam: { p: [.05, 1.05, 6.4], l: [0, .72, 0] } },
+    { no: '02', lab: 'CAMERA SHY', giant: 'SHY', name: 'SHY', pose: 'shy', look: false, title: 'Camera\nShy', desc: 'กล้องมาเมื่อไหร่ มือก็ยกขึ้นมาบังหน้าเมื่อนั้น', acc: '#c9d3e6', acc2: '#8fb8ff', bg: ['#2a3040', '#0c0f17'], cam: { p: [1.0, 1.05, 6.6], l: [-.1, .7, 0] } },
+    { no: '03', lab: 'THE THRONE', giant: 'THRONE', name: 'THRONE', pose: 'throne', look: true, title: 'The\nThrone', desc: 'นั่งบนบัลลังก์ ไขว่ห้าง แล้วรอดูว่าใครจะกล้าเข้ามา', acc: '#ffcf6b', acc2: '#ff6b6b', bg: ['#3d2a08', '#140c02'], cam: { p: [1.2, .5, 7.2], l: [0, .15, 0] } },
+    { no: '04', lab: 'COFFEE BREAK', giant: 'COFFEE', name: 'COFFEE', pose: 'coffee', look: false, title: 'Coffee\nBreak', desc: 'กาแฟหนึ่งแก้ว กับความเงียบก่อนออกไปลุยต่อ', acc: '#d9a27a', acc2: '#ffe1a8', bg: ['#3a2418', '#120a06'], cam: { p: [-1.0, .95, 7.0], l: [.25, .7, 0] } },
+    { no: '05', lab: 'SPOTLIGHT', giant: 'FOCUS', name: 'SPOTLIGHT', pose: 'focus', look: true, title: 'In The\nSpotlight', desc: 'แสงส่องลงมาที่คุณคนเดียว ขยับเมาส์แล้วเขาจะมองตาม', acc: '#e8edf5', acc2: '#9fb4d6', bg: ['#2b2f36', '#0b0c0f'], dark: true, cam: { p: [.35, 1.15, 4.7], l: [0, .85, 0] } }
   ];
   /* ท่าทาง — ตำแหน่งมือ/เท้าเป็นพิกเซลสกิน (ตัวสูง 32) ใช้ IK หาศอก/เข่าเอง · x+ = ซ้ายของตัวละคร, z+ = ด้านหน้า */
   const legsStand = () => ({ rF: [-2, 0, .3], rFp: [0, 0, 1], lF: [2, 0, -.3], lFp: [0, 0, 1] });
@@ -58,20 +58,21 @@
     /* ---- พื้นหลังแต่ละท่า / ตัวหนังสือใหญ่ / รูปย่อ ---- */
     WORLDS.forEach((w, i) => {
       const b = document.createElement('div'); b.className = 'bgw' + (i ? '' : ' on');
-      b.style.background = `radial-gradient(ellipse 70% 62% at 50% 58%, ${w.bg[0]} 0%, ${w.bg[1]} 45%, #020409 82%)`; $('bgs').appendChild(b);
+      b.style.background = `radial-gradient(ellipse 62% 90% at 70% 48%, ${hexA(w.acc, .42)} 0%, ${w.bg[0]} 38%, ${w.bg[1]} 78%)`; $('bgs').appendChild(b);
       const g = document.createElement('span'); g.textContent = w.giant; g.className = i ? '' : 'on';
-      g.style.backgroundImage = `linear-gradient(180deg, ${hexA(w.acc, .42)} 0%, ${hexA(w.acc, .06)} 70%)`;
+      g.style.fontSize = `${Math.min(25, 104 / w.giant.length)}cqw`; g.style.backgroundImage = `linear-gradient(180deg, ${hexA(w.acc, .42)} 0%, ${hexA(w.acc, .06)} 70%)`;
       g.style.webkitTextStroke = `1.5px ${hexA(w.acc, .38)}`; $('giant').appendChild(g);
       const t = document.createElement('button'); t.type = 'button'; t.className = 'h-th' + (i ? '' : ' on');
-      t.innerHTML = `<div class="pic"><canvas width="192" height="116"></canvas></div><div class="nm"></div><div class="ln"></div>`;
-      t.querySelector('.nm').textContent = w.name;
-      t.onclick = () => go(i); $('thumbs').appendChild(t);
+      t.innerHTML = `<canvas width="330" height="385"></canvas><span class="ps-t"><small></small><b></b></span>`;
+      t.querySelector('small').textContent = w.lab; t.querySelector('b').textContent = w.title; t.setAttribute('aria-label', `ท่า ${w.name}`);
+      t.onclick = () => { go(i); $('tab-home').scrollTo({ top: 0, behavior: lite ? 'auto' : 'smooth' }); }; $('thumbs').appendChild(t);
       $('dots').appendChild(document.createElement('i'));
     });
+    let mode = 'hero', viewX = 0;
     function drawRings() {
-      const r = stageEl.getBoundingClientRect(), cx = r.width / 2, cy = r.height * .56, s = $('rings');
+      const r = stageEl.getBoundingClientRect(), cx = r.width / 2 + viewX, cy = r.height * .56, s = $('rings');
       s.setAttribute('viewBox', `0 0 ${r.width} ${r.height}`);
-      s.innerHTML = [150, 230, 320, 420, 530].map((R, k) => `<circle cx="${cx}" cy="${cy}" r="${R}" stroke-width="1" ${k === 4 ? 'stroke-dasharray="3 7"' : ''}/>`).join('');
+      s.innerHTML = [150, 230, 320, 420, 530].map(v => v * clamp(r.height / 640, .5, 1)).map((R, k) => `<circle cx="${cx}" cy="${cy}" r="${R}" stroke-width="1" ${k === 4 ? 'stroke-dasharray="3 7"' : ''}/>`).join('');
       colorRings();
     }
     function colorRings() { const w = WORLDS[cur]; document.querySelectorAll('#rings circle').forEach((c, k) => c.setAttribute('stroke', hexA(w.acc, [.22, .15, .1, .07, .12][k]))); }
@@ -548,7 +549,7 @@
       document.querySelectorAll('#giant span').forEach((s, i) => s.classList.toggle('on', i === cur));
       document.querySelectorAll('.h-th').forEach((s, i) => s.classList.toggle('on', i === cur));
       document.querySelectorAll('#dots i').forEach((s, i) => s.classList.toggle('on', i === cur));
-      $('cnum').textContent = `${w.no} / ${String(WORLDS.length).padStart(2, '0')}`; colorRings();
+      $('cname').textContent = w.title.replace('\n', ' '); $('cnum').textContent = `${w.no} / ${String(WORLDS.length).padStart(2, '0')}`; colorRings();
     }
     function go(n) {
       n = (n + WORLDS.length) % WORLDS.length; if (n === cur) return;
@@ -557,10 +558,10 @@
     }
     try { const p = parseInt(localStorage.getItem('comet.pose'), 10); if (p >= 0 && p < WORLDS.length) cur = p; } catch (e) { /* ignore */ }
     $('prevPose').onclick = () => go(cur - 1); $('nextPose').onclick = () => go(cur + 1);
-    const homeOn = () => !$('tab-home').classList.contains('hidden') && document.body.dataset.mode !== 'admin';
+    const homeOn = () => mode !== null && document.body.dataset.mode !== 'admin' && !document.querySelector('dialog[open]') && $('pick').hidden;
     let wheelLock = 0;
-    $('tab-home').addEventListener('wheel', (e) => {
-      if (!homeOn() || e.target.closest('.h-cfg, .fig-menu')) return;
+    $('tab-char').addEventListener('wheel', (e) => {
+      if (!homeOn() || e.target.closest('.char-copy')) return;
       const now = performance.now(); if (now < wheelLock) return; wheelLock = now + 850; go(cur + (e.deltaY > 0 ? 1 : -1));
     }, { passive: true });
     document.addEventListener('keydown', (e) => {
@@ -570,7 +571,7 @@
     canvas.addEventListener('pointerdown', (e) => { dragging = true; lx = e.clientX; canvas.classList.add('drag'); try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } wake(); });
     canvas.addEventListener('pointermove', (e) => { if (!dragging) return; const dx = e.clientX - lx; lx = e.clientX; vel = dx * .006; rotY += dx * .008; });
     window.addEventListener('pointerup', () => { dragging = false; canvas.classList.remove('drag'); });
-    window.addEventListener('pointermove', (e) => { mouseNDC.set(e.clientX / window.innerWidth * 2 - 1, -(e.clientY / window.innerHeight * 2 - 1)); mouseIn = true; });
+    window.addEventListener('pointermove', (e) => { const r = canvas.getBoundingClientRect(); if (!r.width) return; mouseNDC.set(clamp((e.clientX - r.left - viewX) / r.width * 2 - 1, -2.5, 2.5), clamp(-((e.clientY - r.top) / r.height * 2 - 1), -2.5, 2.5)); mouseIn = true; });
     document.addEventListener('pointerleave', () => { mouseIn = false; });
     $('autoRot').onclick = () => { autoRot = !autoRot; $('autoRot').classList.toggle('on', autoRot); };
 
@@ -596,23 +597,35 @@
 
     /* ---- รูปย่อแต่ละท่า (เรนเดอร์ครั้งเดียว ใช้ตัวเรนเดอร์ร่วม) ---- */
     let thumbR = null, thumbTimer = 0;
+    const SHOT = { crowd: [[.05, .95, 8.4], [0, .62, 0]], shy: [[1.0, 1.05, 5.9], [-.05, .95, 0]], throne: [[1.4, .6, 9.2], [0, .25, 0]], coffee: [[-1.0, .95, 6.6], [.1, .85, 0]], focus: [[.35, 1.15, 5.0], [0, 1.0, 0]] };
     function renderThumbs() {
+      const cur0 = cur, keepPose = poseNow, c = charModel.userData, hr = [c.head.rotation.x, c.head.rotation.y, c.head.rotation.z], keepRot = holder.rotation.y, keepRx = holder.rotation.x;
       try {
-        if (!thumbR) { thumbR = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); thumbR.setSize(192, 116); }
-        const tcam = new THREE.PerspectiveCamera(33, 192 / 116, .1, 100), cur0 = cur, keepPose = poseNow;
-        const c = charModel.userData, hr = [c.head.rotation.x, c.head.rotation.y, c.head.rotation.z], keepRot = holder.rotation.y;
+        if (!thumbR) thumbR = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
         platter.visible = false;
+        const shot = (cv, i, P, L, fov, shift) => {
+          if (!cv) return; const w = cv.width, h = cv.height, W = WORLDS[i], p = POSES[W.pose](.42), x = cv.getContext('2d');
+          thumbR.setSize(w, h, false); const tc = new THREE.PerspectiveCamera(fov, w / h, .1, 100); tc.position.set(...P); tc.lookAt(...L);
+          if (shift) { tc.setViewOffset(w, h, w * shift, 0, w, h); tc.updateProjectionMatrix(); }
+          applyPose(p); cur = i; updateProps(0, true); c.head.rotation.set(p.hx, p.hy, p.hz); rim.color.set(W.acc); rim2.color.set(W.acc2); holder.rotation.set(0, 0, 0); thumbR.render(scene, tc);
+          const g = x.createRadialGradient(w * (.5 - (shift || 0)), h * .42, 0, w * (.5 - (shift || 0)), h * .42, Math.max(w, h) * .75); g.addColorStop(0, hexA(W.acc, .34)); g.addColorStop(.42, W.bg[0]); g.addColorStop(1, W.bg[1]);
+          x.fillStyle = g; x.fillRect(0, 0, w, h); x.drawImage(thumbR.domElement, 0, 0);
+        };
         const cvs = document.querySelectorAll('.h-th canvas');
-        WORLDS.forEach((w, i) => {
-          const p = POSES[w.pose](.42); applyPose(p); cur = i; updateProps(0, true); c.head.rotation.set(p.hx, p.hy, p.hz);
-          const L = new THREE.Vector3(...w.cam.l), P = new THREE.Vector3(...w.cam.p); tcam.position.copy(L).add(P.sub(L).multiplyScalar(1.05)); tcam.lookAt(L);
-          rim.color.set(w.acc); holder.rotation.set(0, 0, 0); thumbR.render(scene, tcam);
-          const x = cvs[i] && cvs[i].getContext('2d'); if (x) { x.clearRect(0, 0, 192, 116); x.drawImage(thumbR.domElement, 0, 0); }
-        });
-        cur = cur0; updateProps(0, true); platter.visible = true; holder.rotation.y = keepRot;
-        if (keepPose) applyPose(keepPose); c.head.rotation.set(hr[0], hr[1], hr[2]);
+        WORLDS.forEach((w, i) => shot(cvs[i], i, SHOT[w.pose][0], SHOT[w.pose][1], 33));
+        shot($('shot-face'), 4, [.9, 1.35, 3.9], [.02, .98, 0], 33);
+        shot($('shot-wide'), cur0, [WORLDS[cur0].cam.p[0], 1.1, 4.6], [0, .95, 0], 33, -.24);
       } catch (e) { console.warn('thumbs', e); }
-      wake();
+      cur = cur0; updateProps(0, true); platter.visible = true; holder.rotation.set(keepRx, keepRot, 0);
+      if (keepPose) applyPose(keepPose); c.head.rotation.set(hr[0], hr[1], hr[2]);
+      drawFaces(); wake();
+    }
+    // หน้าตัวละครจากสกินที่ใส่อยู่ (แถบล่าง + บัญชี)
+    function drawFaces() {
+      const s = skinCanvas.width / 64;
+      document.querySelectorAll('canvas[data-face]').forEach((cv) => { const x = cv.getContext('2d'), n = cv.width; x.imageSmoothingEnabled = false; x.clearRect(0, 0, n, n); x.drawImage(skinCanvas, 8 * s, 8 * s, 8 * s, 8 * s, 0, 0, n, n); x.drawImage(skinCanvas, 40 * s, 8 * s, 8 * s, 8 * s, 0, 0, n, n); });
+      $('tall-skin').textContent = skinSource === 'file' ? skinName : skinSource === 'account' ? 'สกินบัญชี' : 'ใส่สกินของคุณ';
+      $('tall-fig').textContent = figura ? `Figura · ${figura.name}` : 'เปลี่ยนสกินและอวาตาร์';
     }
     function thumbsSoon() { clearTimeout(thumbTimer); thumbTimer = setTimeout(renderThumbs, 60); }
 
@@ -622,7 +635,7 @@
     function resize() {
       const r = stageEl.getBoundingClientRect(); if (!r.width || !r.height) return;
       renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height;
-      camera.setViewOffset(r.width, r.height, 0, r.height * .02, r.width, r.height); camera.updateProjectionMatrix(); drawRings(); wake();
+      viewX = mode === 'hero' ? r.width * .21 : r.width * .14; camera.setViewOffset(r.width, r.height, -viewX, r.height * .02, r.width, r.height); camera.updateProjectionMatrix(); drawRings(); wake();
     }
     new ResizeObserver(resize).observe(stageEl);
     const cA = new THREE.Color(), cB = new THREE.Color();
@@ -642,7 +655,7 @@
       applyPose(trans < 1 && poseFrom ? mixPose(poseFrom, pt, ease(trans)) : pt);
       if (trans >= 1) poseFrom = null;
       updateProps(dt, false);
-      { const cp = WORLDS[cur].cam; camT.set(...cp.p); lookT.set(...cp.l); const kc = Math.min(1, dt * 2.4); camera.position.lerp(camT, kc); lookC.lerp(lookT, kc); camera.lookAt(lookC); }
+      { const cp = WORLDS[cur].cam; camT.set(...cp.p); lookT.set(...cp.l); if (mode === 'hero') { camT.sub(lookT).multiplyScalar(.80); lookT.y += .30; camT.add(lookT); } const kc = Math.min(1, dt * 2.4); camera.position.lerp(camT, kc); lookC.lerp(lookT, kc); camera.lookAt(lookC); }
       if (!dragging) { rotY += vel; vel *= .9; const tg = autoRot && !lite && !WORLDS[cur].look ? Math.sin(T * .5) * .18 : 0; rotY += (tg - rotY) * Math.min(1, dt * 1.4); rotX *= .9; }
       holder.rotation.y = rotY; holder.rotation.x = rotX; holder.position.y = lite ? .04 : Math.sin(T * 1.1) * .03 + .04;
       updateHead(dt);
@@ -659,6 +672,12 @@
     document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); active = false; document.body.classList.add('no-gl'); });
 
+    Stage.show = (where) => {
+      mode = where; const slot = where && $(where === 'hero' ? 'slot-hero' : 'slot-char');
+      if (slot && stageEl.parentNode !== slot) slot.append(stageEl);
+      stageEl.classList.toggle('in-hero', where === 'hero'); Stage.setActive(!!where);
+    };
+    Stage.drawFaces = drawFaces;
     Stage.setActive = (on) => { active = !!on; if (active) { resize(); wake(); } };
     Stage.reloadSkin = reloadSkin;
     Stage.setLite = (on) => { lite = !!on; try { localStorage.setItem('comet.lite', lite ? '1' : '0'); } catch (e) { /* ignore */ } wake(); };
@@ -667,8 +686,8 @@
 
     setText(true); applyTheme(); $('autoRot').classList.toggle('on', autoRot);
     applyPose(POSES[WORLDS[cur].pose](0)); updateProps(0, true);
-    resize(); wake();
-    reloadSkin();
+    Stage.show('hero');
+    reloadSkin(); thumbsSoon();
   }
 
   try { init(); document.body.classList.add('has-stage'); }

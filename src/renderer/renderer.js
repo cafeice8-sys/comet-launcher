@@ -45,8 +45,8 @@
   // ---------- แท็บ ----------
   function showTab(name) {
     document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-    ['home', 'mods', 'settings', 'admin'].forEach(v => $(`tab-${v}`).classList.toggle('hidden', v !== name));
-    if (stage()) stage().setActive(name === 'home');
+    ['home', 'char', 'mods', 'settings', 'admin'].forEach(v => $(`tab-${v}`).classList.toggle('hidden', v !== name));
+    if (stage()) stage().show(name === 'home' ? 'hero' : name === 'char' ? 'char' : null);
   }
   document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
   document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => {
@@ -128,7 +128,8 @@
       return;
     }
     const wrap = el('div', 'acct-box');
-    wrap.append(el('div', 'avatar', (auth.name || '?').charAt(0).toUpperCase()));
+    const face = el('canvas', 'face'); face.width = face.height = 64; face.dataset.face = '';
+    wrap.append(face);
     const txt = el('div');
     txt.append(el('div', 'acct-name', auth.name), el('div', 'acct-sub', 'Minecraft Java'));
     const out = el('button', 'btn-text', 'ออกจากระบบ');
@@ -140,6 +141,7 @@
     });
     wrap.append(txt, out);
     box.append(wrap);
+    if (stage()) stage().drawFaces();
   }
   async function doLogin() {
     toast('กำลังเปิดหน้าต่างเข้าสู่ระบบ Microsoft...');
@@ -200,6 +202,7 @@
   }
   function renderProfile() {
     const p = curProf(); if (!p) return;
+    renderSets();
     modsHead();
     const on = prof.mods.filter(m => m.on).length;
     $('mod-count').textContent = prof.mods.length;
@@ -259,21 +262,51 @@
     profCall(api.profiles.addFiles(prof.active, e.dataTransfer.files), added);
   });
 
-  // เมนูเลือกชุดมอด
-  const closeProfMenu = () => { $('prof-menu').hidden = true; $('prof-btn').setAttribute('aria-expanded', 'false'); };
-  $('prof-btn').addEventListener('click', () => {
-    if (!$('prof-menu').hidden) { closeProfMenu(); return; }
+  // เลือกชุดมอด: การ์ดในหน้าหลัก + หน้าจอเลือกเต็มจอ
+  function setList() {
+    return [{ id: 'comet', name: 'Comet MC', sub: 'แพ็กของเซิร์ฟ อัปเดตให้อัตโนมัติ' },
+      ...prof.list.map(p => ({ id: p.id, name: p.name, sub: `Minecraft ${p.mc} • ${LOADER[p.loader]}` }))];
+  }
+  function pickSet(id, name, after) {
     if (busy || gameOpen) { toast('รอให้เกมหรือการโหลดเสร็จก่อนค่อยเปลี่ยนชุดมอด'); return; }
-    const item = (cls, text, sub, fn) => { const b = el('button', `fm-it ${cls}`, text); b.type = 'button'; if (sub) b.append(el('small', '', sub)); b.addEventListener('click', () => { closeProfMenu(); fn(); }); return b; };
-    const pick = (id, name) => () => { if (id !== prof.active) profCall(api.profiles.select(id), () => toast(`ใช้ชุดมอด ${name} แล้ว`)); };
-    $('prof-menu').replaceChildren(
-      item(isComet() ? 'on' : '', 'Comet MC', 'แพ็กของเซิร์ฟ อัปเดตให้อัตโนมัติ', pick('comet', 'Comet MC')),
-      ...prof.list.map(p => item(p.id === prof.active ? 'on' : '', p.name, `Minecraft ${p.mc} • ${LOADER[p.loader]}`, pick(p.id, p.name))),
-      item('add', '+ สร้างชุดมอดใหม่', '', () => openProfDlg(null)));
-    $('prof-menu').hidden = false; $('prof-btn').setAttribute('aria-expanded', 'true');
-  });
-  document.addEventListener('pointerdown', (e) => { if (!$('prof-menu').hidden && !e.target.closest('.prof-wrap')) closeProfMenu(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeProfMenu(); });
+    if (id !== prof.active) profCall(api.profiles.select(id), () => toast(`ใช้ชุดมอด ${name} แล้ว`));
+    if (after) after();
+  }
+  function setCard(p, after, i) {
+    const b = el('button', `set${p.id === prof.active ? ' on' : ''}`); b.type = 'button'; b.dataset.set = p.id;
+    const art = el('canvas', 'set-art'); art.width = 320; art.height = 320; art.dataset.art = p.id; art.dataset.tone = String(i || 0);
+    const t = el('span', 'set-t'); t.append(el('b', '', p.name), el('small', '', p.id === prof.active ? 'กำลังใช้อยู่' : p.sub));
+    b.append(art, t); b.addEventListener('click', () => pickSet(p.id, p.name, after && (() => after(b))));
+    return b;
+  }
+  function newSetCard(after) {
+    const b = el('button', 'set new'); b.type = 'button';
+    const t = el('span', 'set-t'); t.append(el('b', '', 'สร้างชุดใหม่'), el('small', '', 'ไว้เล่นเซิร์ฟอื่น'));
+    b.append(el('span', 'set-art plus', '+'), t);
+    b.addEventListener('click', () => { if (busy || gameOpen) { toast('รอให้เกมหรือการโหลดเสร็จก่อน'); return; } if (after) after(null); openProfDlg(null); });
+    return b;
+  }
+  function renderSets() {
+    $('sets').replaceChildren(...setList().map((p, i) => setCard(p, null, i)), newSetCard());
+    if (window.CometShell) window.CometShell.paintSets();
+  }
+  function closePick(chosen) {
+    const p = $('pick'); if (p.hidden) return;
+    if (chosen) chosen.classList.add('zoom');
+    p.classList.add('bye'); setTimeout(() => { p.hidden = true; p.classList.remove('bye'); }, chosen ? 520 : 200);
+  }
+  function openPick() {
+    if (busy || gameOpen) { toast('รอให้เกมหรือการโหลดเสร็จก่อนค่อยเปลี่ยนชุดมอด'); return; }
+    $('pick-row').replaceChildren(...setList().map((p, i) => setCard(p, closePick, i)), newSetCard(closePick));
+    $('pick').hidden = false; $('pick').classList.remove('bye');
+    if (window.CometShell) window.CometShell.paintSets();
+    const first = $('pick-row').querySelector('.on') || $('pick-row').firstElementChild; if (first) first.focus({ preventScroll: true });
+  }
+  $('prof-btn').addEventListener('click', openPick);
+  $('pick-close').addEventListener('click', () => closePick(null));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePick(null); });
+  // เปิดรันเชอร์มาแล้วมีหลายชุด ให้เลือกก่อน (มีชุดเดียวไม่ถาม)
+  window.cometPickOnStart = () => { if (prof.list.length && !busy && !gameOpen && !adminMode && !$('updateBar').classList.contains('ready')) openPick(); };
 
   // หน้าต่างสร้าง/แก้ไข
   let editing = null, delArmed = false;
@@ -317,6 +350,7 @@
   function renderPack() {
     if (!isComet()) { renderProfile(); return; }
     if (!pack) return;
+    renderSets();
     modsHead();
     const active = mods.filter(m => m.enabled && !m.error);
     const pending = active.filter(m => !m.installed);
@@ -444,7 +478,7 @@
     $('mod-search-count').textContent = filtered ? `${shown}/${cards.length}` : '';
     $('mod-search-empty').hidden = !(filtered && cards.length && !shown);
   }
-  $('mod-search').addEventListener('input', applyModSearch);
+  $('mod-search').addEventListener('input', () => { if ($('tab-mods').classList.contains('hidden') && $('mod-search').value.trim()) showTab('mods'); applyModSearch(); });
   $('mod-filter').addEventListener('change', applyModSearch);
   $('mod-search').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.target.value = ''; applyModSearch(); } });
   document.addEventListener('keydown', (e) => {
@@ -551,7 +585,7 @@
   $('why-close').addEventListener('click', () => $('why-dlg').close());
   $('why-log').addEventListener('click', () => api.openLogs());
   $('why-web').addEventListener('click', () => api.openExternal(`${RESCUE}#log`));
-  $('rescue-btn').addEventListener('click', () => api.openExternal(RESCUE));
+  for (const id of ['rescue-btn', 'rescue-side']) $(id).addEventListener('click', () => api.openExternal(RESCUE));
   $('why-reset').addEventListener('click', () => { $('why-dlg').close(); document.querySelector('[data-tab="settings"]')?.click(); $('reset-btn').click(); });
   $('logs-btn').addEventListener('click', () => api.openLogs());
 
@@ -630,14 +664,15 @@
   const targetPath = (fileName, required) => `modpack/mods/${required ? '' : 'optional/'}${fileName}`;
 
   function setView(name) {
-    ['home', 'mods', 'settings', 'admin'].forEach(v => $(`tab-${v}`).classList.toggle('hidden', v !== name));
+    ['home', 'char', 'mods', 'settings', 'admin'].forEach(v => $(`tab-${v}`).classList.toggle('hidden', v !== name));
+    if (stage()) stage().show(name === 'home' ? 'hero' : null);
   }
 
   async function enterAdmin() {
     adminMode = true;
     document.body.dataset.mode = 'admin';
     if (stage()) stage().setActive(false);
-    document.querySelector('.tabs').classList.add('hidden');
+    document.querySelector('.tabs').classList.add('hidden'); $('side-more').classList.add('hidden'); document.querySelector('.find').classList.add('hidden');
     $('admin-banner').classList.remove('hidden');
     $('mode-btn').textContent = 'กลับหน้าผู้เล่น';
     $('mode-btn').classList.add('on');
@@ -661,7 +696,7 @@
   function exitAdmin() {
     adminMode = false;
     document.body.dataset.mode = '';
-    document.querySelector('.tabs').classList.remove('hidden');
+    document.querySelector('.tabs').classList.remove('hidden'); $('side-more').classList.remove('hidden'); document.querySelector('.find').classList.remove('hidden');
     $('admin-banner').classList.add('hidden');
     $('mode-btn').textContent = 'มุมมองแอดมิน';
     $('mode-btn').classList.remove('on');
@@ -1074,7 +1109,7 @@
   });
 
   // ---------- เข้าเล่น ----------
-  const playTitle = (t) => { $('play-title').textContent = t; };
+  const playTitle = (t) => { document.querySelectorAll('.play-title').forEach(e => { e.textContent = t; }); };
   async function play() {
     if (busy || gameOpen) return;
     if (!auth.loggedIn) {
@@ -1102,6 +1137,8 @@
     loadPack();
   }
   $('play').addEventListener('click', play);
+  $('play2').addEventListener('click', play);
+  $('play3').addEventListener('click', () => { $('info-dlg').close(); play(); });
 
   // ---------- Refresh: เช็กมอดใหม่จากเซิร์ฟ แล้วโหลดเฉพาะที่เปลี่ยน ----------
   async function refreshMods() {
@@ -1285,5 +1322,6 @@
     renderSettings();
     await loadPack();
     await refreshDiscord(false);
+    window.cometReady = true; window.dispatchEvent(new Event('comet-ready'));
   })();
 }
