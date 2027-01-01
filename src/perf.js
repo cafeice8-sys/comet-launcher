@@ -23,17 +23,17 @@ function missingPerfMods(manifest, repoFileNames = []) {
 }
 
 /**
- * ค่า Java: เริ่มจองแรมน้อย โตเท่าที่ใช้ แล้วคืนส่วนที่ว่างให้เครื่อง
- * วัดจากแพ็กจริงในแมพจริง: เทียบกับแบบเดิม (จอง 8 GB ทันที) เกมจองแรมน้อยลงราว 3.5 GB เวลาหยุดเก็บขยะตอนเล่นเท่าเดิม
+ * ค่า Java: เริ่มจองแรมน้อย โตเท่าที่ใช้ แล้วคืนส่วนที่ว่างให้เครื่อง และหยุดภาพเก็บขยะทีละสั้นๆ
+ * วัดด้วยแพ็กเต็มบินในแมพจริง เครื่องเดียวกัน เทียบชุดก่อนหน้า (IHOP 35 / อายุ 1 / เป้า 40 ms):
+ *   หยุดนานสุด 72 -> 33 ms, ค่ากลาง 28 -> 18 ms, เฟรมที่ค้างเกิน 50 ms หายไปราวครึ่ง  (Shenandoah ลองแล้ว fps ตกบนซีพียู 4 เธรด)
  */
 function jvmArgs() {
   return [
     '-XX:+IgnoreUnrecognizedVMOptions', // ชุดมอดอื่นอาจใช้ Java 8/21 ที่ไม่มีบางตัวเลือก
-    '-XX:+UnlockExperimentalVMOptions', '-XX:+UseG1GC', '-XX:+ParallelRefProcEnabled', '-XX:MaxGCPauseMillis=40',
-    '-XX:+DisableExplicitGC', '-XX:G1NewSizePercent=15', '-XX:G1MaxNewSizePercent=40', '-XX:G1HeapRegionSize=8M',
-    '-XX:G1ReservePercent=15', '-XX:InitiatingHeapOccupancyPercent=35', '-XX:G1MixedGCLiveThresholdPercent=90',
-    '-XX:SurvivorRatio=32', '-XX:MaxTenuringThreshold=1', '-XX:+PerfDisableSharedMem', '-XX:+UseStringDeduplication',
-    '-XX:MinHeapFreeRatio=10', '-XX:MaxHeapFreeRatio=25', '-XX:G1PeriodicGCInterval=120000',
+    '-XX:+UnlockExperimentalVMOptions', '-XX:+UseG1GC', '-XX:+ParallelRefProcEnabled', '-XX:MaxGCPauseMillis=25',
+    '-XX:+DisableExplicitGC', '-XX:G1NewSizePercent=10', '-XX:G1MaxNewSizePercent=35', '-XX:G1HeapRegionSize=8M', '-XX:G1ReservePercent=15',
+    '-XX:InitiatingHeapOccupancyPercent=65', '-XX:G1MixedGCCountTarget=16', '-XX:G1HeapWastePercent=10', '-XX:G1RSetUpdatingPauseTimePercent=5', '-XX:MaxTenuringThreshold=3',
+    '-XX:+PerfDisableSharedMem', '-XX:MinHeapFreeRatio=10', '-XX:MaxHeapFreeRatio=25', '-XX:G1PeriodicGCInterval=120000',
     '-Dfml.ignorePatchDiscrepancies=true'
   ];
 }

@@ -73,7 +73,8 @@
   /* ---------- แอนิเมชันเปิด: สายดาวหางพุ่งเข้าหาจอ แล้วรวมเป็นชื่อ ---------- */
   const introOn = store.get('comet.intro', '1') !== '0'; $('intro-on').checked = introOn;
   $('intro-on').addEventListener('change', (e) => store.set('comet.intro', e.target.checked ? '1' : '0'));
-  let introDone = true, ready = !!window.cometReady, asked = false;
+  const back = /[?&]back=1/.test(location.search); // กลับมาจากเกม: ไม่ต้องเล่นแอนิเมชันหรือถามชุดซ้ำ
+  let introDone = true, ready = !!window.cometReady, asked = back;
   const ask = () => { if (asked || !ready || !introDone) return; asked = true; if (window.cometPickOnStart) window.cometPickOnStart(); };
   window.addEventListener('comet-ready', () => { ready = true; ask(); });
   function intro() {
@@ -98,5 +99,5 @@
       raf = requestAnimationFrame(draw);
     } catch { end(); }
   }
-  if (introOn && !calm && !document.hidden) intro(); else { document.body.classList.add('opened'); ask(); }
+  if (introOn && !back && !calm && !document.hidden) intro(); else { document.body.classList.add('opened'); ask(); }
 })();

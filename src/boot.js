@@ -11,8 +11,10 @@ if (process.env.COMET_SELFTEST) {
       const r = await w.webContents.executeJavaScript('({ api: !!window.comet, play: !!document.getElementById("play"), ver: document.getElementById("app-info")?.textContent || "" })').catch(e => ({ error: String(e) }));
       // ปุ่ม "ทำไมเข้าไม่ได้" ต้องตอบได้จริงในตัวที่ build แล้ว
       const q = await w.webContents.executeJavaScript('window.comet.ask("เข้าเซิร์ฟไม่ได้").then(x => ({ ask: x.title, checks: x.checks.map(c => c[0] + ":" + c[1]).join(" ") }))').catch(e => ({ askError: String(e) })); Object.assign(r, q);
+      // หลับตอนเล่นเกมแล้วตื่นกลับมา หน้าจอต้องกลับมาครบ
+      await global.cometNapTest(); await new Promise(k => setTimeout(k, 3000)); r.back = await w.webContents.executeJavaScript('!!window.comet && !!window.cometReady && !document.querySelector(".intro") && !!document.querySelector("#sets .set")').catch(e => String(e));
       const pic = await w.webContents.capturePage().catch(() => null); if (pic) try { require('fs').writeFileSync(`${process.env.COMET_SELFTEST}.png`, pic.toPNG()); } catch {}
-      done(r.api && r.play && r.ask && !bad.length ? 0 : 1, JSON.stringify({ ...r, bad }));
+      done(r.api && r.play && r.ask && r.back === true && !bad.length ? 0 : 1, JSON.stringify({ ...r, bad }));
     }, 8000));
   });
 }

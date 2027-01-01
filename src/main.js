@@ -96,19 +96,23 @@ async function prepareGraphics(javaPath) {
   log('graphics', g);
   lite.applyOnce(gameRoot(), log);
   lite.apply(gameRoot(), g.lite, log);
-  lite.lowMemory(gameRoot(), (await readSpec()).ramGb <= 8, log);
+  lite.lowMemory(gameRoot(), true, log); // เดิมเฉพาะเครื่อง 8 GB วัดแล้วเครื่องแรมเยอะก็กระตุกน้อยลง เลยใช้กับทุกคน
   if (g.dual) log('gpu preference', await lite.preferFastGpu(javaPath));
   return g;
 }
 
 // ---------- บันทึก log ----------
-function log(...args) {
-  const line = `[${new Date().toISOString()}] ${args.map(a => (typeof a === 'string' ? a : JSON.stringify(a))).join(' ')}\n`;
-  try {
-    fs.mkdirSync(path.dirname(logFile()), { recursive: true });
-    fs.appendFileSync(logFile(), line);
-  } catch {}
+// เกมพิมพ์ log วันละหลายหมื่นบรรทัด: รวมไว้เขียนทีเดียว จะได้ไม่แย่งดิสก์กับเกมทุกบรรทัด
+let logBuf = '', logTimer = null;
+function flushLog() {
+  clearTimeout(logTimer); logTimer = null; if (!logBuf) return; const text = logBuf; logBuf = '';
+  try { fs.mkdirSync(path.dirname(logFile()), { recursive: true }); fs.appendFileSync(logFile(), text); } catch {}
 }
+function log(...args) {
+  logBuf += `[${new Date().toISOString()}] ${args.map(a => (typeof a === 'string' ? a : JSON.stringify(a))).join(' ')}\n`;
+  if (logBuf.length > 262144) flushLog(); else if (!logTimer) logTimer = setTimeout(flushLog, 800);
+}
+process.on('exit', flushLog);
 
 // ---------- เครือข่าย ----------
 async function fetchJson(url, timeoutMs = 20000) {
@@ -558,13 +562,32 @@ function stage(text, percent) {
 function whyCrashed(dir, since) {
   try {
     const tail = (f) => { const b = fs.readFileSync(f); return b.subarray(Math.max(0, b.length - 5e6)).toString('utf8'); };
-    let text = ''; const cr = path.join(dir, 'crash-reports'), fresh = (f) => { try { return fs.statSync(f).mtimeMs >= since; } catch { return false; } };
+    flushLog(); let text = ''; const cr = path.join(dir, 'crash-reports'), fresh = (f) => { try { return fs.statSync(f).mtimeMs >= since; } catch { return false; } };
     for (const f of [path.join(dir, 'logs', 'latest.log'), logFile()]) if (fresh(f)) { text += tail(f); break; }
     if (fs.existsSync(cr)) { const n = fs.readdirSync(cr).map(f => path.join(cr, f)).filter(fresh).sort().pop(); if (n) text += `\n${tail(n)}`; }
     const f = diagnose(text).findings[0];
     if (f) log('diagnosis', f.id, f.title);
     return f ? { title: f.title, why: f.why, who: f.who, steps: f.steps, list: (f.list || []).slice(0, 5) } : null;
   } catch (e) { log('diagnose failed', String(e)); return null; }
+}
+
+// ---------- ระหว่างเล่น: คืนแรมและการ์ดจอของหน้ารันเชอร์ให้เกม ----------
+const page = (query) => win.loadFile(path.join(__dirname, 'renderer', 'index.html'), query ? { query } : undefined);
+let asleep = false, napTimer = null;
+function nap() {
+  clearTimeout(napTimer);
+  napTimer = setTimeout(() => { if (gameRunning && win && !win.isDestroyed() && !win.isVisible()) { asleep = true; win.loadURL('about:blank').catch(() => {}); log('launcher asleep'); } }, 6000);
+}
+async function wake() {
+  clearTimeout(napTimer); if (!asleep || !win || win.isDestroyed()) return;
+  asleep = false; await page({ back: '1' }).catch((e) => log('wake', String(e)));
+  if (gameRunning && gameStarted) send('game:state', { running: true });
+}
+if (process.env.COMET_SELFTEST) global.cometNapTest = async () => { await win.loadURL('about:blank'); asleep = true; await wake(); };
+/** เกมได้คิวซีพียูก่อนโปรแกรมอื่นเล็กน้อย รันเชอร์ถอยไปข้างหลัง (ปรับไม่ได้ก็เล่นได้ตามปกติ) */
+function prioritize(pid) {
+  const P = os.constants.priority;
+  try { if (pid) os.setPriority(pid, P.PRIORITY_ABOVE_NORMAL); os.setPriority(P.PRIORITY_BELOW_NORMAL); } catch (e) { log('priority', String(e && e.message)); }
 }
 
 async function runGame(opts, keyServer = null, javaMajor = 17) {
@@ -577,12 +600,12 @@ async function runGame(opts, keyServer = null, javaMajor = 17) {
     log('[game]', String(d).trimEnd());
     if (!started) {
       started = true;
-      gameStarted = true;
+      gameStarted = true; prioritize(proc.pid);
       stage('เปิด Minecraft แล้ว! ขอให้สนุกกับการผจญภัย', 100);
       send('game:state', { running: true });
       // ซ่อนรันเชอร์ระหว่างเล่น (กลับมาเองตอนปิดเกม)
       if (win && !win.isDestroyed()) {
-        if (getSettings().hideOnPlay !== false) { win.setSkipTaskbar(true); win.hide(); }
+        if (getSettings().hideOnPlay !== false) { win.setSkipTaskbar(true); win.hide(); nap(); }
         else win.minimize();
       }
     }
@@ -599,11 +622,13 @@ async function runGame(opts, keyServer = null, javaMajor = 17) {
       send('launch:failed', { message: `[เปิดเกม] ${String((e && e.message) || e)} (กดเข้าเล่นอีกครั้ง)` });
     }
   });
-  proc.on('exit', (code) => {
+  proc.on('exit', async (code) => {
     if (keyServer) keyServer.close();
     log('game closed', code);
     gameRunning = false;
     const crashed = code !== 0 && code !== null;
+    try { os.setPriority(os.constants.priority.PRIORITY_NORMAL); } catch {}
+    await wake();
     send('game:state', { running: false, code, crashed, why: crashed ? whyCrashed(opts.gameDir || opts.root, t0) : null });
     if (updaterCheck) setTimeout(updaterCheck, 1500); // เช็กอัปเดตทันทีหลังปิดเกม
     if (win && !win.isDestroyed()) { win.setSkipTaskbar(false); win.show(); if (win.isMinimized()) win.restore(); win.focus(); }
@@ -682,7 +707,7 @@ async function launchGame() {
   let step = 'เริ่มต้น';
   try {
     fs.mkdirSync(path.dirname(logFile()), { recursive: true });
-    fs.writeFileSync(logFile(), '');
+    logBuf = ''; fs.writeFileSync(logFile(), '');
     log('launcher', app.getVersion(), os.platform(), os.release());
 
     // ชุดมอดของผู้เล่นเอง (เล่นเซิร์ฟอื่น): ไม่แตะแพ็ก Comet MC เลย
@@ -921,7 +946,7 @@ ipcMain.handle('game:repair', async () => {
   return { ok: true };
 });
 ipcMain.handle('open:gameFolder', async () => { await fsp.mkdir(gameRoot(), { recursive: true }); return shell.openPath(gameRoot()); });
-ipcMain.handle('open:logs', async () => { if (!fs.existsSync(logFile())) log('no launches yet'); return shell.openPath(logFile()); });
+ipcMain.handle('open:logs', async () => { if (!fs.existsSync(logFile())) log('no launches yet'); flushLog(); return shell.openPath(logFile()); });
 ipcMain.handle('open:external', (_e, url) => {
   if (typeof url === 'string' && url.startsWith(RESCUE)) { // หน้าเว็บศูนย์ซ่อมยังไม่เปิดหรือล่ม: พาไปหน้า GitHub แทน
     return fetch(RESCUE, { method: 'HEAD', signal: AbortSignal.timeout(8000) }).then(r => r.ok, () => false).then(ok => shell.openExternal(ok ? url : `https://github.com/${REPO}#readme`));
@@ -1279,7 +1304,7 @@ function createWindow() {
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false }
   });
   win.once('ready-to-show', () => win.show()); // โชว์ตอนวาดเสร็จแล้ว ไม่กระพริบจอดำ/ขาว
-  win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
+  page();
   win.webContents.on('will-navigate', (e) => e.preventDefault());
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https:\/\//.test(url)) shell.openExternal(url);
@@ -1289,7 +1314,7 @@ function createWindow() {
 
 // กันโปรแกรมค้าง/เด้ง error เมื่อไลบรารีดาวน์โหลดพังกลางทาง
 function onFatal(kind, e) {
-  log(kind, describeError(e), String(e && e.stack));
+  log(kind, describeError(e), String(e && e.stack)); flushLog();
   if (gameRunning && !gameStarted) {
     gameRunning = false;
     send('launch:failed', { message: `[ดาวน์โหลด] ${String((e && e.message) || e)} (กดเข้าเล่นอีกครั้งเพื่อโหลดต่อ)` });
@@ -1301,7 +1326,7 @@ process.on('unhandledRejection', (e) => onFatal('unhandledRejection', e));
 if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
-  app.on('second-instance', () => { if (win) { win.show(); if (win.isMinimized()) win.restore(); win.focus(); } });
+  app.on('second-instance', async () => { if (win) { await wake(); win.setSkipTaskbar(false); win.show(); if (win.isMinimized()) win.restore(); win.focus(); } });
   app.whenReady().then(() => {
     Menu.setApplicationMenu(null);
     createWindow();
