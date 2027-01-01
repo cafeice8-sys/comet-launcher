@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="daohangmenu"
+version="3.7.3"
+displayName="Daohang Menu"
+authors="Daohang Studio"
+description='''หน้าเมนูหลัก DAOHANG v3.7: ฉากหลุมดำ, ลำดับ Log in ตอนกด PLAY, อุโมงค์แสงระหว่างโหลดเข้าเซิร์ฟ, ฉากเกิดครั้งแรก, หน้าออกจากเซิร์ฟแล้วกลับเมนู DAOHANG'''
+displayTest="IGNORE_ALL_VERSION"
+
+[[dependencies.daohangmenu]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.daohangmenu]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="CLIENT"

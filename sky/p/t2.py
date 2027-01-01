@@ -34,7 +34,7 @@ def shots(jobs,N=1024,steps=40,cst=40,w=640,h=360):
                 P=np.array(persp(70,w/h));cy,sy,cp,sp=math.cos(yaw),math.sin(yaw),math.cos(pit),math.sin(pit)
                 f=np.array([sy*cp,sp,-cy*cp]);r=np.array([cy,0,sy]);u=np.cross(r,f);M=np.eye(4);M[0,:3]=r;M[1,:3]=u;M[2,:3]=-f
                 VP=P@M;s=VP@np.array([*sun,0.]);on=1. if s[3]>.05 else 0.
-                vv.append({'INV':list(np.linalg.inv(VP).T.flatten()),'MIXT':0.,'TAPS':float(j.get('taps',1)),'ASP':w/h,'ALPHA':1.,'ADD':0.,'T':T,'SUN':list(sun),'MOON':[-x for x in sun],'FOOT':j.get('foot',[.45,.72,.96]),'W':list(W),'SXY':[float(s[0]/s[3]),float(s[1]/s[3])] if on else [0.,0.],'SON':on,'MPH':0.})
+                vv.append({'INV':list(np.linalg.inv(VP).T.flatten()),'MIXT':0.,'DA':0.,'DB':0.,'WAVE':float(W[2]),'TAPS':float(j.get('taps',1)),'ASP':w/h,'ALPHA':1.,'ADD':0.,'T':T,'SUN':list(sun),'MOON':[-x for x in sun],'FOOT':j.get('foot',[.45,.72,.96]),'W':list(W),'SXY':[float(s[0]/s[3]),float(s[1]/s[3])] if on else [0.,0.],'SON':on,'MPH':0.})
             for d in g.evaluate(JS,[V,fs,vs,N,w,h,U,vv]):R.append(Image.open(io.BytesIO(base64.b64decode(d.split(',')[1]))).convert('RGB'))
         b.close()
     return R

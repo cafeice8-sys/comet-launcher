@@ -3,18 +3,25 @@ in vec2 uv;
 in vec3 ray;
 out vec4 o;
 uniform sampler2D A, B;
-uniform float TAPS, MIXT, ASP, ALPHA, ADD, T;
+uniform float DA, DB, WAVE, TAPS, MIXT, ASP, ALPHA, ADD, T;
 uniform vec3 SUN, MOON, FOOT;
 uniform vec4 W;
 uniform vec2 SXY;     // ตำแหน่งดวงอาทิตย์บนจอ
 uniform float SON, MPH;
 float h1(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
-vec4 dome(vec2 m){ return mix(texture(A, m), texture(B, m), MIXT); }
+const vec2 WIND = vec2(.0150, .0085);
+// ตำแหน่งในภาพโดมของทิศ d ถ้าภาพนั้นถูกวาดไว้ dt วินาทีก่อน: เลื่อนตามลม + ม่านแสงพลิ้วเป็นคลื่น
+vec2 moved(vec3 d, float dt){
+  vec2 p = d.xz / (max(d.y, 0.) + .07) + WIND * dt;
+  if (WAVE > .001) { float t = T; vec2 w = vec2(sin(p.y * 2.3 + t * .62) + .6 * sin(p.y * 4.9 - p.x * 1.7 + t * .97), sin(p.x * 2.0 - t * .55) + .6 * sin(p.x * 4.3 + p.y * 2.1 - t * .83)); p += w * .060 * WAVE * min(1., 2.2 / (.4 + length(p))); }
+  float r2 = dot(p, p), s = (-r2 * .07 + sqrt(1. + r2 * .9951)) / (1. + r2); return p / max(sqrt(r2), 1e-5) * (1. - asin(clamp(s, 0., 1.)) / 1.5707963) * .5 + .5;
+}
+vec4 dome(vec2 a, vec2 b){ return mix(texture(A, a), texture(B, b), MIXT); }
 void main(){
   vec2 n = uv * 2. - 1.; vec3 d = normalize(ray);
-  float el = asin(clamp(d.y, -1., 1.)); vec2 a = normalize(d.xz + 1e-6), m = a * (1. - max(el, 0.) / 1.5707963) * .5 + .5;
-  float e = 1.05 / float(textureSize(A, 0).x);
-  vec4 c = TAPS > .5 ? (dome(m + vec2(e, e * .4)) + dome(m + vec2(-e * .4, e)) + dome(m + vec2(-e, -e * .4)) + dome(m + vec2(e * .4, -e))) * .25 : dome(m);
+  vec2 ma = moved(d, DA), mb = moved(d, DB); float e = 1.05 / float(textureSize(A, 0).x);
+  vec4 c = vec4(0); vec2 o1 = vec2(e, e * .4), o2 = vec2(-e * .4, e); c = (dome(ma + o1, mb + o1) + dome(ma + o2, mb + o2) + dome(ma - o1, mb - o1) + dome(ma - o2, mb - o2)) * .25;
+  if (WAVE > .001) { float az = atan(d.z, d.x), v = sin(az * 19. + T * .75) * sin(az * 31. - T * 1.15) + .5 * sin(az * 57. + T * 1.9); c.rgb *= 1. + .20 * WAVE * v * smoothstep(1.35, .5, d.y * 1.4) * (1. - c.a); } // ริ้วแสงวิ่งไปตามม่าน
   float clear = 1. - c.a, up = smoothstep(-.02, .05, d.y);
   if (ADD > .5) { // มีเชดเดอร์แพ็ก: เติมเฉพาะแสงเหนือ
     o = vec4(c.rgb * clear * W.z * ALPHA * up, 0.); return;

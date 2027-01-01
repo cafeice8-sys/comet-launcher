@@ -9,6 +9,7 @@ uniform vec4 P1;      // ความชัดของริ้ว, ควา�
 uniform vec3 SUN;     // ทิศดวงอาทิตย์
 uniform vec4 W;       // กลางวัน, เย็น/เช้า, กลางคืน, ฝน
 uniform vec4 K;       // ปริมาณเมฆ, จำนวนก้าวเมฆ, ค่าสุ่มของวัน, แสงเหนือเปิดอยู่
+const vec2 WIND = vec2(.0150, .0085); // ลมพาเมฆและม่านแสงไปทางเดียวกัน (view.fsh / lite.vsh ใช้ค่าเดียวกัน)
 uniform vec4 P2;      // ยืดแกน x, ยืดแกน z, ค่าสุ่ม, จำนวนชั้นม่าน
 float h1(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float n1(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * f * (f * (f * 6. - 15.) + 10.);
@@ -28,7 +29,7 @@ vec3 sky(vec3 d){
 }
 // เมฆก้อน: ความหนาแน่นในชั้นเมฆ
 float puff(vec3 p, float hi, float cov){
-  vec3 q = p * 2.15 + vec3(K.z * 13.7 + T * .005, 0., K.z * 5.1);
+  vec3 q = (p + vec3(WIND.x, 0., WIND.y) * T) * 2.15 + vec3(K.z * 13.7, 0., K.z * 5.1);
   float big = n3(q * vec3(.55, .3, .55)) * .60 + n3(q * vec3(1.25, .8, 1.25) + 7.) * .40;
   float body = (big - 1. + cov) * 3.1; if (body <= 0.) return 0.; body = min(body, 1.);
   float tall = .22 + .78 * body, prof = smoothstep(0., .09, hi) * (1. - smoothstep(tall * .55, tall, hi));
@@ -59,8 +60,8 @@ vec4 clouds(vec3 d, float jit){
 }
 // เมฆแผ่นบางชั้นสูงตอนเย็น ขอบติดทอง
 vec4 sheets(vec3 d){
-  if (d.y < .005) return vec4(0); vec2 p = d.xz / (d.y + .05); vec2 ax = normalize(SUN.xz + 1e-5); p = vec2(dot(p, ax) * 1.5, dot(p, vec2(-ax.y, ax.x)) * .42) + K.z * 3.;
-  float f = n1(p * .9 + T * .003) * .55 + n1(p * 2.3) * .28 + n1(p * 5.1) * .13 + n1(p * 11.) * .06;
+  if (d.y < .005) return vec4(0); vec2 p = d.xz / (d.y + .05) + WIND * T; vec2 ax = normalize(SUN.xz + 1e-5); p = vec2(dot(p, ax) * 1.5, dot(p, vec2(-ax.y, ax.x)) * .42) + K.z * 3.;
+  float f = n1(p * .9) * .55 + n1(p * 2.3) * .28 + n1(p * 5.1) * .13 + n1(p * 11.) * .06;
   float m = smoothstep(.02, .30, f), edge = smoothstep(.0, .07, f) * (1. - smoothstep(.07, .24, f)); float s = pow(max(dot(d, normalize(SUN)), 0.), 2.5);
   vec3 c = mix(vec3(.47, .38, .58), vec3(1.25, .74, .36), edge * (.35 + .9 * s)); c *= mix(.5, 1., smoothstep(-.14, .04, SUN.y));
   float fd = smoothstep(.02, .10, d.y) * (1. - smoothstep(.45, .8, d.y)); return vec4(c, 1.) * max(m * .82, edge) * fd;
@@ -73,7 +74,7 @@ vec3 aurora(vec3 d, float jit){
   for (float i = 0.; i < STEPS; i += 1.) {
     float s = (i + jit) * dt, k = s * s, dh = 2. * s * dt * H;   // ก้าวถี่ตรงขอบล่างที่สว่าง
     float h = 1. + k * H;
-    vec2 p = d.xz / (d.y + .10) * h * P2.xy + sd * vec2(17.3, 9.1);
+    vec2 p = (d.xz / (d.y + .10) * h + WIND * T * 1.25) * P2.xy + sd * vec2(17.3, 9.1);
     // ม่าน = เส้นชั้นความสูงของสนามคลื่นที่โดนบิด
     vec2 w = vec2(n1(p * .55 + vec2(slow, 3.1)), n1(p * .55 + vec2(7.7, -slow)));
     vec2 w2 = vec2(n1(p * 1.9 + w * 1.5 + T * .021), n1(p * 1.9 - w * 1.5 - T * .017 + 5.));

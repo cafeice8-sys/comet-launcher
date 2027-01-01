@@ -1,0 +1,61 @@
+package th.cometmc.daohangmenu;
+
+/** generated: name -> {designX, designY, designW, designH, texW, texH} */
+final class Art {
+    private Art() {}
+    static final int[] BH0 = {0, 0, 1280, 720, 1280, 720};
+    static final int[] BH1 = {0, 0, 1280, 720, 1280, 720};
+    static final int[] BH2 = {0, 0, 1280, 720, 1280, 720};
+    static final int[] BH3 = {0, 0, 1280, 720, 1280, 720};
+    static final int[] BH4 = {0, 0, 1280, 720, 1280, 720};
+    static final int[] BH5 = {0, 0, 1280, 720, 1280, 720};
+    static final int[] BT = {0, 0, 619, 188, 619, 188};
+    static final int[] CHK_AUDIO = {0, 0, 519, 109, 519, 109};
+    static final int[] CHK_MOTION = {0, 0, 519, 109, 519, 109};
+    static final int[] CHK_NETWORK = {0, 0, 519, 109, 519, 109};
+    static final int[] CHK_PLAYER = {0, 0, 519, 109, 519, 109};
+    static final int[] CHK_VISUAL = {0, 0, 519, 109, 519, 109};
+    static final int[] HINT = {0, 0, 265, 74, 265, 74};
+    static final int[] RINGA = {0, 0, 668, 668, 668, 668};
+    static final int[] RINGB = {0, 0, 668, 668, 668, 668};
+    static final int[] RINGC = {0, 0, 668, 668, 668, 668};
+    static final int[] L_BG = {0, 0, 1280, 720, 1280, 720};
+    static final int[] L_SHARD = {0, 0, 512, 64, 512, 64};
+    static final int[] L_HUDO = {0, 0, 1024, 1024, 512, 512};
+    static final int[] L_HUDI = {0, 0, 1024, 1024, 512, 512};
+    static final int[] L_DOTP = {0, 0, 128, 128, 128, 128};
+    static final int[] L_DOTG = {0, 0, 128, 128, 128, 128};
+    static final int[] L_LOGIN = {0, 0, 760, 360, 760, 360};
+    static final int[] L_CHR = {0, 0, 900, 520, 900, 520};
+    static final int[] L_CHRNEW = {0, 0, 900, 520, 900, 520};
+    static final int[] L_YES = {0, 0, 220, 70, 220, 70};
+    static final int[] L_YESH = {0, 0, 220, 70, 220, 70};
+    static final int[] L_NO = {0, 0, 220, 70, 220, 70};
+    static final int[] L_NOH = {0, 0, 220, 70, 220, 70};
+    static final int[] L_WELCOME = {0, 0, 1500, 320, 1500, 320};
+    static final int[] L_STAR = {0, 0, 1600, 900, 960, 540};
+    static final int[] LOGO = {0, 0, 946, 304, 946, 304};
+    static final int[] MI_PLAY_N = {0, 0, 285, 130, 285, 130};
+    static final int[] MI_PLAY_H = {0, 0, 285, 130, 285, 130};
+    static final int[] MI_SINGLE_N = {0, 0, 663, 130, 663, 130};
+    static final int[] MI_SINGLE_H = {0, 0, 663, 130, 663, 130};
+    static final int[] MI_MODS_N = {0, 0, 314, 130, 314, 130};
+    static final int[] MI_MODS_H = {0, 0, 314, 130, 314, 130};
+    static final int[] MI_SETTINGS_N = {0, 0, 471, 130, 471, 130};
+    static final int[] MI_SETTINGS_H = {0, 0, 471, 130, 471, 130};
+    static final int[] MI_QUIT_N = {0, 0, 289, 130, 289, 130};
+    static final int[] MI_QUIT_H = {0, 0, 289, 130, 289, 130};
+    static final int[] C_CARD = {0, 0, 946, 331, 946, 331};
+    static final int[] C_EMBLEM = {0, 0, 200, 200, 200, 200};
+    static final int[] C_STUDIO = {0, 0, 325, 157, 325, 157};
+    static final int[] C_PRESENTS = {0, 0, 300, 40, 300, 40};
+    static final int[] C_BURST = {0, 0, 1024, 1024, 512, 512};
+    static final int[] C_SLASH = {0, 0, 1024, 120, 1024, 120};
+    static final int[] C_SHARD = {0, 0, 128, 128, 128, 128};
+    static final int[] C_BUBBLE = {0, 0, 512, 512, 512, 512};
+    static final int[] C_LINE = {0, 0, 256, 16, 256, 16};
+    static final int[] C_GLOW = {0, 0, 256, 256, 256, 256};
+    static final int[] T_CONN = {0, 0, 675, 80, 675, 80};
+    static final int[] T_ENTER = {0, 0, 559, 80, 559, 80};
+    static final int[] T_LEAVE = {0, 0, 504, 80, 504, 80};
+}

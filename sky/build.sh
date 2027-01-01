@@ -4,7 +4,7 @@ GL=$(find "/mnt/user-data/uploads/Comet Launcher/minecraft/libraries/org/lwjgl" 
 javac --release 17 -encoding UTF-8 -proc:none -cp "$FX$(cat /home/claude/crowd/cp.txt):$GL" -d $O src/th/daohang/sky/*.java
 python3 - $O $V <<'P'
 import re,sys,shutil;O,V=sys.argv[1:]
-for n in('dome.fsh','view.fsh'):
+for n in('dome.fsh','view.fsh','lite.vsh','lite.fsh'):
     s='\n'.join(re.sub(r'\s*//.*','',l) for l in open('res/'+n,encoding='utf-8').read().split('\n'));s='\n'.join(l for l in s.split('\n') if l.strip());s.encode('ascii');open(f'{O}/th/daohang/sky/{n}','w').write(s)
 shutil.copy('res/styles.txt',O+'/th/daohang/sky/')
 for n in('panel0','panel1','button'):

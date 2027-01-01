@@ -50,7 +50,7 @@ public class Crowd {
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, SPEC, "daohangcrowd-client.toml");
         try { Class<?> k = Class.forName("net.irisshaders.iris.shadows.ShadowRenderingState"); Method m = k.getMethod("areShadowsCurrentlyBeingRendered"); shadowPass = () -> { try { return (boolean) m.invoke(null); } catch (Throwable t) { return false; } }; } catch (Throwable ignored) { }
         try { Class<?> k = Class.forName("net.irisshaders.iris.api.v0.IrisApi"); packApi = k.getMethod("getInstance").invoke(null); pack = k.getMethod("isShaderPackInUse"); } catch (Throwable t) { pack = null; }
-        net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus().addListener(Smoke::register);
+        net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus().addListener(Smoke::register); net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus().addListener(Layers::register);
         MinecraftForge.EVENT_BUS.register(this);
     }
 
@@ -66,6 +66,7 @@ public class Crowd {
         void reset() { if (v != null && mine) { v.clearCache(); mine = false; } }
     }
 
+    @SubscribeEvent public void frame(TickEvent.RenderTickEvent e) { if (e.phase == TickEvent.Phase.START) Watch.beat(); }
     @SubscribeEvent public void tick(TickEvent.ClientTickEvent e) {
         if (e.phase != TickEvent.Phase.END || ++tick % 5 != 0) return;
         Minecraft mc = Minecraft.m_91087_(); LocalPlayer me = mc.f_91074_; if (tick % 20 == 0 && me != null && mc.f_91080_ == null) Boost.second(mc.m_260875_());
