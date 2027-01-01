@@ -14,6 +14,7 @@ const discord = require('./discord');
 const obf = require('./obf');
 const { checkModJar } = require('./modcheck');
 const { diagnose } = require('../docs/diagnose');
+const helper = require('./ask');
 const skins = require('./skins');
 const perf = require('./perf');
 const lite = require('./lite');
@@ -608,6 +609,36 @@ async function runGame(opts, keyServer = null, javaMajor = 17) {
     if (win && !win.isDestroyed()) { win.setSkipTaskbar(false); win.show(); if (win.isMinimized()) win.restore(); win.focus(); }
   });
 }
+
+// ตอบคำถาม "ทำไมเข้าไม่ได้": เช็กของจริงในเครื่องนี้ก่อนตอบ ไม่ส่งข้อมูลออกไปไหน
+ipcMain.handle('ask', async (_e, q) => {
+  const f = { running: gameRunning, online: false, login: false, name: '', whitelist: null, discord: null, server: { known: false }, pending: null, last: null, played: false, ram: getSettings().ram, totalRam: totalRamGb(), lite: false };
+  const quiet = (p) => Promise.resolve().then(p).catch((e) => log('ask check', String(e && (e.message || e))));
+  await quiet(async () => { const g = await gfxState(); f.lite = !!g.lite; });
+  await quiet(async () => { const a = await authStatus(); f.login = !!a.loggedIn; f.name = a.name || ''; f.uuid = a.uuid || ''; });
+  const own = profs().active();
+  await quiet(async () => {
+    const { manifest, source } = await loadManifest(); f.online = source === 'online';
+    if (own) return;
+    const wl = manifest.whitelist, flat = (u) => String(u || '').replace(/-/g, '').toLowerCase();
+    if (f.login && wl && wl.enabled && Array.isArray(wl.players)) f.whitelist = wl.players.some(p => p && (f.uuid ? flat(p.uuid) === flat(f.uuid) : String(p.name).toLowerCase() === f.name.toLowerCase()));
+    const sv = manifest.server ? obf.resolveServer(manifest.server) || manifest.server : null;
+    await Promise.all([
+      quiet(async () => { const d = discord.configOf(manifest); if (d && d.required) f.discord = !!(await discordStatus({ manifest })).ok; }),
+      quiet(async () => { if (sv && sv.host) f.server = await helper.ping(sv.host, sv.port); }),
+      quiet(async () => { const mods = await resolveMods(manifest); f.pending = mods.filter(m => m.enabled && !m.error && !m.installed).length; })
+    ]);
+  });
+  await quiet(() => {
+    const dir = own ? profs().dirOf(own.id) : gameRoot(), file = path.join(dir, 'logs', 'latest.log'); if (!fs.existsSync(file)) return;
+    const at = fs.statSync(file).mtimeMs; f.played = true; if (Date.now() - at > 3 * 864e5) return;
+    const tail = (x) => { const b = fs.readFileSync(x); return b.subarray(Math.max(0, b.length - 5e6)).toString('utf8'); };
+    let text = tail(file); const cr = path.join(dir, 'crash-reports');
+    if (fs.existsSync(cr)) { const n = fs.readdirSync(cr).map(x => path.join(cr, x)).filter(x => Math.abs(fs.statSync(x).mtimeMs - at) < 3e5).sort().pop(); if (n) text += `\n${tail(n)}`; }
+    f.last = helper.pickLast(text, at);
+  });
+  const r = helper.answer(q, f); log('ask', r.topic, '->', r.title); return r;
+});
 
 // เปิดเกมด้วยชุดมอดของผู้เล่นเอง
 async function launchProfile(p, setStep) {

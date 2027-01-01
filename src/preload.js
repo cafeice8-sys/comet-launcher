@@ -44,6 +44,7 @@ contextBridge.exposeInMainWorld('comet', {
   reset: () => ipcRenderer.invoke('game:reset'),
   repair: () => ipcRenderer.invoke('game:repair'),
   openGameFolder: () => ipcRenderer.invoke('open:gameFolder'),
+  ask: (q) => ipcRenderer.invoke('ask', q),
   openLogs: () => ipcRenderer.invoke('open:logs'),
   openExternal: (url) => ipcRenderer.invoke('open:external', url),
   appInfo: () => ipcRenderer.invoke('app:info'),

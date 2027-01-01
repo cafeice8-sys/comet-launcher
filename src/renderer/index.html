@@ -19,26 +19,30 @@
       <aside class="side">
         <button class="brand" data-goto="home" aria-label="หน้าหลัก">
           <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="17" cy="7" r="3.5" fill="currentColor" stroke="none"/><path d="M14.5 9.5L4 20" stroke-linecap="round"/><path d="M12.5 7.5L5 15" stroke-linecap="round" opacity=".6"/><path d="M16.5 11.5L9 19" stroke-linecap="round" opacity=".6"/></svg>
-          <span>COMET</span>
+          <span class="lb">COMET</span>
         </button>
         <label class="find mod-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" id="mod-search" placeholder="ค้นหามอด" spellcheck="false" autocomplete="off" aria-label="ค้นหามอด"><span class="mod-search-count" id="mod-search-count"></span></label>
         <nav class="tabs" aria-label="เมนูหลัก">
-          <h3>หน้าแรก</h3>
-          <button data-tab="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.2 12 4l8 7.2V20h-5.4v-5.6H9.4V20H4z"/></svg>หน้าหลัก</button>
-          <button data-tab="char" class="need-gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-4 3.6-6 7.2-6s6.5 2 7.2 6"/></svg>ตัวละคร</button>
-          <button data-tab="mods"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 20 8v8l-8 4.5L4 16V8z"/><path d="M4 8l8 4.5L20 8M12 12.5v8"/></svg>มอดในแพ็ก <span class="pill" id="mod-count">0</span></button>
-          <button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>ตั้งค่า</button>
+          <button data-tab="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.2 12 4l8 7.2V20h-5.4v-5.6H9.4V20H4z"/></svg><span class="lb">หน้าหลัก</span></button>
+          <button data-tab="char" class="need-gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-4 3.6-6 7.2-6s6.5 2 7.2 6"/></svg><span class="lb">ตัวละคร</span></button>
+          <button data-tab="mods"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 20 8v8l-8 4.5L4 16V8z"/><path d="M4 8l8 4.5L20 8M12 12.5v8"/></svg><span class="lb">มอดในแพ็ก</span><span class="pill" id="mod-count">0</span></button>
+          <button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span class="lb">ปรับเกม</span></button>
         </nav>
         <div class="side-more" id="side-more">
-          <h3>คลังของคุณ</h3>
-          <button type="button" id="prof-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>เปลี่ยนชุดมอด</button>
-          <button type="button" id="members-btn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.5-3.2 2.6-5 5.5-5s5 1.8 5.5 5M16 6.500a3 3 0 0 1 0 5.500M17.5 14.300c1.7.7 2.7 2.3 3 4.7"/></svg>สมาชิก</button>
-          <button type="button" id="discord-btn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9.500L5 20v-4H4z"/></svg>Discord</button>
-          <button type="button" id="rescue-side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.500a4 4 0 0 0-5.3 5L4 16.7 7.3 20l5.2-5.200a4 4 0 0 0 5-5.300l-2.6 2.6-2.6-.400-.400-2.600z"/></svg>ศูนย์ซ่อม</button>
+          <button type="button" id="prof-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg><span class="lb">เปลี่ยนชุดมอด</span></button>
+          <button type="button" id="members-btn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.5-3.2 2.6-5 5.5-5s5 1.8 5.5 5M16 6.500a3 3 0 0 1 0 5.500M17.5 14.300c1.7.7 2.7 2.3 3 4.7"/></svg><span class="lb">สมาชิก</span></button>
+          <button type="button" id="discord-btn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9.500L5 20v-4H4z"/></svg><span class="lb">Discord</span></button>
+          <button type="button" id="ask-side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11h-8l-4.5 4V16H4z"/><path d="M9.8 9a2.2 2.2 0 1 1 3.1 2c-.6.300-.9.700-.9 1.200M12 14.100v.1"/></svg><span class="lb">ทำไมเข้าไม่ได้</span></button>
         </div>
+        <nav class="ad-nav" aria-label="เมนูแอดมิน">
+          <button type="button" data-ad="mods"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 20 8v8l-8 4.5L4 16V8z"/><path d="M4 8l8 4.5L20 8M12 12.5v8"/></svg><span class="lb">มอด</span></button>
+          <button type="button" data-ad="server"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l8 4V6l-8 4z"/><path d="M18 9.500a4 4 0 0 1 0 5"/></svg><span class="lb">ข่าวและเซิร์ฟ</span></button>
+          <button type="button" data-ad="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.5-3.2 2.6-5 5.5-5s5 1.8 5.5 5M16 10l2 2 3.500-3.500"/></svg><span class="lb">ใครเข้าเล่นได้</span></button>
+          <button type="button" data-ad="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="3.500"/><path d="M11.500 12H21M17.500 12v3.500"/></svg><span class="lb">บัญชีแอดมิน</span></button>
+        </nav>
         <div class="side-end">
-          <div class="admin-banner hidden" id="admin-banner"><span class="dot-admin"></span>หลังบ้านแอดมิน</div>
-          <button type="button" class="mode-btn" id="mode-btn">มุมมองแอดมิน</button>
+          <div class="admin-banner hidden" id="admin-banner"><span class="lb">หลังบ้านแอดมิน</span></div>
+          <button type="button" class="mode-btn" id="mode-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.5-2.9 7.6-7 9-4.1-1.4-7-4.5-7-9V6z"/><path d="m9 12 2.2 2.2L15 10.200"/></svg><span class="lb" id="mode-lb">หลังบ้านแอดมิน</span></button>
           <div class="brand-sub" id="source-label">กำลังโหลด...</div>
         </div>
       </aside>
@@ -46,49 +50,45 @@
       <main>
         <div class="account" id="account"></div>
 
-      <!-- หน้าหลัก -->
+      <!-- หน้าหลัก: ฉากเต็มจอ -->
       <section class="view home" id="tab-home">
-        <h2 class="row-h">เล่นต่อ</h2>
-        <div class="lead">
-          <article class="hero-card" id="hero">
-            <div class="stage-slot" id="slot-hero">
-              <!-- ฉากตัวละคร 3D ใช้ตัวเดียวกันทั้งหน้าหลักและหน้าตัวละคร -->
-              <div class="stage" id="stage">
-                <div id="bgs"></div>
-                <svg class="rings" id="rings"></svg>
-                <div class="giant" id="giant"></div>
-                <canvas id="gl"></canvas>
-              </div>
-            </div>
+          <div class="hero" id="hero">
+        <div class="stage-slot" id="slot-hero">
+          <!-- ฉากตัวละคร 3D ใช้ตัวเดียวกันทั้งหน้าหลักและหน้าตัวละคร -->
+          <div class="stage" id="stage">
+            <div id="bgs"></div>
+            <svg class="rings" id="rings"></svg>
+            <div class="giant" id="giant"></div>
+            <canvas id="gl"></canvas>
+          </div>
+        </div>
             <div class="hero-copy">
-              <div class="h-no fade" id="hNo" data-n="01"><span id="hLab"></span></div>
+              <div class="h-no fade" id="hNo" data-n="01"><b>COMET</b> <span id="hLab"></span></div>
               <h1 class="fade" id="hTtl"></h1>
-              <div class="hero-meta"><b id="hero-ready">กำลังตรวจสอบ</b><span id="pack-version"></span><span id="hero-mods"></span><span class="chip-ram" id="hero-ram"></span></div>
-              <div class="hero-tags" id="pack-mc">Minecraft 1.20.1 • Forge</div>
-              <p class="fade" id="hDsc"></p>
               <div class="hero-act">
                 <button class="go" id="play">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15l12.5-7.500z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
                   <span><span class="play-title" id="play-title">เข้าเล่นเกม</span><span class="play-sub" id="play-sub">ซิงค์มอดอัตโนมัติ</span></span>
                 </button>
-                <button class="more" id="more-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg>รายละเอียด</button>
+                <button class="more" id="more-btn">รายละเอียด</button>
+                <button class="more ic h-rf" id="refresh-btn" title="เช็กและโหลดมอดใหม่ (F5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg><span class="sr">Refresh</span></button>
               </div>
+              <div class="hero-meta"><b id="hero-ready">กำลังตรวจสอบ</b><span id="hero-mods"></span><span id="pack-version"></span></div>
+              <p class="fade" id="hDsc"></p>
             </div>
-            <span class="dots" id="dots" aria-hidden="true"></span>
-          </article>
-          <button type="button" class="tall need-gl" data-tab="char">
-            <canvas id="shot-face" width="300" height="540"></canvas>
-            <span class="tall-t"><small>ตัวละคร</small><b id="tall-skin">สกินของฉัน</b><em id="tall-fig">เปลี่ยนสกินและอวาตาร์</em></span>
-          </button>
-          <button type="button" class="tall pack" data-tab="mods">
-            <canvas id="shot-pack" width="300" height="540"></canvas>
-            <span class="tall-t"><small>ชุดมอด</small><b id="tall-pack">Comet</b><em id="tall-mods">มอดในแพ็ก</em></span>
-          </button>
-        </div>
-        <h2 class="row-h need-gl">ท่าของฉัน</h2>
-        <div class="posters need-gl" id="thumbs"></div>
-        <h2 class="row-h">ชุดมอดของฉัน</h2>
-        <div class="sets" id="sets"></div>
+            <div class="ram-tag" role="group" aria-label="แรมที่ให้เกมใช้">
+              <span class="rt-l">แรม<small data-ram="word"></small></span>
+              <button type="button" data-ram="less" aria-label="ลดแรม">−</button>
+              <b data-ram="now">-</b>
+              <button type="button" data-ram="more" aria-label="เพิ่มแรม">+</button>
+            </div>
+          </div>
+          <div class="rows">
+            <h2 class="row-h need-gl">ท่าของฉัน</h2>
+            <div class="strip need-gl" id="thumbs"></div>
+            <h2 class="row-h">ชุดมอดของฉัน</h2>
+            <div class="sets" id="sets"></div>
+          </div>
       </section>
 
       <!-- ตัวละคร -->
@@ -141,67 +141,57 @@
         <div class="empty" id="mod-search-empty" hidden>ไม่เจอมอดที่ค้นหา ลองพิมพ์คำอื่น</div>
       </section>
 
-      <!-- ตั้งค่า -->
+      <!-- ปรับเกม -->
       <section class="view page hidden" id="tab-settings">
-        <div class="settings">
-          <div class="glass card">
-            <h2>ตัวเกม</h2>
-            <label class="field">
-              <span class="field-head"><span>หน่วยความจำ (RAM)</span><b id="ram-value">4.0 GB</b></span>
-              <input type="range" id="ram" min="2" max="16" step="0.5">
-              <span class="hint" id="ram-hint"></span>
-            </label>
-            <label class="field">
-              <span class="field-head"><span>ขนาดหน้าต่างเกม</span></span>
-              <select id="screen">
+        <h1 class="pg-h">ปรับเกม</h1>
+        <div class="tune">
+          <section class="tn-ram">
+            <div class="tn-h"><h2>แรมที่ให้เกมใช้</h2><b id="ram-value">-</b></div>
+            <div class="ram-bar" id="ram-bar" aria-hidden="true"><i id="ram-fill"></i><span id="ram-a"></span><span id="ram-b"></span></div>
+            <div class="ram-cards" id="cfg-ram"></div>
+            <label class="ram-fine"><span>ปรับละเอียด</span><input type="range" id="ram" min="2" max="16" step="0.5" aria-label="ปรับแรมแบบละเอียด"></label>
+            <p class="hint" id="ram-hint"></p>
+          </section>
+          <section>
+            <div class="tn-h"><h2>ความลื่น</h2><b id="cfg-gfx-v">-</b></div>
+            <div class="gfx-cards" id="cfg-gfx" role="group" aria-label="ความลื่น">
+              <button type="button" data-v="auto"><b>อัตโนมัติ</b><small>ดูสเปกเครื่องแล้วเลือกให้เอง</small></button>
+              <button type="button" data-v="lite"><b>ลื่นสุด</b><small>ลดเงา ระยะมอง และเอฟเฟกต์ เหมาะกับเครื่องที่กระตุก</small></button>
+              <button type="button" data-v="full"><b>ภาพเต็ม</b><small>ใช้ค่าที่ตั้งเองในเกม เปิดเชดเดอร์ได้</small></button>
+            </div>
+          </section>
+          <section class="tn-two">
+            <div>
+              <h2>ตอนเข้าเกม</h2>
+              <div class="h-row"><span>เข้าเซิร์ฟอัตโนมัติเมื่อเปิดเกม</span><div class="tg" id="cfg-autojoin" role="switch" tabindex="0" aria-label="เข้าเซิร์ฟอัตโนมัติ"><i></i></div></div>
+              <div class="h-row"><span>ซ่อนรันเชอร์ตอนเล่น</span><div class="tg" id="cfg-hide" role="switch" tabindex="0" aria-label="ซ่อนรันเชอร์ตอนเล่น"><i></i></div></div>
+              <label class="h-row"><span>ขนาดหน้าต่างเกม</span><select id="screen">
                 <option value="1280x720">1280 x 720</option>
                 <option value="1600x900">1600 x 900</option>
                 <option value="1920x1080">1920 x 1080</option>
                 <option value="fullscreen">เต็มจอ</option>
-              </select>
-            </label>
-            <label class="toggle">
-              <input type="checkbox" id="auto-join">
-              <span>เข้าเซิร์ฟเวอร์อัตโนมัติเมื่อเปิดเกม</span>
-            </label>
-            <label class="toggle">
-              <input type="checkbox" id="hide-on-play">
-              <span>ซ่อนรันเชอร์ระหว่างเล่น (กลับมาเองเมื่อปิดเกม)</span>
-            </label>
-            <label class="toggle">
-              <input type="checkbox" id="lite-mode">
-              <span>โหมดประหยัด (ตัวละครขยับน้อยลง · เหมาะกับเครื่องสเปกต่ำ)</span>
-            </label>
-          </div>
-
-          <div class="glass card">
-            <h2>หน้าตารันเชอร์</h2>
-            <div class="field">
-              <span class="field-head"><span>ฉากหลัง</span></span>
+              </select></label>
+            </div>
+            <div>
+              <h2>หน้าตารันเชอร์</h2>
               <div class="rooms" id="rooms" role="group" aria-label="ฉากหลัง">
                 <button type="button" data-room="night"><img src="art/room-night.jpg" alt="">กลางคืน</button>
                 <button type="button" data-room="sunset"><img src="art/room-sunset.jpg" alt="">ตอนเย็น</button>
                 <button type="button" data-room="day"><img src="art/room-day.jpg" alt="">กลางวัน</button>
               </div>
+              <label class="toggle"><input type="checkbox" id="intro-on"><span>เล่นแอนิเมชันตอนเปิด</span></label>
+              <label class="toggle"><input type="checkbox" id="lite-mode"><span>โหมดประหยัด ตัวละครขยับน้อยลง</span></label>
             </div>
-            <label class="toggle">
-              <input type="checkbox" id="intro-on">
-              <span>เล่นแอนิเมชันตอนเปิดรันเชอร์</span>
-            </label>
-          </div>
-
-          <div class="glass card">
-            <h2>ไฟล์และการแก้ปัญหา</h2>
-            <div class="btn-col">
-              <button class="ghost" id="rescue-btn">ศูนย์ซ่อม (เช็กว่าปัญหาอยู่ตรงไหน)</button>
-              <button class="ghost" id="logs-btn">เปิดไฟล์ log ล่าสุด</button>
+          </section>
+          <section>
+            <h2>เกมมีปัญหา</h2>
+            <button type="button" class="ask-open" id="ask-tune"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11h-8l-4.5 4V16H4z"/><path d="M9.8 9a2.2 2.2 0 1 1 3.1 2c-.6.300-.9.700-.9 1.200M12 14.100v.1"/></svg><span><b>ถามว่าทำไมเข้าไม่ได้</b><small>เช็กบัญชี มอด เซิร์ฟ และเกมรอบล่าสุดให้เอง แล้วบอกวิธีแก้</small></span></button>
+            <div class="fix">
               <button class="ghost" id="reset-btn">รีเซ็ตมอด Comet MC (โหลดมอดใหม่ · เร็ว)</button>
               <button class="ghost danger" id="repair-btn">ซ่อมทั้งหมด (รวม Java + Forge · ช้า)</button>
             </div>
-            <p class="muted tiny">รีเซ็ตมอด = ล้างมอดกับแคชแล้วโหลดใหม่ ใช้เวลาไม่นาน เหมาะเวลาอัปเดตมอดแล้วค้าง · ซ่อมทั้งหมด = โหลด Java กับ Forge ใหม่ด้วย ใช้เมื่อเกมเปิดไม่ขึ้นจริง ๆ</p>
-            <p class="muted small" id="app-info"></p>
-          </div>
-
+            <p class="hint" id="app-info"></p>
+          </section>
         </div>
       </section>
 
@@ -223,106 +213,92 @@
             <button type="submit" class="btn-login" id="token-submit">เชื่อมต่อ</button>
           </form>
           <p class="muted small">โทเคนเก็บแบบเข้ารหัสในเครื่องนี้เท่านั้น อย่าส่งให้คนอื่น</p>
+          <button type="button" class="ghost" id="connect-back">กลับหน้าผู้เล่น</button>
         </div>
 
         <!-- แผงแอดมิน -->
         <div class="admin-panel hidden" id="admin-panel">
-          <div class="stats">
-            <div class="glass stat"><span class="muted tiny">เวอร์ชันแพ็ก (Live)</span><b class="display cyan" id="a-version">-</b></div>
-            <div class="glass stat"><span class="muted tiny">มอดบังคับ / เสริม</span><b class="display" id="a-count">0 / 0</b></div>
-            <div class="glass stat"><span class="muted tiny">สถานะ</span><b id="a-state" class="state-ok">ซิงค์ล่าสุดแล้ว</b></div>
-            <div class="glass stat"><span class="muted tiny">บัญชี GitHub</span><b id="a-login">-</b><div class="stat-links"><button class="btn-text" id="folder-btn">เปิดโฟลเดอร์เกม</button><button class="btn-text" id="admin-logout">ออกจากระบบแอดมิน</button></div></div>
+          <div class="ad-hero" id="drop-zone">
+            <div class="ad-copy">
+              <div class="h-no"><b>COMET</b> <span>หลังบ้านแอดมิน</span></div>
+              <h1 id="a-state">ผู้เล่นได้ชุดล่าสุดแล้ว</h1>
+              <div class="hero-act">
+                <label class="go" id="add-mod" tabindex="0"><input type="file" id="jar-input" accept=".jar,.zip" multiple hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="go-t">เพิ่มมอด</span></label>
+                <button class="more" id="admin-back">กลับหน้าผู้เล่น</button>
+                <button class="more ic" id="admin-reload" title="โหลดใหม่จาก GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg><span class="sr">โหลดใหม่จาก GitHub</span></button>
+              </div>
+              <div class="hero-meta"><span>แพ็ก <b id="a-version">-</b></span><span>ทุกคนต้องมี <b id="a-req">0</b></span><span>ปิดเองได้ <b id="a-opt">0</b></span><span id="a-offw">ปิดไว้ <b id="a-off">0</b></span></div>
+              <p>ลากไฟล์ .jar หรือ .zip มาวางตรงไหนของหน้านี้ก็ได้</p>
+              <label class="toggle ad-req"><input type="checkbox" id="new-required" checked><span>มอดที่เพิ่มใหม่ ทุกคนต้องมี</span></label>
+            </div>
+            <div class="ram-tag" role="group" aria-label="แรมที่ให้เกมใช้">
+              <span class="rt-l">แรมเครื่องนี้<small data-ram="word"></small></span>
+              <button type="button" data-ram="less" aria-label="ลดแรม">−</button>
+              <b data-ram="now">-</b>
+              <button type="button" data-ram="more" aria-label="เพิ่มแรม">+</button>
+            </div>
+          </div>
+          <div class="ad-tabs" id="ad-tabs" role="tablist">
+            <button type="button" role="tab" data-ad="mods" aria-selected="true">มอด</button>
+            <button type="button" role="tab" data-ad="server" aria-selected="false">ข่าวและเซิร์ฟ</button>
+            <button type="button" role="tab" data-ad="people" aria-selected="false">ใครเข้าเล่นได้</button>
+            <button type="button" role="tab" data-ad="account" aria-selected="false">บัญชีแอดมิน</button>
           </div>
 
-          <div class="admin-grid">
-            <div class="glass card">
-              <h2><span class="dot-on"></span>เพิ่มมอดเข้าแพ็ก</h2>
-              <p class="muted small">ลากไฟล์ .jar หรือ .zip ที่มีมอดหลายตัวข้างในมาวาง มอดต้องเป็น Forge 1.20.1</p>
-              <label class="drop" id="drop-zone">
-                <input type="file" id="jar-input" accept=".jar,.zip" multiple hidden>
-                <span class="drop-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6h.1a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-                <b>ลากไฟล์ <span class="cyan">.jar</span> หรือ <span class="cyan">.zip</span> มาวางที่นี่</b>
-                <span class="muted small">หรือคลิกเพื่อเลือกไฟล์</span>
-              </label>
-              <label class="toggle"><input type="checkbox" id="new-required" checked><span>ไฟล์ที่เพิ่มเป็น "มอดบังคับ"</span></label>
+          <div class="ad-pane" id="ad-mods">
+            <div class="admin-tools">
+              <div class="mod-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+                <input type="search" id="admin-search" placeholder="ค้นหามอดในแพ็ก (Ctrl+F)" spellcheck="false" autocomplete="off">
+                <span class="mod-search-count" id="admin-search-count"></span>
+              </div>
+              <div class="chips" id="ad-chips" role="group" aria-label="กรองมอด"></div>
+              <select id="admin-filter" hidden aria-hidden="true">
+                <option value="all">ทั้งหมด</option><option value="req">ทุกคนต้องมี</option><option value="opt">ปิดเองได้</option><option value="off">ปิดไว้</option><option value="changed">ที่แก้ไว้</option>
+              </select>
             </div>
+            <div class="empty" id="admin-search-empty" hidden>ไม่เจอมอดที่ค้นหา</div>
+            <table class="ad-list"><tbody id="admin-table"></tbody></table>
+          </div>
 
-            <div class="glass card table-card">
-              <div class="card-head">
-                <h2>ตารางจัดการมอดในแพ็ก</h2>
-                <button class="link" id="admin-reload">โหลดใหม่จาก GitHub</button>
-              </div>
-              <div class="admin-tools">
-                <div class="mod-search">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
-                  <input type="search" id="admin-search" placeholder="ค้นหามอดในแพ็ก... (Ctrl+F)" spellcheck="false" autocomplete="off">
-                  <span class="mod-search-count" id="admin-search-count"></span>
-                </div>
-                <select class="ghost mod-filter" id="admin-filter">
-                  <option value="all">ทั้งหมด</option>
-                  <option value="req">บังคับ</option>
-                  <option value="opt">มอดเสริม</option>
-                  <option value="off">ปิดไว้ (เก็บไฟล์)</option>
-                  <option value="changed">แก้ไขค้าง (ใหม่/ลบ)</option>
-                </select>
-              </div>
-              <div class="table-wrap">
-                <div class="empty" id="admin-search-empty" hidden>ไม่เจอมอดที่ค้นหา</div>
-                <table>
-                  <thead><tr><th>ไฟล์มอด</th><th>ประเภท</th><th class="num">ขนาด</th><th class="num">จัดการ</th></tr></thead>
-                  <tbody id="admin-table"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="glass card">
-              <h2>ข้อมูลเซิร์ฟเวอร์</h2>
-              <label class="field"><span>ข่าว / ข้อความหน้าแรก</span><textarea id="m-news" rows="3"></textarea></label>
+          <div class="ad-pane two-col" id="ad-server" hidden>
+            <div><label class="field"><span>ข่าว / ข้อความหน้าแรก</span><textarea id="m-news" rows="3"></textarea></label>
               <div class="two">
                 <label class="field"><span>IP เซิร์ฟเวอร์</span><input type="text" id="m-host" spellcheck="false"></label>
                 <label class="field"><span>พอร์ต</span><input type="number" id="m-port" min="1" max="65535"></label>
               </div>
               <label class="field"><span>ลิงก์ Discord (https://...)</span><input type="text" id="m-discord" spellcheck="false"></label>
-              <label class="field"><span>ลิงก์หน้าสมาชิก (https://...)</span><input type="text" id="m-member" spellcheck="false"></label>
-              <div class="muted tiny dc-sub">เข้าสู่ระบบด้วย Discord (เว้นว่าง = ปิด)</div>
+              <label class="field"><span>ลิงก์หน้าสมาชิก (https://...)</span><input type="text" id="m-member" spellcheck="false"></label></div>
+            <div><div class="muted tiny dc-sub">เข้าสู่ระบบด้วย Discord (เว้นว่าง = ปิด)</div>
               <div class="two">
                 <label class="field"><span>Discord Client ID</span><input type="text" id="m-dc-client" spellcheck="false" placeholder="ตัวเลข 17-20 หลัก"></label>
                 <label class="field"><span>Server ID ของดิส</span><input type="text" id="m-dc-guild" spellcheck="false" placeholder="ตัวเลข 17-20 หลัก"></label>
               </div>
               <label class="field"><span>Role ID ที่เล่นได้ (คั่นด้วย , — เว้นว่าง = สมาชิกทุกคน)</span><input type="text" id="m-dc-roles" spellcheck="false"></label>
-              <label class="check dc-req"><input type="checkbox" id="m-dc-required"> <span>บังคับเข้าสู่ระบบ Discord ก่อนเล่น</span></label>
-            </div>
-
-            <div class="glass card wl-card">
-              <h2>ไวท์ลิสต์ (Whitelist)</h2>
-              <p class="muted small">เปิดแล้ว เฉพาะบัญชี Minecraft แท้ที่อยู่ในรายชื่อนี้ถึงจะกดเข้าเล่นในรันเชอร์ได้ (เช็กด้วย UUID ของบัญชี เปลี่ยนชื่อก็ยังผ่าน)</p>
+              <label class="check dc-req"><input type="checkbox" id="m-dc-required"> <span>บังคับเข้าสู่ระบบ Discord ก่อนเล่น</span></label></div>
+          </div>
+          <div class="ad-pane" id="ad-people" hidden><p class="muted small">เปิดแล้ว เฉพาะบัญชี Minecraft แท้ที่อยู่ในรายชื่อนี้ถึงจะกดเข้าเล่นในรันเชอร์ได้ (เช็กด้วย UUID ของบัญชี เปลี่ยนชื่อก็ยังผ่าน)</p>
               <label class="check dc-req"><input type="checkbox" id="wl-enabled"> <span>เปิดใช้ไวท์ลิสต์</span></label>
               <div class="wl-add">
                 <input type="text" id="wl-name" placeholder="ชื่อ Minecraft (ID มายคราฟแท้)" spellcheck="false" autocomplete="off" maxlength="16">
                 <button class="ghost" id="wl-add-btn">+ เพิ่ม</button>
               </div>
-              <div class="wl-list" id="wl-list"></div>
-            </div>
+              <div class="wl-list" id="wl-list"></div></div>
+          <div class="ad-pane" id="ad-account" hidden>
+            <p>เชื่อมต่อ GitHub ด้วยบัญชี <b id="a-login">-</b></p>
+            <p class="muted small">หน้าซ่อมแพ็กบนเว็บ ใช้ย้อนแพ็กหรือย้อนรันเชอร์เวลาทุกคนเข้าไม่ได้</p>
+            <div class="row-actions"><button class="ghost" id="rescue-btn">เปิดหน้าซ่อมแพ็ก</button><button class="ghost" id="folder-btn">เปิดโฟลเดอร์เกม</button><button class="ghost danger" id="admin-logout">ออกจากระบบแอดมิน</button></div>
           </div>
         </div>
       </section>
       </main>
     </div>
 
-    <!-- แถบเล่นด้านล่าง -->
-    <div class="bar-dock" id="player-dock">
-      <div class="bd-l">
-        <canvas class="face" data-face width="64" height="64"></canvas>
-        <div><b id="pack-name">COMET PACK</b><div class="h-stat"><span class="dot" id="sync-dot"></span><span id="sync-text">กำลังตรวจสอบแพ็กมอด...</span></div></div>
-      </div>
-      <div class="bd-c">
-        <button class="bd-i h-rf" id="refresh-btn" title="เช็กและโหลดมอดใหม่ (F5)" aria-label="รีเฟรชมอด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.640-6.360"/><path d="M21 3v6h-6"/></svg><span class="sr">Refresh</span></button>
-        <button class="bd-play" id="play2" aria-label="เข้าเล่นเกม"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-        <button class="bd-i" id="more2" title="RAM ความลื่น และข่าว" aria-label="ตั้งค่าด่วน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
-      </div>
-      <div class="bd-r"><span id="status">กำลังเตรียมรันเชอร์...</span><span class="display" id="percent"></span></div>
+    <!-- แถบสถานะ: โผล่เฉพาะตอนโหลดหรือมีเรื่องต้องรู้ -->
+    <div class="work" id="player-dock">
+      <span class="dot" id="sync-dot"></span>
+      <div class="wk-t"><b id="status">กำลังเตรียมรันเชอร์...</b><span id="sync-text">กำลังตรวจสอบแพ็กมอด...</span></div>
+      <span id="percent"></span>
       <div class="bar"><div class="fill" id="bar-fill"><i></i></div></div>
     </div>
 
@@ -331,34 +307,28 @@
       <div class="admin-msg" id="admin-msg">เพิ่ม/ลบมอดเสร็จแล้ว กดเผยแพร่อัปเดตเพื่อให้ผู้เล่นทุกคนซิงค์</div>
       <div class="row-actions">
         <button class="ghost danger hidden" id="admin-discard">ยกเลิกการแก้ไข</button>
-        <button class="ghost" id="admin-back">กลับหน้าผู้เล่น</button>
-        <button class="publish" id="admin-publish">เผยแพร่อัปเดต (Push Update)</button>
+        <button class="publish" id="admin-publish">ส่งให้ผู้เล่น</button>
       </div>
     </footer>
   </div>
 
-  <!-- รายละเอียด + ตั้งค่าด่วน -->
-  <dialog class="sheet" id="info-dlg" aria-labelledby="info-title">
-    <div class="sheet-art"><canvas id="shot-wide" width="1120" height="420"></canvas><h2 id="info-title">COMET PACK</h2><button class="x" id="info-close" aria-label="ปิด">✕</button></div>
+  <!-- รายละเอียด -->
+  <dialog class="sheet" id="info-dlg" aria-labelledby="pack-name">
+    <div class="sheet-art"><canvas id="shot-wide" width="1120" height="420"></canvas><h2 id="pack-name">COMET PACK</h2><button class="x" id="info-close" aria-label="ปิด">✕</button></div>
     <div class="sheet-body">
       <div>
-        <div class="hero-meta"><b id="info-ready"></b><span id="info-ver"></span><span id="info-mods"></span></div>
+        <div class="hero-meta"><b id="info-ready"></b><span id="info-mods"></span></div>
         <p class="h-news" id="news" hidden></p>
         <button class="ip" id="ip-btn" hidden></button>
-        <button class="go wide" id="play3"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15l12.5-7.500z"/></svg><span class="play-title">เข้าเล่นเกม</span></button>
+        <button class="go wide" id="play3"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span class="play-title">เข้าเล่นเกม</span></button>
       </div>
-      <div>
-        <div class="h-lab"><span>หน่วยความจำ (RAM)</span><b id="cfg-ram-v">-</b></div>
-        <div class="h-sw" id="cfg-ram"></div>
-        <div class="h-lab"><span>ความลื่น</span><b id="cfg-gfx-v">-</b></div>
-        <div class="h-seg" id="cfg-gfx" role="group" aria-label="ความลื่น">
-          <button type="button" data-v="auto" title="ตรวจสเปกเครื่องแล้วเลือกให้">อัตโนมัติ</button>
-          <button type="button" data-v="lite" title="ลดระยะมองเห็น เงา และเอฟเฟกต์ ปิดเชดเดอร์">ลื่นสุด</button>
-          <button type="button" data-v="full" title="ใช้ค่าที่ตั้งเองในเกม">ภาพเต็ม</button>
-        </div>
-        <div class="h-row"><span>เข้าเซิร์ฟอัตโนมัติ</span><div class="tg" id="cfg-autojoin" role="switch" tabindex="0" aria-label="เข้าเซิร์ฟอัตโนมัติ"><i></i></div></div>
-        <div class="h-row"><span>ซ่อนรันเชอร์ตอนเล่น</span><div class="tg" id="cfg-hide" role="switch" tabindex="0" aria-label="ซ่อนรันเชอร์ตอนเล่น"><i></i></div></div>
-      </div>
+      <dl class="facts">
+        <dt>เวอร์ชันแพ็ก</dt><dd id="info-ver"></dd>
+        <dt>ตัวเกม</dt><dd id="pack-mc">Minecraft 1.20.1 • Forge</dd>
+        <dt>แรม</dt><dd id="info-ram"></dd>
+        <dt>ความลื่น</dt><dd id="info-gfx"></dd>
+        <dd class="wide"><button type="button" class="more" id="info-tune">ปรับแรมและความลื่น</button></dd>
+      </dl>
     </div>
   </dialog>
 
@@ -371,13 +341,20 @@
 
   <!-- ประตูเข้าสู่ระบบ Discord -->
   <!-- สร้าง/แก้ไขชุดมอด -->
+  <!-- ถามว่าทำไมเข้าไม่ได้ -->
+  <dialog class="ask" id="ask-dlg" aria-labelledby="ask-h">
+    <div class="ask-top"><h2 id="ask-h">ทำไมเข้าไม่ได้</h2><button class="x" id="ask-close" aria-label="ปิด">✕</button></div>
+    <div class="ask-log" id="ask-log" aria-live="polite"></div>
+    <div class="ask-chips" id="ask-chips"></div>
+    <form class="ask-form" id="ask-form"><input type="text" id="ask-in" maxlength="2000" placeholder="พิมพ์อาการ หรือข้อความที่ขึ้นบนจอ" autocomplete="off" spellcheck="false" aria-label="พิมพ์อาการ"><button type="submit" class="go" id="ask-go">ถาม</button></form>
+  </dialog>
   <dialog class="prof-dlg" id="why-dlg" aria-labelledby="why-title">
     <p class="muted small" id="why-who"></p>
     <h2 id="why-title"></h2>
     <p class="muted" id="why-text"></p>
     <ul id="why-list"></ul>
     <ol id="why-steps"></ol>
-    <div class="row-actions"><button class="ghost" id="why-reset">รีเซ็ตมอดตอนนี้</button><button class="ghost" id="why-log">เปิดไฟล์ log</button><button class="ghost" id="why-web">ศูนย์ซ่อม</button><button class="ghost" id="why-close">ปิด</button></div>
+    <div class="row-actions"><button class="ghost" id="why-reset">รีเซ็ตมอดตอนนี้</button><button class="ghost" id="why-ask">ถามต่อ</button><button class="ghost" id="why-close">ปิด</button></div>
   </dialog>
   <dialog class="prof-dlg" id="prof-dlg" aria-labelledby="prof-dlg-title">
     <form id="prof-form" novalidate>

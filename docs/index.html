@@ -52,7 +52,7 @@ section.v{padding-block:26px 60px}.stack{display:grid;gap:14px}
   <p class="soft" id="sub">ดึงสถานะรันเชอร์ แพ็กมอด และเซิร์ฟ</p>
   <div class="path" id="path"></div>
 </div></header>
-<nav><div class="in" id="nav"><a href="#now">ตอนนี้</a><a href="#pack">ซ่อมแพ็ก</a><a href="#log">อ่าน log</a><a href="#launcher">รันเชอร์</a><a href="#friends">ส่งให้เพื่อน</a></div></nav>
+<nav><div class="in" id="nav"><a href="#now">ตอนนี้</a><a href="#pack">ซ่อมแพ็ก</a><a href="#launcher">รันเชอร์</a><a href="#friends">ส่งให้เพื่อน</a></div></nav>
 
 <section class="v in" id="v-now">
   <div class="stack" id="todo"></div>
@@ -73,17 +73,6 @@ section.v{padding-block:26px 60px}.stack{display:grid;gap:14px}
   <h2 class="gap">ปิดมอดทีละตัว</h2><p class="soft">ปิดแล้วไฟล์ยังอยู่ เปิดกลับได้ทุกเมื่อ</p>
   <input class="find" id="find" type="search" placeholder="พิมพ์ชื่อมอด" aria-label="ค้นหามอด" style="margin-block:12px">
   <div id="mods"></div>
-</section>
-
-<style>
-.drop{border:2px dashed #2b4a7a;border-radius:16px;background:var(--band);padding:26px 16px;display:grid;gap:12px;justify-items:center;text-align:center}.drop.over{border-color:var(--cyan);background:#0c2340}
-textarea{width:100%;min-height:130px;border-radius:12px;border:1px solid var(--line);background:#081020;padding:12px;font:14px/1.5 Consolas,monospace;resize:vertical}
-</style>
-<section class="v in" id="v-log" hidden>
-  <h2>เกมหลุดหรือเปิดไม่ขึ้น</h2><p class="soft">ใส่ไฟล์ log หรือวางข้อความที่ขึ้นบนจอ ไฟล์อ่านในเครื่องคุณเท่านั้น ไม่ถูกส่งไปไหน</p>
-  <div class="drop" id="drop" style="margin-block:14px"><button class="btn go" id="pick">เลือกไฟล์ log</button><input type="file" id="file" accept=".log,.txt,text/plain" hidden multiple><span class="soft sm">เอาจากรันเชอร์: ตั้งค่า &gt; เปิดไฟล์ log ล่าสุด หรือโฟลเดอร์<br><code>%APPDATA%\Comet Launcher\minecraft\crash-reports</code></span></div>
-  <textarea id="paste" placeholder="หรือวางข้อความ error ตรงนี้" aria-label="ข้อความ error"></textarea>
-  <div class="stack" id="result" style="margin-top:16px" aria-live="polite"></div>
 </section>
 
 <section class="v in" id="v-launcher" hidden>
@@ -107,7 +96,6 @@ dialog ul{margin:0;padding-inline-start:20px;max-height:34vh;overflow:auto}
   <p class="soft sm">ปุ่มนี้พาไปหน้า GitHub ของคุณ ข้อความใส่ไว้ให้แล้ว กดปุ่มเขียว Create ครั้งเดียว แล้วกลับมาดูผลที่ "ซ่อมล่าสุด" (ต้องล็อกอิน GitHub บัญชี cafeice8-sys)</p>
   <div class="row"><a class="btn go" id="d-go" target="_blank" rel="noopener">ไปกดยืนยัน</a><button class="btn" id="d-x">ยกเลิก</button></div></div></dialog>
 
-<script src="diagnose.js"></script>
 <script>
 {
 const REPO='cafeice8-sys/comet-launcher',RAW=`https://raw.githubusercontent.com/${REPO}`,API=`https://api.github.com/repos/${REPO}`;
@@ -175,7 +163,7 @@ function draw(){
   const{st,todo}=judge(),names={gh:'GitHub',la:'รันเชอร์',pa:'แพ็กมอด',se:'เซิร์ฟ'},to={gh:'now',la:'launcher',pa:'pack',se:'now'},k=Object.keys(names),bad=k.filter(x=>st[x][0]==='bad'),warn=todo.filter(t=>t[0]==='warn');
   $('path').innerHTML=k.map(x=>`<button class="st ${st[x][0]}" data-to="${to[x]}"><i><svg viewBox="0 0 24 24">${IC[st[x][0]]}</svg></i><b>${names[x]}</b><span>${esc(st[x][1])}</span></button>`).join('');
   $('verdict').textContent=bad.length?(bad.length>1?`มีปัญหา ${bad.length} จุด`:`ปัญหาอยู่ที่${names[bad[0]]}`):warn.length?'เล่นได้ มีเรื่องให้ดู':k.some(x=>st[x][0]==='off')?'ยังเช็กไม่ครบ':'ทุกอย่างปกติ';
-  $('sub').textContent=bad.length?'ทำตามกล่องสีแดงด้านล่าง ปุ่มแรกคือวิธีที่เร็วที่สุด':warn.length?'ยังเล่นได้ตามปกติ':'ถ้ามีคนเดียวเข้าไม่ได้ ปัญหาอยู่ที่เครื่องเขา ดูแท็บ "อ่าน log" หรือ "ส่งให้เพื่อน"';
+  $('sub').textContent=bad.length?'ทำตามกล่องสีแดงด้านล่าง ปุ่มแรกคือวิธีที่เร็วที่สุด':warn.length?'ยังเล่นได้ตามปกติ':'ถ้ามีคนเดียวเข้าไม่ได้ ปัญหาอยู่ที่เครื่องเขา ให้เขากด "ทำไมเข้าไม่ได้" ในรันเชอร์ หรือส่งขั้นตอนในแท็บ "ส่งให้เพื่อน"';
   $('todo').innerHTML=todo.map(([t,h,w,b,l])=>`<div class="item t-${t}"><h3>${esc(h)}</h3><p class="soft">${esc(w)}</p>${l&&l.length?(t==='off'?`<details><summary>ดูรายชื่อ ${l.length} รายการ</summary>${ul(l)}</details>`:ul(l)):''}${b?`<div class="row">${b}</div>`:''}</div>`).join('')||'<div class="item t-ok"><h3>ไม่มีอะไรต้องแก้</h3></div>';
   const s=S.server||{};
   $('server').innerHTML=s.at&&!s.unknown?`<div class="item"><p>${s.online?`เปิดอยู่ มีคนเล่น ${s.players} จาก ${s.max}`:'ต่อไม่ได้'} <span class="soft">· เช็ก${ago(s.at)}</span></p>${s.versionDiff&&s.versionDiff.length?`<details><summary>มอดคนละรุ่นกับแพ็ก ${s.versionDiff.length} ตัว (เข้าเล่นได้ปกติไม่ต้องทำอะไร)</summary>${ul(s.versionDiff.map(d=>`${d.id}: เซิร์ฟ ${d.server} / แพ็ก ${d.pack}`),30)}</details>`:''}${s.notOnServer&&s.notOnServer.length?`<details><summary>มอดที่มีเฉพาะฝั่งคนเล่น ${s.notOnServer.length} ตัว</summary>${ul(s.notOnServer,60)}</details>`:''}<div class="row"><a class="btn" href="https://mcsv.me">เปิด MCSV</a></div></div>`:'<p class="soft">ยังไม่มีผลเช็ก</p>';
@@ -194,21 +182,8 @@ function drawMods(){
 $('find').oninput=drawMods;
 $('path').onclick=e=>{const b=e.target.closest('[data-to]');if(b)location.hash=b.dataset.to};
 
-// ---------- อ่าน log ----------
-function read(t){
-  if(!t.trim()){$('result').innerHTML='';return}
-  const d=Diagnose.diagnose(t,S.pack),M=(S.pack&&S.pack.mods)||[];
-  $('result').innerHTML=d.findings.length?d.findings.map((f,i)=>{const mods=[...new Set((f.mods||[]).map(k=>Diagnose.modOf(S.pack,k)).filter(m=>m&&!m.disabled))].slice(0,3);
-    return`<div class="item ${i?'':'t-bad'}"><span class="tag" style="justify-self:start">${f.who==='player'?'แก้ที่เครื่องคนเล่น':'แอดมินต้องแก้'}</span><h3>${esc(f.title)}</h3><p class="soft">${esc(f.why)}</p>${f.list?ul(f.list):''}<ol>${f.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${f.line?`<code>${esc(f.line)}</code>`:''}${mods.length||f.fix==='pack'?`<div class="row">${mods.map(m=>`<button class="btn" data-mod="${esc(m.name)}">ปิด ${esc(m.name)}</button>`).join('')}<a class="btn" href="#pack">ย้อนแพ็ก</a></div>`:''}</div>`}).join('')
-    :`<div class="item"><h3>${d.reachedMenu?'ไม่เจอข้อผิดพลาดในไฟล์นี้':'ไม่รู้จักข้อความนี้'}</h3><p class="soft">${d.reachedMenu?'เกมเปิดถึงหน้าเมนูได้ปกติ ถ้าเกมล้ม ให้เอาไฟล์ล่าสุดในโฟลเดอร์ crash-reports มาใส่แทน':'ลองใส่ไฟล์ทั้งไฟล์แทนข้อความบางส่วน หรือให้กดรีเซ็ตมอดในรันเชอร์ก่อน'}</p></div>`;
-}
-const files=async f=>{const t=(await Promise.all([...f].map(x=>x.slice(-6e6).text()))).join('\n');$('paste').value='';read(t);$('result').scrollIntoView({block:'nearest'})};
-$('pick').onclick=()=>$('file').click();$('file').onchange=e=>{files(e.target.files);};
-let pt=0;$('paste').oninput=e=>{clearTimeout(pt);pt=setTimeout(()=>read(e.target.value),250)};
-for(const n of['dragover','dragleave','drop'])$('drop').addEventListener(n,e=>{e.preventDefault();$('drop').classList.toggle('over',n==='dragover');if(n==='drop')files(e.dataTransfer.files)});
-
 // ---------- ส่งให้เพื่อน ----------
-const STEPS=['ปิดเกมและรันเชอร์ รีสตาร์ตคอมหนึ่งครั้ง แล้วเปิดใหม่','ถ้ารันเชอร์เปิดได้: ตั้งค่า > กด "รีเซ็ตมอด Comet MC" สองครั้ง แล้วกดเข้าเล่น','ถ้ารันเชอร์เปิดไม่ขึ้น: โหลด Comet-Launcher-Setup.exe ตัวล่าสุด แล้วลงทับ (ถ้า Windows ขึ้นจอฟ้าให้กด More info > Run anyway)','ยังไม่ได้: กดปุ่ม Windows + R วาง %APPDATA%\\Comet Launcher\\minecraft แล้วกด Enter ลบโฟลเดอร์ mods ทิ้ง เปิดรันเชอร์แล้วกดเข้าเล่นใหม่','ยังไม่ได้อีก: ในโฟลเดอร์เดียวกันเข้า crash-reports หรือ logs ส่งไฟล์ล่าสุดมาให้แอดมิน'];
+const STEPS=['ปิดเกมและรันเชอร์ รีสตาร์ตคอมหนึ่งครั้ง แล้วเปิดใหม่','ถ้ารันเชอร์เปิดได้: กด "ทำไมเข้าไม่ได้" ที่เมนูซ้ายแล้วทำตาม ถ้าไม่หายไปที่ ปรับเกม > กด "รีเซ็ตมอด Comet MC" สองครั้ง แล้วกดเข้าเล่น','ถ้ารันเชอร์เปิดไม่ขึ้น: โหลด Comet-Launcher-Setup.exe ตัวล่าสุด แล้วลงทับ (ถ้า Windows ขึ้นจอฟ้าให้กด More info > Run anyway)','ยังไม่ได้: กดปุ่ม Windows + R วาง %APPDATA%\\Comet Launcher\\minecraft แล้วกด Enter ลบโฟลเดอร์ mods ทิ้ง เปิดรันเชอร์แล้วกดเข้าเล่นใหม่'];
 $('steps').innerHTML=STEPS.map(s=>`<li>${esc(s)}</li>`).join('');
 $('copy').onclick=async()=>{const t=`เข้า Comet MC ไม่ได้ ทำทีละข้อ\n${STEPS.map((s,i)=>`${i+1}. ${s}`).join('\n')}\nโหลดรันเชอร์: https://github.com/${REPO}/releases/latest`;try{await navigator.clipboard.writeText(t);$('copy').textContent='คัดลอกแล้ว'}catch{$('copy').textContent='คัดลอกไม่ได้ กดค้างที่ข้อความแทน'}setTimeout(()=>$('copy').textContent='คัดลอกส่งในแชต',2500)};
 

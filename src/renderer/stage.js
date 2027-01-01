@@ -63,10 +63,9 @@
       g.style.fontSize = `${Math.min(25, 104 / w.giant.length)}cqw`; g.style.backgroundImage = `linear-gradient(180deg, ${hexA(w.acc, .42)} 0%, ${hexA(w.acc, .06)} 70%)`;
       g.style.webkitTextStroke = `1.5px ${hexA(w.acc, .38)}`; $('giant').appendChild(g);
       const t = document.createElement('button'); t.type = 'button'; t.className = 'h-th' + (i ? '' : ' on');
-      t.innerHTML = `<canvas width="330" height="385"></canvas><span class="ps-t"><small></small><b></b></span>`;
+      t.innerHTML = `<canvas width="480" height="270"></canvas><span class="ps-t"><small></small><b></b></span>`;
       t.querySelector('small').textContent = w.lab; t.querySelector('b').textContent = w.title; t.setAttribute('aria-label', `ท่า ${w.name}`);
       t.onclick = () => { go(i); $('tab-home').scrollTo({ top: 0, behavior: lite ? 'auto' : 'smooth' }); }; $('thumbs').appendChild(t);
-      $('dots').appendChild(document.createElement('i'));
     });
     let mode = 'hero', viewX = 0;
     function drawRings() {
@@ -548,7 +547,6 @@
       document.querySelectorAll('.bgw').forEach((b, i) => b.classList.toggle('on', i === cur));
       document.querySelectorAll('#giant span').forEach((s, i) => s.classList.toggle('on', i === cur));
       document.querySelectorAll('.h-th').forEach((s, i) => s.classList.toggle('on', i === cur));
-      document.querySelectorAll('#dots i').forEach((s, i) => s.classList.toggle('on', i === cur));
       $('cname').textContent = w.title.replace('\n', ' '); $('cnum').textContent = `${w.no} / ${String(WORLDS.length).padStart(2, '0')}`; colorRings();
     }
     function go(n) {
@@ -612,8 +610,7 @@
           x.fillStyle = g; x.fillRect(0, 0, w, h); x.drawImage(thumbR.domElement, 0, 0);
         };
         const cvs = document.querySelectorAll('.h-th canvas');
-        WORLDS.forEach((w, i) => shot(cvs[i], i, SHOT[w.pose][0], SHOT[w.pose][1], 33));
-        shot($('shot-face'), 4, [.9, 1.35, 3.9], [.02, .98, 0], 33);
+        WORLDS.forEach((w, i) => shot(cvs[i], i, SHOT[w.pose][0], SHOT[w.pose][1], 27, -.2));
         shot($('shot-wide'), cur0, [WORLDS[cur0].cam.p[0], 1.1, 4.6], [0, .95, 0], 33, -.24);
       } catch (e) { console.warn('thumbs', e); }
       cur = cur0; updateProps(0, true); platter.visible = true; holder.rotation.set(keepRx, keepRot, 0);
@@ -624,8 +621,6 @@
     function drawFaces() {
       const s = skinCanvas.width / 64;
       document.querySelectorAll('canvas[data-face]').forEach((cv) => { const x = cv.getContext('2d'), n = cv.width; x.imageSmoothingEnabled = false; x.clearRect(0, 0, n, n); x.drawImage(skinCanvas, 8 * s, 8 * s, 8 * s, 8 * s, 0, 0, n, n); x.drawImage(skinCanvas, 40 * s, 8 * s, 8 * s, 8 * s, 0, 0, n, n); });
-      $('tall-skin').textContent = skinSource === 'file' ? skinName : skinSource === 'account' ? 'สกินบัญชี' : 'ใส่สกินของคุณ';
-      $('tall-fig').textContent = figura ? `Figura · ${figura.name}` : 'เปลี่ยนสกินและอวาตาร์';
     }
     function thumbsSoon() { clearTimeout(thumbTimer); thumbTimer = setTimeout(renderThumbs, 60); }
 
@@ -655,7 +650,7 @@
       applyPose(trans < 1 && poseFrom ? mixPose(poseFrom, pt, ease(trans)) : pt);
       if (trans >= 1) poseFrom = null;
       updateProps(dt, false);
-      { const cp = WORLDS[cur].cam; camT.set(...cp.p); lookT.set(...cp.l); if (mode === 'hero') { camT.sub(lookT).multiplyScalar(.80); lookT.y += .30; camT.add(lookT); } const kc = Math.min(1, dt * 2.4); camera.position.lerp(camT, kc); lookC.lerp(lookT, kc); camera.lookAt(lookC); }
+      { const cp = WORLDS[cur].cam; camT.set(...cp.p); lookT.set(...cp.l); if (mode === 'hero') { camT.sub(lookT).multiplyScalar(1.06); lookT.y += .02; camT.add(lookT); } const kc = Math.min(1, dt * 2.4); camera.position.lerp(camT, kc); lookC.lerp(lookT, kc); camera.lookAt(lookC); }
       if (!dragging) { rotY += vel; vel *= .9; const tg = autoRot && !lite && !WORLDS[cur].look ? Math.sin(T * .5) * .18 : 0; rotY += (tg - rotY) * Math.min(1, dt * 1.4); rotX *= .9; }
       holder.rotation.y = rotY; holder.rotation.x = rotX; holder.position.y = lite ? .04 : Math.sin(T * 1.1) * .03 + .04;
       updateHead(dt);

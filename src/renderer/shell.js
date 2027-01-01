@@ -41,32 +41,30 @@
 
   /* ---------- ข้อความที่โชว์หลายจุด ---------- */
   const text = (id) => ($(id) ? $(id).textContent : '');
-  let packArt = '';
   function mirror() {
-    const ready = $('sync-dot').className, ver = text('pack-version'), n = text('mod-count'), busy = $('play').disabled;
-    const say = busy ? text('play-title') : ready.includes('err') ? 'ต่อเน็ตไม่ได้' : ready.includes('warn') ? 'มีอัปเดตรอโหลด' : text('source-label').startsWith('กำลัง') ? 'กำลังตรวจสอบ' : 'พร้อมเล่น';
-    for (const id of ['hero-ready', 'info-ready']) { $(id).textContent = say; $(id).className = ready.includes('err') ? 'err' : ready.includes('warn') ? 'warn' : ''; }
-    $('info-ver').textContent = ver; for (const id of ['hero-mods', 'info-mods']) $(id).textContent = Number(n) ? `${n} มอด` : '';
-    $('hero-ram').textContent = text('cfg-ram-v') === '-' ? '' : text('cfg-ram-v'); $('info-title').textContent = text('pack-name');
-    $('tall-pack').textContent = text('pack-name'); $('tall-mods').textContent = Number(n) ? `${n} มอด${ver ? ` · ${ver}` : ''}` : 'ดูมอดทั้งหมด';
-    for (const id of ['play2', 'play3']) $(id).disabled = busy;
-    $('play2').classList.toggle('busy', busy);
-    const now = document.querySelector('#sets .on'), id = now ? now.dataset.set : 'comet'; if (id !== packArt) { packArt = id; comet($('shot-pack'), id, now ? Number(now.querySelector('.set-art').dataset.tone) : 0); }
+    const ready = $('sync-dot').className, n = text('mod-count'), busy = $('play').disabled, err = ready.includes('err'), warn = ready.includes('warn');
+    const say = busy ? text('play-title') : err ? 'ต่อเน็ตไม่ได้' : warn ? 'มีอัปเดตรอโหลด' : text('source-label').startsWith('กำลัง') ? 'กำลังตรวจสอบ' : 'พร้อมเล่น';
+    for (const id of ['hero-ready', 'info-ready']) { $(id).textContent = say; $(id).className = err ? 'err' : warn ? 'warn' : ''; }
+    $('info-ver').textContent = text('pack-version') || '-'; for (const id of ['hero-mods', 'info-mods']) $(id).textContent = Number(n) ? `${n} มอด` : '';
+    $('play3').disabled = busy;
+    // แถบสถานะโผล่เฉพาะตอนกำลังโหลด มีมอดใหม่ หรือมีข้อผิดพลาด
+    const pct = parseInt(text('percent'), 10), fail = pct === 0 && !/พร้อม|กำลังเตรียม|รอโหลด/.test(text('status'));
+    $('player-dock').classList.toggle('show', busy || err || warn || fail || (pct > 0 && pct < 100)); $('player-dock').classList.toggle('bad', err || (fail && !busy));
   }
   let queued = false; const soon = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; mirror(); }); };
   const mo = new MutationObserver(soon); const opt = { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['class', 'disabled'] };
-  for (const id of ['sync-dot', 'sync-text', 'pack-version', 'pack-name', 'mod-count', 'cfg-ram-v', 'play', 'source-label']) mo.observe($(id), opt);
+  for (const id of ['sync-dot', 'sync-text', 'status', 'percent', 'pack-version', 'mod-count', 'play', 'source-label']) mo.observe($(id), opt);
   Shell.paintSets();
 
   /* ---------- รายละเอียด ---------- */
   const dlg = $('info-dlg'), open = () => { if (!dlg.open) dlg.showModal(); };
-  $('more-btn').addEventListener('click', open); $('more2').addEventListener('click', open); $('info-close').addEventListener('click', () => dlg.close());
+  $('more-btn').addEventListener('click', open); $('info-close').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   document.querySelectorAll('.tg[tabindex]').forEach(t => { if (t.id === 'autoRot') t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t.click(); } }); });
 
   /* ---------- การ์ดเอียงตามเมาส์ ---------- */
   if (!calm) document.addEventListener('pointermove', (e) => {
-    const c = e.target.closest && e.target.closest('.h-th, .tall, .set'); if (!c || isLite()) return;
+    const c = e.target.closest && e.target.closest('.h-th, .set'); if (!c || isLite()) return;
     const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
     c.style.setProperty('--ry', `${(x * 14).toFixed(1)}deg`); c.style.setProperty('--rx', `${(-y * 10).toFixed(1)}deg`);
     if (!c.dataset.tilt) { c.dataset.tilt = '1'; c.addEventListener('pointerleave', () => { c.style.removeProperty('--ry'); c.style.removeProperty('--rx'); }); }

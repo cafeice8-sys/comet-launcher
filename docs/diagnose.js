@@ -1,7 +1,7 @@
 // อ่าน log / ข้อความ error แล้วบอกสาเหตุกับวิธีแก้เป็นภาษาไทย — ใช้ทั้งในหน้าเว็บและในตัวทดสอบบน GitHub
 (function (root, make) { if (typeof module === 'object' && module.exports) module.exports = make(); else root.Diagnose = make(); })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const RESET = 'เปิดรันเชอร์ > ตั้งค่า > กด "รีเซ็ตมอด Comet MC" สองครั้ง แล้วกดเข้าเล่นใหม่';
+  const RESET = 'เปิดรันเชอร์ > ปรับเกม > กด "รีเซ็ตมอด Comet MC" สองครั้ง แล้วกดเข้าเล่นใหม่';
   const REPAIR = 'ถ้ายังไม่หาย กด "ซ่อมทั้งหมด (รวม Java + Forge)" ในหน้าเดียวกัน รอโหลดจนครบ';
   const uniq = (a) => [...new Set(a.filter(Boolean))];
   const all = (t, re) => [...t.matchAll(re)];
@@ -26,13 +26,13 @@
     { id: 'mismatch', w: 89, who: 'admin', re: /mismatched mod channel list|Incompatible (mod set|FML modded server)|Failed to synchronize registry|registry (remap|sync)|missing (mods|registries)(?!\.toml)\b|Channels? \[[^\n]*rejected|mods (are )?missing (on|from) (the )?(server|client)/i,
       title: 'มอดในเครื่องไม่ตรงกับเซิร์ฟ', why: 'แพ็กในรันเชอร์กับโฟลเดอร์ mods บนเซิร์ฟเป็นคนละชุด', steps: ['คนเล่น: ปิดเกม กด Refresh ในรันเชอร์ แล้วกดเข้าเล่นใหม่', 'แอดมิน: ถ้าเป็นทุกคน ดูรายชื่อที่ไม่ตรงในแท็บ "ตอนนี้" ของศูนย์ซ่อม แก้ให้ตรงแล้วรีสตาร์ตเซิร์ฟ'], fix: 'server' },
     { id: 'offline', w: 70, who: 'admin', re: /Connection refused|Connection timed out|connect timed out|getsockopt|No route to host/i,
-      title: 'ต่อเซิร์ฟไม่ได้', why: 'เซิร์ฟปิดอยู่ กำลังเปิด หรือเน็ตมีปัญหา', steps: ['ดูสถานะเซิร์ฟในแท็บ "ตอนนี้" ของศูนย์ซ่อม', 'แอดมิน: เข้า MCSV ดูว่าขึ้น "ออนไลน์" ไหม ถ้าไม่ให้กดเริ่ม', 'ถ้าเซิร์ฟเปิดอยู่แต่เข้าไม่ได้คนเดียว ให้รีสตาร์ตเราเตอร์'], fix: 'server' },
+      title: 'ต่อเซิร์ฟไม่ได้', why: 'เซิร์ฟปิดอยู่ กำลังเปิด หรือเน็ตมีปัญหา', steps: ['รอ 3–5 นาทีแล้วกดเข้าเล่นใหม่', 'แอดมิน: เข้า MCSV ดูว่าขึ้น "ออนไลน์" ไหม ถ้าไม่ให้กดเริ่ม', 'ถ้าเซิร์ฟเปิดอยู่แต่เข้าไม่ได้คนเดียว ให้รีสตาร์ตเราเตอร์'], fix: 'server' },
     { id: 'login', w: 87, who: 'player', re: /Invalid session|Failed to verify username|Not authenticated with Minecraft|Failed to log ?in: Invalid/i,
       title: 'การล็อกอินหมดอายุ', why: 'เซิร์ฟยืนยันบัญชีไม่ผ่าน', steps: ['ปิดเกม ออกจากระบบในรันเชอร์ แล้วล็อกอินใหม่', 'ห้ามเปิดบัญชีเดียวกันสองเครื่องพร้อมกัน'] },
     { id: 'whitelist', w: 87, who: 'admin', re: /not white-?listed|ยังไม่อยู่ในไวท์ลิสต์/i,
       title: 'ชื่อนี้ยังไม่อยู่ในไวท์ลิสต์', why: 'เซิร์ฟหรือรันเชอร์กันไว้เฉพาะชื่อที่อนุญาต', steps: ['เพิ่มชื่อ Minecraft แท้ของคนนั้นในไวท์ลิสต์ (หน้าแอดมินในรันเชอร์ / หน้า Whitelist ใน MCSV)'] },
     { id: 'java', w: 86, who: 'player', re: /UnsupportedClassVersionError|class file version \d+|ไม่พบ javaw\.exe|ติดตั้ง Java ไม่สำเร็จ/i,
-      title: 'Java ผิดรุ่นหรือไม่ครบ', why: 'เกมนี้ต้องใช้ Java 17 ซึ่งรันเชอร์ลงให้เอง', steps: ['เปิดรันเชอร์ > ตั้งค่า > กด "ซ่อมทั้งหมด (รวม Java + Forge)"'] },
+      title: 'Java ผิดรุ่นหรือไม่ครบ', why: 'เกมนี้ต้องใช้ Java 17 ซึ่งรันเชอร์ลงให้เอง', steps: ['เปิดรันเชอร์ > ปรับเกม > กด "ซ่อมทั้งหมด (รวม Java + Forge)"'] },
     { id: 'ratelimit', w: 75, who: 'player', re: /HTTP (403|429)|rate limit exceeded/i,
       title: 'GitHub หรือ CurseForge ให้พักก่อน', why: 'โหลดถี่เกินไปจากเน็ตเดียวกัน', steps: ['รอ 1 ชั่วโมงแล้วกดเข้าเล่นใหม่', 'หรือสลับไปใช้เน็ตมือถือชั่วคราว'] },
     { id: 'net', w: 72, who: 'player', re: /ENOTFOUND|ECONNRESET|ETIMEDOUT|EAI_AGAIN|UND_ERR|fetch failed|net::ERR_|โหลดรายการมอดไม่ได้/i,

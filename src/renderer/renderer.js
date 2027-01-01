@@ -484,7 +484,7 @@
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
       e.preventDefault();
-      if (adminMode) { $('admin-search').focus(); $('admin-search').select(); return; }
+      if (adminMode) { showAd('mods'); $('admin-search').focus(); $('admin-search').select(); return; }
       showTab('mods');
       $('mod-search').focus();
       $('mod-search').select();
@@ -501,33 +501,41 @@
     const ram = $('ram');
     ram.max = String(maxRam);
     ram.value = String(settings.ram);
-    $('ram-value').textContent = `${Number(settings.ram).toFixed(1)} GB`;
-    $('ram-hint').textContent = `เครื่องนี้มี RAM ${maxRam} GB • แนะนำ 4–6 GB (ถ้าใช้ Shaders 6–8 GB)`;
     $('screen').value = settings.fullscreen ? 'fullscreen' : `${settings.width}x${settings.height}`;
     if (!$('screen').value) $('screen').value = '1280x720';
-    $('auto-join').checked = !!settings.autoJoin;
-    $('hide-on-play').checked = settings.hideOnPlay !== false;
     renderQuickSettings();
   }
+  const gbText = (v) => `${v % 1 ? v.toFixed(1) : v} GB`;
+  // โชว์ว่าเกมกินแรมไปเท่าไรของทั้งเครื่อง และเตือนถ้าให้เยอะจน Windows ไม่พอ
+  function showRam(v) {
+    const left = Math.max(0, maxRam - v), good = maxRam >= 14 ? 6 : maxRam >= 5 ? 4 : 3, tight = v > maxRam * .75 && maxRam > 4, low = v < Math.min(4, good);
+    const each = (k, fn) => document.querySelectorAll(`[data-ram="${k}"]`).forEach(fn);
+    for (const id of ['ram-value', 'info-ram']) $(id).textContent = gbText(v); each('now', e => { e.textContent = gbText(v); });
+    $('ram-fill').style.width = `${Math.min(100, v / maxRam * 100)}%`; $('ram-bar').classList.toggle('tight', tight || low);
+    $('ram-a').textContent = `เกม ${gbText(v)}`; $('ram-b').textContent = `เหลือให้ Windows ${gbText(left)}`;
+    $('ram-hint').textContent = tight ? `ให้เกมเยอะไป Windows จะไม่พอใช้ เครื่องอาจค้าง แนะนำ ${good} GB` : low ? `น้อยไปสำหรับแพ็กนี้ เกมอาจค้างตอนโหลด แนะนำ ${good} GB` : `เครื่องนี้มีแรม ${maxRam} GB มีผลตอนเปิดเกมรอบหน้า`;
+    $('ram-hint').className = tight || low ? 'hint warn' : 'hint';
+    each('word', e => { e.textContent = tight ? 'เยอะไป' : low ? 'น้อยไป' : v === good ? 'กำลังดี' : ''; });
+    each('less', e => { e.disabled = v <= 2; }); each('more', e => { e.disabled = v >= maxRam; });
+  }
+  let ramToast;
+  async function setRam(v) {
+    settings = await api.saveSettings({ ram: Math.max(2, Math.min(maxRam, v)) }); renderSettings();
+    clearTimeout(ramToast); ramToast = setTimeout(() => toast(`ให้แรมเกม ${gbText(Number(settings.ram))} แล้ว`), 350);
+  }
+  for (const b of document.querySelectorAll('[data-ram="less"]')) b.addEventListener('click', () => setRam(Math.ceil(Number(settings.ram)) - 1));
+  for (const b of document.querySelectorAll('[data-ram="more"]')) b.addEventListener('click', () => setRam(Math.floor(Number(settings.ram)) + 1));
   // แผงขวาหน้าหลัก: RAM / สวิตช์ ด่วน (ตัวเดียวกับหน้าตั้งค่า)
   function renderQuickSettings() {
     if (!settings) return;
-    const box = $('cfg-ram');
-    const opts = [4, 6, 8, 12, 16].filter(v => v <= maxRam);
-    if (!opts.length) opts.push(Math.max(2, Math.floor(maxRam)));
-    const curRam = Number(settings.ram);
-    box.replaceChildren(...opts.map(v => {
-      const b = el('button', Math.abs(curRam - v) < .01 ? 'on' : '', String(v));
-      b.type = 'button';
-      b.title = `${v} GB`;
-      b.addEventListener('click', async () => {
-        settings = await api.saveSettings({ ram: v });
-        renderSettings();
-        toast(`ตั้ง RAM เป็น ${v} GB แล้ว`);
-      });
-      return b;
+    const cur = Number(settings.ram), good = maxRam >= 14 ? 6 : maxRam >= 5 ? 4 : 3;
+    const opts = [[good === 3 ? 3 : 4, 'พอเล่นได้'], [6, 'เล่นยาวๆ'], [8, 'เปิดเชดเดอร์'], [12, 'มอดหนักมาก']].filter(([v], i) => !i || v <= maxRam * .7);
+    $('cfg-ram').replaceChildren(...opts.map(([v, word]) => {
+      const b = el('button', Math.abs(cur - v) < .01 ? 'on' : ''); b.type = 'button'; b.setAttribute('aria-pressed', String(Math.abs(cur - v) < .01));
+      b.append(el('b', '', `${v} GB`), el('small', '', v === good ? 'แนะนำสำหรับเครื่องนี้' : word));
+      b.addEventListener('click', () => setRam(v)); return b;
     }));
-    $('cfg-ram-v').textContent = `${curRam % 1 ? curRam.toFixed(1) : curRam} GB`;
+    showRam(cur);
     $('cfg-autojoin').classList.toggle('on', !!settings.autoJoin);
     $('cfg-hide').classList.toggle('on', settings.hideOnPlay !== false);
     if ($('lite-mode') && stage()) $('lite-mode').checked = stage().isLite();
@@ -540,13 +548,14 @@
     const g = await api.gfxState().catch(() => null);
     if (!g || g.mode !== (settings.gfx || 'auto')) return;
     try { if (g.lite && stage() && localStorage.getItem('comet.lite') === null) { stage().setLite(true); if ($('lite-mode')) $('lite-mode').checked = true; } } catch { /* ใช้ค่าเดิม */ }
-    $('cfg-gfx-v').textContent = g.lite ? 'โหมดลื่น' : 'ภาพเต็ม';
+    $('cfg-gfx-v').textContent = `ตอนนี้: ${g.lite ? 'โหมดลื่น' : 'ภาพเต็ม'}`;
+    $('info-gfx').textContent = g.lite ? 'โหมดลื่น' : 'ภาพเต็ม';
     $('cfg-gfx-v').title = g.lite && g.why.length ? `เครื่องนี้: ${g.why.join(' · ')}` : g.gpu;
   }
   for (const b of $('cfg-gfx').children) b.addEventListener('click', async () => {
     settings = await api.saveSettings({ gfx: b.dataset.v });
     await renderGfx();
-    toast(b.dataset.v === 'full' ? 'ใช้ภาพตามที่ตั้งเองในเกม (เริ่มตอนเปิดเกมรอบหน้า)' : b.dataset.v === 'lite' ? 'เปิดโหมดลื่นแล้ว (เริ่มตอนเปิดเกมรอบหน้า)' : `ให้รันเชอร์เลือกตามสเปก: ตอนนี้ใช้${$('cfg-gfx-v').textContent}`);
+    toast(b.dataset.v === 'full' ? 'ใช้ภาพตามที่ตั้งเองในเกม (เริ่มตอนเปิดเกมรอบหน้า)' : b.dataset.v === 'lite' ? 'เปิดโหมดลื่นแล้ว (เริ่มตอนเปิดเกมรอบหน้า)' : `ให้รันเชอร์เลือกตามสเปก ตอนนี้ใช้${$('info-gfx').textContent}`);
   });
   const quickToggle = (id, keyName, invertDefault) => {
     const fire = async () => {
@@ -560,19 +569,13 @@
   quickToggle('cfg-autojoin', 'autoJoin');
   quickToggle('cfg-hide', 'hideOnPlay');
   if ($('lite-mode')) $('lite-mode').addEventListener('change', (e) => { if (stage()) stage().setLite(e.target.checked); toast(e.target.checked ? 'เปิดโหมดประหยัดแล้ว' : 'ปิดโหมดประหยัดแล้ว'); });
-  $('ram').addEventListener('input', (e) => { $('ram-value').textContent = `${Number(e.target.value).toFixed(1)} GB`; });
-  $('ram').addEventListener('change', async (e) => {
-    settings = await api.saveSettings({ ram: Number(e.target.value) });
-    renderQuickSettings();
-    toast(`ตั้ง RAM เป็น ${Number(settings.ram).toFixed(1)} GB แล้ว`);
-  });
+  $('ram').addEventListener('input', (e) => showRam(Number(e.target.value)));
+  $('ram').addEventListener('change', (e) => setRam(Number(e.target.value)));
   $('screen').addEventListener('change', async (e) => {
     const v = e.target.value;
     const patch = v === 'fullscreen' ? { fullscreen: true } : { fullscreen: false, width: Number(v.split('x')[0]), height: Number(v.split('x')[1]) };
     settings = await api.saveSettings(patch);
   });
-  $('auto-join').addEventListener('change', async (e) => { settings = await api.saveSettings({ autoJoin: e.target.checked }); renderQuickSettings(); });
-  $('hide-on-play').addEventListener('change', async (e) => { settings = await api.saveSettings({ hideOnPlay: e.target.checked }); renderQuickSettings(); });
   $('folder-btn').addEventListener('click', () => api.openGameFolder());
   // เกมล้ม: บอกสาเหตุกับวิธีแก้เป็นภาษาไทย
   const RESCUE = 'https://cafeice8-sys.github.io/comet-launcher/';
@@ -583,11 +586,43 @@
     if (!$('why-dlg').open) $('why-dlg').showModal();
   };
   $('why-close').addEventListener('click', () => $('why-dlg').close());
-  $('why-log').addEventListener('click', () => api.openLogs());
-  $('why-web').addEventListener('click', () => api.openExternal(`${RESCUE}#log`));
-  for (const id of ['rescue-btn', 'rescue-side']) $(id).addEventListener('click', () => api.openExternal(RESCUE));
+  $('why-ask').addEventListener('click', () => { $('why-dlg').close(); openAsk(); });
+  $('rescue-btn').addEventListener('click', () => api.openExternal(RESCUE));
   $('why-reset').addEventListener('click', () => { $('why-dlg').close(); document.querySelector('[data-tab="settings"]')?.click(); $('reset-btn').click(); });
-  $('logs-btn').addEventListener('click', () => api.openLogs());
+
+  // ---------- ถามว่าทำไมเข้าไม่ได้ ----------
+  const ACT = {
+    refresh: ['โหลดมอดให้ครบ', () => refreshMods()], reset: ['ล้างมอดแล้วโหลดใหม่', async () => { const r = await api.reset(); if (!r.ok) { toast(r.message); return; } await loadPack(); refreshMods(); }],
+    repair: ['ไปที่ปุ่มซ่อมทั้งหมด', () => { showTab('settings'); $('repair-btn').scrollIntoView({ block: 'center' }); $('repair-btn').focus(); }], ram: ['ไปปรับแรม', () => showTab('settings')], tune: ['ไปหน้าปรับเกม', () => showTab('settings')],
+    login: ['ล็อกอิน Microsoft', async () => { if (await doLogin()) openAsk(); }], char: ['ไปหน้าตัวละคร', () => showTab('char')], play: ['เข้าเล่นเกม', () => play()], again: ['เช็กอีกครั้ง', null]
+  };
+  let asking = false;
+  function bubble(cls, ...kids) { const d = el('div', `msg ${cls}`); d.append(...kids); $('ask-log').append(d); d.scrollIntoView({ block: 'end' }); return d; }
+  async function ask(q) {
+    if (asking || !q.trim()) return;
+    asking = true; $('ask-go').disabled = true; $('ask-in').value = '';
+    bubble('me', q.length > 220 ? `${q.slice(0, 220)}…` : q);
+    const wait = bubble('bot wait', 'กำลังเช็กบัญชี มอด และเซิร์ฟ…');
+    let r; try { r = await api.ask(q); } catch { r = null; }
+    wait.remove(); asking = false; $('ask-go').disabled = false;
+    if (!r) { bubble('bot', 'เช็กไม่สำเร็จ ลองถามใหม่อีกครั้ง'); return; }
+    const box = bubble('bot', el('b', 'a-t', r.title), el('p', '', r.text));
+    if (r.steps.length) { const ol = el('ol'); r.steps.forEach(t => ol.append(el('li', '', t))); box.append(ol); }
+    if (r.also.length) box.append(el('p', 'a-also', `เจออีก: ${r.also.join(' · ')}`));
+    const ck = el('div', 'a-ck'); r.checks.forEach(([n, ok]) => { const s = el('span', ok === true ? 'ok' : ok === false ? 'bad' : '', n); s.title = ok === true ? 'ปกติ' : ok === false ? 'มีปัญหา' : 'ยังไม่ได้เช็ก'; s.append(el('i', 'sr', ` ${s.title}`)); ck.append(s); }); box.append(ck);
+    const a = ACT[r.act]; if (a) { const b = el('button', 'more', a[0]); b.type = 'button'; b.addEventListener('click', () => { if (r.act === 'again') { ask(q); return; } $('ask-dlg').close(); a[1](); }); box.append(b); }
+    box.scrollIntoView({ block: 'end' }); $('ask-in').focus();
+  }
+  function openAsk() {
+    if (!$('ask-log').childElementCount) bubble('bot', el('p', '', 'เล่าอาการมาได้เลย เดี๋ยวเช็กเครื่องนี้ให้แล้วบอกวิธีแก้'));
+    if (!$('ask-dlg').open) $('ask-dlg').showModal(); $('ask-in').focus();
+  }
+  $('ask-chips').append(...['เข้าเซิร์ฟไม่ได้', 'เกมเปิดไม่ขึ้น', 'เล่นๆ อยู่แล้วเด้งออก', 'เกมกระตุก'].map(t => { const b = el('button', '', t); b.type = 'button'; b.addEventListener('click', () => ask(t)); return b; }));
+  $('ask-form').addEventListener('submit', (e) => { e.preventDefault(); ask($('ask-in').value); });
+  for (const id of ['ask-side', 'ask-tune']) $(id).addEventListener('click', openAsk);
+  $('ask-close').addEventListener('click', () => $('ask-dlg').close());
+  $('ask-dlg').addEventListener('click', (e) => { if (e.target === $('ask-dlg')) $('ask-dlg').close(); });
+  $('info-tune').addEventListener('click', () => { $('info-dlg').close(); showTab('settings'); });
 
   let repairArmed = false;
   $('repair-btn').addEventListener('click', async () => {
@@ -674,7 +709,7 @@
     if (stage()) stage().setActive(false);
     document.querySelector('.tabs').classList.add('hidden'); $('side-more').classList.add('hidden'); document.querySelector('.find').classList.add('hidden');
     $('admin-banner').classList.remove('hidden');
-    $('mode-btn').textContent = 'กลับหน้าผู้เล่น';
+    $('mode-lb').textContent = 'กลับหน้าผู้เล่น';
     $('mode-btn').classList.add('on');
     $('player-dock').classList.add('hidden');
     $('admin-dock').classList.remove('hidden');
@@ -698,7 +733,7 @@
     document.body.dataset.mode = '';
     document.querySelector('.tabs').classList.remove('hidden'); $('side-more').classList.remove('hidden'); document.querySelector('.find').classList.remove('hidden');
     $('admin-banner').classList.add('hidden');
-    $('mode-btn').textContent = 'มุมมองแอดมิน';
+    $('mode-lb').textContent = 'หลังบ้านแอดมิน';
     $('mode-btn').classList.remove('on');
     $('admin-dock').classList.add('hidden');
     $('player-dock').classList.remove('hidden');
@@ -707,6 +742,7 @@
   }
   $('mode-btn').addEventListener('click', () => (adminMode ? exitAdmin() : enterAdmin()));
   $('admin-back').addEventListener('click', exitAdmin);
+  $('connect-back').addEventListener('click', exitAdmin);
 
   async function loadAdmin() {
     $('admin-msg').textContent = 'กำลังโหลดแพ็กจาก GitHub...';
@@ -817,21 +853,27 @@
     $('wl-name').value = '';
     renderWhitelist();
     renderAdminDock();
-    toast(`เพิ่ม ${r.name} แล้ว (กดเผยแพร่อัปเดตเพื่อใช้งาน)`);
+    toast(`เพิ่ม ${r.name} แล้ว (กดส่งให้ผู้เล่นเพื่อใช้งาน)`);
   }
   $('wl-add-btn').addEventListener('click', addWhitelist);
   $('wl-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addWhitelist(); } });
 
+  const changedMod = (m) => m.isNew || m.removed || m.data || m.required !== m.origRequired || m.disabled !== m.origDisabled;
+  // สรุปสั้นๆ ว่าแก้อะไรไว้ ก่อนกดส่งให้ผู้เล่น
+  function draftSummary() {
+    const M = adminDraft.mods, n = (f) => M.filter(f).length, add = n(m => m.isNew && !m.removed), rep = n(m => m.data && !m.isNew && !m.removed), del = n(m => m.removed), off = n(m => !m.removed && m.disabled && !m.origDisabled), on = n(m => !m.removed && !m.disabled && m.origDisabled), kind = n(m => !m.removed && !m.isNew && m.required !== m.origRequired);
+    return [add && `เพิ่ม ${add} มอด`, rep && `เปลี่ยนไฟล์ ${rep}`, del && `ลบ ${del}`, off && `ปิด ${off}`, on && `เปิดกลับ ${on}`, kind && `เปลี่ยนประเภท ${kind}`, metaChanged() && 'ข่าวหรือข้อมูลเซิร์ฟ', whitelistChanged() && 'รายชื่อคนเข้าเล่น'].filter(Boolean).join(' · ');
+  }
   function renderAdminDock() {
     const dirty = isDirty();
     $('admin-discard').classList.toggle('hidden', !dirty);
-    $('admin-publish').disabled = publishing || !adminAuth.loggedIn;
+    $('admin-publish').disabled = publishing || !adminAuth.loggedIn || !dirty;
     const msg = $('admin-msg');
     msg.classList.toggle('draft', dirty);
     if (!adminAuth.loggedIn) msg.textContent = 'เชื่อมต่อ GitHub ก่อนจึงจะแก้แพ็กได้';
-    else if (!publishing) msg.textContent = dirty ? 'มีการแก้ไขที่ยังไม่เผยแพร่!' : 'เพิ่ม/ลบมอดเสร็จแล้ว กดเผยแพร่อัปเดตเพื่อให้ผู้เล่นทุกคนซิงค์';
-    $('a-state').textContent = dirty ? 'รอเผยแพร่ (Draft)' : 'ซิงค์ล่าสุดแล้ว';
-    $('a-state').className = dirty ? 'state-draft' : 'state-ok';
+    else if (!publishing) msg.textContent = dirty ? `ยังไม่ได้ส่ง: ${draftSummary()}` : 'ผู้เล่นใช้แพ็กล่าสุดอยู่ แก้อะไรแล้วค่อยกดส่ง';
+    $('a-state').textContent = publishing ? 'กำลังส่งให้ผู้เล่น' : dirty ? 'มีที่แก้ไว้ ยังไม่ได้ส่ง' : 'ผู้เล่นได้ชุดล่าสุดแล้ว';
+    $('admin-dock').classList.toggle('idle', !!adminDraft && !dirty && !publishing);
   }
 
   let pendingDelete = null, pendingDeleteTimer;
@@ -839,79 +881,71 @@
     if (!adminDraft) return;
     const live = adminDraft.mods.filter(m => !m.removed && !m.disabled);
     $('a-version').textContent = adminLive.manifest.version ? `v${adminLive.manifest.version}` : '-';
-    $('a-count').textContent = `${live.filter(m => m.required).length} / ${live.filter(m => !m.required).length}`;
+    const off = adminDraft.mods.filter(m => !m.removed && m.disabled).length;
+    $('a-req').textContent = live.filter(m => m.required).length; $('a-opt').textContent = live.filter(m => !m.required).length; $('a-off').textContent = off; $('a-offw').hidden = !off;
     $('a-login').textContent = adminAuth.login || '-';
 
     const tbody = $('admin-table');
     tbody.replaceChildren();
     if (!adminDraft.mods.length) {
       const tr = el('tr');
-      const td = el('td', 'empty', 'ยังไม่มีมอดในแพ็ก ลากไฟล์ .jar มาวางทางซ้ายเพื่อเริ่มต้น');
-      td.colSpan = 4;
+      const td = el('td', 'empty', 'ยังไม่มีมอดในแพ็ก ลากไฟล์ .jar มาวางด้านบนได้เลย');
+      td.colSpan = 5;
       tr.append(td);
       tbody.append(tr);
     }
-    adminDraft.mods.forEach((m) => {
+    const nice = (m) => (m.name && !/\.jar$/i.test(m.name) ? m.name : m.fileName.replace(/\.jar$/i, '')).replace(/[-_+]+/g, ' ').trim();
+    [...adminDraft.mods].sort((a, b) => !!b.isNew - !!a.isNew || nice(a).localeCompare(nice(b))).forEach((m) => {
       const tr = el('tr', m.removed ? 'removed' : m.disabled ? 'off' : '');
-      const nameTd = el('td');
-      const nameLine = el('div', 'file-cell', m.fileName);
-      nameTd.append(nameLine);
-      if (m.source === 'curseforge') nameTd.append(el('span', 'lbl opt', 'CurseForge'));
-      if (m.source === 'vault') nameTd.append(el('span', 'lbl opt', '🔒 ล็อก'));
-      if (m.isNew) nameTd.append(el('span', 'lbl new', 'ใหม่'));
-      else if (m.data) nameTd.append(el('span', 'lbl new', 'ไฟล์ใหม่ทับของเดิม'));
+      const onTd = el('td', 'c-on'), sw = el('button', `tg${m.disabled || m.removed ? '' : ' on'}`); sw.type = 'button'; sw.append(el('i'));
+      sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', String(!m.disabled)); sw.setAttribute('aria-label', `ใช้มอด ${nice(m)}`); sw.title = m.disabled ? 'เปิดใช้อีกครั้ง' : 'ปิดไว้ก่อน ไฟล์ยังอยู่'; sw.disabled = m.removed;
+      sw.addEventListener('click', () => { m.disabled = !m.disabled; renderAdmin(); }); onTd.append(sw);
 
-      const typeTd = el('td');
-      const tbtn = el('button', `type-btn ${m.required ? 'req' : 'opt'}`, m.required ? 'มอดบังคับ' : 'มอดเสริม');
-      tbtn.title = 'คลิกเพื่อสลับประเภท';
-      tbtn.disabled = m.removed;
-      tbtn.addEventListener('click', () => {
-        m.required = !m.required; renderAdmin();
-        if (!m.required) toast('ผู้เล่นจะปิดมอดนี้เองได้ ใช้กับมอดฝั่งผู้เล่นเท่านั้น ถ้าเซิร์ฟมีมอดนี้ด้วย คนที่ปิดจะเข้าเซิร์ฟไม่ได้');
-      });
-      typeTd.append(tbtn);
-      // ปุ่มเปิด/ปิดมอด: ปิดไว้ = ผู้เล่นไม่โหลด แต่ไฟล์ยังเก็บอยู่ เปิดกลับมาใช้ได้ทุกเมื่อ (ต่างจาก "ลบ" ที่ไฟล์หายถาวร)
-      const obtn = el('button', `on-btn ${m.disabled ? 'off' : 'on'}`, m.disabled ? 'ปิดไว้ (เก็บไฟล์)' : 'ใช้อยู่');
-      obtn.title = m.disabled ? 'คลิกเพื่อเปิดใช้มอดนี้อีกครั้ง' : 'คลิกเพื่อปิดมอดนี้ชั่วคราว ไฟล์ยังเก็บไว้ (สลับไปใช้ตัวอื่นได้โดยไม่ต้องลบ)';
-      obtn.disabled = m.removed;
-      obtn.addEventListener('click', () => { m.disabled = !m.disabled; renderAdmin(); });
-      typeTd.append(obtn);
+      const nameTd = el('td', 'c-name'); nameTd.append(el('div', 'file-cell', nice(m)), el('small', '', [m.fileName, formatSize(m.size), m.source === 'curseforge' ? 'CurseForge' : m.source === 'vault' ? 'ล็อกไฟล์ไว้' : ''].filter(Boolean).join(' · ')));
+      const st = m.removed ? 'จะถูกลบ' : m.isNew ? 'เพิ่มใหม่' : m.data ? 'เปลี่ยนไฟล์' : m.disabled !== m.origDisabled ? (m.disabled ? 'จะปิด' : 'จะเปิด') : m.required !== m.origRequired ? 'เปลี่ยนประเภท' : m.disabled ? 'ปิดไว้' : '';
+      const stTd = el('td', 'c-st'); if (st) stTd.append(el('span', changedMod(m) ? 'lbl new' : 'lbl opt', st));
 
-      const sizeTd = el('td', 'num', formatSize(m.size) || '-');
-      const actTd = el('td', 'num');
-      if (m.removed) {
-        const undo = el('button', 'link', 'เอากลับ');
-        undo.addEventListener('click', () => { m.removed = false; renderAdmin(); });
-        actTd.append(undo);
-      } else {
-        const confirming = pendingDelete === m;
-        const del = el('button', `del-btn${confirming ? ' confirm' : ''}`, confirming ? 'ลบถาวร?' : 'ลบ');
-        del.title = 'ลบแล้วไฟล์หายถาวร ถ้าแค่อยากเลิกใช้ชั่วคราว ให้กด "ใช้อยู่" เพื่อปิดไว้แทน';
+      const typeTd = el('td', 'c-type'), sel = el('select'); sel.setAttribute('aria-label', `ประเภทของ ${nice(m)}`); sel.disabled = m.removed;
+      for (const [v, t] of [['1', 'ทุกคนต้องมี'], ['', 'ปิดเองได้']]) { const o = el('option', '', t); o.value = v; sel.append(o); } sel.value = m.required ? '1' : '';
+      sel.addEventListener('change', () => { m.required = !!sel.value; renderAdmin(); if (!m.required) toast('ใช้กับมอดภาพหรือหน้าจอเท่านั้น ถ้าเซิร์ฟมีมอดนี้ด้วย คนที่ปิดจะเข้าเซิร์ฟไม่ได้'); }); typeTd.append(sel);
+
+      const actTd = el('td', 'c-act');
+      if (m.removed) { const undo = el('button', 'link', 'เอากลับ'); undo.addEventListener('click', () => { m.removed = false; renderAdmin(); }); actTd.append(undo); }
+      else {
+        const sure = pendingDelete === m, del = el('button', `del-btn${sure ? ' confirm' : ''}`, sure ? 'ลบถาวร?' : 'ลบ'); del.title = 'ลบแล้วไฟล์หายถาวร ถ้าแค่พักไว้ให้ใช้สวิตช์ทางซ้าย';
         del.addEventListener('click', () => {
-          if (pendingDelete !== m) {
-            pendingDelete = m;
-            clearTimeout(pendingDeleteTimer);
-            pendingDeleteTimer = setTimeout(() => { pendingDelete = null; renderAdmin(); }, 3000);
-            renderAdmin();
-            return;
-          }
-          pendingDelete = null;
-          if (m.isNew) adminDraft.mods = adminDraft.mods.filter(x => x !== m);
-          else m.removed = true;
-          renderAdmin();
-        });
-        actTd.append(del);
+          if (pendingDelete !== m) { pendingDelete = m; clearTimeout(pendingDeleteTimer); pendingDeleteTimer = setTimeout(() => { pendingDelete = null; renderAdmin(); }, 3000); renderAdmin(); return; }
+          pendingDelete = null; if (m.isNew) adminDraft.mods = adminDraft.mods.filter(x => x !== m); else m.removed = true; renderAdmin();
+        }); actTd.append(del);
       }
-      tr.append(nameTd, typeTd, sizeTd, actTd);
+      tr.append(onTd, nameTd, stTd, typeTd, actTd);
       tr.dataset.search = normSearch([m.fileName, m.name, m.source].filter(Boolean).join(' '));
-      tr.dataset.kind = `${m.required ? 'req' : 'opt'}${m.disabled ? ' off' : ''}${m.isNew || m.removed || m.data || m.required !== m.origRequired || m.disabled !== m.origDisabled ? ' changed' : ''}`;
-      tr.dataset.name = m.fileName || '';
+      tr.dataset.kind = `${m.required ? 'req' : 'opt'}${m.disabled ? ' off' : ''}${changedMod(m) ? ' changed' : ''}`;
+      tr.dataset.name = nice(m);
       tbody.append(tr);
     });
+    renderChips();
     applyAdminSearch();
     renderAdminDock();
   }
 
+  // ---------- แท็บและตัวกรองในหลังบ้าน ----------
+  function showAd(name) {
+    document.querySelectorAll('#ad-tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.ad === name)));
+    document.querySelectorAll('.ad-nav button').forEach(b => b.classList.toggle('active', b.dataset.ad === name));
+    for (const n of ['mods', 'server', 'people', 'account']) $(`ad-${n}`).hidden = n !== name;
+  }
+  document.querySelectorAll('[data-ad]').forEach(b => b.addEventListener('click', () => { showAd(b.dataset.ad); if (b.closest('.ad-nav')) $('ad-tabs').scrollIntoView({ block: 'start', behavior: 'smooth' }); }));
+  showAd('mods');
+  $('add-mod').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('jar-input').click(); } });
+  function renderChips() {
+    const rows = [...$('admin-table').querySelectorAll('tr')].map(r => (r.dataset.kind || '').split(' ')), sel = $('admin-filter');
+    $('ad-chips').replaceChildren(...[...sel.options].map(o => {
+      const n = o.value === 'all' ? adminDraft.mods.length : rows.filter(k => k.includes(o.value)).length, b = el('button', sel.value === o.value ? 'on' : '', o.textContent); b.type = 'button'; b.append(el('i', '', String(n))); b.setAttribute('aria-pressed', String(sel.value === o.value));
+      if (!n && o.value !== 'all' && sel.value !== o.value) b.hidden = true;
+      b.addEventListener('click', () => { sel.value = o.value; renderChips(); applyAdminSearch(); }); return b;
+    }));
+  }
   // ---------- ค้นหามอดในหลังบ้าน ----------
   function applyAdminSearch() {
     const q = normSearch($('admin-search').value);
@@ -984,13 +1018,13 @@
       }
     }
     renderAdmin();
-    toast(`เพิ่ม ${added} มอด${replaced ? `, แทนที่ ${replaced} ไฟล์` : ''}${tooBig ? `, ข้าม ${tooBig} ไฟล์ที่ใหญ่เกิน 500 MB` : ''} กด "เผยแพร่อัปเดต" เพื่อส่งให้ผู้เล่น`);
+    toast(`เพิ่ม ${added} มอด${replaced ? `, แทนที่ ${replaced} ไฟล์` : ''}${tooBig ? `, ข้าม ${tooBig} ไฟล์ที่ใหญ่เกิน 500 MB` : ''} กด "ส่งให้ผู้เล่น" ได้เลย`);
   }
 
-  const drop = $('drop-zone');
-  ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); }));
-  ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
-  drop.addEventListener('drop', (e) => addJarFiles(e.dataTransfer.files));
+  const drop = $('tab-admin'), zone = $('drop-zone');
+  drop.addEventListener('dragover', (e) => { e.preventDefault(); if (!$('admin-panel').classList.contains('hidden')) zone.classList.add('over'); });
+  drop.addEventListener('dragleave', (e) => { if (!drop.contains(e.relatedTarget)) zone.classList.remove('over'); });
+  drop.addEventListener('drop', (e) => { e.preventDefault(); zone.classList.remove('over'); if (!$('admin-panel').classList.contains('hidden')) addJarFiles(e.dataTransfer.files); });
   $('jar-input').addEventListener('change', (e) => { addJarFiles(e.target.files); e.target.value = ''; });
   window.addEventListener('dragover', (e) => e.preventDefault());
   window.addEventListener('drop', (e) => e.preventDefault());
@@ -1066,10 +1100,10 @@
 
     publishing = true;
     renderAdminDock();
-    $('admin-publish').textContent = 'กำลังเผยแพร่...';
+    $('admin-publish').textContent = 'กำลังส่ง...';
     const r = await api.admin.publish({ adds, deletes, moves, releaseDeletes, manifest, baseVersion: base.version || '' });
     publishing = false;
-    $('admin-publish').textContent = 'เผยแพร่อัปเดต (Push Update)';
+    $('admin-publish').textContent = 'ส่งให้ผู้เล่น';
     if (!r.ok) {
       renderAdminDock();
       $('admin-msg').textContent = r.message;
@@ -1137,7 +1171,6 @@
     loadPack();
   }
   $('play').addEventListener('click', play);
-  $('play2').addEventListener('click', play);
   $('play3').addEventListener('click', () => { $('info-dlg').close(); play(); });
 
   // ---------- Refresh: เช็กมอดใหม่จากเซิร์ฟ แล้วโหลดเฉพาะที่เปลี่ยน ----------
@@ -1171,7 +1204,7 @@
     const ver = r.version ? ` · แพ็ก v${r.version}` : '';
     toast((parts.length ? parts.join(' · ') : 'มอดล่าสุดอยู่แล้ว ไม่มีอะไรใหม่') + ver);
     const bad = [...(r.skipped || []), ...(r.broken || [])];
-    if (bad.length) setTimeout(() => toast(`โหลดไม่ได้ ${bad.length} มอด: ${bad.slice(0, 3).join(', ')}${bad.length > 3 ? '…' : ''} (กดรีเซ็ตมอดในหน้าตั้งค่าถ้ายังมีปัญหา)`), 2600);
+    if (bad.length) setTimeout(() => toast(`โหลดไม่ได้ ${bad.length} มอด: ${bad.slice(0, 3).join(', ')}${bad.length > 3 ? '…' : ''} (กดรีเซ็ตมอดในหน้าปรับเกมถ้ายังมีปัญหา)`), 2600);
   }
   $('refresh-btn').addEventListener('click', refreshMods);
   $('mods-refresh-btn').addEventListener('click', refreshMods);
@@ -1263,7 +1296,7 @@
     playTitle('เข้าเล่นเกม');
     if (s.crashed) {
       if (s.why) { setProgress(`เกมปิดตัว: ${s.why.title}`, 0); showWhy(s.why); loadPack(); return; }
-      setProgress('เกมปิดตัวผิดปกติ เปิดไฟล์ log ในหน้าตั้งค่าเพื่อดูสาเหตุ', 0);
+      setProgress('เกมปิดตัวผิดปกติ กด "ทำไมเข้าไม่ได้" ที่เมนูซ้ายเพื่อหาสาเหตุ', 0);
       toast('เกมปิดตัวผิดปกติ ลองลด Shaders หรือเพิ่ม RAM');
     }
     loadPack();
