@@ -1,0 +1,27 @@
+C tp @a -8704 105 -1940 200 2
+W 25000
+C time set 9000
+W 9000
+S scale_day
+C gamemode survival @a
+C tp @a -8704 90 -1940 200 2
+C summon minecraft:cow -8706 90 -1945 {Glowing:1b,NoAI:1b,CustomName:'"Test"',CustomNameVisible:1b}
+C effect give @a minecraft:levitation 30 255 true
+C give @a minecraft:diamond_sword
+W 4000
+S scale_hand
+E inv
+W 2000
+S scale_inv
+X
+C gamemode spectator @a
+N menu
+W 2000
+S scale_menu
+X
+C time set 18000
+W 12000
+S scale_night
+G 0
+W 1000
+S scale_hud

@@ -15,6 +15,7 @@ const g = require('../src/game'), perf = require('../src/perf'), lite = require(
   fs.cpSync('world-out', path.join(root, 'saves', 'daohang'), { recursive: true });
   for (const f of ['shots.txt', 'gates.txt', 'mmo.txt']) fs.copyFileSync('scripts/probe/' + f, path.join(root, f)); fs.copyFileSync('states.txt', path.join(root, 'states.txt'));
   lite.editFile(root, 'config/modernfix-mixins.properties', { 'mixin.perf.dynamic_resources': true });
+  if (process.env.ORDER === 'vis') { lite.apply(root, true); fs.copyFileSync('scripts/probe/scale.txt', path.join(root, 'mmo.txt')); }
   if (process.env.ORDER === 'pack') { fs.copyFileSync('scripts/probe/pack.txt', path.join(root, 'mmo.txt')); fs.cpSync('scripts/probe/mini', path.join(root, 'shaderpacks/mini'), { recursive: true }); lite.editFile(root, 'config/oculus.properties', { enableShaders: true, shaderPack: 'mini' }); }
   fs.writeFileSync(path.join(root, 'options.txt'), ['onboardAccessibility:false', 'enableVsync:false', 'maxFps:60', 'renderDistance:14', 'simulationDistance:5'].join('\n') + '\n');
   const p = await g.startGame({ root, mc: man.minecraft, versionId, javaPath: java, auth: { accessToken: '0', uuid: '00000000000000000000000000000000', name: 'Tester' }, ramGb: 6, jvmArgs: [...perf.jvmArgs(), `-Xlog:gc*=info,safepoint=info:file=${path.join(root,'gc.log').replace(/\\/g,'/')}:uptime`, '-XX:StartFlightRecording=settings=profile,name=r'], window: { width: 1280, height: 720 } });
