@@ -90,6 +90,8 @@ async function gfxState() {
   const spec = await readSpec(), mode = getSettings().gfx;
   return { mode, lite: mode === 'lite' || (mode !== 'full' && spec.lite), why: spec.why, gpu: spec.best, dual: spec.dual };
 }
+/** โหมดลื่น หรือซีพียูไม่เกิน 4 เธรด */
+const weakPc = async () => { try { return os.cpus().length <= 4 || (await gfxState()).lite; } catch { return false; } };
 /** ปรับไฟล์ตั้งค่าเกมก่อนเปิด + โน้ตบุ๊กที่มีการ์ดจอ 2 ตัว ให้ Windows ใช้ตัวแรงกับ Java ของเกมนี้ */
 async function prepareGraphics(javaPath) {
   const g = await gfxState();
@@ -692,7 +694,7 @@ async function launchProfile(p, setStep) {
   await runGame({
     root: gameRoot(), gameDir: dir, mc: p.mc, versionId, javaPath,
     auth: { accessToken: a.access_token, uuid: a.uuid, name: a.name },
-    ramGb: perf.effectiveRam(s.ram, totalRamGb(), count), minGb: perf.START_GB, jvmArgs: perf.jvmArgs(),
+    ramGb: perf.effectiveRam(s.ram, totalRamGb(), count), minGb: perf.START_GB, jvmArgs: perf.jvmArgs(await weakPc()),
     window: { fullscreen: s.fullscreen, width: s.width, height: s.height },
     server: s.autoJoin ? profiles.parseServer(p.server) : null
   }, null, major);
@@ -807,7 +809,7 @@ async function launchGame() {
     stage('กำลังเปิด Minecraft...', 94);
     await runGame({
       root: gameRoot(), versionId, javaPath, auth: mcAuth, ramGb: perf.effectiveRam(s.ram, totalRamGb(), mods.filter(m => m.enabled && !m.error).length),
-      minGb: perf.START_GB, jvmArgs: perf.jvmArgs(),
+      minGb: perf.START_GB, jvmArgs: perf.jvmArgs(await weakPc()),
       window: { fullscreen: s.fullscreen, width: s.width, height: s.height },
       server: s.autoJoin && srv && srv.host ? srv : null,
       env: gameEnv
