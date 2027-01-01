@@ -7,13 +7,13 @@ const SETS = { old: { old: 1, jvm: OLDJ, cfg: (r) => lite.editFile(r, 'config/xa
 (async () => {
   const man = JSON.parse(fs.readFileSync('modpack/manifest.json', 'utf8')), root = path.join(process.env.RUNNER_TEMP, 'bench'), mods = path.join(root, 'mods'); fs.mkdirSync(mods, { recursive: true });
   const local = ['modpack/mods', 'modpack/mods/optional'].flatMap(d => fs.readdirSync(d).filter(f => /\.jar$/i.test(f)).map(f => path.join(d, f)));
-  for (const f of [...local, 'scripts/probe/zzworld-2.jar']) fs.copyFileSync(f, path.join(mods, path.basename(f)));
+  for (const f of [...local, 'scripts/probe/zzworld-4.jar']) fs.copyFileSync(f, path.join(mods, path.basename(f)));
   const get = async (m) => { const f = m.curseforge ? await g.resolveCurseForge(m.curseforge.projectID, m.curseforge.fileID) : { url: m.url, fileName: m.fileName }; await g.download(f.url, path.join(mods, f.fileName), m.sha1 ? { sha1: m.sha1 } : {}); };
   await g.mapLimit([...man.mods.filter(m => !m.disabled), ...perf.missingPerfMods(man, local.map(f => path.basename(f)))], 8, get);
   const java = path.join(process.env.JAVA_HOME, 'bin', 'java.exe'), versionId = await g.installGame({ root, mc: man.minecraft, loader: 'forge', loaderVersion: man.loaderVersion, javaPath: java, onStage: () => {} }), rows = [];
   for (const name of process.env.ORDER.split(',')) {
     const s = SETS[name]; for (const d of ['saves', 'config', 'crash-reports', 'options.txt', 'XaeroWorldMap', 'xaero', '.comet-lite.json', '.comet-lowmem']) fs.rmSync(path.join(root, d), { recursive: true, force: true });
-    const A = ['daohangsky-1.0.4.jar', 'daohangcrowd-1.4.1.jar']; for (const f of A) if (s.old) fs.rmSync(path.join(mods, f), { force: true }); else fs.copyFileSync('modpack/mods/' + f, path.join(mods, f));
+    const A = ['daohangsky-1.1.0.jar', 'daohangcrowd-1.4.1.jar']; for (const f of A) if (s.old) fs.rmSync(path.join(mods, f), { force: true }); else fs.copyFileSync('modpack/mods/' + f, path.join(mods, f));
     if (s.old) fs.copyFileSync('scripts/probe/old/daohangcrowd-1.1.0.jar', path.join(mods, 'daohangcrowd-1.1.0.jar')); else fs.rmSync(path.join(mods, 'daohangcrowd-1.1.0.jar'), { force: true });
     fs.cpSync('modpack/overrides', root, { recursive: true }); fs.cpSync('world-out', path.join(root, 'saves', 'daohang'), { recursive: true }); fs.copyFileSync('scripts/probe/bench.txt', path.join(root, 'mmo.txt')); if (s.cfg) s.cfg(root);
     fs.writeFileSync(path.join(root, 'options.txt'), [...(s.cfg === LITE ? fs.readFileSync(path.join(root, 'options.txt'), 'utf8').trim().split('\n').filter(l => !/^(maxFps|version)/.test(l)) : ['renderDistance:8', 'simulationDistance:5']), 'onboardAccessibility:false', 'enableVsync:false', 'maxFps:120'].join('\n') + '\n');
