@@ -1,0 +1,4 @@
+Automatic-Module-Name: daohangloading
+Implementation-Title: Daohang Loading
+Implementation-Version: 1.2.0
+Implementation-Vendor: DAOHANG STUDIO
