@@ -1,0 +1,112 @@
+C tp @a -8704 150 -1988 90 -30
+W 25000
+C time set 9000
+W 6000
+S day_sun
+C tp @a -8704 150 -1988 200 -6
+W 4000
+S day_north
+C time set 12100
+C tp @a -8704 150 -1988 90 -10
+W 5000
+S eve1
+C time set 12750
+W 5000
+S eve2
+C tp @a -8704 150 -1988 -90 -10
+W 2500
+S eve_east
+C time set 13800
+W 5000
+S dusk
+C time set 18000
+C tp @a -8704 150 -1988 200 -22
+W 6000
+S night_a
+C tp @a -8704 150 -1988 60 -22
+W 2500
+S night_b
+O style=1
+W 5000
+S st1
+O style=2
+W 5000
+S st2
+O style=3
+W 5000
+S st3
+O style=4
+W 5000
+S st4
+O style=5
+W 5000
+S st5
+O style=6
+W 5000
+S st6
+N menu
+W 2500
+S menu
+X
+N esc
+W 2500
+S esc
+X
+O style=0
+O quality=3
+W 5000
+S best
+L FPS night 720p
+O day=false
+O aurora=false
+W 3000
+F 12000
+L ^ old sky night
+O day=true
+O aurora=true
+O quality=1
+W 6000
+F 12000
+L ^ new lowest night
+O quality=2
+W 6000
+F 12000
+L ^ new normal night
+O quality=3
+W 6000
+F 12000
+L ^ new best night
+O day=false
+W 5000
+S only_aurora
+O day=true
+O quality=2
+C weather rain
+C time set 30000
+W 12000
+S rain
+C weather clear
+W 8000
+O day=false
+W 3000
+F 12000
+L ^ old sky noon
+O day=true
+O quality=1
+W 6000
+F 12000
+L ^ new lowest noon
+O quality=2
+W 6000
+F 12000
+L ^ new normal noon
+L flight 1
+P -8704 165 -1988 -7200 165 -2600 -90 40 45000
+F 45000
+L flight 1 again
+P -8704 165 -1988 -7200 165 -2600 -90 40 45000
+F 45000
+L flight 2 new land
+P -7200 165 -2600 -6000 165 -900 -60 40 45000
+F 45000
+S land
