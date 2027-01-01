@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 75
     strategy:
       fail-fast: false
-      matrix: { order: ['apart'] }
+      matrix: { order: ['focus', 'inv'] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

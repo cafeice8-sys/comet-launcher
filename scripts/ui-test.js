@@ -1,11 +1,11 @@
 // วัดหน้าโหลด หน้าเมนู และหน้าต่างในเกม
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process'), g = require('../src/game'), perf = require('../src/perf'), lite = require('../src/lite');
 const DYN = (r, on) => lite.editFile(r, 'config/modernfix-mixins.properties', { 'mixin.perf.dynamic_resources': on });
-const SETS = { legacy: { jvm: ['-Ddaohang.apart=false'], dyn: true }, apart: { dyn: true }, apart2: { dyn: true } };
+const SETS = { focus: { dyn: true, jvm: ['-Dprobe.pause=esc'] }, inv: { dyn: true, jvm: ['-Dprobe.pause=inv'] }, legacy: { jvm: ['-Ddaohang.apart=false'], dyn: true }, apart: { dyn: true }, apart2: { dyn: true } };
 (async () => {
   const man = JSON.parse(fs.readFileSync('modpack/manifest.json', 'utf8')), root = path.join(process.env.RUNNER_TEMP, 'bench'), mods = path.join(root, 'mods'); fs.mkdirSync(mods, { recursive: true }); fs.mkdirSync('probe-out', { recursive: true });
   const local = ['modpack/mods', 'modpack/mods/optional'].flatMap(d => fs.readdirSync(d).filter(f => /\.jar$/i.test(f)).map(f => path.join(d, f)));
-  for (const f of [...local, 'scripts/probe/zzworld-4.jar']) fs.copyFileSync(f, path.join(mods, path.basename(f)));
+  for (const f of [...local, 'scripts/probe/zzworld-5.jar']) fs.copyFileSync(f, path.join(mods, path.basename(f)));
   const get = async (m) => { const f = m.curseforge ? await g.resolveCurseForge(m.curseforge.projectID, m.curseforge.fileID) : { url: m.url, fileName: m.fileName }; const to = path.join(mods, f.fileName); if (!fs.existsSync(to)) await g.download(f.url, to, m.sha1 ? { sha1: m.sha1 } : {}); };
   await g.mapLimit([...man.mods.filter(m => !m.disabled), ...perf.missingPerfMods(man, local.map(f => path.basename(f)))], 8, get);
   const java = path.join(process.env.JAVA_HOME, 'bin', 'java.exe'), versionId = await g.installGame({ root, mc: man.minecraft, loader: 'forge', loaderVersion: man.loaderVersion, javaPath: java, onStage: () => {} });
