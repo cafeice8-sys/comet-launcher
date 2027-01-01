@@ -56,57 +56,18 @@ O style=0
 O quality=3
 W 5000
 S best
-L FPS night 720p
-O day=false
-O aurora=false
-W 3000
-F 12000
-L ^ old sky night
-O day=true
-O aurora=true
-O quality=1
-W 6000
-F 12000
-L ^ new lowest night
-O quality=2
-W 6000
-F 12000
-L ^ new normal night
-O quality=3
-W 6000
-F 12000
-L ^ new best night
-O day=false
-W 5000
-S only_aurora
-O day=true
-O quality=2
-C weather rain
-C time set 30000
+C tp @a -7600 110 -2600 90 0
+C time set 5000
 W 12000
-S rain
-C weather clear
-W 8000
-O day=false
-W 3000
-F 12000
-L ^ old sky noon
-O day=true
-O quality=1
+S land1
+C tp @a -7764 120 -2978 120 -2
+W 12000
+S land2
+C time set 12600
 W 6000
-F 12000
-L ^ new lowest noon
-O quality=2
+S land2_eve
+C time set 18000
 W 6000
-F 12000
-L ^ new normal noon
-L flight 1
-P -8704 165 -1988 -7200 165 -2600 -90 40 45000
-F 45000
-L flight 1 again
-P -8704 165 -1988 -7200 165 -2600 -90 40 45000
-F 45000
-L flight 2 new land
-P -7200 165 -2600 -6000 165 -900 -60 40 45000
-F 45000
-S land
+S land2_night
+L idle
+F 10000

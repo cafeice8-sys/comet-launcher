@@ -1,0 +1,14 @@
+C tp @a -8704 100 -1940 200 -12
+W 25000
+C time set 18000
+W 9000
+S pack_night
+O quality=2
+W 6000
+S pack_night2
+C time set 6000
+W 6000
+S pack_day
+C time set 12700
+W 6000
+S pack_eve
