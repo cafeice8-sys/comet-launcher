@@ -47,7 +47,7 @@ final class Veil {
         boolean want = drawn && !hide && GLFW.glfwGetWindowAttrib(game, GLFW.GLFW_ICONIFIED) == 0; if (want == shown) return; shown = want; if (want) GLFW.glfwShowWindow(win); else GLFW.glfwHideWindow(win);
     }
     static void close() {
-        if (win == 0) return; long w = win; win = 0; stop = true; try { GLFW.glfwHideWindow(w); } catch (Throwable ignored) { } shown = false;
+        if (win == 0) return; long w = win; win = 0; stop = true; boolean mine = false; try { mine = GLFW.glfwGetWindowAttrib(w, GLFW.GLFW_FOCUSED) != 0; GLFW.glfwHideWindow(w); if (mine) GLFW.glfwFocusWindow(Minecraft.m_91087_().m_91268_().m_85439_()); } catch (Throwable ignored) { } shown = false;
         try { if (thread != null) thread.join(1500); } catch (InterruptedException ignored) { }
         if (thread == null || !thread.isAlive()) { Callbacks.glfwFreeCallbacks(w); GLFW.glfwDestroyWindow(w); } thread = null; LOG.info("smooth cover: {} frames, longest pause {} ms", frames, worst / 1_000_000);
     }

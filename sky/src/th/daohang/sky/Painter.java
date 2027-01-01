@@ -91,8 +91,8 @@ final class Painter {
                 if (q == 1 && !only) { cheap(w, pt, l, new Matrix4f(proj).mul(pose), depth); Gl.pop(); return true; }
                 Matrix4f vp = new Matrix4f(proj).mul(pose); Vector4f s = vp.transform(new Vector4f(l.sx, l.sy, 0, 0)); float[] m = new float[16]; vp.invert(new Matrix4f()).get(m); glUniformMatrix4fv(view.at("INV"), false, m);
                 var look = Minecraft.m_91087_().f_91063_.m_109153_().m_253058_(); float[] h = horizon(l, look.x(), look.z(), true); float asp = rt.f_83917_ / (float) Math.max(1, rt.f_83918_);
-                view.f("MIXT", (float) Math.min(1, (System.nanoTime() / 1e9 - swapped) / fade)); view.f("ASP", asp); view.f("ALPHA", 1 - .92f * l.rain); view.f("ADD", only ? 1 : 0); double c0 = clock(w); view.f("T", (float) (c0 % 7200)); view.f("DA", (float) (c0 - at[0])); view.f("DB", (float) (c0 - at[1])); view.f("WAVE", Opts.aurora ? l.night : 0); view.f("SUN", l.sx, l.sy, 0f); view.f("MOON", -l.sx, -l.sy, 0f);
-                view.f("FOOT", h[0], h[1], h[2]); view.f("W", l.day, l.eve, l.night, l.rain); view.f("SXY", s.w > .05f ? s.x / s.w : 0, s.w > .05f ? s.y / s.w : 0); view.f("SON", s.w > .05f ? 1 : 0); view.f("MPH", w.m_46941_() / 8f);
+                view.f("MIXT", (float) Math.min(1, (System.nanoTime() / 1e9 - swapped) / fade)); view.f("ASP", asp); view.f("ALPHA", 1 - .92f * l.rain); view.f("ADD", only ? 1 : 0); double c0 = clock(w); view.f("T", (float) (c0 % 7200)); view.f("DA", (float) (c0 - at[0])); view.f("DB", (float) (c0 - at[1])); view.f("WAVE", Opts.aurora ? l.night : 0); view.f("SUN", l.sx, l.sy, 0f);
+                view.f("FOOT", h[0], h[1], h[2]); view.f("W", l.day, l.eve, l.night, l.rain); view.f("SXY", s.w > .05f ? s.x / s.w : 0, s.w > .05f ? s.y / s.w : 0); view.f("SON", s.w > .05f ? 1 : 0); 
                 if (only || depth) { glEnable(GL_DEPTH_TEST); glDepthFunc(GL_LEQUAL); } if (only) { glEnable(GL_BLEND); glBlendEquation(GL_FUNC_ADD); glBlendFuncSeparate(GL_ONE, GL_ONE, GL_ZERO, GL_ONE); }
                 glDrawArrays(GL_TRIANGLES, 0, 3);
             }
@@ -107,9 +107,9 @@ final class Painter {
         if (depth) { glEnable(GL_DEPTH_TEST); glDepthFunc(GL_LEQUAL); } double c0 = clock(w); lite.f("T", (float) (c0 % 7200)); lite.f("DA", (float) (c0 - at[0])); lite.f("DB", (float) (c0 - at[1])); lite.f("WAVE", Opts.aurora ? l.night : 0); lite.f("PART", 0f); glDrawArrays(GL_TRIANGLES, 0, 30 * 72 * 6);
         glEnable(GL_BLEND); glBlendEquation(GL_FUNC_ADD); glBlendFuncSeparate(GL_ONE, GL_ONE, GL_ZERO, GL_ONE);
         if (l.night > .02f && l.rain < .9f) { glEnable(GL_PROGRAM_POINT_SIZE); lite.f("PART", 2f); lite.f("ALPHA", l.night * (1 - l.rain)); glDrawArrays(GL_POINTS, 0, 900); }
-        float vis = Math.max(l.day, l.eve) * (1 - l.rain) * Look.step(-.075, 0, l.sy), moon = l.night * (1 - l.rain) * (.25f + .75f * Math.abs(1 - w.m_46941_() / 4f)); boolean sun = vis > .01f; if (!sun && moon < .02f) return;
-        float s = sun ? 1 : -1; Vector3f u = look.m_253028_(), d = new Vector3f(l.sx * s, l.sy * s, 0), side = new Vector3f(d).cross(u).normalize(), up = new Vector3f(side).cross(d).normalize(); if (!side.isFinite()) return;
-        lite.f("PART", 1f); lite.f("SUN", d.x, d.y, d.z); lite.f("SIDE", side.x, side.y, side.z); lite.f("UP", up.x, up.y, up.z); lite.f("SIZE", sun ? .62f : .26f); lite.f("TINT", 1f, 1 - .19f * l.eve, .95f - .53f * l.eve); lite.f("ALPHA", sun ? vis : -moon); glDrawArrays(GL_TRIANGLES, 0, 6);
+        float vis = Math.max(l.day, l.eve) * (1 - l.rain) * Look.step(-.075, 0, l.sy); if (vis <= .01f) return; // กลางคืนไม่มีดวงจันทร์ ให้แสงเหนือเด่น
+        Vector3f u = look.m_253028_(), d = new Vector3f(l.sx, l.sy, 0), side = new Vector3f(d).cross(u).normalize(), up = new Vector3f(side).cross(d).normalize(); if (!side.isFinite()) return;
+        lite.f("PART", 1f); lite.f("SUN", d.x, d.y, d.z); lite.f("SIDE", side.x, side.y, side.z); lite.f("UP", up.x, up.y, up.z); lite.f("SIZE", .62f); lite.f("TINT", 1f, 1 - .19f * l.eve, .95f - .53f * l.eve); lite.f("ALPHA", vis); glDrawArrays(GL_TRIANGLES, 0, 6);
     }
 
     // ---------- สีขอบฟ้า (สูตรเดียวกับ sky() ในเชดเดอร์) ใช้ย้อมหมอกขอบแมพ ----------

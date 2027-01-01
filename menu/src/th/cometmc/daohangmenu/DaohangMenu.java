@@ -35,6 +35,8 @@ public class DaohangMenu {
 
     private static void onOpen(ScreenEvent.Opening e) {
         Screen s = e.getNewScreen();
+        // the cover window can take the focus for a moment and the game answers with its pause menu, which nobody can see behind the tunnel
+        if (s instanceof PauseScreen && Warp.phase == Warp.Phase.TUNNEL) { e.setCanceled(true); return; }
         if (s instanceof TitleScreen) { Warp.cancel(false); e.setNewScreen(new DaohangTitleScreen()); }
         else if (s instanceof JoinMultiplayerScreen) e.setNewScreen(new DaohangTitleScreen()); // no server list: back to the DAOHANG menu
         else if (s instanceof DisconnectedScreen || s instanceof DaohangTitleScreen) Warp.cancel(false);

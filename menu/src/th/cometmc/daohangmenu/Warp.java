@@ -27,7 +27,13 @@ final class Warp {
     static String name = "";
     private static long tStart, tExit;
     private static int exitTicks, calm;
-    private static long readyAt, lastFrame;
+    private static long readyAt, lastFrame, worldAt;
+    private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("DaohangMenu");
+
+    private static boolean loading(net.minecraft.client.gui.screens.Screen s) {
+        return s instanceof net.minecraft.client.gui.screens.ReceivingLevelScreen || s instanceof net.minecraft.client.gui.screens.ConnectScreen || s instanceof net.minecraft.client.gui.screens.ProgressScreen
+                || s instanceof net.minecraft.client.gui.screens.GenericDirtMessageScreen || s instanceof net.minecraft.client.gui.screens.LevelLoadingScreen || s instanceof DaohangTitleScreen;
+    }
     private static boolean savedHideGui, hidGui;
     private static CameraType savedCam;
 
@@ -51,7 +57,7 @@ final class Warp {
         tStart = now();
         tExit = 0L;
         exitTicks = 0;
-        readyAt = 0L;
+        readyAt = worldAt = 0L;
         calm = 0;
         Veil.open(0);
     }
@@ -100,15 +106,18 @@ final class Warp {
                     hidGui = true;
                 }
             }
-            boolean ready = inWorld && (mc.f_91080_ == null || mc.f_91080_ instanceof CutsceneScreen);
+            // only the game's own loading screens hold the tunnel. Any other screen (pause menu after losing focus, chat, a mod's window) must never keep the player in here
+            boolean ready = inWorld && !loading(mc.f_91080_);
+            if (!inWorld) worldAt = 0L; else if (worldAt == 0L) worldAt = n;
             if (!ready) { readyAt = 0L; calm = 0; }
             else if (readyAt == 0L) readyAt = n;
-            // the first seconds in a new world are the roughest (chunks, skins, shaders): stay in the tunnel until frames are steady
-            boolean steady = ready && (calm >= 14 || n - readyAt > 7000L);
+            // a short wait for steady frames (chunks, skins, shaders), never longer than 1.5 s, and 12 s in the world at the very most
+            boolean steady = ready && (calm >= 6 || n - readyAt > 1500L) || inWorld && n - worldAt > 12000L;
             Veil.sync(mc.f_91080_ instanceof net.minecraft.client.gui.screens.ConfirmScreen);
             if (steady && n - tStart >= (cutscene ? MIN_TUNNEL_NEW : 0L)) {
                 phase = Phase.EXIT;
                 tunnelLen = (float) (n - tStart);
+                LOG.info("entered: {} ms after connecting, {} ms after the world was there, screen {}, focused {}", n - tStart, n - worldAt, mc.f_91080_ == null ? "-" : mc.f_91080_.getClass().getSimpleName(), mc.m_91302_());
                 tExit = n;
                 exitTicks = 0;
                 Joined.mark(name);
