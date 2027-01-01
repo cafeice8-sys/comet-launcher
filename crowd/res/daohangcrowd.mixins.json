@@ -1,0 +1,1 @@
+{"required": false, "minVersion": "0.8", "package": "th.daohang.crowd.mixin", "compatibilityLevel": "JAVA_17", "client": ["AmbientMixin", "GameRendererMixin", "MainTargetMixin", "WindowMixin", "TargetMixin"], "injectors": {"defaultRequire": 0}}
