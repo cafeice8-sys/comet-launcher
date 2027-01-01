@@ -1,7 +1,7 @@
 // วัดหน้าโหลด หน้าเมนู และหน้าต่างในเกม
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process'), g = require('../src/game'), perf = require('../src/perf'), lite = require('../src/lite');
 const DYN = (r, on) => lite.editFile(r, 'config/modernfix-mixins.properties', { 'mixin.perf.dynamic_resources': on });
-const SETS = { legacy: { jvm: ['-Ddaohang.apart=false'], dyn: true }, apart: { dyn: true }, nodyn: { dyn: false } };
+const SETS = { legacy: { jvm: ['-Ddaohang.apart=false'], dyn: true }, apart: { dyn: true }, apart2: { dyn: true } };
 (async () => {
   const man = JSON.parse(fs.readFileSync('modpack/manifest.json', 'utf8')), root = path.join(process.env.RUNNER_TEMP, 'bench'), mods = path.join(root, 'mods'); fs.mkdirSync(mods, { recursive: true }); fs.mkdirSync('probe-out', { recursive: true });
   const local = ['modpack/mods', 'modpack/mods/optional'].flatMap(d => fs.readdirSync(d).filter(f => /\.jar$/i.test(f)).map(f => path.join(d, f)));
@@ -17,9 +17,9 @@ const SETS = { legacy: { jvm: ['-Ddaohang.apart=false'], dyn: true }, apart: { d
     const p = await g.startGame({ root, mc: man.minecraft, versionId, javaPath: java, auth: { accessToken: '0', uuid: '00000000000000000000000000000000', name: 'Tester' }, ramGb: 6, minGb: perf.START_GB, jvmArgs: [...perf.jvmArgs(), '-Ddaohang.diag=true', ...(s.jvm || [])], window: { width: 854, height: 480 } });
     let out = '', dead = false; p.stdout.on('data', d => out += d); p.stderr.on('data', d => out += d); p.on('exit', () => { dead = true; });
     const t0 = Date.now(); while (!dead && !/PROBE (DONE|ERROR)/.test(out) && Date.now() - t0 < 12 * 60000) await new Promise(r => setTimeout(r, 500)); p.kill('SIGKILL'); desk.kill(); await new Promise(r => setTimeout(r, 4000));
-    console.log(`##### ${name}\n` + out.split('\n').filter(l => /PROBE (STEP|FPS|HEAP|ERROR|menu|TITLE|SCREEN|in world)|DaohangLoading|^STALL|Comet loading/.test(l)).map(l => l.replace(/.*PROBE /, '').trim().slice(0, 190)).join('\n'));
+    console.log(`##### ${name}\n` + out.split('\n').filter(l => /PROBE (STEP|FPS|HEAP|ERROR|menu|TITLE|SCREEN|in world)|DaohangLoading|DaohangCrowd|^STALL|Comet loading/.test(l)).map(l => l.replace(/.*PROBE /, '').trim().slice(0, 900)).join('\n'));
     if (!/DONE/.test(out)) { const cr = path.join(root, 'crash-reports'); if (fs.existsSync(cr)) for (const f of fs.readdirSync(cr)) console.log('=== CRASH', fs.readFileSync(path.join(cr, f), 'utf8').slice(0, 4000)); console.log(out.slice(-3000)); }
-    const dd = 'desk_' + name; if (fs.existsSync(dd)) fs.readdirSync(dd).filter((f, i) => i % (name === 'nodyn' ? 99 : 3) === 1).slice(0, 14).forEach(f => fs.copyFileSync(path.join(dd, f), `probe-out/${name}_${f}`));
+    const dd = 'desk_' + name; if (fs.existsSync(dd)) fs.readdirSync(dd).filter((f, i) => i % 6 === 1).slice(0, 14).forEach(f => fs.copyFileSync(path.join(dd, f), `probe-out/${name}_${f}`));
   }
   process.exit(0);
 })().catch((e) => { console.log('::error::' + (e.stack || e)); process.exit(1); });
