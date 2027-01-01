@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 75
     strategy:
       fail-fast: false
-      matrix: { order: ['focus', 'inv'] }
+      matrix: { order: ['vis'] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,8 +30,8 @@ jobs:
           mkdir -p world-out/region && cp realms/level.dat world-out/ && cp realms/states.txt .
           java -Xmx2G -cp realms/daohang-realms-4000-4.0.0.jar th.daohang.realms4.Realms world-out realms/daohang-realms-4000-4.0.0.jar && ls world-out/region | wc -l
       - shell: bash
-        run: for i in 1 2 3; do node scripts/ui-test.js && break; sleep 20; done
+        run: for i in 1 2 3; do ${{ (matrix.order == 'vis' || matrix.order == 'pack') && 'node scripts/world-test.js' || 'node scripts/gc-bench.js' }} && break; sleep 20; done
         env: { GALLIUM_DRIVER: llvmpipe, ORDER: '${{ matrix.order }}' }
-      - if: always()
+      - if: always() && (matrix.order == 'vis' || matrix.order == 'pack')
         shell: bash
         run: pip install -q pillow && python scripts/probe/sheet.py; python scripts/probe/jfr.py

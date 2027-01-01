@@ -6,7 +6,7 @@ const g = require('../src/game'), perf = require('../src/perf'), lite = require(
   const man = JSON.parse(fs.readFileSync('modpack/manifest.json', 'utf8')), root = path.join(process.env.RUNNER_TEMP, 'bench'), mods = path.join(root, 'mods'), extra = path.join(root, 'extra');
   fs.mkdirSync(mods, { recursive: true }); fs.mkdirSync(extra, { recursive: true });
   const local = ['modpack/mods', 'modpack/mods/optional'].flatMap(d => fs.readdirSync(d).filter(f => /\.jar$/i.test(f)).map(f => path.join(d, f)));
-  for (const f of [...local, 'scripts/probe/zzworld-2.jar']) fs.copyFileSync(f, path.join(mods, path.basename(f)));
+  for (const f of [...local, 'scripts/probe/zzworld-5.jar']) fs.copyFileSync(f, path.join(mods, path.basename(f)));
   const get = async (m, dir) => { const f = m.curseforge ? await g.resolveCurseForge(m.curseforge.projectID, m.curseforge.fileID) : { url: m.url, fileName: m.fileName }; await g.download(f.url, path.join(dir, f.fileName), m.sha1 ? { sha1: m.sha1 } : {}); return f.fileName; };
   await g.mapLimit([...man.mods.filter(m => !m.disabled), ...perf.missingPerfMods(man, local.map(f => path.basename(f)))], 8, (m) => get(m, mods));
   const java = path.join(process.env.JAVA_HOME, 'bin', 'java.exe');
