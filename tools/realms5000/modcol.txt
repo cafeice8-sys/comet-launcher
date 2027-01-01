@@ -1672,4 +1672,20 @@ biomesoplenty:palm_log 8a7a5a
 furniture:street_lantern 303540
 furniture:plated_street_lantern b09050
 reddensstonelantern:small_stone_lantern_light b0b0a0
-candlelight:oak_table a08050
+candlelight:oak_table a08050white_terracotta d2b2a1
+orange_terracotta a25426
+magenta_terracotta 95576c
+light_blue_terracotta 716d8a
+yellow_terracotta ba8523
+lime_terracotta 677535
+pink_terracotta a14e4e
+gray_terracotta 392a23
+light_gray_terracotta 876b62
+cyan_terracotta 575b5b
+purple_terracotta 764656
+blue_terracotta 4a3b5b
+brown_terracotta 4d3323
+green_terracotta 4c532a
+red_terracotta 8f3d2e
+black_terracotta 251610
+terracotta 985e43

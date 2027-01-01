@@ -7,7 +7,7 @@ static void cache(bool save){FILE*f=fopen("cache.bin",save?"wb":"rb");size_t NN=
 int main(int c,char**v){for(int i=0;i<1024;i++){GCS[i]=cosf(i*2*PI/1024);GSN[i]=sinf(i*2*PI/1024);}B("air");size_t NN=(size_t)N*N;auto sh=[&](size_t b){return mmap(0,b,PROT_READ|PROT_WRITE,MAP_SHARED|MAP_ANONYMOUS|MAP_NORESERVE,-1,0);};Hm=(float*)sh(NN*4);Zn=(u8*)sh(NN);Bi=(u8*)sh(NN);Pt=(u8*)sh(NN);Oc=(u8*)sh(NN);Dk=(int16_t*)sh(NN*2);
   string mode=c>1?v[1]:"map";if(mode=="terrain"){buildTerrain();cache(true);mapPng("map0.ppm",-OFF,-OFF,N,N,2);return 0;}
   cache(false);plan();roads();plan2();biomes();
-  if(mode=="gates"){for(int j=0;j<NX;j++)printf("%d %s %d %d %d\n",NZ+j,SAT[j].en,GX[NZ+j]+OX,GH[NZ+j],GZ[NZ+j]+OZ);for(int i=1;i<NZ;i++)printf("%d %s %d %d %d\n",i,Z[i].en,GX[i]+OX,GH[i],GZ[i]+OZ);return 0;}
+  if(mode=="gates"){for(int j=0;j<NC;j++)printf("C%d %d %d %d\n",j,GX[NZ+NX+j]+OX,GH[NZ+NX+j],GZ[NZ+NX+j]+OZ);for(int j=0;j<NX;j++)printf("%d %s %d %d %d\n",NZ+j,SAT[j].en,GX[NZ+j]+OX,GH[NZ+j],GZ[NZ+j]+OZ);for(int i=1;i<NZ;i++)printf("%d %s %d %d %d\n",i,Z[i].en,GX[i]+OX,GH[i],GZ[i]+OZ);return 0;}
   if(mode=="map"){mapPng("map0.ppm",-OFF,-OFF,N,N,2);return 0;}
   if(mode=="cam"){cams(v[2]);return 0;}
   Top=(u32*)sh(NN*4);string dir=v[2];int NP=c>3?atoi(v[3]):2;mkdir(dir.c_str(),0755);mkdir((dir+"/region").c_str(),0755);levelDat(dir,"DAOHANG Realms 5000");

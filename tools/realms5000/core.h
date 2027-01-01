@@ -17,7 +17,7 @@ using namespace std;
 typedef uint16_t u16; typedef uint8_t u8; typedef uint32_t u32; typedef uint64_t u64;
 const int N=5120, OFF=2560, YMIN=-64, YH=384, SEA=62;
 const int OX=-8704,OZ=-2048; // จุดกึ่งกลางในโลกเดิม (ตรงที่ผู้เล่นยืน)
-const int NZ=17, NS=21, NX=7; // 17 ดินแดนเดิม + 4 สไตล์เมืองใหม่ + 7 ดินแดนวงนอก
+const int NZ=17, NS=21, NX=7, NC=12; // 17 ดินแดนเดิม + 4 สไตล์เมืองใหม่ + 7 ดินแดนวงนอก
 const float PI=3.14159265f;
 // ---------- blocks
 struct BState{ string name; vector<pair<string,string>> props; bool post=false; u32 col=0; bool solid=true; };
@@ -77,7 +77,7 @@ inline void add(int x0,int z0,int x1,int z1,function<void()> f){SL.push_back({x0
 extern const int SM[NZ];
 enum{P_NONE=0,P_STREET=1,P_PLAZA=2,P_YARD=3,P_ROAD=4,P_MOAT=5,P_LAVA=6,P_FIELD=7,P_KEEP=8};
 struct Zone{const char*en;const char*th;int srf,tr;float r,ang;int tx,tz,ty,lx,lz,ly,bx,bz,by;}; extern Zone Z[NZ];
-struct Sat{int x,z;float r;int zn;const char*en,*th;};extern const Sat SAT[NX+2]; // ดินแดนวงนอก
+struct Sat{int x,z;float r;int zn;const char*en,*th;};extern const Sat SAT[NX+3]; // ดินแดนวงนอก
 extern const int CR,LK; extern int CY; // เมืองหลวง / ขอบทะเลสาบ
 inline float pw(float a,float b){return a<=1e-6f?0.f:powf(a,b);}
 inline float sq(float a){return a*a;}
