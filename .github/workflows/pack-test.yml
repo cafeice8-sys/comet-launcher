@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 75
     strategy:
       fail-fast: false
-      matrix: { order: ['vis', 'oldlite,newlite', 'newlite100,newlite'] }
+      matrix: { order: ['vis', 'oldlite,nosky,newlite', 'newlite,oldlite,nosky'] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

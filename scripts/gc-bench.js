@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path'), g = require('../src/game'), pe
 const DYN = (root) => lite.editFile(root, 'config/modernfix-mixins.properties', { 'mixin.perf.dynamic_resources': true });
 const OLDJ = ['-XX:+UnlockExperimentalVMOptions', '-XX:+UseG1GC', '-XX:+ParallelRefProcEnabled', '-XX:MaxGCPauseMillis=40', '-XX:+DisableExplicitGC', '-XX:G1NewSizePercent=15', '-XX:G1MaxNewSizePercent=40', '-XX:G1HeapRegionSize=8M', '-XX:G1ReservePercent=15', '-XX:InitiatingHeapOccupancyPercent=35', '-XX:G1MixedGCLiveThresholdPercent=90', '-XX:SurvivorRatio=32', '-XX:MaxTenuringThreshold=1', '-XX:+PerfDisableSharedMem', '-XX:+UseStringDeduplication', '-XX:MinHeapFreeRatio=10', '-XX:MaxHeapFreeRatio=25', '-XX:G1PeriodicGCInterval=120000', '-Dfml.ignorePatchDiscrepancies=true'];
 const cur = perf.jvmArgs(), LITE = (root) => { lite.apply(root, true); DYN(root); };
-const SETS = { old: { old: 1, jvm: OLDJ, cfg: (r) => lite.editFile(r, 'config/xaero/world-map/profiles/default.cfg', { biome_blending: true, map_writing_distance: -1 }) }, new: { cfg: DYN }, oldlite: { old: 1, ram: 4, jvm: OLDJ, cfg: LITE }, newlite: { ram: 4, cfg: LITE }, newlite100: { ram: 4, cfg: (r) => { LITE(r); lite.editFile(r, 'config/daohangcrowd-client.toml', { renderScale: 100 }); } } };
+const SETS = { old: { old: 1, jvm: OLDJ, cfg: (r) => lite.editFile(r, 'config/xaero/world-map/profiles/default.cfg', { biome_blending: true, map_writing_distance: -1 }) }, new: { cfg: DYN }, oldlite: { old: 1, ram: 4, jvm: OLDJ, cfg: LITE }, newlite: { ram: 4, cfg: LITE }, nosky: { ram: 4, cfg: (r) => { LITE(r); fs.writeFileSync(path.join(r, 'config/daohangsky.properties'), 'day=false\naurora=false\n'); } }, newlite100: { ram: 4, cfg: (r) => { LITE(r); lite.editFile(r, 'config/daohangcrowd-client.toml', { renderScale: 100 }); } } };
 (async () => {
   const man = JSON.parse(fs.readFileSync('modpack/manifest.json', 'utf8')), root = path.join(process.env.RUNNER_TEMP, 'bench'), mods = path.join(root, 'mods'); fs.mkdirSync(mods, { recursive: true });
   const local = ['modpack/mods', 'modpack/mods/optional'].flatMap(d => fs.readdirSync(d).filter(f => /\.jar$/i.test(f)).map(f => path.join(d, f)));
@@ -13,7 +13,7 @@ const SETS = { old: { old: 1, jvm: OLDJ, cfg: (r) => lite.editFile(r, 'config/xa
   const java = path.join(process.env.JAVA_HOME, 'bin', 'java.exe'), versionId = await g.installGame({ root, mc: man.minecraft, loader: 'forge', loaderVersion: man.loaderVersion, javaPath: java, onStage: () => {} }), rows = [];
   for (const name of process.env.ORDER.split(',')) {
     const s = SETS[name]; for (const d of ['saves', 'config', 'crash-reports', 'options.txt', 'XaeroWorldMap', 'xaero', '.comet-lite.json', '.comet-lowmem']) fs.rmSync(path.join(root, d), { recursive: true, force: true });
-    const A = ['daohangsky-1.0.3.jar', 'daohangcrowd-1.3.0.jar']; for (const f of A) if (s.old) fs.rmSync(path.join(mods, f), { force: true }); else fs.copyFileSync('modpack/mods/' + f, path.join(mods, f));
+    const A = ['daohangsky-1.0.4.jar', 'daohangcrowd-1.3.0.jar']; for (const f of A) if (s.old) fs.rmSync(path.join(mods, f), { force: true }); else fs.copyFileSync('modpack/mods/' + f, path.join(mods, f));
     if (s.old) fs.copyFileSync('scripts/probe/old/daohangcrowd-1.1.0.jar', path.join(mods, 'daohangcrowd-1.1.0.jar')); else fs.rmSync(path.join(mods, 'daohangcrowd-1.1.0.jar'), { force: true });
     fs.cpSync('modpack/overrides', root, { recursive: true }); fs.cpSync('world-out', path.join(root, 'saves', 'daohang'), { recursive: true }); fs.copyFileSync('scripts/probe/bench.txt', path.join(root, 'mmo.txt')); if (s.cfg) s.cfg(root);
     fs.writeFileSync(path.join(root, 'options.txt'), [...(s.cfg === LITE ? fs.readFileSync(path.join(root, 'options.txt'), 'utf8').trim().split('\n').filter(l => !/^(maxFps|version)/.test(l)) : ['renderDistance:8', 'simulationDistance:5']), 'onboardAccessibility:false', 'enableVsync:false', 'maxFps:120'].join('\n') + '\n');
@@ -26,4 +26,4 @@ const SETS = { old: { old: 1, jvm: OLDJ, cfg: (r) => lite.editFile(r, 'config/xa
     if (!/DONE/.test(out)) { const cr = path.join(root, 'crash-reports'); if (fs.existsSync(cr)) for (const f of fs.readdirSync(cr)) console.log('=== CRASH', fs.readFileSync(path.join(cr, f), 'utf8').slice(0, 4000)); console.log(out.slice(-2500)); }
   }
   process.exit(0);
-})().catch((e) => { console.log('::error::' + (e.stack || e)); process.exit(1); });
+})().catch((e) => { console.log('::error::' + (e.stack || e)); for (const x of [e, ...(e.errors || [])]) for (const y of [x, ...(x.errors || [])]) console.log('inner', String(y && (y.url || y.message)).slice(0, 300), String(y && y.cause && y.cause.message).slice(0, 200)); process.exit(1); });
