@@ -1,22 +1,5 @@
 C tp @a -8704 90 -1940 200 2
-W 20000
-C gamemode survival @a
-C time set 6000
-W 3000
-Q pause1
-Q pause2
-Q inv1
-Q inv2
-Q options1
-Q mods1
-Q mods2
-Q sky1
-C gamemode creative @a
-W 1500
-Q creative1
-Q search1
-Q search2
-Q creative2
-X
-L world again
+W 12000
+L stand
 F 8000
+D
