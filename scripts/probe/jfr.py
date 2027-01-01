@@ -30,3 +30,25 @@ for a,b,n in R:
     T=tot[n] or 1;print('=== PHASE',n,'samples',tot[n])
     for f,c in inc[n].most_common(70):print('INC %5.1f %s'%(100*c/T,f))
     for f,c in slf[n].most_common(20):print('SELF %5.1f %s'%(100*c/T,f))
+
+J=os.path.join(os.environ['JAVA_HOME'],'bin','jfr')
+def scan(ev,pick,title,weight=False):
+    c=collections.Counter();c2=collections.Counter();th='';st=[];ins=False;w=1;tt=0
+    for l in subprocess.Popen([J,'print','--events',ev,'--stack-depth','40','rec.jfr'],stdout=subprocess.PIPE,text=True,encoding='utf8',errors='ignore').stdout:
+        s=l.strip()
+        if s.startswith('jdk.'):th='';st=[];w=1
+        elif 'hread = ' in s:th=s
+        elif s.startswith('weight = '):
+            m=re.match(r'weight = ([\d.]+) (\w+)',s);w=float(m[1])*{'bytes':1e-6,'kB':1e-3,'MB':1,'GB':1e3}[m[2]] if m else 1
+        elif s.startswith('stackTrace'):ins=True
+        elif s==']':ins=False
+        elif s=='}':
+            if st and re.search(pick,th):
+                tt+=w if weight else 1;c[st[0]]+=w if weight else 1
+                for f in set(st):c2[f]+=w if weight else 1
+        elif ins and 'line:' in s:st.append(re.sub(r'\(.*','',s))
+    print('=== '+title,round(tt));T=tt or 1
+    for f,n in c2.most_common(75):print('INC %5.1f %s'%(100*n/T,f))
+    for f,n in c.most_common(25):print('SELF %5.1f %s'%(100*n/T,f))
+scan('jdk.ExecutionSample','Server thread','SERVER THREAD')
+scan('jdk.ObjectAllocationSample','Render thread|"main"','ALLOC RENDER MB',True)

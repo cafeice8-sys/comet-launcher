@@ -7,7 +7,10 @@ permissions:
 jobs:
   game:
     runs-on: windows-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix: { order: ['vis', 'old,cur,g1b,shen', 'cur,dyn,g1dyn,xa', 'cur4,g1b4,shen4'] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,8 +29,8 @@ jobs:
         run: |
           mkdir -p world-out/region && cp realms/level.dat world-out/ && cp realms/states.txt .
           java -Xmx2G -cp realms/daohang-realms-4000-4.0.0.jar th.daohang.realms4.Realms world-out realms/daohang-realms-4000-4.0.0.jar && ls world-out/region | wc -l
-      - run: node scripts/world-test.js
-        env: { GALLIUM_DRIVER: llvmpipe }
-      - if: always()
+      - run: ${{ matrix.order == 'vis' && 'node scripts/world-test.js' || 'node scripts/gc-bench.js' }}
+        env: { GALLIUM_DRIVER: llvmpipe, ORDER: '${{ matrix.order }}' }
+      - if: always() && matrix.order == 'vis'
         shell: bash
         run: pip install -q pillow && python scripts/probe/sheet.py; python scripts/probe/jfr.py
